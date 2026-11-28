@@ -25,7 +25,21 @@ button{background:#1765a8;color:white;border:0;padding:12px 18px;border-radius:7
 </header>
 
 <div class="container">
+<div class="card" id="loginPanel">
+<h3>Admin Login</h3>
+<input id="adminUser" placeholder="Admin Username">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Admin Login</button>
 
+<hr>
+
+<h3>વિદ્યાર્થી Registration / Login</h3>
+<input id="studentName" placeholder="વિદ્યાર્થીનું નામ">
+<input id="studentMobile" placeholder="Mobile Number">
+<input id="studentPass" type="password" placeholder="Password">
+<button onclick="studentLogin()">Student Login</button>
+<p id="loginMessage"></p>
+</div>
 <div class="card">
 <h3>Admin Panel – પ્રશ્ન ઉમેરો</h3>
 <input id="question" placeholder="પ્રશ્ન લખો">
@@ -123,6 +137,34 @@ document.getElementById("result").innerText=
 "તમારું પરિણામ: "+score+" / "+questions.length;
 }
 }
+function adminLogin(){
+  let u=document.getElementById("adminUser").value;
+  let p=document.getElementById("adminPass").value;
+
+  if(u==="admin" && p==="1234"){
+    let cards=document.querySelectorAll(".container .card");
+    cards[1].style.display="block";
+    document.getElementById("loginMessage").innerText="Admin Login સફળ!";
+  }else{
+    alert("ખોટો Username અથવા Password");
+  }
+}
+
+function studentLogin(){
+  let name=document.getElementById("studentName").value.trim();
+  let mobile=document.getElementById("studentMobile").value.trim();
+  let pass=document.getElementById("studentPass").value;
+
+  if(!name || !/^[0-9]{10}$/.test(mobile) || !pass){
+    alert("નામ, સાચો 10 અંકનો મોબાઇલ નંબર અને Password ભરો");
+    return;
+  }
+
+  let cards=document.querySelectorAll(".container .card");
+  cards[2].style.display="block";
+  document.getElementById("loginMessage").innerText="Student Login સફળ!";
+}
+  
 </script>
 </body>
 </html>
