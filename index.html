@@ -1,1 +1,128 @@
 
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Mock Test Platform</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;margin:0;color:#222}
+header{background:#173b68;color:white;padding:22px;text-align:center}
+.container{max-width:700px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:7px}
+button{background:#1765a8;color:white;border:0;padding:12px 18px;border-radius:7px;margin:5px;cursor:pointer}
+.option{display:block;padding:12px;background:#edf3fa;margin:8px 0;border-radius:7px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h2>મારી Education Academy</h2>
+<p>Online Mock Test Platform</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Admin Panel – પ્રશ્ન ઉમેરો</h3>
+<input id="question" placeholder="પ્રશ્ન લખો">
+<input id="a" placeholder="વિકલ્પ A">
+<input id="b" placeholder="વિકલ્પ B">
+<input id="c" placeholder="વિકલ્પ C">
+<input id="d" placeholder="વિકલ્પ D">
+<select id="correct">
+<option value="0">સાચો જવાબ A</option>
+<option value="1">સાચો જવાબ B</option>
+<option value="2">સાચો જવાબ C</option>
+<option value="3">સાચો જવાબ D</option>
+</select>
+<button onclick="addQuestion()">પ્રશ્ન ઉમેરો</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>વિદ્યાર્થી વિભાગ</h3>
+<p id="count">કુલ પ્રશ્નો: 0</p>
+<button onclick="startTest()">ટેસ્ટ શરૂ કરો</button>
+<div id="test" class="hidden">
+<h3 id="q"></h3>
+<div id="options"></div>
+<button onclick="nextQuestion()">આગળનો પ્રશ્ન</button>
+</div>
+<h3 id="result"></h3>
+</div>
+
+</div>
+
+<script>
+let questions=[];
+let current=0;
+let score=0;
+
+function addQuestion(){
+let q=document.getElementById("question").value.trim();
+let opts=["a","b","c","d"].map(x=>document.getElementById(x).value.trim());
+if(!q || opts.some(x=>!x)){
+alert("બધા પ્રશ્ન અને વિકલ્પ ભરો");
+return;
+}
+questions.push({
+q:q,
+opts:opts,
+correct:Number(document.getElementById("correct").value)
+});
+document.getElementById("count").innerText="કુલ પ્રશ્નો: "+questions.length;
+document.getElementById("message").innerText="પ્રશ્ન ઉમેરાયો!";
+document.getElementById("question").value="";
+["a","b","c","d"].forEach(x=>document.getElementById(x).value="");
+}
+
+function startTest(){
+if(questions.length===0){
+alert("પહેલા પ્રશ્નો ઉમેરો");
+return;
+}
+current=0;
+score=0;
+document.getElementById("result").innerText="";
+document.getElementById("test").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+let item=questions[current];
+document.getElementById("q").innerText=(current+1)+". "+item.q;
+document.getElementById("options").innerHTML="";
+item.opts.forEach((option,i)=>{
+let label=document.createElement("label");
+label.className="option";
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.value=i;
+radio.style.width="auto";
+label.appendChild(radio);
+label.appendChild(document.createTextNode(" "+String.fromCharCode(65+i)+". "+option));
+document.getElementById("options").appendChild(label);
+});
+}
+
+function nextQuestion(){
+let selected=document.querySelector('input[name="answer"]:checked');
+if(!selected){alert("એક જવાબ પસંદ કરો");return;}
+if(Number(selected.value)===questions[current].correct)score++;
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+document.getElementById("test").classList.add("hidden");
+document.getElementById("result").innerText=
+"તમારું પરિણામ: "+score+" / "+questions.length;
+}
+}
+</script>
+</body>
+</html>
