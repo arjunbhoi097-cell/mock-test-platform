@@ -166,12 +166,7 @@ serverTimestamp
 // index.html માંથી એ જ Firebase config અહીં મૂકો.
 
 const firebaseConfig = {
-  apiKey: "તમારી અસલી API KEY",
-  authDomain: "તમારો AUTH DOMAIN",
-  projectId: "તમારો PROJECT ID",
-  storageBucket: "તમારું STORAGE BUCKET",
-  messagingSenderId: "તમારું SENDER ID",
-  appId: "તમારું APP ID"
+  // અહીં index.html માંથી અસલી Firebase Config મૂકો
 };
 
 const app = initializeApp(firebaseConfig);
@@ -179,6 +174,8 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let currentTests = [];
+
+
 
 window.login = async function(){
  try{
