@@ -166,9 +166,13 @@ serverTimestamp
 // index.html માંથી એ જ Firebase config અહીં મૂકો.
 
 const firebaseConfig = {
-  // અહીં index.html માંથી અસલી Firebase Config મૂકો
+  apiKey: "AIzaSyCfW4pygPmOpYNtPzmrcPPefw8XuXNB7s",
+  authDomain: "real-world-ef395.firebaseapp.com",
+  projectId: "real-world-ef395",
+  storageBucket: "real-world-ef395.firebasestorage.app",
+  messagingSenderId: "420982105870",
+  appId: "1:420982105870:web:fc28ca674236bc5458995f"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
