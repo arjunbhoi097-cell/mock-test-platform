@@ -1,1 +1,44 @@
 
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;margin:0}
+header{background:#173b68;color:white;padding:25px;text-align:center}
+.container{max-width:700px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px}
+input,button{width:100%;padding:14px;margin:10px 0;box-sizing:border-box}
+button{background:#1765a8;color:white;border:0;border-radius:7px}
+</style>
+</head>
+<body>
+<header>
+<h2>Admin Portal</h2>
+<p>મારી Education Academy</p>
+</header>
+<div class="container">
+<div class="card">
+<h3>Admin Login</h3>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</div>
+</div>
+<script>
+function login(){
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+if(u==="admin" && p==="1234"){
+document.getElementById("message").innerText="Login સફળ!";
+}else{
+document.getElementById("message").innerText="ખોટો Username અથવા Password";
+}
+}
+</script>
+</body>
+</html>
