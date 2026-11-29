@@ -143,7 +143,8 @@ button{border:0;border-radius:8px;padding:12px 15px;margin:4px;font-weight:bold;
   </div>
 
   <div class="card">
-   <h3>Question Palette</h3>
+ <button class="blue" onclick="showInfo()">ⓘ Info</button>
+<h3>Question Palette</h3>
    <div id="palette" class="palette"></div>
    <div class="status">
     <div><span style="background:#168653"></span> Answered</div>
@@ -429,12 +430,28 @@ function markReview(){
  saveNext();
 }
 
-function updateStats(){
+function updateStats()
+{
  let answered=Object.keys(answers).length;
  get("liveStats").textContent=
  "Attempted: "+answered+
  " | Not Attempted: "+(questions.length-answered)+
  " | Total: "+questions.length;
+}
+
+function showInfo(){
+ let attempted=Object.keys(answers).length;
+ let total=questions.length;
+ let notAttempted=total-attempted;
+ let notVisited=total-Object.keys(visited).length;
+
+ alert(
+  "EXAM INFORMATION\n\n"+
+  "Total Attempted: "+attempted+"\n"+
+  "Total Not Attempted: "+notAttempted+"\n"+
+  "Total Questions: "+total+"\n"+
+  "Total Not Visited: "+notVisited
+ );
 }
 
 function updateTimer(){
