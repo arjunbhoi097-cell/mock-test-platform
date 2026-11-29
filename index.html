@@ -1,1 +1,191 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REAL WORLD | Education For The Real World</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#03152f;
+ color:white;
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 5%;gap:15px;flex-wrap:wrap;
+ background:#061a38;border-bottom:2px solid #e6b52b;
+}
+.logo{font-size:27px;font-weight:900;color:#f5c84b}
+.logo small{display:block;font-size:12px;color:white;font-style:italic}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:#ffce45}
+.hero{
+ padding:45px 5%;
+ background:radial-gradient(circle at center,#14509a,#061a38 70%);
+}
+.heading{text-align:center;margin-bottom:25px}
+.heading h1{font-size:clamp(28px,5vw,48px);color:#fff}
+.heading h1 span{color:#ffd34d}
+.heading p{color:#dce8ff;margin-top:12px}
+.categories{
+ display:flex;justify-content:center;gap:15px;flex-wrap:wrap;
+ margin:25px 0;
+}
+.categories a{
+ background:linear-gradient(120deg,#ffe47a,#e7a900);
+ color:#07172d;padding:16px 25px;border-radius:13px;
+ text-decoration:none;font-weight:900;font-size:17px;
+ box-shadow:0 4px 18px #dca51d55;
+}
+.content{
+ display:grid;grid-template-columns:1fr 1fr 1fr;
+ gap:25px;align-items:center;margin-top:35px;
+}
+.features{line-height:2.8;font-weight:bold}
+.features div{border-bottom:1px solid #355b8b}
+.globe{text-align:center}
+.globe svg{width:100%;max-width:340px}
+.globe p{color:#f5ce59;font-weight:bold;margin-top:10px}
+.login{
+ background:#071d3b;border:2px solid #e9b52e;
+ border-radius:22px;padding:25px;
+ box-shadow:0 0 25px #1674c9;
+ text-align:center;
+}
+.login h2{font-size:27px;margin:12px 0;color:#ffd34d}
+.login p{color:#d7e6ff;margin-bottom:20px}
+.login input{
+ width:100%;padding:15px;margin:8px 0;
+ border:0;border-radius:10px;font-size:15px;
+}
+.login button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:12px;
+ background:linear-gradient(120deg,#ffe47a,#e8a900);
+ font-size:19px;font-weight:900;cursor:pointer;
+}
+.register{margin-top:18px;font-size:14px}
+.register a{color:#ffd34d;font-weight:bold;text-decoration:none}
+.benefits{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ margin:40px 0 0;border:1px solid #e5b632;
+ border-radius:18px;overflow:hidden;
+}
+.benefits div{text-align:center;padding:22px 8px;
+ border-right:1px solid #355b8b}
+.benefits strong{display:block;color:#ffd34d;font-size:25px}
+.benefits span{font-size:13px}
+footer{text-align:center;padding:22px;color:#aabbd5}
+@media(max-width:800px){
+ .content{grid-template-columns:1fr}
+ .features{order:2}
+ .globe{order:1}
+ .login{order:3}
+ nav{gap:12px}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .benefits div:nth-child(2){border-right:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  🌍 REAL WORLD
+  <small>Education For The Real World</small>
+ </div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#login">Student Login</a>
+  <a href="#">Mock Test</a>
+  <a href="#">Study Material</a>
+  <a href="#">Courses</a>
+ </nav>
+</header>
+
+<section class="hero">
+
+ <div class="heading">
+  <h1>Gujarat Government<br>
+  <span>Exam Preparation</span></h1>
+  <p>Your Journey Towards Success Starts Here</p>
+ </div>
+
+ <div class="categories">
+  <a href="#">🏛 Government Exam</a>
+  <a href="#">📚 10–12 GSEB – GSHEB</a>
+ </div>
+
+ <div class="content">
+
+  <div class="features">
+   <div>🦅 Online Mock Tests</div>
+   <div>📖 Subject-wise Tests</div>
+   <div>📄 Previous Year Papers</div>
+   <div>📊 Detailed Solutions</div>
+   <div>🎯 Performance Analysis</div>
+  </div>
+
+  <div class="globe">
+   <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <radialGradient id="earth">
+      <stop offset="0%" stop-color="#48b9ff"/>
+      <stop offset="100%" stop-color="#052b66"/>
+     </radialGradient>
+    </defs>
+    <circle cx="200" cy="140" r="115" fill="url(#earth)" stroke="#f6ca52" stroke-width="3"/>
+    <ellipse cx="200" cy="140" rx="55" ry="115" fill="none" stroke="#80cfff" stroke-width="2"/>
+    <ellipse cx="200" cy="140" rx="110" ry="50" fill="none" stroke="#80cfff" stroke-width="2"/>
+    <path d="M90 140 Q200 50 310 140 Q200 230 90 140" fill="none" stroke="#80cfff" stroke-width="2"/>
+    <path d="M140 65 L170 55 190 80 180 100 155 105 145 130 125 115Z" fill="#e7c45b"/>
+    <path d="M215 80 L255 65 280 95 260 120 240 115 225 145 205 130Z" fill="#e7c45b"/>
+    <path d="M200 150 L235 160 250 190 225 225 205 210 190 180Z" fill="#e7c45b"/>
+    <path d="M275 170 L300 185 290 215 270 205Z" fill="#e7c45b"/>
+    <circle cx="200" cy="140" r="125" fill="none" stroke="#ffd34d" stroke-width="2" stroke-dasharray="5 8"/>
+   </svg>
+   <p>🌍 LEARN • GROW • ACHIEVE</p>
+   <div style="font-size:65px">🦅</div>
+  </div>
+
+  <div class="login" id="login">
+   <div style="font-size:45px">🎓</div>
+   <h2>Student Login</h2>
+   <p>Aspirant Portal</p>
+
+   <form onsubmit="event.preventDefault();alert('Login system will be connected in the next step.')">
+    <input type="tel" placeholder="Enter Mobile Number" required>
+    <input type="password" placeholder="Enter Password" required>
+    <button type="submit">➜ LOGIN</button>
+   </form>
+
+   <div class="register">
+    New User? <a href="#">Register Now</a>
+    <br><br>
+    <a href="#">Forgot Password?</a>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="benefits">
+  <div><strong>🎯</strong><b>Practice</b><br><span>Real Exam Pattern</span></div>
+  <div><strong>📊</strong><b>Track</b><br><span>Your Performance</span></div>
+  <div><strong>📖</strong><b>Learn</b><br><span>Quality Material</span></div>
+  <div><strong>🏅</strong><b>Get</b><br><span>Certificates</span></div>
+ </div>
+
+</section>
+
+<footer>
+ © 2026 REAL WORLD | Education For The Real World
+</footer>
+
+</body>
+</html>
