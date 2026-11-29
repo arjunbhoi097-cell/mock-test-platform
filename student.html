@@ -33,7 +33,15 @@ button{border:0;border-radius:8px;padding:12px 15px;margin:4px;font-weight:bold;
 .palette button.answered{background:#168653;color:white}
 .palette button.review{background:#8545ae;color:white}
 .palette button.current{outline:3px solid #ffd34d}
-.palette button.review.answered{background:#8545ae}
+.palette button.review.answered{background:#8545ae}.palette button.not-answered{
+background:#e5a500;
+color:#10243b;
+}
+
+.palette button.not-visited{
+background:#e7edf4;
+color:#10243b;
+}
 .status{font-size:12px;margin-top:12px;line-height:2}
 .status span{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -389,10 +397,17 @@ function renderPalette(){
   let b=document.createElement("button");
   b.textContent=i+1;
 
-  if(answers[i]!==undefined)b.classList.add("answered");
-  if(reviews[i])b.classList.add("review");
-  if(i===currentIndex)b.classList.add("current");
+  if(reviews[i]){
+ b.classList.add("review");
+}else if(answers[i]!==undefined){
+ b.classList.add("answered");
+}else if(visited[i]){
+ b.classList.add("not-answered");
+}else{
+ b.classList.add("not-visited");
+}
 
+if(i===currentIndex)b.classList.add("current");
   b.onclick=()=>{
    currentIndex=i;
    renderQuestion();
