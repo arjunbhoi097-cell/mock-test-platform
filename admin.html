@@ -252,16 +252,29 @@ function tcBack(){
  document.getElementById("dashboard").style.display="block";
 }
 
+
 function showSection(name){
- if(name==="Create Test"){
+
   document.getElementById("dashboard").style.display="none";
-  document.getElementById("testCreator").style.display="block";
- }else{
   document.getElementById("testCreator").style.display="none";
-  document.getElementById("dashboard").style.display="block";
-  document.getElementById("sectionTitle").textContent=name;
- }
+  document.getElementById("manageTestsPanel").style.display="none";
+
+  if(name==="Create Test"){
+
+    document.getElementById("testCreator").style.display="block";
+
+  }else if(name==="Manage Tests"){
+
+    document.getElementById("manageTestsPanel").style.display="block";
+
+  }else{
+
+    document.getElementById("dashboard").style.display="block";
+    document.getElementById("sectionTitle").textContent=name;
+
+  }
 }
+
 
 function tcAddSection(){
  let value=document.getElementById("tcSection").value.trim();
