@@ -1,1 +1,373 @@
 
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REAL WORLD | Admin Panel</title>
+<style>
+:root{
+ --navy:#061a33;--panel:#102c4d;--yellow:#ffd34d;
+ --orange:#f28c28;--white:#fff;--muted:#b9c9dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:white;font-family:Arial,sans-serif}
+header{
+ background:#081f3b;padding:17px 20px;border-bottom:3px solid var(--orange);
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{font-size:25px;font-weight:900;color:var(--yellow)}
+.brand span{color:var(--orange)}
+header small{display:block;color:white;font-size:12px;margin-top:5px}
+.layout{display:flex;min-height:calc(100vh - 75px)}
+nav{width:230px;background:#081f3b;padding:15px;flex-shrink:0}
+nav button{
+ width:100%;padding:13px;margin:4px 0;border:0;border-radius:10px;
+ background:transparent;color:white;text-align:left;font-size:15px;cursor:pointer;
+}
+nav button:hover,nav button.active{background:var(--orange);color:#071a30;font-weight:bold}
+main{padding:22px;width:100%;max-width:1200px;margin:auto}
+h1{font-size:25px;margin-top:5px}
+h2{color:var(--yellow);font-size:21px}
+.card{background:var(--panel);padding:18px;border-radius:15px;margin:12px 0;border:1px solid #294766}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:17px;border-radius:13px;background:#123b64}
+.stat b{display:block;font-size:27px;color:var(--yellow);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 13px;border:1px solid #55708d;
+ border-radius:8px;background:#f7f9fc;color:#15263b;font-size:15px;
+}
+label{font-size:14px;color:#e4edf7}
+button.action{
+ border:0;border-radius:8px;padding:11px 16px;margin:5px;
+ background:var(--orange);color:#071a30;font-weight:bold;cursor:pointer;
+}
+button.secondary{background:var(--yellow)}
+button.danger{background:#ef4444;color:white}
+button.green{background:#16a34a;color:white}
+.question{background:#183b5d;padding:13px;border-radius:10px;margin:10px 0}
+.small{font-size:13px;color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.logo{font-size:42px;text-align:center;margin:15px}
+.test-row{padding:13px;background:#183b5d;border-radius:10px;margin:10px 0}
+hr{border-color:#38516b}
+@media(max-width:700px){
+ .layout{display:block}
+ nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+ nav button{font-size:13px;padding:11px 7px;margin:0}
+ main{padding:13px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ header{padding:13px}
+ .brand{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="brand">🌍 REAL <span>WORLD</span></div>
+  <small>EDUCATION FOR THE REAL WORLD</small>
+ </div>
+ <div>🦅 <b>ADMIN PANEL</b></div>
+</header>
+
+<div class="layout">
+<nav>
+ <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
+ <button onclick="showPage('create',this)">➕ Create Test</button>
+ <button onclick="showPage('bank',this)">📚 Question Bank</button>
+ <button onclick="showPage('manage',this)">📝 Manage Tests</button>
+ <button onclick="showPage('students',this)">👨‍🎓 Students</button>
+ <button onclick="showPage('results',this)">📊 Results & Reports</button>
+ <button onclick="showPage('materials',this)">📖 Study Material</button>
+ <button onclick="showPage('settings',this)">⚙️ Settings</button>
+ <button onclick="logout()">🚪 Logout</button>
+</nav>
+
+<main>
+
+<section id="overview" class="page active">
+ <h1>Admin Dashboard</h1>
+ <p class="small">Welcome to REAL WORLD Admin Panel</p>
+ <div class="logo">🦅🌍📖</div>
+ <div class="stats">
+  <div class="stat">Total Tests<b id="totalTests">0</b></div>
+  <div class="stat">Total Questions<b id="totalQuestions">0</b></div>
+  <div class="stat">Students<b id="totalStudents">0</b></div>
+  <div class="stat">Results<b id="totalResults">0</b></div>
+ </div>
+ <h2>Quick Actions</h2>
+ <div class="grid">
+  <button class="action" onclick="showPage('create')">➕ Create Test</button>
+  <button class="action secondary" onclick="showPage('manage')">📝 Manage Tests</button>
+  <button class="action" onclick="showPage('bank')">📚 Question Bank</button>
+  <button class="action secondary" onclick="showPage('results')">📊 Results</button>
+ </div>
+</section>
+
+<section id="create" class="page">
+ <h1>Create New Test</h1>
+ <div class="card">
+  <label>Test Name</label>
+  <input id="testName" placeholder="Example: Police Bharti Mock Test 01">
+  <div class="grid">
+   <div><label>Time (Minutes)</label><input id="testTime" type="number" value="60"></div>
+   <div><label>Marks Per Question</label><input id="testMarks" type="number" value="1" step="0.25"></div>
+  </div>
+  <label>Negative Marking</label>
+  <input id="negative" type="number" value="0.33" step="0.01">
+  <hr>
+  <h2>Add Questions</h2>
+  <label>Section / Subject</label>
+  <input id="qSection" placeholder="Maths / Reasoning / GK">
+  <label>Question</label>
+  <textarea id="qText" rows="2" placeholder="Write your question"></textarea>
+  <div class="grid">
+   <div><label>Option A</label><input id="optA"></div>
+   <div><label>Option B</label><input id="optB"></div>
+   <div><label>Option C</label><input id="optC"></div>
+   <div><label>Option D</label><input id="optD"></div>
+  </div>
+  <label>Correct Answer</label>
+  <select id="correct">
+   <option value="0">A</option><option value="1">B</option>
+   <option value="2">C</option><option value="3">D</option>
+  </select>
+  <button class="action" onclick="addQuestion()">＋ Add Question</button>
+  <p id="questionCount" class="small">Questions added: 0</p>
+  <div id="questionPreview"></div>
+  <hr>
+  <button class="action green" onclick="saveTest()">💾 Save Test</button>
+  <button class="action secondary" onclick="clearCreator()">Clear Form</button>
+ </div>
+</section>
+
+<section id="manage" class="page">
+ <h1>Manage Tests</h1>
+ <p class="small">તમારી બનાવેલી ટેસ્ટ અહીં દેખાશે.</p>
+ <div id="testList"></div>
+</section>
+
+<section id="bank" class="page">
+ <h1>Question Bank</h1>
+ <p>આ વિભાગમાં સાચવેલા પ્રશ્નો જોઈ શકશો.</p>
+ <div id="bankList"></div>
+</section>
+
+<section id="students" class="page">
+ <h1>Students</h1>
+ <div class="card">
+  <p>હાલમાં આ બ્રાઉઝરમાં કોઈ Student Database જોડાયેલું નથી.</p>
+  <p class="small">વિદ્યાર્થીઓના રેકોર્ડ માટે આગળ Online Database જોડવામાં આવશે.</p>
+ </div>
+</section>
+
+<section id="results" class="page">
+ <h1>Results & Reports</h1>
+ <div class="card">
+  <p>વિદ્યાર્થીઓનાં પરિણામો જોવા માટે Online Database અને Student Exam System જોડવાની રહેશે.</p>
+ </div>
+</section>
+
+<section id="materials" class="page">
+ <h1>Study Material</h1>
+ <div class="card">
+  <label>Material Name</label>
+  <input id="materialName" placeholder="Material name">
+  <label>PDF / Material Link</label>
+  <input id="materialLink" placeholder="https://...">
+  <button class="action" onclick="addMaterial()">Add Material</button>
+  <div id="materialList"></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h1>Settings</h1>
+ <div class="card">
+  <p>REAL WORLD Examination Settings</p>
+  <p class="small">આવતા તબક્કામાં Admin Login, સુરક્ષા અને Database સેટિંગ ઉમેરવામાં આવશે.</p>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+let questions=[];
+let editingId=null;
+
+function getTests(){
+ return JSON.parse(localStorage.getItem("rwTests")||"[]");
+}
+function putTests(data){
+ localStorage.setItem("rwTests",JSON.stringify(data));
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(id==="manage")renderTests();
+ if(id==="bank")renderBank();
+ updateDashboard();
+}
+
+function addQuestion(){
+ let section=document.getElementById("qSection").value.trim();
+ let question=document.getElementById("qText").value.trim();
+ let options=[
+  document.getElementById("optA").value.trim(),
+  document.getElementById("optB").value.trim(),
+  document.getElementById("optC").value.trim(),
+  document.getElementById("optD").value.trim()
+ ];
+ let answer=Number(document.getElementById("correct").value);
+
+ if(!section||!question||options.some(x=>!x)){
+  alert("Section, Question અને ચારેય Options ભરો.");
+  return;
+ }
+ questions.push({section,question,options,answer});
+ document.getElementById("qText").value="";
+ ["optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
+ renderQuestionPreview();
+}
+
+function renderQuestionPreview(){
+ document.getElementById("questionCount").textContent="Questions added: "+questions.length;
+ document.getElementById("questionPreview").innerHTML=questions.map((q,i)=>
+  `<div class="question">${i+1}. ${escapeHTML(q.question)} <button class="action danger" onclick="removeQuestion(${i})">Remove</button><div class="small">${escapeHTML(q.section)}</div></div>`
+ ).join("");
+}
+function removeQuestion(i){
+ questions.splice(i,1);renderQuestionPreview();
+}
+
+function saveTest(){
+ let name=document.getElementById("testName").value.trim();
+ let time=Number(document.getElementById("testTime").value);
+ let marks=Number(document.getElementById("testMarks").value);
+ let negative=Number(document.getElementById("negative").value);
+ if(!name||questions.length===0||time<=0||marks<=0){
+  alert("Test Name, Time, Marks અને ઓછામાં ઓછો એક પ્રશ્ન જરૂરી છે.");
+  return;
+ }
+ let tests=getTests();
+ let test={
+  id:editingId||("rw"+Date.now()),
+  name:name,
+  time:time,
+  marks:marks,
+  negative:negative,
+  questions:questions.map(q=>({...q})),
+  totalQuestions:questions.length,
+  totalMarks:questions.length*marks
+ };
+ if(editingId){
+  let index=tests.findIndex(t=>t.id===editingId);
+  if(index>=0)tests[index]=test;
+  editingId=null;
+ }else{
+  tests.push(test);
+ }
+ putTests(tests);
+ alert("Test Saved Successfully!");
+ clearCreator();
+ updateDashboard();
+ showPage("manage");
+}
+
+function clearCreator(){
+ questions=[];
+ editingId=null;
+ ["testName","qSection","qText","optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("testTime").value=60;
+ document.getElementById("testMarks").value=1;
+ document.getElementById("negative").value=0.33;
+ renderQuestionPreview();
+}
+
+function renderTests(){
+ let tests=getTests();
+ let box=document.getElementById("testList");
+ if(!tests.length){box.innerHTML='<div class="card">હજુ કોઈ ટેસ્ટ બનાવેલી નથી.</div>';return;}
+ box.innerHTML=tests.map(t=>`
+  <div class="test-row">
+   <h3>${escapeHTML(t.name)}</h3>
+   <p class="small">Questions: ${t.questions.length} | Time: ${t.time} Minutes | Marks: ${t.totalMarks}</p>
+   <button class="action secondary" onclick="editTest('${t.id}')">Edit</button>
+   <button class="action danger" onclick="deleteTest('${t.id}')">Delete</button>
+  </div>`).join("");
+}
+
+function editTest(id){
+ let t=getTests().find(x=>x.id===id);
+ if(!t)return;
+ editingId=id;
+ document.getElementById("testName").value=t.name;
+ document.getElementById("testTime").value=t.time;
+ document.getElementById("testMarks").value=t.marks||1;
+ document.getElementById("negative").value=t.negative??0.33;
+ questions=t.questions.map(q=>({...q}));
+ renderQuestionPreview();
+ showPage("create");
+}
+
+function deleteTest(id){
+ if(!confirm("આ ટેસ્ટ Delete કરવી છે?"))return;
+ putTests(getTests().filter(t=>t.id!==id));
+ renderTests();updateDashboard();
+}
+
+function renderBank(){
+ let all=getTests().flatMap(t=>t.questions.map(q=>({...q,testName:t.name})));
+ document.getElementById("bankList").innerHTML=all.length?
+ all.map((q,i)=>`<div class="question">${i+1}. ${escapeHTML(q.question)}<div class="small">${escapeHTML(q.section)} | ${escapeHTML(q.testName)}</div></div>`).join("")
+ :'<div class="card">હજુ કોઈ પ્રશ્ન નથી. Create Test માં પ્રશ્નો ઉમેરો.</div>';
+}
+
+function updateDashboard(){
+ let tests=getTests();
+ document.getElementById("totalTests").textContent=tests.length;
+ document.getElementById("totalQuestions").textContent=tests.reduce((n,t)=>n+t.questions.length,0);
+ document.getElementById("totalStudents").textContent="—";
+ document.getElementById("totalResults").textContent="—";
+}
+
+function addMaterial(){
+ let name=document.getElementById("materialName").value.trim();
+ let link=document.getElementById("materialLink").value.trim();
+ if(!name||!link){alert("Name અને Link લખો.");return;}
+ let items=JSON.parse(localStorage.getItem("rwMaterials")||"[]");
+ items.push({name,link});
+ localStorage.setItem("rwMaterials",JSON.stringify(items));
+ renderMaterials();
+ document.getElementById("materialName").value="";
+ document.getElementById("materialLink").value="";
+}
+function renderMaterials(){
+ let items=JSON.parse(localStorage.getItem("rwMaterials")||"[]");
+ document.getElementById("materialList").innerHTML=items.map(x=>
+  `<div class="question"><a style="color:#ffd34d" href="${safeURL(x.link)}" target="_blank" rel="noopener">${escapeHTML(x.name)}</a></div>`
+ ).join("");
+}
+function safeURL(value){
+ try{let u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"#";}
+ catch(e){return "#";}
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function logout(){
+ if(confirm("Admin Panel બંધ કરવું છે?"))location.href="index.html";
+}
+updateDashboard();
+renderMaterials();
+</script>
+</body>
+</html>
+
