@@ -150,5 +150,209 @@ function logout(){
 }
 </script>
 
+<!-- REAL WORLD TEST CREATOR -->
+
+<section id="testCreator" style="display:none;padding:22px;background:#03152f;color:white;min-height:100vh;font-family:Arial">
+
+<style>
+.tc-card{background:#0b294d;border:1px solid #d9aa27;border-radius:14px;padding:17px;margin:15px 0}
+.tc-input,.tc-select{width:100%;padding:13px;margin:8px 0;border:1px solid #6684a8;border-radius:8px;background:#fff;color:#111;font-size:15px}
+.tc-btn{padding:13px 18px;border:0;border-radius:9px;background:linear-gradient(120deg,#ffe47a,#e5a500);font-weight:bold;margin:7px 3px;color:#07172d}
+.tc-question{border:1px solid #55769c;border-radius:12px;padding:15px;margin:15px 0}
+.tc-question h3{color:#ffd34d}
+</style>
+
+<h1 style="color:#ffd34d">📝 Create New Test</h1>
+<p>REAL WORLD | Examination Management</p>
+
+<div class="tc-card">
+<h3>Test Information</h3>
+
+<label>Test Name</label>
+<input class="tc-input" id="tcName" placeholder="Example: Gujarat Police Mock Test 01">
+
+<label>Subject</label>
+<select class="tc-select" id="tcSubject">
+<option>General Knowledge</option>
+<option>Mathematics</option>
+<option>Reasoning</option>
+<option>Gujarati</option>
+<option>General Science</option>
+<option>Constitution</option>
+<option>History</option>
+<option>Geography</option>
+<option>Mixed Subjects</option>
+</select>
+
+<label>Total Time (Minutes)</label>
+<input class="tc-input" type="number" id="tcTime" value="60" min="1">
+
+<label>Marks Per Question</label>
+<input class="tc-input" type="number" id="tcMarks" value="1" step="0.25" min="0.25">
+
+<label>Negative Marking Per Wrong Answer</label>
+<input class="tc-input" type="number" id="tcNegative" value="0.33" step="0.01" min="0">
+
+<label>Test Instructions</label>
+<textarea class="tc-input" id="tcInstructions" rows="3" placeholder="Enter exam instructions"></textarea>
+</div>
+
+<div class="tc-card">
+<h3>📚 Subject Sections</h3>
+<p>વિભાગ પ્રમાણે પ્રશ્નો ગોઠવવા માટે Subject Section લખો.</p>
+<input class="tc-input" id="tcSection" placeholder="Example: Mathematics 1 to 10">
+<button class="tc-btn" onclick="tcAddSection()">+ Add Section</button>
+<div id="tcSections"></div>
+</div>
+
+<div class="tc-card">
+<h3>❓ Question Bank</h3>
+<div id="tcQuestions"></div>
+<button class="tc-btn" onclick="tcAddQuestion()">+ Add MCQ Question</button>
+<p id="tcCount">Total Questions: 0</p>
+</div>
+
+<div class="tc-card">
+<h3>📊 Test Summary</h3>
+<p id="tcSummary">Questions: 0 | Total Marks: 0</p>
+<button class="tc-btn" onclick="tcSave()">💾 Save Test Draft</button>
+<button class="tc-btn" onclick="tcBack()">← Back to Dashboard</button>
+<p id="tcMessage"></p>
+</div>
+
+</section>
+
+<script>
+let tcQuestions=[];
+let tcSectionList=[];
+
+function tcBack(){
+ document.getElementById("testCreator").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+}
+
+function showSection(name){
+ if(name==="Create Test"){
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("testCreator").style.display="block";
+ }else{
+  document.getElementById("testCreator").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("sectionTitle").textContent=name;
+ }
+}
+
+function tcAddSection(){
+ let value=document.getElementById("tcSection").value.trim();
+ if(!value)return alert("Enter section name");
+ tcSectionList.push(value);
+ document.getElementById("tcSections").innerHTML=
+ tcSectionList.map((s,i)=>"<p style='padding:8px;border-bottom:1px solid #567'>"+(i+1)+". "+s+"</p>").join("");
+ document.getElementById("tcSection").value="";
+}
+
+function tcAddQuestion(){
+ let n=tcQuestions.length;
+ tcQuestions.push({
+  question:"",
+  options:["","","",""],
+  answer:"0"
+ });
+ tcRender();
+}
+
+function tcRender(){
+ let box=document.getElementById("tcQuestions");
+ box.innerHTML="";
+ tcQuestions.forEach((q,i)=>{
+  let div=document.createElement("div");
+  div.className="tc-question";
+  div.innerHTML=`
+   <h3>Question ${i+1}</h3>
+   <textarea class="tc-input" rows="3" placeholder="Write question" data-q="${i}">${q.question}</textarea>
+   ${[0,1,2,3].map((v)=>`
+    <input class="tc-input" placeholder="Option ${v+1}" data-q="${i}" data-o="${v}" value="${q.options[v]}">
+   `).join("")}
+   <label>Correct Answer</label>
+   <select class="tc-select" data-answer="${i}">
+    <option value="0" ${q.answer==="0"?"selected":""}>Option 1</option>
+    <option value="1" ${q.answer==="1"?"selected":""}>Option 2</option>
+    <option value="2" ${q.answer==="2"?"selected":""}>Option 3</option>
+    <option value="3" ${q.answer==="3"?"selected":""}>Option 4</option>
+   </select>
+   <button class="tc-btn" data-remove="${i}">Remove Question</button>
+  `;
+  box.appendChild(div);
+ });
+
+ box.querySelectorAll("[data-q]").forEach(el=>{
+  el.addEventListener("input",()=>{
+   let i=Number(el.dataset.q);
+   if(el.dataset.o!==undefined){
+    q=tcQuestions[i];
+    q.options[Number(el.dataset.o)]=el.value;
+   }else{
+    tcQuestions[i].question=el.value;
+   }
+   tcUpdateSummary();
+  });
+ });
+
+ box.querySelectorAll("[data-answer]").forEach(el=>{
+  el.addEventListener("change",()=>{
+   tcQuestions[Number(el.dataset.answer)].answer=el.value;
+  });
+ });
+
+ box.querySelectorAll("[data-remove]").forEach(el=>{
+  el.addEventListener("click",()=>{
+   tcQuestions.splice(Number(el.dataset.remove),1);
+   tcRender();
+  });
+ });
+ tcUpdateSummary();
+}
+
+function tcUpdateSummary(){
+ let count=tcQuestions.length;
+ let marks=Number(document.getElementById("tcMarks").value)||0;
+ document.getElementById("tcCount").textContent="Total Questions: "+count;
+ document.getElementById("tcSummary").textContent=
+ "Questions: "+count+" | Total Marks: "+(count*marks);
+}
+
+function tcSave(){
+ let name=document.getElementById("tcName").value.trim();
+ if(!name)return alert("Please enter Test Name");
+ if(tcQuestions.length===0)return alert("Add at least one question");
+
+ for(let i=0;i<tcQuestions.length;i++){
+  let q=tcQuestions[i];
+  if(!q.question.trim()||q.options.some(o=>!o.trim())){
+   return alert("Complete Question "+(i+1)+" and all four options");
+  }
+ }
+
+ let test={
+  name:name,
+  subject:document.getElementById("tcSubject").value,
+  time:Number(document.getElementById("tcTime").value),
+  marks:Number(document.getElementById("tcMarks").value),
+  negative:Number(document.getElementById("tcNegative").value),
+  instructions:document.getElementById("tcInstructions").value,
+  sections:tcSectionList,
+  questions:tcQuestions,
+  status:"Draft"
+ };
+
+ let saved=JSON.parse(localStorage.getItem("rwTests")||"[]");
+ saved.push(test);
+ localStorage.setItem("rwTests",JSON.stringify(saved));
+ document.getElementById("tcMessage").textContent="Test Draft Saved Successfully!";
+ alert("Test Draft Saved Successfully!");
+}
+
+</script>
+ 
 </body>
 </html>
