@@ -1,1 +1,254 @@
 
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REAL WORLD | Student Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#03152f;color:white}
+header{padding:18px;background:#061a38;border-bottom:2px solid #e9b52e}
+.logo{font-size:24px;color:#ffd34d;font-weight:bold}
+.logo small{display:block;color:white;font-size:12px}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#0b294d;border:1px solid #d9aa27;border-radius:14px;padding:18px;margin:15px 0}
+h1,h2,h3{color:#ffd34d}
+button{cursor:pointer;border:0;border-radius:9px;padding:13px 18px;margin:5px;font-weight:bold;background:linear-gradient(120deg,#ffe47a,#e5a500);color:#06152b}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.subjects button{min-height:65px;font-size:16px}
+.question{background:#092342;padding:15px;border-radius:10px;margin:15px 0}
+.option{display:block;background:white;color:#111;padding:13px;border-radius:8px;margin:9px 0}
+.option input{margin-right:9px}
+#exam,#result{display:none}
+input[type=text]{width:100%;padding:13px;border-radius:8px;border:0}
+.info{color:#c9d9ee}
+@media(max-width:500px){.subjects{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌍 REAL WORLD
+ <small>Education For The Real World</small></div>
+ <p>🎓 STUDENT PORTAL</p>
+</header>
+
+<main>
+<section id="home">
+ <div class="card">
+  <h1>Student Dashboard</h1>
+  <p>Welcome to REAL WORLD Online Examination</p>
+  <input type="text" id="studentName" placeholder="Enter Your Name">
+ </div>
+
+ <div class="card">
+  <h2>📚 Choose Your Subject</h2>
+  <div id="subjects" class="subjects"></div>
+  <p id="message" class="info"></p>
+ </div>
+
+ <div class="card">
+  <h2>📝 Available Tests</h2>
+  <div id="tests"></div>
+ </div>
+</section>
+
+<section id="exam">
+ <div class="card">
+  <h2 id="examTitle"></h2>
+  <p id="timer"></p>
+  <p id="examInfo"></p>
+  <div id="questions"></div>
+  <button onclick="submitExam()">Submit Test</button>
+ </div>
+</section>
+
+<section id="result">
+ <div class="card">
+  <h1>📊 Your Result</h1>
+  <h2 id="score"></h2>
+  <p id="details"></p>
+  <button onclick="location.reload()">Back to Dashboard</button>
+ </div>
+</section>
+</main>
+
+<script>
+let allTests=[];
+let currentTest=null;
+let currentQuestions=[];
+let selectedSubject="";
+let timeLeft=0;
+let clock=null;
+
+function loadTests(){
+ allTests=JSON.parse(localStorage.getItem("rwTests")||"[]");
+
+ let subjects=new Set();
+ allTests.forEach(t=>{
+  (t.sections||[]).forEach(s=>subjects.add(s));
+ });
+
+ let box=document.getElementById("subjects");
+ box.innerHTML="";
+
+ if(subjects.size===0){
+  document.getElementById("message").textContent=
+  "હજુ કોઈ ટેસ્ટ ઉપલબ્ધ નથી.";
+  return;
+ }
+
+ document.getElementById("message").textContent=
+ "તમારો વિષય પસંદ કરો.";
+
+ subjects.forEach(s=>{
+  let b=document.createElement("button");
+  b.textContent=s;
+  b.onclick=()=>showSubject(s);
+  box.appendChild(b);
+ });
+}
+
+function showSubject(subject){
+ selectedSubject=subject;
+ let box=document.getElementById("tests");
+ box.innerHTML="";
+
+ let found=allTests.filter(t=>
+  (t.sections||[]).includes(subject)
+ );
+
+ if(!found.length){
+  box.textContent="આ વિષયની ટેસ્ટ ઉપલબ્ધ નથી.";
+  return;
+ }
+
+ found.forEach((t,i)=>{
+  let card=document.createElement("div");
+  card.className="question";
+
+  let title=document.createElement("h3");
+  title.textContent=t.name;
+
+  let info=document.createElement("p");
+  info.textContent="સમય: "+t.time+" મિનિટ";
+
+  let btn=document.createElement("button");
+  btn.textContent="Start Test";
+  btn.onclick=()=>startTest(t);
+
+  card.append(title,info,btn);
+  box.appendChild(card);
+ });
+}
+
+function startTest(test){
+ let name=document.getElementById("studentName").value.trim();
+ if(!name){
+  alert("Please enter your name");
+  return;
+ }
+
+ currentTest=test;
+ currentQuestions=(test.questions||[]).filter(
+  q=>q.section===selectedSubject
+ );
+
+ if(!currentQuestions.length){
+  alert("No questions available");
+  return;
+ }
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("exam").style.display="block";
+ document.getElementById("examTitle").textContent=test.name+" - "+selectedSubject;
+ document.getElementById("examInfo").textContent=
+ "Questions: "+currentQuestions.length+
+ " | Marks: "+test.marks;
+
+ let box=document.getElementById("questions");
+ box.innerHTML="";
+
+ currentQuestions.forEach((q,i)=>{
+  let div=document.createElement("div");
+  div.className="question";
+
+  let h=document.createElement("h3");
+  h.textContent="Question "+(i+1)+": "+q.question;
+  div.appendChild(h);
+
+  q.options.forEach((op,j)=>{
+   let label=document.createElement("label");
+   label.className="option";
+
+   let radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="answer"+i;
+   radio.value=j;
+
+   label.append(radio,document.createTextNode(op));
+   div.appendChild(label);
+  });
+
+  box.appendChild(div);
+ });
+
+ timeLeft=(Number(test.time)||60)*60;
+ updateTimer();
+ clock=setInterval(()=>{
+  timeLeft--;
+  updateTimer();
+  if(timeLeft<=0) submitExam();
+ },1000);
+}
+
+function updateTimer(){
+ let m=Math.floor(timeLeft/60);
+ let s=timeLeft%60;
+ document.getElementById("timer").textContent=
+ "⏱️ Time Left: "+m+":"+String(s).padStart(2,"0");
+}
+
+function submitExam(){
+ if(!currentTest)return;
+ if(clock)clearInterval(clock);
+
+ let correct=0,wrong=0,attempted=0;
+
+ currentQuestions.forEach((q,i)=>{
+  let selected=document.querySelector(
+   'input[name="answer'+i+'"]:checked'
+  );
+
+  if(selected){
+   attempted++;
+   if(Number(selected.value)===Number(q.answer)){
+    correct++;
+   }else{
+    wrong++;
+   }
+  }
+ });
+
+ let marks=Number(currentTest.marks)||1;
+ let negative=Number(currentTest.negative)||0;
+ let total=(correct*marks)-(wrong*negative);
+
+ document.getElementById("exam").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=
+ "Total Marks: "+total.toFixed(2);
+
+ document.getElementById("details").textContent=
+ "Correct: "+correct+
+ " | Wrong: "+wrong+
+ " | Attempted: "+attempted+
+ " | Total Questions: "+currentQuestions.length;
+}
+
+loadTests();
+</script>
+</body>
+</html>
