@@ -1,1 +1,154 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REAL WORLD | Admin Panel</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#03152f;color:white}
+header{background:#061a38;padding:18px 5%;border-bottom:2px solid #e9b52e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;color:#ffd34d;font-weight:900}
+.logo small{display:block;color:white;font-size:12px;font-style:italic}
+button{cursor:pointer}
+.gold{background:linear-gradient(120deg,#ffe47a,#e5a500);color:#06152b;border:0;border-radius:10px;padding:13px 20px;font-weight:bold}
+.login-area{max-width:430px;margin:65px auto;padding:30px 22px;background:#071e3e;border:2px solid #e9b52e;border-radius:22px;box-shadow:0 0 25px #1766a9;text-align:center}
+.eagle{font-size:85px}
+h1,h2{color:#ffd34d}
+.login-area h1{font-size:29px;margin:10px}
+.login-area p{color:#b9cce7;margin:12px}
+input{width:100%;padding:15px;margin:9px 0;border-radius:9px;border:0;font-size:15px}
+.login-area button{width:100%;margin-top:12px;font-size:17px}
+#dashboard{display:none}
+.welcome{padding:30px 5%;background:radial-gradient(circle,#144b85,#061a38)}
+.welcome h1{font-size:32px}
+.welcome p{margin-top:8px;color:#d4e5ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:25px 5%}
+.stat{background:#0b294d;border:1px solid #1681bc;border-radius:14px;padding:22px 10px;text-align:center}
+.stat strong{display:block;font-size:29px;color:#ffd34d;margin:10px}
+.stat span{font-size:14px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:0 5% 35px}
+.sidebar,.main{background:#071e3b;border:1px solid #244e7a;border-radius:15px;padding:17px}
+.sidebar button{display:block;width:100%;padding:15px 10px;margin-bottom:7px;text-align:left;border:0;border-radius:8px;background:transparent;color:white;font-size:15px}
+.sidebar button:hover{background:#b98b13;color:#06152b}
+.main h2{margin-bottom:20px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.action{background:#10355e;border:1px solid #e9b52e;border-radius:13px;padding:23px 10px;text-align:center;color:white;font-weight:bold;font-size:16px}
+.action span{display:block;font-size:30px;margin-bottom:12px}
+.action:hover{background:#194c7e}
+.recent{margin-top:25px;background:#0b294d;padding:18px;border-radius:12px}
+.recent p{padding:14px 0;border-bottom:1px solid #35577b;font-size:14px}
+#message{color:#ffd34d;margin-top:12px}
+@media(max-width:650px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.layout{grid-template-columns:1fr}
+.sidebar{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.sidebar button{font-size:13px}
+.actions{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  🌍 REAL WORLD
+  <small>Education For The Real World</small>
+ </div>
+ <span>🔐 ADMIN PORTAL</span>
+</header>
+
+<section id="login" class="login-area">
+ <div class="eagle">🦅</div>
+ <h1>Admin Login</h1>
+ <p>Online Examination Management System</p>
+
+ <form id="adminForm">
+  <input type="text" id="username" placeholder="Admin Username" required>
+  <input type="password" id="password" placeholder="Admin Password" required>
+  <button class="gold" type="submit">LOGIN →</button>
+ </form>
+ <div id="message"></div>
+ <p>REAL WORLD | Administrator Access</p>
+</section>
+
+<section id="dashboard">
+
+ <div class="welcome">
+  <div class="eagle">🦅</div>
+  <h1>Admin Dashboard</h1>
+  <p>Welcome to REAL WORLD Administration</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat">👥<strong id="students">0</strong><span>Total Students</span></div>
+  <div class="stat">📝<strong id="tests">0</strong><span>Total Tests</span></div>
+  <div class="stat">❓<strong>0</strong><span>Total Questions</span></div>
+  <div class="stat">📊<strong>0</strong><span>Tests Attempted</span></div>
+ </div>
+
+ <div class="layout">
+  <aside class="sidebar">
+   <button onclick="showSection('Overview')">🏠 Dashboard</button>
+   <button onclick="showSection('Create Test')">➕ Create Test</button>
+   <button onclick="showSection('Question Bank')">📚 Question Bank</button>
+   <button onclick="showSection('Manage Tests')">📋 Manage Tests</button>
+   <button onclick="showSection('Students')">👥 Students</button>
+   <button onclick="showSection('Results & Reports')">📊 Results</button>
+   <button onclick="showSection('Study Material')">📖 Study Material</button>
+   <button onclick="logout()">🚪 Logout</button>
+  </aside>
+
+  <main class="main">
+   <h2 id="sectionTitle">Quick Actions</h2>
+
+   <div class="actions">
+    <button class="action" onclick="showSection('Create Test')"><span>➕</span>Create New Test</button>
+    <button class="action" onclick="showSection('Question Bank')"><span>📚</span>Question Bank</button>
+    <button class="action" onclick="showSection('Study Material')"><span>📄</span>Upload Study Material</button>
+    <button class="action" onclick="showSection('Results & Reports')"><span>📈</span>View Results</button>
+   </div>
+
+   <div class="recent">
+    <h2>Recent Activity</h2>
+    <p>📋 Test Management – Ready to set up</p>
+    <p>👥 Student Management – Ready to set up</p>
+    <p>📊 Results & Reports – Ready to set up</p>
+   </div>
+  </main>
+ </div>
+</section>
+
+<script>
+const form=document.getElementById("adminForm");
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const user=document.getElementById("username").value;
+ const pass=document.getElementById("password").value;
+
+ // Temporary visual demo login only
+ if(user==="admin" && pass==="admin123"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+ }else{
+  document.getElementById("message").textContent="Invalid Login Details";
+ }
+});
+
+function showSection(name){
+ document.getElementById("sectionTitle").textContent=name;
+}
+
+function logout(){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+}
+</script>
+
+</body>
+</html>
