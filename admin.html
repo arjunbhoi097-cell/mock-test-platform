@@ -141,9 +141,15 @@ form.addEventListener("submit",function(e){
 });
 
 function showSection(name){
- document.getElementById("sectionTitle").textContent=name;
+ if(name==="Create Test"){
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("testCreator").style.display="block";
+ }else{
+  document.getElementById("testCreator").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("sectionTitle").textContent=name;
+ }
 }
-
 function logout(){
  document.getElementById("dashboard").style.display="none";
  document.getElementById("login").style.display="block";
