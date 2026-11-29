@@ -231,7 +231,7 @@ function logout(){
 <script>
 let tcQuestions=[];
 let tcSectionList=[];
-
+let tcActiveSection="";
 function tcBack(){
  document.getElementById("testCreator").style.display="none";
  document.getElementById("dashboard").style.display="block";
@@ -250,75 +250,127 @@ function showSection(name){
 
 function tcAddSection(){
  let value=document.getElementById("tcSection").value.trim();
+
  if(!value)return alert("Enter section name");
+
+ if(tcSectionList.includes(value)){
+  return alert("Section already exists");
+ }
+
  tcSectionList.push(value);
- document.getElementById("tcSections").innerHTML=
- tcSectionList.map((s,i)=>"<p style='padding:8px;border-bottom:1px solid #567'>"+(i+1)+". "+s+"</p>").join("");
+ tcActiveSection=value;
+
  document.getElementById("tcSection").value="";
+
+ tcRender();
 }
 
 function tcAddQuestion(){
- let n=tcQuestions.length;
+ if(!tcActiveSection){
+  return alert("First add a subject section");
+ }
+
  tcQuestions.push({
+  section:tcActiveSection,
   question:"",
   options:["","","",""],
   answer:"0"
  });
+
  tcRender();
 }
 
 function tcRender(){
+
+ let sectionBox=document.getElementById("tcSections");
+
+ if(!tcActiveSection && tcSectionList.length){
+  tcActiveSection=tcSectionList[0];
+ }
+
+ sectionBox.innerHTML=tcSectionList.map((s,i)=>`
+ <div style="display:flex;gap:8px;margin:8px 0">
+ <button class="tc-btn" data-open="${i}">${s}</button>
+ <button class="tc-btn" data-del-section="${i}">Delete</button>
+ </div>
+ `).join("");
+
+ sectionBox.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.onclick=()=>{
+   tcActiveSection=tcSectionList[Number(btn.dataset.open)];
+   tcRender();
+  };
+ });
+
+ sectionBox.querySelectorAll("[data-del-section]").forEach(btn=>{
+  btn.onclick=()=>{
+   let i=Number(btn.dataset.delSection);
+   let name=tcSectionList[i];
+   if(!confirm("Delete section and its questions?"))return;
+
+   tcSectionList.splice(i,1);
+   tcQuestions=tcQuestions.filter(q=>q.section!==name);
+   tcActiveSection=tcSectionList[0]||"";
+   tcRender();
+  };
+ });
+
  let box=document.getElementById("tcQuestions");
  box.innerHTML="";
- tcQuestions.forEach((q,i)=>{
+
+ let items=tcQuestions.map((q,i)=>({q,i}))
+ .filter(x=>x.q.section===tcActiveSection);
+
+ items.forEach(({q,i})=>{
   let div=document.createElement("div");
   div.className="tc-question";
+
   div.innerHTML=`
-   <h3>Question ${i+1}</h3>
-   <textarea class="tc-input" rows="3" placeholder="Write question" data-q="${i}">${q.question}</textarea>
-   ${[0,1,2,3].map((v)=>`
-    <input class="tc-input" placeholder="Option ${v+1}" data-q="${i}" data-o="${v}" value="${q.options[v]}">
-   `).join("")}
-   <label>Correct Answer</label>
-   <select class="tc-select" data-answer="${i}">
-    <option value="0" ${q.answer==="0"?"selected":""}>Option 1</option>
-    <option value="1" ${q.answer==="1"?"selected":""}>Option 2</option>
-    <option value="2" ${q.answer==="2"?"selected":""}>Option 3</option>
-    <option value="3" ${q.answer==="3"?"selected":""}>Option 4</option>
-   </select>
-   <button class="tc-btn" data-remove="${i}">Remove Question</button>
+  <h3>${tcActiveSection} - Question ${i+1}</h3>
+  <textarea class="tc-input" rows="3" data-q="${i}">${q.question}</textarea>
+  ${[0,1,2,3].map(v=>`
+  <input class="tc-input" data-q="${i}" data-o="${v}"
+  placeholder="Option ${v+1}" value="${q.options[v]}">
+  `).join("")}
+  <label>Correct Answer</label>
+  <select class="tc-select" data-answer="${i}">
+  ${[0,1,2,3].map(v=>`
+  <option value="${v}" ${q.answer==String(v)?"selected":""}>Option ${v+1}</option>
+  `).join("")}
+  </select>
+  <button class="tc-btn" data-remove="${i}">Remove Question</button>
   `;
+
   box.appendChild(div);
  });
 
  box.querySelectorAll("[data-q]").forEach(el=>{
-  el.addEventListener("input",()=>{
+  el.oninput=()=>{
    let i=Number(el.dataset.q);
    if(el.dataset.o!==undefined){
-    q=tcQuestions[i];
-    q.options[Number(el.dataset.o)]=el.value;
+    tcQuestions[i].options[Number(el.dataset.o)]=el.value;
    }else{
     tcQuestions[i].question=el.value;
    }
    tcUpdateSummary();
-  });
+  };
  });
 
  box.querySelectorAll("[data-answer]").forEach(el=>{
-  el.addEventListener("change",()=>{
+  el.onchange=()=>{
    tcQuestions[Number(el.dataset.answer)].answer=el.value;
-  });
+  };
  });
 
  box.querySelectorAll("[data-remove]").forEach(el=>{
-  el.addEventListener("click",()=>{
+  el.onclick=()=>{
    tcQuestions.splice(Number(el.dataset.remove),1);
    tcRender();
-  });
+  };
  });
+
  tcUpdateSummary();
 }
-
 function tcUpdateSummary(){
  let count=tcQuestions.length;
  let marks=Number(document.getElementById("tcMarks").value)||0;
