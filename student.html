@@ -1,30 +1,56 @@
-
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REAL WORLD | Student Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REAL WORLD - Online Examination</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#03152f;color:white}
-header{padding:18px;background:#061a38;border-bottom:2px solid #e9b52e}
-.logo{font-size:24px;color:#ffd34d;font-weight:bold}
-.logo small{display:block;color:white;font-size:12px}
-main{max-width:850px;margin:auto;padding:18px}
-.card{background:#0b294d;border:1px solid #d9aa27;border-radius:14px;padding:18px;margin:15px 0}
+body{margin:0;font-family:Arial,sans-serif;background:#03152f;color:white}
+header{background:#061a38;padding:14px 18px;border-bottom:2px solid #e9b52e}
+.logo{font-size:23px;font-weight:bold;color:#ffd34d}
+.logo small{display:block;font-size:12px;color:white}
+main{max-width:1100px;margin:auto;padding:15px}
+.card{background:#0b294d;border:1px solid #d9aa27;border-radius:13px;padding:16px;margin:12px 0}
 h1,h2,h3{color:#ffd34d}
-button{cursor:pointer;border:0;border-radius:9px;padding:13px 18px;margin:5px;font-weight:bold;background:linear-gradient(120deg,#ffe47a,#e5a500);color:#06152b}
-.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.subjects button{min-height:65px;font-size:16px}
-.question{background:#092342;padding:15px;border-radius:10px;margin:15px 0}
-.option{display:block;background:white;color:#111;padding:13px;border-radius:8px;margin:9px 0}
-.option input{margin-right:9px}
-#exam,#result{display:none}
-input[type=text]{width:100%;padding:13px;border-radius:8px;border:0}
-.info{color:#c9d9ee}
-@media(max-width:500px){.subjects{grid-template-columns:1fr 1fr}}
+input{padding:13px;width:100%;border:0;border-radius:8px;margin:7px 0}
+button{border:0;border-radius:8px;padding:12px 15px;margin:4px;font-weight:bold;cursor:pointer}
+.gold{background:linear-gradient(120deg,#ffe47a,#e5a500);color:#06152b}
+.blue{background:#315675;color:white}
+.green{background:#168653;color:white}
+.red{background:#dc3939;color:white}
+.purple{background:#8545ae;color:white}
+.hidden{display:none!important}
+.subjects{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
+.subjects button{flex:1;min-width:100px;background:#123b60;color:white}
+.subjects button.active{background:#f5c842;color:#092747}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+.question{background:#092342;border:1px solid #355675;border-radius:10px;padding:16px;min-height:180px}
+.option{display:block;background:white;color:#14263a;padding:13px;border-radius:8px;margin:9px 0;cursor:pointer}
+.option input{width:auto;margin-right:10px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.palette button{margin:0;padding:11px 3px;background:#e7edf4;color:#10243b}
+.palette button.answered{background:#168653;color:white}
+.palette button.review{background:#8545ae;color:white}
+.palette button.current{outline:3px solid #ffd34d}
+.palette button.review.answered{background:#8545ae}
+.status{font-size:12px;margin-top:12px;line-height:2}
+.status span{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font-size:21px;font-weight:bold;color:#ffd34d}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
+.actions button{flex:1}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.result-item{background:#123b60;padding:15px;border-radius:9px;text-align:center}
+.result-item strong{display:block;font-size:25px;color:#ffd34d}
+.result-item small{color:#dce8f5}
+.score{text-align:center;font-size:35px;color:#4ade80;font-weight:bold}
+.muted{color:#c4d6e8;font-size:13px}
+@media(max-width:650px){
+ .exam-layout{grid-template-columns:1fr}
+ .palette{grid-template-columns:repeat(5,1fr)}
+ .result-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -32,223 +58,497 @@ input[type=text]{width:100%;padding:13px;border-radius:8px;border:0}
 <header>
  <div class="logo">🌍 REAL WORLD
  <small>Education For The Real World</small></div>
- <p>🎓 STUDENT PORTAL</p>
+ <div>🎓 STUDENT EXAMINATION PORTAL</div>
 </header>
 
 <main>
-<section id="home">
- <div class="card">
-  <h1>Student Dashboard</h1>
-  <p>Welcome to REAL WORLD Online Examination</p>
-  <input type="text" id="studentName" placeholder="Enter Your Name">
- </div>
 
- <div class="card">
-  <h2>📚 Choose Your Subject</h2>
-  <div id="subjects" class="subjects"></div>
-  <p id="message" class="info"></p>
- </div>
+<!-- LOGIN -->
+<section id="login" class="card">
+ <h1>Student Login</h1>
+ <p>Welcome to REAL WORLD Examination System</p>
+ <input id="studentName" placeholder="Enter Student Name">
+ <input id="studentMobile" type="tel" placeholder="Enter Mobile Number">
+ <button class="gold" onclick="loginStudent()">LOGIN</button>
+</section>
 
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
  <div class="card">
-  <h2>📝 Available Tests</h2>
-  <div id="tests"></div>
+  <h2>Student Dashboard</h2>
+  <p id="welcome"></p>
+  <h3>Available Tests</h3>
+  <div id="testList"></div>
  </div>
 </section>
 
-<section id="exam">
+<!-- INSTRUCTIONS -->
+<section id="instructions" class="hidden card">
+ <h2 id="instructionTitle"></h2>
+ <div id="instructionDetails"></div>
+ <h3>Important Instructions</h3>
+ <ul>
+  <li>દરેક પ્રશ્નમાં એક સાચો જવાબ પસંદ કરો.</li>
+  <li>Save & Next દબાવીને આગળ વધો.</li>
+  <li>Question Palette થી કોઈપણ પ્રશ્ન ખોલી શકો છો.</li>
+  <li>Mark for Review થી પ્રશ્ન ફરી તપાસી શકો છો.</li>
+  <li>સમય પૂરો થતાં પરીક્ષા આપમેળે Submit થશે.</li>
+ </ul>
+ <label><input type="checkbox" id="agree" style="width:auto"> મેં સૂચનાઓ વાંચી છે.</label>
+ <br>
+ <button class="green" onclick="beginExam()">START EXAM</button>
+ <button class="blue" onclick="showDashboard()">Back</button>
+</section>
+
+<!-- EXAM -->
+<section id="exam" class="hidden">
+
+ <div class="card topbar">
+  <div>
+   <b id="examName"></b>
+   <div class="muted" id="studentDisplay"></div>
+  </div>
+  <div>
+   <div class="timer" id="timer">60:00</div>
+   <small class="muted">Time Remaining</small>
+  </div>
+ </div>
+
  <div class="card">
-  <h2 id="examTitle"></h2>
-  <p id="timer"></p>
-  <p id="examInfo"></p>
-  <div id="questions"></div>
-  <button onclick="submitExam()">Submit Test</button>
+  <div class="topbar">
+   <h3>📚 Subject Sections</h3>
+   <span id="sectionProgress" class="muted"></span>
+  </div>
+  <div class="subjects" id="subjectTabs"></div>
+ </div>
+
+ <div class="exam-layout">
+  <div class="card">
+   <div class="topbar">
+    <b id="questionHeading">Question 1</b>
+    <span id="questionMarks" class="muted"></span>
+   </div>
+
+   <div class="question">
+    <h3 id="questionText"></h3>
+    <div id="options"></div>
+   </div>
+
+   <div class="actions">
+    <button class="blue" onclick="previousQuestion()">← Previous</button>
+    <button class="red" onclick="clearAnswer()">Clear Response</button>
+    <button class="purple" onclick="markReview()">Mark Review</button>
+    <button class="green" onclick="saveNext()">Save & Next →</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Question Palette</h3>
+   <div id="palette" class="palette"></div>
+   <div class="status">
+    <div><span style="background:#168653"></span> Answered</div>
+    <div><span style="background:#e5a500"></span> Not Answered</div>
+    <div><span style="background:#8545ae"></span> Marked for Review</div>
+    <div><span style="background:#e7edf4"></span> Not Visited</div>
+   </div>
+   <hr>
+   <p id="liveStats" class="muted"></p>
+   <button class="red" style="width:100%" onclick="confirmSubmit()">SUBMIT TEST</button>
+  </div>
  </div>
 </section>
 
-<section id="result">
+<!-- RESULT -->
+<section id="result" class="hidden">
  <div class="card">
-  <h1>📊 Your Result</h1>
-  <h2 id="score"></h2>
-  <p id="details"></p>
-  <button onclick="location.reload()">Back to Dashboard</button>
+  <h1 style="text-align:center">🎉 TEST SUBMITTED</h1>
+  <p style="text-align:center">Your Examination Result</p>
+  <div class="score" id="finalScore"></div>
+  <p style="text-align:center" id="scorePercent"></p>
+  <div class="result-grid" id="resultGrid"></div>
+  <div class="card">
+   <h3>📊 Performance Analysis</h3>
+   <p id="analysis"></p>
+   <p id="timeUsed"></p>
+  </div>
+  <h3>Section-wise Result</h3>
+  <div id="sectionResults"></div>
+  <button class="gold" onclick="showDashboard()">Back to Dashboard</button>
  </div>
 </section>
+
 </main>
 
 <script>
 let allTests=[];
 let currentTest=null;
-let currentQuestions=[];
-let selectedSubject="";
-let timeLeft=0;
-let clock=null;
+let questions=[];
+let sections=[];
+let activeSection="";
+let currentIndex=0;
+let answers={};
+let reviews={};
+let visited={};
+let seconds=0;
+let totalSeconds=0;
+let timerInterval=null;
+let student="";
+let examFinished=false;
 
-function loadTests(){
- allTests=JSON.parse(localStorage.getItem("rwTests")||"[]");
+function get(id){
+ return document.getElementById(id);
+}
 
- let subjects=new Set();
- allTests.forEach(t=>{
-  (t.sections||[]).forEach(s=>subjects.add(s));
- });
+function showOnly(id){
+ ["login","dashboard","instructions","exam","result"]
+ .forEach(x=>get(x).classList.add("hidden"));
+ get(id).classList.remove("hidden");
+}
 
- let box=document.getElementById("subjects");
- box.innerHTML="";
+function loginStudent(){
+ let name=get("studentName").value.trim();
+ let mobile=get("studentMobile").value.trim();
 
- if(subjects.size===0){
-  document.getElementById("message").textContent=
-  "હજુ કોઈ ટેસ્ટ ઉપલબ્ધ નથી.";
+ if(!name||mobile.length<10){
+  alert("Enter your name and valid mobile number.");
   return;
  }
 
- document.getElementById("message").textContent=
- "તમારો વિષય પસંદ કરો.";
+ student=name;
+ get("welcome").textContent="Welcome, "+student;
+ showDashboard();
+}
 
- subjects.forEach(s=>{
+function showDashboard(){
+ if(timerInterval){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+ allTests=JSON.parse(localStorage.getItem("rwTests")||"[]");
+ let box=get("testList");
+ box.innerHTML="";
+
+ if(!allTests.length){
+  box.textContent="હજુ કોઈ ટેસ્ટ ઉપલબ્ધ નથી.";
+ }else{
+  allTests.forEach((t,i)=>{
+   let card=document.createElement("div");
+   card.className="card";
+   let title=document.createElement("h3");
+   title.textContent=t.name;
+   let info=document.createElement("p");
+   info.textContent="Questions: "+(t.questions||[]).length+
+   " | Time: "+t.time+" Minutes";
+   let btn=document.createElement("button");
+   btn.className="gold";
+   btn.textContent="View Test";
+   btn.onclick=()=>selectTest(i);
+   card.append(title,info,btn);
+   box.appendChild(card);
+  });
+ }
+ showOnly("dashboard");
+}
+
+function selectTest(i){
+ currentTest=allTests[i];
+ sections=currentTest.sections||[];
+ if(!sections.length){
+  alert("No sections available.");
+  return;
+ }
+
+ let q=currentTest.questions||[];
+ if(!q.length){
+  alert("No questions available.");
+  return;
+ }
+
+ get("instructionTitle").textContent=currentTest.name;
+ get("instructionDetails").textContent=
+ "Total Questions: "+q.length+
+ " | Total Time: "+currentTest.time+
+ " Minutes | Marks: "+currentTest.marks+
+ " | Negative: "+currentTest.negative;
+
+ get("agree").checked=false;
+ showOnly("instructions");
+}
+
+function beginExam(){
+ if(!get("agree").checked){
+  alert("Please accept the instructions.");
+  return;
+ }
+
+ questions=currentTest.questions||[];
+ answers={};
+ reviews={};
+ visited={};
+ currentIndex=0;
+ activeSection=sections[0];
+ examFinished=false;
+
+ totalSeconds=(Number(currentTest.time)||60)*60;
+ seconds=totalSeconds;
+
+ get("examName").textContent=currentTest.name;
+ get("studentDisplay").textContent="Student: "+student;
+
+ renderSections();
+ renderQuestion();
+ renderPalette();
+ updateStats();
+ showOnly("exam");
+ updateTimer();
+
+ timerInterval=setInterval(()=>{
+  seconds--;
+  updateTimer();
+  if(seconds<=0){
+   submitExam(true);
+  }
+ },1000);
+}
+
+function renderSections(){
+ let box=get("subjectTabs");
+ box.innerHTML="";
+
+ sections.forEach(s=>{
   let b=document.createElement("button");
   b.textContent=s;
-  b.onclick=()=>showSubject(s);
+  if(s===activeSection)b.classList.add("active");
+  b.onclick=()=>changeSection(s);
+  box.appendChild(b);
+ });
+
+ let current=questions.filter(q=>q.section===activeSection).length;
+ get("sectionProgress").textContent=current+" Questions";
+}
+
+function changeSection(s){
+ activeSection=s;
+ let first=questions.findIndex(q=>q.section===s);
+ if(first>=0)currentIndex=first;
+ renderSections();
+ renderQuestion();
+ renderPalette();
+ updateStats();
+}
+
+function renderQuestion(){
+ let q=questions[currentIndex];
+ if(!q)return;
+
+ visited[currentIndex]=true;
+ activeSection=q.section;
+ renderSections();
+
+ get("questionHeading").textContent=
+ "Question "+(currentIndex+1)+" ("+q.section+")";
+ get("questionMarks").textContent=
+ (Number(currentTest.marks)||1)+" Mark(s)";
+ get("questionText").textContent=q.question;
+
+ let box=get("options");
+ box.innerHTML="";
+
+ (q.options||[]).forEach((op,j)=>{
+  let label=document.createElement("label");
+  label.className="option";
+
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="currentAnswer";
+  radio.value=j;
+  radio.checked=answers[currentIndex]===j;
+
+  radio.onchange=()=>{
+   answers[currentIndex]=j;
+   renderPalette();
+   updateStats();
+  };
+
+  label.append(radio,document.createTextNode(" "+String.fromCharCode(65+j)+". "+op));
+  box.appendChild(label);
+ });
+
+ renderPalette();
+ updateStats();
+}
+
+function renderPalette(){
+ let box=get("palette");
+ box.innerHTML="";
+
+ questions.forEach((q,i)=>{
+  if(q.section!==activeSection)return;
+
+  let b=document.createElement("button");
+  b.textContent=i+1;
+
+  if(answers[i]!==undefined)b.classList.add("answered");
+  if(reviews[i])b.classList.add("review");
+  if(i===currentIndex)b.classList.add("current");
+
+  b.onclick=()=>{
+   currentIndex=i;
+   renderQuestion();
+  };
+
   box.appendChild(b);
  });
 }
 
-function showSubject(subject){
- selectedSubject=subject;
- let box=document.getElementById("tests");
- box.innerHTML="";
-
- let found=allTests.filter(t=>
-  (t.sections||[]).includes(subject)
- );
-
- if(!found.length){
-  box.textContent="આ વિષયની ટેસ્ટ ઉપલબ્ધ નથી.";
-  return;
+function previousQuestion(){
+ if(currentIndex>0){
+  currentIndex--;
+  activeSection=questions[currentIndex].section;
+  renderQuestion();
  }
-
- found.forEach((t,i)=>{
-  let card=document.createElement("div");
-  card.className="question";
-
-  let title=document.createElement("h3");
-  title.textContent=t.name;
-
-  let info=document.createElement("p");
-  info.textContent="સમય: "+t.time+" મિનિટ";
-
-  let btn=document.createElement("button");
-  btn.textContent="Start Test";
-  btn.onclick=()=>startTest(t);
-
-  card.append(title,info,btn);
-  box.appendChild(card);
- });
 }
 
-function startTest(test){
- let name=document.getElementById("studentName").value.trim();
- if(!name){
-  alert("Please enter your name");
-  return;
+function saveNext(){
+ if(currentIndex<questions.length-1){
+  currentIndex++;
+  activeSection=questions[currentIndex].section;
+  renderQuestion();
+ }else{
+  alert("This is the last question. Submit when ready.");
  }
+}
 
- currentTest=test;
- currentQuestions=(test.questions||[]).filter(
-  q=>q.section===selectedSubject
- );
+function clearAnswer(){
+ delete answers[currentIndex];
+ renderQuestion();
+}
 
- if(!currentQuestions.length){
-  alert("No questions available");
-  return;
- }
+function markReview(){
+ reviews[currentIndex]=!reviews[currentIndex];
+ saveNext();
+}
 
- document.getElementById("home").style.display="none";
- document.getElementById("exam").style.display="block";
- document.getElementById("examTitle").textContent=test.name+" - "+selectedSubject;
- document.getElementById("examInfo").textContent=
- "Questions: "+currentQuestions.length+
- " | Marks: "+test.marks;
-
- let box=document.getElementById("questions");
- box.innerHTML="";
-
- currentQuestions.forEach((q,i)=>{
-  let div=document.createElement("div");
-  div.className="question";
-
-  let h=document.createElement("h3");
-  h.textContent="Question "+(i+1)+": "+q.question;
-  div.appendChild(h);
-
-  q.options.forEach((op,j)=>{
-   let label=document.createElement("label");
-   label.className="option";
-
-   let radio=document.createElement("input");
-   radio.type="radio";
-   radio.name="answer"+i;
-   radio.value=j;
-
-   label.append(radio,document.createTextNode(op));
-   div.appendChild(label);
-  });
-
-  box.appendChild(div);
- });
-
- timeLeft=(Number(test.time)||60)*60;
- updateTimer();
- clock=setInterval(()=>{
-  timeLeft--;
-  updateTimer();
-  if(timeLeft<=0) submitExam();
- },1000);
+function updateStats(){
+ let answered=Object.keys(answers).length;
+ get("liveStats").textContent=
+ "Attempted: "+answered+
+ " | Not Attempted: "+(questions.length-answered)+
+ " | Total: "+questions.length;
 }
 
 function updateTimer(){
- let m=Math.floor(timeLeft/60);
- let s=timeLeft%60;
- document.getElementById("timer").textContent=
- "⏱️ Time Left: "+m+":"+String(s).padStart(2,"0");
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ get("timer").textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+
+ if(seconds<=300)get("timer").style.color="#ff5555";
 }
 
-function submitExam(){
- if(!currentTest)return;
- if(clock)clearInterval(clock);
+function confirmSubmit(){
+ if(confirm("Are you sure you want to submit the test?")){
+  submitExam(false);
+ }
+}
+
+function submitExam(auto=false){
+ if(examFinished)return;
+ examFinished=true;
+
+ if(timerInterval){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
 
  let correct=0,wrong=0,attempted=0;
+ let marks=Number(currentTest.marks)||1;
+ let negative=Number(currentTest.negative)||0;
+ let sectionData={};
 
- currentQuestions.forEach((q,i)=>{
-  let selected=document.querySelector(
-   'input[name="answer'+i+'"]:checked'
-  );
+ sections.forEach(s=>{
+  sectionData[s]={total:0,attempted:0,correct:0,wrong:0};
+ });
 
-  if(selected){
+ questions.forEach((q,i)=>{
+  sectionData[q.section].total++;
+
+  if(answers[i]!==undefined){
    attempted++;
-   if(Number(selected.value)===Number(q.answer)){
+   sectionData[q.section].attempted++;
+
+   if(Number(answers[i])===Number(q.answer)){
     correct++;
+    sectionData[q.section].correct++;
    }else{
     wrong++;
+    sectionData[q.section].wrong++;
    }
   }
  });
 
- let marks=Number(currentTest.marks)||1;
- let negative=Number(currentTest.negative)||0;
- let total=(correct*marks)-(wrong*negative);
+ let unattempted=questions.length-attempted;
+ let finalMarks=correct*marks-wrong*negative;
+ let maxMarks=questions.length*marks;
+ let accuracy=attempted?(correct/attempted)*100:0;
+ let used=totalSeconds-seconds;
 
- document.getElementById("exam").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("score").textContent=
- "Total Marks: "+total.toFixed(2);
+ showOnly("result");
 
- document.getElementById("details").textContent=
- "Correct: "+correct+
- " | Wrong: "+wrong+
- " | Attempted: "+attempted+
- " | Total Questions: "+currentQuestions.length;
+ get("finalScore").textContent=finalMarks.toFixed(2)+" / "+maxMarks.toFixed(2);
+ get("scorePercent").textContent=
+ "Percentage: "+(maxMarks?((finalMarks/maxMarks)*100).toFixed(2):0)+"%";
+
+ let items=[
+  ["Total Questions",questions.length],
+  ["Attempted",attempted],
+  ["Not Attempted",unattempted],
+  ["Correct",correct],
+  ["Wrong",wrong],
+  ["Negative Marks",(wrong*negative).toFixed(2)],
+  ["Accuracy",accuracy.toFixed(2)+"%"],
+  ["Final Marks",finalMarks.toFixed(2)]
+ ];
+
+ get("resultGrid").innerHTML="";
+ items.forEach(([name,value])=>{
+  let d=document.createElement("div");
+  d.className="result-item";
+  let strong=document.createElement("strong");
+  strong.textContent=value;
+  let small=document.createElement("small");
+  small.textContent=name;
+  d.append(strong,small);
+  get("resultGrid").appendChild(d);
+ });
+
+ get("analysis").textContent=
+ "Correct: "+correct+" | Wrong: "+wrong+
+ " | Unattempted: "+unattempted+
+ " | Negative: "+(wrong*negative).toFixed(2);
+
+ get("timeUsed").textContent=
+ "Time Taken: "+Math.floor(used/60)+" Minutes "+
+ (used%60)+" Seconds"+
+ (auto?" | Automatically Submitted":"");
+
+ get("sectionResults").innerHTML="";
+ sections.forEach(s=>{
+  let d=sectionData[s];
+  let card=document.createElement("div");
+  card.className="card";
+  card.textContent=
+  s+" | Total: "+d.total+
+  " | Attempted: "+d.attempted+
+  " | Correct: "+d.correct+
+  " | Wrong: "+d.wrong;
+  get("sectionResults").appendChild(card);
+ });
 }
 
 loadTests();
+
 </script>
 </body>
 </html>
