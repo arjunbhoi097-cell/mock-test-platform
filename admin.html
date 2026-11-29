@@ -317,11 +317,27 @@ function editTest(id){
  showPage("create");
 }
 
+
 function deleteTest(id){
- if(!confirm("આ ટેસ્ટ Delete કરવી છે?"))return;
- putTests(getTests().filter(t=>t.id!==id));
- renderTests();updateDashboard();
+ if(!confirm("શું તમે ખરેખર આ ટેસ્ટ Delete કરવા માંગો છો?")){
+  return;
+ }
+
+ let tests=getTests();
+ let updatedTests=tests.filter(t=>String(t.id)!==String(id));
+
+ if(updatedTests.length===tests.length){
+  alert("Test મળી નથી. ફરી તપાસો.");
+  return;
+ }
+
+ putTests(updatedTests);
+ renderTests();
+ updateDashboard();
+
+ alert("Test Successfully Deleted!");
 }
+
 
 function renderBank(){
  let all=getTests().flatMap(t=>t.questions.map(q=>({...q,testName:t.name})));
