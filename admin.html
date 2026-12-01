@@ -77,7 +77,7 @@ hr{border-color:#38516b}
 <div class="layout">
 <nav>
  <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
- <button onclick="showPage('create',this)">➕ Create Test</button>
+ <button onclick="clearCreator();showPage('create',this)">➕ Create Test</button>
  <button onclick="showPage('bank',this)">📚 Question Bank</button>
  <button onclick="showPage('manage',this)">📝 Manage Tests</button>
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
@@ -101,7 +101,7 @@ hr{border-color:#38516b}
  </div>
  <h2>Quick Actions</h2>
  <div class="grid">
-  <button class="action" onclick="showPage('create')">➕ Create Test</button>
+  <button class="action" onclick="clearCreator();showPage('create',this)"➕ Create Test</button>
   <button class="action secondary" onclick="showPage('manage')">📝 Manage Tests</button>
   <button class="action" onclick="showPage('bank')">📚 Question Bank</button>
   <button class="action secondary" onclick="showPage('results')">📊 Results</button>
