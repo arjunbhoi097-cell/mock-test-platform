@@ -204,7 +204,7 @@ hr{border-color:#38516b}
 <script>
 let questions=[];
 let editingId=null;
-
+let openSection=null;
 function getTests(){
  return JSON.parse(localStorage.getItem("rwTests")||"[]");
 }
@@ -231,22 +231,51 @@ function saveSections(data){
 
 function renderSections(){
   let sections=getSections();
-
   let select=document.getElementById("qSection");
   let list=document.getElementById("sectionList");
 
   select.innerHTML='<option value="">Select Section</option>';
 
   sections.forEach(s=>{
-    select.innerHTML+=`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`;
+    select.innerHTML+='<option value="'+escapeHTML(s)+'">'+escapeHTML(s)+'</option>';
   });
 
-  list.innerHTML=sections.map(s=>`
-    <div class="question" onclick="selectSection('${escapeHTML(s)}')" style="cursor:pointer">
-      <b>${escapeHTML(s)}</b>
-      <button class="action danger" onclick="deleteSection('${escapeHTML(s)}')">Delete</button>
-    </div>
-  `).join("");
+  list.innerHTML=sections.map(s=>
+    '<div class="question">'+
+    '<div class="section-head" data-section="'+escapeHTML(s)+'" style="cursor:pointer;display:flex;justify-content:space-between">'+
+    '<b>'+escapeHTML(s)+'</b>'+
+    '<span>'+(openSection===s?'▲':'▼')+'</span>'+
+    '</div>'+
+    (openSection===s?
+      '<div class="section-questions">'+
+      questions.map((q,i)=>q.section===s?
+        '<div class="question">'+
+        '<b>'+(i+1)+'. '+escapeHTML(q.question)+'</b>'+
+        '<div>A. '+escapeHTML(q.options[0])+'</div>'+
+        '<div>B. '+escapeHTML(q.options[1])+'</div>'+
+        '<div>C. '+escapeHTML(q.options[2])+'</div>'+
+        '<div>D. '+escapeHTML(q.options[3])+'</div>'+
+        '<button class="action danger" onclick="removeQuestion('+i+')">Delete</button>'+
+        '</div>':''
+      ).join('')+
+      '</div>':'')+
+      '<button class="action danger delete-section" data-section="'+escapeHTML(s)+'">Delete Section</button>'+
+      '</div>'
+  ).join('');
+
+  list.querySelectorAll('.section-head').forEach(el=>{
+    el.onclick=()=>{
+      let name=el.getAttribute('data-section');
+      openSection=openSection===name?null:name;
+      select.value=name;
+      renderSections();
+    };
+  });list.querySelectorAll('.delete-section').forEach(btn=>{
+  btn.onclick=(event)=>{
+    event.stopPropagation();
+    deleteSection(btn.getAttribute('data-section'));
+  };
+});
 }
 function selectSection(name){
   document.getElementById("qSection").value=name;
