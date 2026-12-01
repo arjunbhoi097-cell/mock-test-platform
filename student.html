@@ -56,7 +56,24 @@ h2,h3{margin-top:8px}
  .exam-layout{grid-template-columns:1fr}
  .palette{grid-template-columns:repeat(5,1fr)}
  .container{padding:10px}
+}.exam-eagle{
+  width:100%;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:10px 20px;
+  font-size:85px;
+  background:linear-gradient(
+    90deg,
+    #ff9933,
+    #ffffff,
+    #002b50
+  );
+  border-radius:12px;
+  margin-bottom:15px;
 }
+ 
 </style>
 </head>
 
@@ -113,6 +130,7 @@ h2,h3{margin-top:8px}
 
  <div class="exam-layout">
   <div class="question-box">
+   <div class="exam-eagle">🦅</div>
    <div class="topbar">
     <b id="questionNumber"></b>
     <b id="questionMarks"></b>
