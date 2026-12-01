@@ -229,6 +229,7 @@ function saveSections(data){
   localStorage.setItem("rwSections",JSON.stringify(data));
 }
 
+
 function renderSections(){
   let sections=getSections();
   let select=document.getElementById("qSection");
@@ -240,44 +241,74 @@ function renderSections(){
     select.innerHTML+='<option value="'+escapeHTML(s)+'">'+escapeHTML(s)+'</option>';
   });
 
-  list.innerHTML=sections.map(s=>
-    '<div class="question">'+
-    '<div class="section-head" data-section="'+escapeHTML(s)+'" style="cursor:pointer;display:flex;justify-content:space-between">'+
-    '<b>'+escapeHTML(s)+'</b>'+
-    '<span>'+(openSection===s?'▲':'▼')+'</span>'+
-    '</div>'+
-    (openSection===s?
-      '<div class="section-questions">'+
-      questions.map((q,i)=>q.section===s?
-        '<div class="question">'+
-        '<b>'+(i+1)+'. '+escapeHTML(q.question)+'</b>'+
-        '<div>A. '+escapeHTML(q.options[0])+'</div>'+
-        '<div>B. '+escapeHTML(q.options[1])+'</div>'+
-        '<div>C. '+escapeHTML(q.options[2])+'</div>'+
-        '<div>D. '+escapeHTML(q.options[3])+'</div>'+
-        '<button class="action danger" onclick="removeQuestion('+i+')">Delete</button>'+
-        '</div>':''
-      ).join('')+
-      '</div>':'')+
-      '<button class="action danger delete-section" data-section="'+escapeHTML(s)+'">Delete Section</button>'+
-      '</div>'
-  ).join('');
+  list.innerHTML=sections.map(s=>{
+    let items=questions.map((q,i)=>({...q,originalIndex:i}))
+      .filter(q=>q.section===s);
 
-  list.querySelectorAll('.section-head').forEach(el=>{
-  el.onclick=()=>{
-    let name=el.getAttribute('data-section');
-    openSection=openSection===name?null:name;
-    renderSections();
-    document.getElementById("qSection").value=name;
-  };
-});
- list.querySelectorAll('.delete-section').forEach(btn=>{
-  btn.onclick=(event)=>{
-    event.stopPropagation();
-    deleteSection(btn.getAttribute('data-section'));
-  };
-});
+    return `
+      <div class="question">
+        <div class="section-head" data-section="${escapeHTML(s)}"
+          style="display:flex;justify-content:space-between;align-items:center">
+          <b>${escapeHTML(s)}</b>
+          <button class="action danger delete-section"
+            data-section="${escapeHTML(s)}">Delete Section</button>
+        </div>
+
+        <div class="section-questions" style="${openSection===s?'display:block':'display:none'}">
+          ${items.map((q,i)=>`
+            <div class="question">
+              <b>${i+1}. ${escapeHTML(q.question)}</b>
+              <div>A. ${escapeHTML(q.options[0])}</div>
+              <div>B. ${escapeHTML(q.options[1])}</div>
+              <div>C. ${escapeHTML(q.options[2])}</div>
+              <div>D. ${escapeHTML(q.options[3])}</div>
+              <button class="action danger"
+                data-delete="${q.originalIndex}">Delete</button>
+              <button class="action"
+                data-add="${escapeHTML(s)}">+ Add Question</button>
+            </div>
+          `).join("")}
+
+          <button class="action" data-add="${escapeHTML(s)}">
+            + Add Question
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".section-head").forEach(el=>{
+    el.onclick=()=>{
+      let name=el.dataset.section;
+      openSection=openSection===name?null:name;
+      select.value=name;
+      renderSections();
+    };
+  });
+
+  list.querySelectorAll(".delete-section").forEach(btn=>{
+    btn.onclick=e=>{
+      e.stopPropagation();
+      deleteSection(btn.dataset.section);
+    };
+  });
+
+  list.querySelectorAll("[data-delete]").forEach(btn=>{
+    btn.onclick=()=>{
+      removeQuestion(Number(btn.dataset.delete));
+      renderSections();
+    };
+  });
+
+  list.querySelectorAll("[data-add]").forEach(btn=>{
+    btn.onclick=()=>{
+      select.value=btn.dataset.add;
+      document.getElementById("qText").focus();
+      renderQuestionPreview();
+    };
+  });
 }
+
 function selectSection(name){
   document.getElementById("qSection").value=name;
   renderQuestionPreview();
