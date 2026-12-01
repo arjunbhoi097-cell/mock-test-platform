@@ -242,13 +242,16 @@ function renderSections(){
   });
 
   list.innerHTML=sections.map(s=>`
-    <div class="question">
+    <div class="question" onclick="selectSection('${escapeHTML(s)}')" style="cursor:pointer">
       <b>${escapeHTML(s)}</b>
       <button class="action danger" onclick="deleteSection('${escapeHTML(s)}')">Delete</button>
     </div>
   `).join("");
 }
-
+function selectSection(name){
+  document.getElementById("qSection").value=name;
+  renderQuestionPreview();
+}
 function addSection(){
   let name=prompt("Enter Section Name:");
 
@@ -299,14 +302,31 @@ function addQuestion(){
  questions.push({section,question,options,answer});
  document.getElementById("qText").value="";
  ["optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("qSection").value=section;
  renderQuestionPreview();
 }
 
 function renderQuestionPreview(){
- document.getElementById("questionCount").textContent="Questions added: "+questions.length;
- document.getElementById("questionPreview").innerHTML=questions.map((q,i)=>
-  `<div class="question">${i+1}. ${escapeHTML(q.question)} <button class="action danger" onclick="removeQuestion(${i})">Remove</button><div class="small">${escapeHTML(q.section)}</div></div>`
- ).join("");
+
+  let selected=document.getElementById("qSection").value;
+
+  let filtered=questions
+    .map((q,index)=>({...q,originalIndex:index}))
+    .filter(q=>q.section===selected);
+
+  document.getElementById("questionCount").textContent=
+    "Questions added: "+filtered.length;
+
+  document.getElementById("questionPreview").innerHTML=
+    filtered.map((q,i)=>`
+      <div class="question">
+        <b>${i+1}. ${escapeHTML(q.question)}</b>
+        <button class="action danger"
+          onclick="removeQuestion(${q.originalIndex})">
+          Delete
+        </button>
+      </div>
+    `).join("");
 }
 function removeQuestion(i){
  questions.splice(i,1);renderQuestionPreview();
