@@ -360,11 +360,20 @@ function addQuestion(){
   alert("Section, Question અને ચારેય Options ભરો.");
   return;
  }
- questions.push({section,question,options,answer});
- document.getElementById("qText").value="";
- ["optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("qSection").value=section;
- renderQuestionPreview();
+
+questions.push({section,question,options,answer});
+
+document.getElementById("qText").value="";
+["optA","optB","optC","optD"].forEach(id=>{
+  document.getElementById(id).value="";
+});
+
+document.getElementById("qSection").value=section;
+
+openSection=section;
+renderSections();
+renderQuestionPreview();
+
 }
 
 function renderQuestionPreview(){
