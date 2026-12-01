@@ -205,6 +205,7 @@ hr{border-color:#38516b}
 let questions=[];
 let editingId=null;
 let openSection=null;
+ let sections = [];
 function getTests(){
  return JSON.parse(localStorage.getItem("rwTests")||"[]");
 }
@@ -220,14 +221,14 @@ function showPage(id,button){
  if(id==="manage")renderTests();
  if(id==="bank")renderBank();
  updateDashboard();
-}
 function getSections(){
-  return JSON.parse(localStorage.getItem("rwSections") || "[]");
+    return sections;
 }
 
 function saveSections(data){
-  localStorage.setItem("rwSections",JSON.stringify(data));
+    sections = data;
 }
+ 
 
 
 function renderSections(){
@@ -419,6 +420,7 @@ function saveTest(){
   marks:marks,
   negative:negative,
   questions:questions.map(q=>({...q})),
+  sections:getSections().slice(),
   totalQuestions:questions.length,
   totalMarks:questions.length*marks
  };
@@ -438,11 +440,13 @@ function saveTest(){
 
 function clearCreator(){
  questions=[];
+ sections=[];
  editingId=null;
  ["testName","qSection","qText","optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
  document.getElementById("testTime").value=60;
  document.getElementById("testMarks").value=1;
  document.getElementById("negative").value=0.33;
+ renderSections();
  renderQuestionPreview();
 }
 
@@ -467,8 +471,10 @@ function editTest(id){
  document.getElementById("testTime").value=t.time;
  document.getElementById("testMarks").value=t.marks||1;
  document.getElementById("negative").value=t.negative??0.33;
+ sections=Array.isArray(t.sections)?t.sections.slice():[];
  questions=t.questions.map(q=>({...q}));
  renderQuestionPreview();
+ renderSections();
  showPage("create");
 }
 
