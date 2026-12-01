@@ -264,13 +264,14 @@ function renderSections(){
   ).join('');
 
   list.querySelectorAll('.section-head').forEach(el=>{
-    el.onclick=()=>{
-      let name=el.getAttribute('data-section');
-      openSection=openSection===name?null:name;
-      select.value=name;
-      renderSections();
-    };
-  });list.querySelectorAll('.delete-section').forEach(btn=>{
+  el.onclick=()=>{
+    let name=el.getAttribute('data-section');
+    openSection=openSection===name?null:name;
+    renderSections();
+    document.getElementById("qSection").value=name;
+  };
+});
+ list.querySelectorAll('.delete-section').forEach(btn=>{
   btn.onclick=(event)=>{
     event.stopPropagation();
     deleteSection(btn.getAttribute('data-section'));
