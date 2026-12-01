@@ -122,7 +122,13 @@ hr{border-color:#38516b}
   <hr>
   <h2>Add Questions</h2>
   <label>Section / Subject</label>
-  <input id="qSection" placeholder="Maths / Reasoning / GK">
+<div class="grid">
+  <select id="qSection">
+    <option value="">Select Section</option>
+  </select>
+  <button class="action" onclick="addSection()">+ Add Section</button>
+</div>
+<div id="sectionList"></div>
   <label>Question</label>
   <textarea id="qText" rows="2" placeholder="Write your question"></textarea>
   <div class="grid">
@@ -215,7 +221,66 @@ function showPage(id,button){
  if(id==="bank")renderBank();
  updateDashboard();
 }
+function getSections(){
+  return JSON.parse(localStorage.getItem("rwSections") || "[]");
+}
 
+function saveSections(data){
+  localStorage.setItem("rwSections",JSON.stringify(data));
+}
+
+function renderSections(){
+  let sections=getSections();
+
+  let select=document.getElementById("qSection");
+  let list=document.getElementById("sectionList");
+
+  select.innerHTML='<option value="">Select Section</option>';
+
+  sections.forEach(s=>{
+    select.innerHTML+=`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`;
+  });
+
+  list.innerHTML=sections.map(s=>`
+    <div class="question">
+      <b>${escapeHTML(s)}</b>
+      <button class="action danger" onclick="deleteSection('${escapeHTML(s)}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+function addSection(){
+  let name=prompt("Enter Section Name:");
+
+  if(!name || !name.trim()) return;
+
+  name=name.trim();
+
+  let sections=getSections();
+
+  if(sections.includes(name)){
+    alert("Section already exists!");
+    return;
+  }
+
+  sections.push(name);
+  saveSections(sections);
+  renderSections();
+
+  document.getElementById("qSection").value=name;
+}
+
+function deleteSection(name){
+  if(!confirm("Delete this Section and its current questions?")) return;
+
+  let sections=getSections().filter(s=>s!==name);
+  saveSections(sections);
+
+  questions=questions.filter(q=>q.section!==name);
+
+  renderSections();
+  renderQuestionPreview();
+}
 function addQuestion(){
  let section=document.getElementById("qSection").value.trim();
  let question=document.getElementById("qText").value.trim();
@@ -383,6 +448,7 @@ function logout(){
 }
 updateDashboard();
 renderMaterials();
+ renderSections();
 </script>
 </body>
 </html>
