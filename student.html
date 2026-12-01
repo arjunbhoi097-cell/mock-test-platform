@@ -73,17 +73,58 @@ h2,h3{margin-top:8px}
   text-shadow:2px 3px 5px #333;
   overflow:hidden;
 }
+.site-banner {
+  background: linear-gradient(180deg,#001b3d,#00416b);
+  border-bottom: 3px solid #ffb000;
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.banner-brand {
+  color: #ffcc00;
+  font-size: 20px;
+  font-weight: bold;
+}
+.banner-brand small {
+  display: block;
+  color: white;
+  font-size: 10px;
+}
+.banner-eagle {
+  font-size: 100px;
+}
+.banner-portal {
+  color: #ffcc00;
+  font-size: 13px;
+  font-weight: bold;
+}
+@media(max-width:650px) {
+  .site-banner {min-height:110px;padding:6px}
+  .banner-eagle {font-size:65px}
+  .banner-brand {font-size:14px}
+  .banner-portal {font-size:10px}
+}
+
 
 </style>
 </head>
 
 <body>
 
-<header>
- <h2>🌍 REAL WORLD</h2>
- <small>EDUCATION FOR THE REAL WORLD</small>
- <div style="text-align:right">🎓 STUDENT PORTAL</div>
+
+<header class="site-banner">
+  <div class="banner-brand">
+    🌐 REAL WORLD
+    <small>EDUCATION FOR THE REAL WORLD</small>
+  </div>
+  <div class="banner-eagle">🦅</div>
+  <div class="banner-portal">🎓 STUDENT PORTAL</div>
 </header>
+
 
 <div class="container">
 
@@ -134,7 +175,7 @@ h2,h3{margin-top:8px}
 
  <div class="exam-layout">
   <div class="question-box">
-   <div class="exam-eagle">🦅</div>
+   
    <div class="topbar">
     <b id="questionNumber"></b>
     <b id="questionMarks"></b>
