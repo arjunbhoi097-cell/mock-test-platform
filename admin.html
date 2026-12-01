@@ -472,10 +472,18 @@ function editTest(id){
  document.getElementById("testTime").value=t.time;
  document.getElementById("testMarks").value=t.marks||1;
  document.getElementById("negative").value=t.negative??0.33;
- sections=Array.isArray(t.sections)?t.sections.slice():[];
+ sections=Array.isArray(t.sections)&&t.sections.length
+?t.sections.slice()
+:[...new Set((t.questions||[]).map(q=>q.section).filter(Boolean))];
  questions=t.questions.map(q=>({...q}));
- renderQuestionPreview();
- renderSections();
+ openSection=sections.length?sections[0]:null;
+renderSections();
+
+if(sections.length){
+    document.getElementById("qSection").value=sections[0];
+}
+
+renderQuestionPreview();
  showPage("create");
 }
 
