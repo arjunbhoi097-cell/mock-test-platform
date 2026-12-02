@@ -258,6 +258,115 @@ font-weight:900;
 .banner-portal{font-size:12px;padding:6px 12px}
 }
 
+/* REAL WORLD PREMIUM DESIGN */
+
+.site-banner{
+  background:linear-gradient(180deg,#dff3ff,#ffffff);
+  border-bottom:6px solid #ffb900;
+  box-shadow:0 8px 22px rgba(0,45,120,.18);
+}
+
+.banner-brand{
+  color:#0646a3;
+  font-weight:1000;
+  text-shadow:0 2px 5px #b8dfff;
+}
+
+.banner-eagle{
+  position:relative;
+  height:clamp(290px,75vw,420px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.banner-eagle svg{
+  width:100%;
+  height:84%;
+  display:block;
+  filter:drop-shadow(0 7px 7px rgba(0,35,90,.2));
+}
+
+.banner-govt-line{
+  width:100%;
+  text-align:center;
+  color:#073b91;
+  font-weight:1000;
+  font-size:clamp(15px,3.5vw,25px);
+  line-height:1.25;
+  padding:2px 5px;
+  margin-top:-2px;
+  text-shadow:0 1px 2px #d7eaff;
+}
+
+.rw-dashboard-title{
+  background:linear-gradient(90deg,#052b78,#0866d8,#052b78);
+  color:white;
+  border:2px solid #ffc400;
+  border-radius:40px;
+  padding:12px;
+  text-align:center;
+}
+
+.rw-feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.rw-tile{
+  min-height:95px;
+  border:2px solid white;
+  border-radius:20px;
+  font-weight:900;
+  box-shadow:0 5px 12px rgba(0,35,100,.18);
+}
+
+.rw-tile:nth-child(odd){
+  background:linear-gradient(135deg,#ffc928,#f47700);
+}
+
+.rw-tile:nth-child(even){
+  background:linear-gradient(135deg,#087de5,#052d86);
+}
+
+.rw-profile-strip{
+  border-radius:50px;
+  background:linear-gradient(90deg,#fff,#e5f3ff);
+  border:2px solid #d5e8ff;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.rw-avatar{
+  background:linear-gradient(135deg,#087de5,#052d86);
+  border-radius:50%;
+}
+
+.rw-logout{
+  background:linear-gradient(90deg,#e60000,#ff5555);
+  border-radius:40px;
+  display:block;
+  margin:25px auto;
+}
+
+.rw-footer{
+  background:linear-gradient(90deg,#05235f,#0758bb,#05235f);
+  border-top:5px solid #ffc400;
+}
+
+@media(max-width:650px){
+  .banner-eagle{
+    height:310px;
+  }
+  .banner-eagle svg{
+    height:84%;
+  }
+}
+
 </style>
 </head>
 
@@ -411,6 +520,12 @@ fill="#fff" stroke="#b76b23" stroke-width="4"/>
 <path d="M600 405 L600 430" stroke="#8b4513" stroke-width="6"/>
 
 </svg>
+ 
+<div class="banner-govt-line">
+ગુજરાત સરકાર લક્ષી તૈયારી<br>
+ધો. 10–12 (GSEB – GSHSEB)
+</div>
+
 </div>
 
 <div class="banner-portal">
