@@ -393,7 +393,7 @@ async function loadStudyMaterials(){
     return;
   }
 
-  box.textContent = "Loading...";
+  box.innerHTML = "Loading...";
 
   try{
     const snapshot = await db.collection("studyMaterials").get();
@@ -409,17 +409,66 @@ async function loadStudyMaterials(){
       const data = doc.data();
 
       const item = document.createElement("div");
-      const title = document.createElement("h4");
-      const link = document.createElement("a");
+      item.style.cssText = `
+        background:#ffffff;
+        color:#06233d;
+        padding:18px;
+        margin:14px 0;
+        border-radius:14px;
+        border-left:6px solid #f5b400;
+        box-shadow:0 3px 10px rgba(0,0,0,0.2);
+      `;
 
-      title.textContent = data.name || "Study Material";
-      link.textContent = "📄 Open PDF";
-      link.href = data.link || "#";
-      link.target = "_blank";
-      link.rel = "noopener";
+      const title = document.createElement("h3");
+      title.textContent = "📕 " + (data.name || "Study Material");
+      title.style.cssText = `
+        font-size:21px;
+        font-weight:800;
+        margin:0 0 16px;
+        line-height:1.5;
+      `;
 
+      const buttons = document.createElement("div");
+      buttons.style.cssText = `
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+      `;
+
+      const open = document.createElement("a");
+      open.textContent = "📖 Open PDF";
+      open.href = data.link || "#";
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.style.cssText = `
+        background:#075bbb;
+        color:white;
+        padding:13px 20px;
+        border-radius:9px;
+        font-size:17px;
+        font-weight:bold;
+        text-decoration:none;
+      `;
+
+      const download = document.createElement("a");
+      download.textContent = "⬇ Download";
+      download.href = data.link || "#";
+      download.target = "_blank";
+      download.rel = "noopener";
+      download.style.cssText = `
+        background:#07852b;
+        color:white;
+        padding:13px 20px;
+        border-radius:9px;
+        font-size:17px;
+        font-weight:bold;
+        text-decoration:none;
+      `;
+
+      buttons.appendChild(open);
+      buttons.appendChild(download);
       item.appendChild(title);
-      item.appendChild(link);
+      item.appendChild(buttons);
       box.appendChild(item);
     });
 
