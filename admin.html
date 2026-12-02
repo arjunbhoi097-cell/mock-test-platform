@@ -1,5 +1,3 @@
-
-       
 <!DOCTYPE html>
 <html lang="gu">
 <head>
@@ -8,87 +6,144 @@
 <title>REAL WORLD | Admin Panel</title>
 
 <style>
-:root{
- --navy:#061a33;
- --panel:#102c4d;
- --yellow:#ffd34d;
- --orange:#f28c28;
- --white:#fff;
- --muted:#b9c9dc;
-}
+:root{--navy:#092443;--navy2:#12385e;--blue:#246a9d;--sky:#eaf5ff;--paper:#fffdf8;--gold:#e6ad32;--gold2:#ffd66b;--saffron:#ed8b32;--ink:#18324c;--muted:#6b8095;--line:#dce7f0;--white:#fff;--green:#188b65;--red:#d94b4b;}
 *{box-sizing:border-box}
-body{margin:0;background:var(--navy);color:white;font-family:Arial,sans-serif}
-header{
- background:#081f3b;padding:17px 20px;
- border-bottom:3px solid var(--orange);
- display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.brand{font-size:25px;font-weight:900;color:var(--yellow)}
-.brand span{color:var(--orange)}
-header small{display:block;color:white;font-size:12px;margin-top:5px}
-.layout{display:flex;min-height:calc(100vh - 75px)}
-nav{width:230px;background:#081f3b;padding:15px;flex-shrink:0}
-nav button{
- width:100%;padding:13px;margin:4px 0;border:0;border-radius:10px;
- background:transparent;color:white;text-align:left;font-size:15px;cursor:pointer;
-}
-nav button:hover,nav button.active{
- background:var(--orange);color:#071a30;font-weight:bold
-}
-main{padding:22px;width:100%;max-width:1200px;margin:auto}
-h1{font-size:25px;margin-top:5px}
-h2{color:var(--yellow);font-size:21px}
-.card{
- background:var(--panel);padding:18px;border-radius:15px;
- margin:12px 0;border:1px solid #294766
-}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{padding:17px;border-radius:13px;background:#123b64}
-.stat b{display:block;font-size:27px;color:var(--yellow);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-input,select,textarea{
- width:100%;padding:12px;margin:7px 0 13px;
- border:1px solid #55708d;border-radius:8px;
- background:#f7f9fc;color:#15263b;font-size:15px
-}
-label{font-size:14px;color:#e4edf7}
-button.action{
- border:0;border-radius:8px;padding:11px 16px;margin:5px;
- background:var(--orange);color:#071a30;font-weight:bold;cursor:pointer
-}
-button.secondary{background:var(--yellow)}
-button.danger{background:#ef4444;color:white}
-button.green{background:#16a34a;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.question{background:#183b5d;padding:13px;border-radius:10px;margin:10px 0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(135deg,#f5f9fd,#fff8ed);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+
+header{position:sticky;top:0;z-index:100;background:linear-gradient(100deg,#08213d,#164b76);padding:13px 22px;border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 5px 18px #09244322}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:#fff}
+.brand span{color:var(--gold2)}
+header small{display:block;color:#dcecff;font-size:11px;letter-spacing:2px;margin-top:4px}
+.admin-chip{display:flex;align-items:center;gap:9px;background:#ffffff18;border:1px solid #ffffff35;border-radius:30px;padding:9px 14px;color:#fff;font-weight:800;font-size:13px}
+
+.layout{display:flex;min-height:calc(100vh - 72px);align-items:stretch}
+nav{width:250px;flex-shrink:0;background:linear-gradient(180deg,#0b2746,#123c62);padding:17px 13px;box-shadow:5px 0 20px #0b274611}
+.nav-label{padding:12px 11px 5px;color:#e8bd5d;font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+nav button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;margin:3px 0;border:1px solid transparent;border-radius:11px;background:transparent;color:#e8f2fc;text-align:left;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+nav button:hover,nav button.active{background:linear-gradient(100deg,#f4b83f,#f08b35);color:#102b47;box-shadow:0 5px 14px #0002;transform:translateX(2px)}
+
+main{padding:25px;width:100%;max-width:1500px;margin:0 auto;min-width:0}
+h1{font-size:27px;margin:5px 0;color:#12385e}
+h2{color:#174d78;font-size:19px;margin:25px 0 12px}
 .small{font-size:13px;color:var(--muted)}
+
+.card{background:#fff;padding:19px;border-radius:17px;margin:13px 0;border:1px solid var(--line);box-shadow:0 8px 24px #173a5b0b}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{padding:18px;border-radius:16px;background:linear-gradient(140deg,#fff,#f0f7ff);border:1px solid #dce9f5;box-shadow:0 7px 18px #183b5a0c;color:#526b82;font-size:13px;font-weight:700}
+.stat b{display:block;font-size:29px;color:#164b76;margin-top:9px}
+.stat:nth-child(2){background:linear-gradient(140deg,#fffaf0,#fff0d4)}
+.stat:nth-child(2) b{color:#d48625}
+.stat:nth-child(3){background:linear-gradient(140deg,#f1fff9,#ddf8ed)}
+.stat:nth-child(3) b{color:#16845e}
+.stat:nth-child(4){background:linear-gradient(140deg,#f8f4ff,#eee5ff)}
+.stat:nth-child(4) b{color:#7651a5}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd9e6;border-radius:9px;background:#fbfdff;color:#152b40;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid #e9b64b;border-color:#e9b64b}
+label{font-size:14px;color:#294b68;font-weight:700}
+
+button.action{border:0;border-radius:9px;padding:11px 16px;margin:5px;background:linear-gradient(100deg,#f5bd4d,#ed9136);color:#17324d;font-weight:800;cursor:pointer;box-shadow:0 4px 10px #b9762520}
+button.secondary{background:linear-gradient(100deg,#d9edff,#9ccbf0);color:#12385e}
+button.danger{background:#df5555;color:#fff}
+button.green{background:#168a67;color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.question,.test-row{background:#f3f8fc;padding:14px;border:1px solid #dce8f2;border-radius:12px;margin:10px 0;color:#213d58}
 .page{display:none}
 .page.active{display:block}
 .logo{font-size:42px;text-align:center;margin:15px}
-.test-row{padding:13px;background:#183b5d;border-radius:10px;margin:10px 0}
-hr{border-color:#38516b}
-a{color:var(--yellow)}
-#loginScreen{
- position:fixed;inset:0;z-index:9999;
- background:#061a33;display:flex;align-items:center;
- justify-content:center;padding:18px
-}
-.login-card{
- width:100%;max-width:420px;background:#102c4d;
- border:1px solid #38516b;border-radius:18px;padding:25px
-}
-.login-card h2{text-align:center}
-#loginError{color:#ff7777;font-size:14px}
+hr{border:0;border-top:1px solid #d9e4ee;margin:20px 0}
+a{color:#176ca2}
+
+#loginScreen{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top right,#285d88,#071e38 65%);display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:100%;max-width:420px;background:#fff;border:1px solid #e2eaf1;border-radius:22px;padding:27px;box-shadow:0 20px 60px #0005;color:var(--ink)}
+.login-card h2{text-align:center;color:#174b76}
+.login-card .brand{color:#12385e}
+.login-card .brand span{color:#df8d2c}
+#loginError{color:#d43d3d;font-size:14px}
 #appArea{display:none}
+
+.hero{position:relative;overflow:hidden;min-height:250px;padding:25px 28px;border-radius:22px;background:linear-gradient(112deg,#0a2b4c 0%,#15527d 53%,#f2a33d 145%);box-shadow:0 14px 30px #173d5c22;color:#fff;margin:14px 0 20px;border:1px solid #ffffff70}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:300px;height:300px;right:8%;top:-170px;border:2px solid #f8d47755;box-shadow:0 0 0 18px #ffffff08,0 0 0 40px #ffffff06}
+.hero:after{width:210px;height:210px;right:28%;bottom:-170px;background:#f5b84a20}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.hero-kicker{font-size:11px;letter-spacing:3px;color:#ffd978;font-weight:900}
+.hero-title{font-size:clamp(28px,5vw,48px);font-weight:1000;letter-spacing:2px;margin:9px 0 4px;color:#fff;text-shadow:0 3px 0 #071e37}
+.hero-sub{font-size:13px;letter-spacing:2px;font-weight:800;color:#e6f3ff}
+.hero-ribbon{display:inline-block;margin-top:15px;padding:9px 17px;border-radius:7px;background:linear-gradient(90deg,#f5c75b,#ee8d36);color:#15334e;font-size:12px;font-weight:900;letter-spacing:1px}
+.hero-grade{display:block;margin-top:9px;font-size:13px;font-weight:900;color:#fff;letter-spacing:1px}
+.hero-art{position:absolute;right:25px;top:8px;bottom:0;width:43%;display:flex;align-items:center;justify-content:center;gap:8px}
+.globe{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 32% 25%,#b7e7ff,#2784ba 48%,#07365f 78%);border:4px solid #e9bd54;box-shadow:inset -10px -12px 18px #001c3c99,0 0 18px #ffd36b66;color:#fff;font-size:33px}
+.globe:after{content:"";position:absolute;inset:8px;border:1px solid #ffffff65;border-radius:50%;transform:rotate(-25deg) scaleX(.45)}
+.main-eagle{font-size:clamp(76px,12vw,132px);filter:drop-shadow(0 10px 5px #00172d88);z-index:2;line-height:1}
+.trophy{position:absolute;bottom:13px;font-size:27px;filter:drop-shadow(0 3px 4px #0007)}
+.globe-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.globe-wrap .trophy{bottom:-7px}
+
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.quick-tile{min-height:93px;border:1px solid #dce8f1;border-radius:15px;background:linear-gradient(145deg,#fff,#f1f7fc);padding:15px 12px;text-align:left;display:flex;align-items:center;gap:12px;color:#183b5a;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #12385e0b;transition:.2s}
+.quick-tile:hover{transform:translateY(-3px);box-shadow:0 12px 24px #12385e18}
+.quick-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#e4f1fc;font-size:22px;flex-shrink:0}
+.quick-tile:nth-child(4n+2) .quick-icon{background:#fff0d9}
+.quick-tile:nth-child(4n+3) .quick-icon{background:#e3f7ee}
+.quick-tile:nth-child(4n) .quick-icon{background:#f0e9ff}
+.quick-tile small{display:block;color:#7b8da0;font-weight:600;margin-top:4px;font-size:11px}
+
+.dashboard-panels{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.panel-title{font-weight:900;color:#164b76;margin-bottom:12px}
+.mini-bars{display:flex;align-items:end;gap:12px;height:125px;padding:10px 5px 0}
+.mini-bars span{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#f5bd4d,#267db0);min-height:16px}
+.status-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px}
+.status-line:last-child{border:0}
+
+.footer{margin:0 22px 22px;padding:18px 20px;text-align:center;color:#fff;background:linear-gradient(100deg,#092846,#1a5a83,#d58a35);border-radius:18px 18px 28px 28px;box-shadow:0 8px 20px #12385e20;position:relative;overflow:hidden}
+.footer:before{content:"";position:absolute;left:-5%;right:-5%;top:-28px;height:42px;background:#fff;border-radius:50%}
+.footer-mark{font-size:26px;color:#ffdb78}
+.footer-text{font-size:11px;letter-spacing:2px;font-weight:900;color:#f8e4b0;margin-top:5px}
+
+@media(max-width:1050px){
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-art{width:42%;right:5px}
+ .globe{width:72px;height:72px;flex-basis:72px;font-size:27px}
+ .main-eagle{font-size:90px}
+}
 @media(max-width:700px){
- .layout{display:block}
- nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
- nav button{font-size:13px;padding:11px 7px;margin:0}
- main{padding:13px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid{grid-template-columns:1fr}
- header{padding:13px}
+ header{padding:12px 14px}
  .brand{font-size:21px}
+ .admin-chip{font-size:11px;padding:8px 10px}
+ .layout{display:block}
+ nav{width:100%;display:flex;gap:5px;overflow-x:auto;padding:9px;background:#0b2b4c;position:sticky;top:63px;z-index:90}
+ nav button{width:auto;min-width:max-content;padding:10px 12px;margin:0;font-size:12px}
+ .nav-label{display:none}
+ nav button:hover,nav button.active{transform:none}
+ main{padding:13px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:13px}
+ .stat b{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-tile{padding:11px 9px;min-height:82px;gap:8px;font-size:12px}
+ .quick-icon{width:36px;height:36px;font-size:19px}
+ .dashboard-panels{grid-template-columns:1fr}
+ .hero{padding:20px 17px;min-height:245px}
+ .hero-content{max-width:100%;padding-right:0}
+ .hero-title{font-size:31px}
+ .hero-sub{font-size:10px}
+ .hero-art{position:relative;width:100%;height:100px;right:auto;top:auto;justify-content:center;margin-top:5px}
+ .globe{width:57px;height:57px;flex-basis:57px;font-size:22px;border-width:3px}
+ .main-eagle{font-size:76px}
+ .hero:before{right:10%;top:5px;width:180px;height:180px}
+ .footer{margin:0 13px 14px;padding:16px}
+ .footer:before{top:-31px}
+ h1{font-size:23px}
+}
+@media(max-width:380px){
+ .quick-grid{grid-template-columns:1fr}
+ .hero-title{font-size:27px}
+ .admin-chip span{display:none}
 }
 </style>
 </head>
@@ -123,23 +178,28 @@ a{color:var(--yellow)}
   <div class="brand">🌍 REAL <span>WORLD</span></div>
   <small>EDUCATION FOR THE REAL WORLD</small>
  </div>
- <div>🦅 <b>ADMIN PANEL</b></div>
+ <div class="admin-chip"><span>🛡️</span> ADMIN PANEL</div>
 </header>
 
 <div class="layout">
 
 <nav>
+ <div class="nav-label">Dashboard</div>
  <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
+ <div class="nav-label">Exam Management</div>
  <button onclick="clearCreator();showPage('create',this)">➕ Create Test</button>
  <button onclick="showPage('bank',this)">📚 Question Bank</button>
  <button onclick="showPage('manage',this)">📝 Manage Tests</button>
+ <div class="nav-label">Students & Reports</div>
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
  <button onclick="showPage('results',this)">📊 Results & Reports</button>
+ <div class="nav-label">Content Management</div>
  <button onclick="showPage('materials',this)">📖 Study Material</button>
  <button onclick="showPage('videos',this)">🎥 Video Lectures</button>
  <button onclick="showPage('books',this)">📚 E-Books</button>
  <button onclick="showPage('current',this)">📰 Current Affairs</button>
  <button onclick="showPage('announcements',this)">📢 Announcements</button>
+ <div class="nav-label">System</div>
  <button onclick="showPage('settings',this)">⚙️ Settings</button>
  <button onclick="logout()">🚪 Logout</button>
 </nav>
@@ -148,25 +208,63 @@ a{color:var(--yellow)}
 
 <section id="overview" class="page active">
  <h1>Admin Dashboard</h1>
- <p class="small">Welcome to REAL WORLD Admin Panel</p>
- <div class="logo">🦅🌍📖</div>
+ <p class="small">Welcome to your REAL WORLD Education Management System</p>
+
+ <div class="hero">
+  <div class="hero-content">
+   <div class="hero-kicker">WELCOME TO YOUR ADMIN SPACE</div>
+   <div class="hero-title">REAL WORLD</div>
+   <div class="hero-sub">EDUCATION FOR THE REAL WORLD</div>
+   <div class="hero-ribbon">★ GOVT. EXAM PREPARATION ★</div>
+   <span class="hero-grade">STD. 10–12 &nbsp; | &nbsp; GSEB – GSHSEB</span>
+  </div>
+  <div class="hero-art" aria-label="Eagle and globe education artwork">
+   <div class="globe-wrap"><div class="globe">🦅</div><div class="trophy">🏆</div></div>
+   <div class="main-eagle">🦅</div>
+   <div class="globe-wrap"><div class="globe">🦅</div><div class="trophy">🏆</div></div>
+  </div>
+ </div>
 
  <div class="stats">
-  <div class="stat">Total Tests<b id="totalTests">0</b></div>
-  <div class="stat">Total Questions<b id="totalQuestions">0</b></div>
-  <div class="stat">Students<b id="totalStudents">—</b></div>
-  <div class="stat">Results<b id="totalResults">—</b></div>
+  <div class="stat">📝 Total Tests<b id="totalTests">0</b></div>
+  <div class="stat">❓ Total Questions<b id="totalQuestions">0</b></div>
+  <div class="stat">👨‍🎓 Students<b id="totalStudents">—</b></div>
+  <div class="stat">🏆 Results<b id="totalResults">—</b></div>
  </div>
 
- <h2>Quick Actions</h2>
- <div class="grid">
-  <button class="action" onclick="clearCreator();showPage('create')">➕ Create Test</button>
-  <button class="action secondary" onclick="showPage('manage')">📝 Manage Tests</button>
-  <button class="action" onclick="showPage('bank')">📚 Question Bank</button>
-  <button class="action secondary" onclick="showPage('results')">📊 Results</button>
+ <h2>⚡ Quick Actions</h2>
+ <div class="quick-grid">
+  <button class="quick-tile" onclick="clearCreator();showPage('create')"><span class="quick-icon">➕</span><span>Create Test<small>Build a new exam</small></span></button>
+  <button class="quick-tile" onclick="showPage('manage')"><span class="quick-icon">📝</span><span>Manage Tests<small>Edit and organize tests</small></span></button>
+  <button class="quick-tile" onclick="showPage('bank')"><span class="quick-icon">📚</span><span>Question Bank<small>Manage questions</small></span></button>
+  <button class="quick-tile" onclick="showPage('students')"><span class="quick-icon">👨‍🎓</span><span>Students<small>Student records</small></span></button>
+  <button class="quick-tile" onclick="showPage('results')"><span class="quick-icon">📊</span><span>Results & Reports<small>Exam performance</small></span></button>
+  <button class="quick-tile" onclick="showPage('materials')"><span class="quick-icon">📖</span><span>Study Material<small>PDF and notes links</small></span></button>
+  <button class="quick-tile" onclick="showPage('videos')"><span class="quick-icon">🎥</span><span>Video Lectures<small>Learning videos</small></span></button>
+  <button class="quick-tile" onclick="showPage('books')"><span class="quick-icon">📘</span><span>E-Books<small>Digital library</small></span></button>
+  <button class="quick-tile" onclick="showPage('current')"><span class="quick-icon">📰</span><span>Current Affairs<small>Latest updates</small></span></button>
+  <button class="quick-tile" onclick="showPage('announcements')"><span class="quick-icon">📢</span><span>Announcements<small>Publish notices</small></span></button>
+  <button class="quick-tile" onclick="showPage('settings')"><span class="quick-icon">⚙️</span><span>Settings<small>Admin preferences</small></span></button>
+  <button class="quick-tile" onclick="logout()"><span class="quick-icon">🚪</span><span>Logout<small>Secure sign out</small></span></button>
+ </div>
+
+ <h2>📈 Platform Overview</h2>
+ <div class="dashboard-panels">
+  <div class="card">
+   <div class="panel-title">REAL WORLD Learning Platform</div>
+   <p class="small">Your admin workspace brings examination tools and learning resources together in one place.</p>
+   <div class="mini-bars" aria-label="Decorative dashboard graphic"><span style="height:38%"></span><span style="height:58%"></span><span style="height:48%"></span><span style="height:76%"></span><span style="height:65%"></span><span style="height:92%"></span><span style="height:80%"></span></div>
+   <p class="small">Use the quick actions above to manage tests, questions and educational content.</p>
+  </div>
+  <div class="card">
+   <div class="panel-title">System Overview</div>
+   <div class="status-line"><span>Admin Authentication</span><b style="color:#16845e">Firebase</b></div>
+   <div class="status-line"><span>Test Storage</span><b style="color:#d48625">This device</b></div>
+   <div class="status-line"><span>Study Material</span><b style="color:#16845e">Firestore</b></div>
+   <div class="status-line"><span>Student / Result Database</span><b style="color:#bd7b2b">To be connected</b></div>
+  </div>
  </div>
 </section>
-
 <section id="create" class="page">
  <h1>Create New Test</h1>
  <div class="card">
@@ -332,12 +430,17 @@ a{color:var(--yellow)}
 
 </main>
 </div>
+
+<div class="footer">
+ <div class="footer-mark">📖 &nbsp; 🦅 &nbsp; 🌍</div>
+ <div class="footer-text">REAL WORLD • EDUCATION FOR THE REAL WORLD</div>
+</div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script
+       
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
 const firebaseConfig = {
  apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
@@ -619,51 +722,49 @@ function renderSections(){
  });
 }
 
-
 function addSection(){
-  if(!requireAdmin()) return;
+ if(!requireAdmin()) return;
 
-  let name = prompt("Enter Section Name:");
-  if(!name || !name.trim()) return;
+ let name = prompt("Enter Section Name:");
+ if(!name || !name.trim()) return;
 
-  name = name.trim();
+ name = name.trim();
 
-  if(sections.includes(name)){
-    alert("Section already exists!");
-    return;
-  }
+ if(sections.includes(name)){
+  alert("Section already exists!");
+  return;
+ }
 
-  let timeInput = prompt("Enter Section Time in Minutes:");
+ let timeInput = prompt("Enter Section Time in Minutes:");
 
-  if(timeInput === null) return;
+ if(timeInput === null) return;
 
-  let minutes = Number(timeInput);
+ let minutes = Number(timeInput);
 
-  if(!Number.isFinite(minutes) || minutes <= 0){
-    alert("Please enter valid section time.");
-    return;
-  }
+ if(!Number.isFinite(minutes) || minutes <= 0){
+  alert("Please enter valid section time.");
+  return;
+ }
 
-  window.sectionTimes = window.sectionTimes || {};
-  window.sectionTimes[name] = minutes;
+ window.sectionTimes = window.sectionTimes || {};
+ window.sectionTimes[name] = minutes;
 
-  sections.push(name);
-  saveSections(sections);
-  openSection = name;
+ sections.push(name);
+ saveSections(sections);
+ openSection = name;
 
-  renderSections();
+ renderSections();
 
-  document.getElementById("qSection").value = name;
+ document.getElementById("qSection").value = name;
 
-  renderQuestionPreview();
+ renderQuestionPreview();
 }
-
 
 function deleteSection(name){
  if(!confirm("Delete this section and its questions?")) return;
 
  sections=sections.filter(s=>s!==name);
-      delete window.sectionTimes?.[name]; 
+ delete window.sectionTimes?.[name];
  questions=questions.filter(q=>q.section!==name);
 
  if(openSection===name) openSection=null;
@@ -735,8 +836,7 @@ function renderQuestionPreview(){
   btn.onclick=()=>removeQuestion(Number(btn.dataset.previewDelete));
  });
 }
-
-/* =========================
+       /* =========================
    SAVE TEST
 ========================= */
 
@@ -756,8 +856,7 @@ function saveTest(){
 
  const tests=getTests();
 
- 
-const test={
+ const test={
   id:editingId || ("rw"+Date.now()),
   name,time,marks,negative,
   questions:questions.map(q=>({...q,options:[...q.options]})),
@@ -765,8 +864,7 @@ const test={
   sectionTimes:{...(window.sectionTimes || {})},
   totalQuestions:questions.length,
   totalMarks:questions.length*marks
-};
-
+ };
 
  if(editingId){
   const index=tests.findIndex(t=>t.id===editingId);
@@ -881,7 +979,8 @@ function editTest(id){
  if(!t) return;
 
  editingId=t.id;
-window.sectionTimes = {...(t.sectionTimes || {})};
+ window.sectionTimes = {...(t.sectionTimes || {})};
+
  document.getElementById("testName").value=t.name;
  document.getElementById("testTime").value=t.time;
  document.getElementById("testMarks").value=t.marks||1;
@@ -1121,4 +1220,3 @@ updateDashboard();
 </script>
 </body>
 </html>
-    
