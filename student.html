@@ -145,16 +145,130 @@ h2,h3{margin-top:8px}
 </section>
 
 <!-- DASHBOARD -->
+
+<!-- STUDENT DASHBOARD -->
 <section id="dashboard" class="hidden">
- <div class="card">
-  <h2>Welcome Student 🎓</h2>
-  <p id="studentPhone"></p>
-  <button class="blue" onclick="openDashboard()">← Back to Student Panel</button>
-  <h3>Available Tests</h3>
-  <div id="testList"></div>
-  <button class="red" onclick="logout()">Logout</button>
- </div>
+<div class="card">
+
+<h2>Welcome Student 🎓</h2>
+<p id="studentPhone"></p>
+
+<!-- MAIN DASHBOARD -->
+<div id="studentHome">
+
+<h3>📚 REAL WORLD Learning Dashboard</h3>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+
+<button class="blue" onclick="showStudentSection('study')">
+📚 Study Material
+</button>
+
+<button class="blue" onclick="showStudentSection('video')">
+🎥 Video Lectures
+</button>
+
+<button class="blue" onclick="showStudentSection('tests')">
+📝 Mock Tests
+</button>
+
+<button class="blue" onclick="showStudentSection('current')">
+📰 Current Affairs
+</button>
+
+<button class="blue" onclick="showStudentSection('books')">
+📖 E-Books
+</button>
+
+<button class="blue" onclick="showStudentSection('performance')">
+📊 My Performance
+</button>
+
+<button class="blue" onclick="showStudentSection('news')">
+📢 Announcements
+</button>
+
+</div>
+</div>
+
+<!-- STUDY MATERIAL -->
+<div id="student-study" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📚 Study Material</h3>
+<div id="studentMaterials">No Material Available</div>
+</div>
+
+<!-- VIDEO LECTURES -->
+<div id="student-video" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>🎥 Video Lectures</h3>
+<div id="studentVideos">No Videos Available</div>
+</div>
+
+<!-- MOCK TESTS -->
+<div id="student-tests" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📝 Available Tests</h3>
+<div id="testList"></div>
+</div>
+
+<!-- CURRENT AFFAIRS -->
+<div id="student-current" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📰 Current Affairs</h3>
+<div id="studentCurrent">No Updates Available</div>
+</div>
+
+<!-- E-BOOKS -->
+<div id="student-books" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📖 E-Books</h3>
+<div id="studentBooks">No Books Available</div>
+</div>
+
+<!-- PERFORMANCE -->
+<div id="student-performance" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📊 My Performance</h3>
+<div id="studentPerformance">Your Results Will Appear Here</div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<div id="student-news" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">← Back to Student Panel</button>
+<h3>📢 Announcements</h3>
+<div id="studentAnnouncements">No Announcements</div>
+</div>
+
+<button class="red" onclick="logout()">Logout</button>
+
+</div>
 </section>
+
+<script>
+function showStudentSection(section) {
+  const sections = [
+    "home","study","video","tests",
+    "current","books","performance","news"
+  ];
+
+  sections.forEach(name => {
+    const el = document.getElementById(
+      name === "home" ? "studentHome" : "student-" + name
+    );
+    if(el) el.classList.add("hidden");
+  });
+
+  const target = document.getElementById(
+    section === "home" ? "studentHome" : "student-" + section
+  );
+
+  if(target) target.classList.remove("hidden");
+
+  if(section === "tests") renderTestList();
+}
+</script>
+
 
 <!-- EXAM -->
 <section id="exam" class="hidden">
