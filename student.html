@@ -1,5 +1,5 @@
 
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -246,28 +246,77 @@ h2,h3{margin-top:8px}
 </section>
 
 <script>
-function showStudentSection(section) {
-  const sections = [
-    "home","study","video","tests",
-    "current","books","performance","news"
-  ];
+// In-app navigation: browser/mobile Back returns to the previous REAL WORLD page.
+let rwCurrentRoute = { page: "login" };
+let rwRouteReady = false;
+let examPaused = false;
+let activeTestIndex = null;
 
+function renderStudentSection(section) {
+  const sections = ["home","study","video","tests","current","books","performance","news"];
   sections.forEach(name => {
-    const el = document.getElementById(
-      name === "home" ? "studentHome" : "student-" + name
-    );
+    const el = document.getElementById(name === "home" ? "studentHome" : "student-" + name);
     if(el) el.classList.add("hidden");
   });
-
-  const target = document.getElementById(
-    section === "home" ? "studentHome" : "student-" + section
-  );
-
+  const target = document.getElementById(section === "home" ? "studentHome" : "student-" + section);
   if(target) target.classList.remove("hidden");
-
   if(section === "tests") renderTestList();
- if(section === "study") loadStudyMaterials();
+  if(section === "study") loadStudyMaterials();
 }
+
+function navigateApp(route, push=true) {
+  rwCurrentRoute = route;
+  if(push && rwRouteReady) history.pushState({ rwApp:true, route }, "", "#" + route.page + (route.section ? "-" + route.section : ""));
+  renderAppRoute(route);
+}
+
+function renderAppRoute(route) {
+  if(!route) route = { page:"dashboard", section:"home" };
+  if(route.page !== "exam" && !document.getElementById("exam").classList.contains("hidden")) {
+    clearInterval(timerInterval);
+    clearInterval(sectionTimerInterval);
+    if(test && !submitted) examPaused = true;
+  }
+  if(route.page === "login") {
+    show("login");
+  } else if(route.page === "dashboard") {
+    show("dashboard");
+    renderStudentSection(route.section || "home");
+  } else if(route.page === "exam") {
+    show("exam");
+    if(examPaused && test && !submitted) {
+      examPaused = false;
+      renderTabs();
+      renderQuestion();
+      startTimer();
+      startSectionTimer();
+    }
+  } else if(route.page === "result") {
+    show("result");
+  }
+}
+
+function showStudentSection(section) {
+  navigateApp({ page:"dashboard", section });
+}
+
+function goBackPage() {
+  if(history.state && history.state.rwApp) history.back();
+  else if(!document.getElementById("exam").classList.contains("hidden")) {
+    clearInterval(timerInterval);
+    clearInterval(sectionTimerInterval);
+    examPaused = true;
+    navigateApp({ page:"dashboard", section:"tests" }, false);
+  } else {
+    navigateApp({ page:"dashboard", section:"home" }, false);
+  }
+}
+
+window.addEventListener("popstate", event => {
+  const route = event.state && event.state.rwApp ? event.state.route : { page:"dashboard", section:"home" };
+  rwCurrentRoute = route;
+  renderAppRoute(route);
+});
 </script>
 
 
@@ -286,7 +335,7 @@ function showStudentSection(section) {
   
 
 <button class="blue" onclick="showInstructions()">ⓘ Instructions</button>
-<button class="blue" onclick="openDashboard()">← Back to Student Panel</button>
+<button class="blue" onclick="goBackPage()">← Back</button>
 </div>
 
 
@@ -531,12 +580,11 @@ function show(id){
  document.getElementById(id).classList.remove("hidden");
 }
 
-function openDashboard(){
+function openDashboard(push=true){
  let phone=localStorage.getItem("rwStudent");
  if(!phone)return;
  document.getElementById("studentPhone").textContent=phone;
- show("dashboard");
- renderTestList();
+ navigateApp({page:"dashboard",section:"home"}, push);
 }
 
 function getTests(){
@@ -590,6 +638,10 @@ let sectionResults={};
 let submitted=false;
 
 function startExam(index){
+ if(examPaused && activeTestIndex===index && test && !submitted){
+   navigateApp({page:"exam"});
+   return;
+ }
  test=getTests()[index];
  if(!test || !test.questions.length){
   alert("No questions in this test");
@@ -608,13 +660,15 @@ function startExam(index){
  reviews={};
  visited={};
  submitted=false;
+ examPaused=false;
+ activeTestIndex=index;
  currentSection=sections[0];
  currentIndex=0;
  remaining=(Number(test.time)||60)*60;
 sectionRemaining=(Number(test.sectionTimes?.[currentSection])||10)*60;
 completedSections=[];
 sectionResults={};
- show("exam");
+ navigateApp({page:"exam"});
  document.getElementById("testTitle").textContent=test.name;
  document.getElementById("testDetails").textContent=
   questions.length+" Questions | "+test.marks+" Marks";
@@ -901,10 +955,14 @@ function showDashboard(){
 }
 
 window.onload=()=>{
- if(localStorage.getItem("rwStudent"))openDashboard();
- else show("login");
+ rwRouteReady=true;
+ if(localStorage.getItem("rwStudent")) openDashboard(false);
+ else navigateApp({page:"login"}, false);
+ history.replaceState({rwApp:true,route:rwCurrentRoute}, "", location.pathname + location.search + location.hash);
 };
 
 </script>
 </body>
 </html>
+
+    
