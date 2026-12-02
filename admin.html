@@ -272,15 +272,38 @@ function putTests(data){
  localStorage.setItem("rwTests",JSON.stringify(data));
 }
 
+
 function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="manage")renderTests();
- if(id==="bank")renderBank();
- updateDashboard();
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ let page=document.getElementById(id);
+
+ if(!page){
+  alert("Page not found: "+id);
+  return;
  }
+
+ page.classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(button) button.classList.add("active");
+
+ if(id==="manage") renderTests();
+ if(id==="bank") renderBank();
+ if(id==="materials") renderMaterials();
+
+ if(["videos","books","current","announcements"].includes(id)){
+  renderContent(id);
+ }
+
+ updateDashboard();
+}
+
 function getSections(){
     return sections;
 }
