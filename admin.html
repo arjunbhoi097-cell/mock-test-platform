@@ -104,6 +104,77 @@ a{color:#176ca2}
 .footer-mark{font-size:26px;color:#ffdb78}
 .footer-text{font-size:11px;letter-spacing:2px;font-weight:900;color:#f8e4b0;margin-top:5px}
 
+
+/* REAL WORLD reference-inspired dashboard skin (presentation only) */
+header{min-height:68px;padding:10px 22px;background:linear-gradient(100deg,#061d3d,#092f69 58%,#071d42);border-bottom:3px solid #f4bd32}
+.brand{font-size:26px;letter-spacing:.5px}
+header small{letter-spacing:1.5px}
+.admin-chip{background:#ffffff16;border-color:#ffffff40}
+.layout{background:linear-gradient(180deg,#f4f9ff,#fff)}
+nav{width:224px;background:linear-gradient(180deg,#082653,#061d43);padding:13px 9px;border-right:2px solid #efb52f}
+.nav-label{color:#ffdc50;font-size:10px;padding:13px 10px 5px;letter-spacing:.7px}
+nav button{border-radius:9px;padding:10px 11px;font-size:12px;gap:9px}
+nav button:hover,nav button.active{background:linear-gradient(100deg,#ffe14c,#f6a51d);color:#071d3c;box-shadow:0 3px 10px #0003}
+main{padding:17px 16px 24px;max-width:none}
+#overview>h1,#overview>p.small{display:none}
+.hero{min-height:345px;border-radius:18px;padding:20px 24px;margin:0 0 14px;background:radial-gradient(ellipse at 50% 48%,#1885ee 0%,#0755ad 42%,#062b70 76%,#061d4b 100%);border:2px solid #f4bd32;box-shadow:0 8px 22px #082b6040;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.hero:before{width:440px;height:440px;right:calc(50% - 220px);top:-240px;border:3px solid #ffe06b99;box-shadow:0 0 0 20px #ffffff0b,0 0 0 45px #ffffff08,0 0 40px #ffdc6b55}
+.hero:after{width:100%;height:90px;right:0;bottom:0;border-radius:0;background:linear-gradient(0deg,#f3a51e,#f3a51e00);opacity:.8}
+.hero-content{max-width:100%;width:100%;z-index:3}
+.hero-kicker{font-size:10px;letter-spacing:3px;color:#ffed93}
+.hero-title{font-family:Georgia,serif;font-size:clamp(38px,5.5vw,66px);font-weight:1000;font-style:italic;letter-spacing:1px;margin:0;text-shadow:0 3px 0 #7a2600,0 6px 12px #00143b;color:#fff3b0}
+.hero-sub{display:inline-block;margin-top:2px;padding:5px 18px;border:2px solid #eebd45;border-radius:25px;background:#08285e;color:#fff;font-size:13px;letter-spacing:1px}
+.hero-ribbon{display:table;margin:9px auto 0;padding:8px 25px;border:2px solid #fff1a8;border-radius:25px;background:linear-gradient(90deg,#ffe75b,#ffb900,#ffe75b);color:#102447;font-size:clamp(13px,2vw,19px);letter-spacing:.5px;box-shadow:0 4px 12px #001b4c88}
+.hero-grade{display:table;margin:7px auto 0;padding:7px 24px;border:2px solid #f4bd32;border-radius:25px;background:linear-gradient(90deg,#08275c,#124b9a,#08275c);font-size:clamp(12px,1.8vw,17px);letter-spacing:.7px;color:#fff}
+.hero-art{position:relative;inset:auto;width:100%;height:130px;display:flex;align-items:center;justify-content:center;gap:22px;order:-1;margin:0 auto 2px}
+.globe{width:70px;height:70px;flex-basis:70px;font-size:29px;border:3px solid #ffdb55}
+.main-eagle{font-size:clamp(90px,13vw,150px);filter:drop-shadow(0 8px 6px #00133c);}
+.trophy{font-size:24px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:linear-gradient(145deg,#fff,#eef6ff);border:1px solid #d6e4f4;border-bottom:3px solid #f0b72e;border-radius:13px;padding:13px 14px;box-shadow:0 4px 12px #082b6018}
+.stat b{font-size:clamp(22px,2.3vw,30px);color:#092e68}
+.quick-heading{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#06265d,#0755a5);color:#fff;border-radius:12px;padding:9px 14px;margin:14px 0 9px;font-size:18px;font-weight:900}
+.quick-heading span{color:#ffe35b}
+.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#fff;border:1px solid #d7e4f1;border-radius:15px;box-shadow:0 5px 14px #082b6018}
+.quick-tile{min-height:66px;border:1px solid #ffffff70;border-radius:12px;padding:9px 11px;color:#fff;background:linear-gradient(110deg,#0876dc,#0646a8);box-shadow:0 3px 8px #092b6030}
+.quick-tile:nth-child(3n+2){background:linear-gradient(110deg,#ffb51d,#ef7100)}
+.quick-tile:nth-child(3n){background:linear-gradient(110deg,#22b64d,#078331)}
+.quick-tile:nth-child(4n){background:linear-gradient(110deg,#8b24d7,#4b0da5)}
+.quick-tile:nth-child(5n){background:linear-gradient(110deg,#00a9e8,#0759bd)}
+.quick-icon,.quick-tile:nth-child(n) .quick-icon{background:#ffffff25;color:#fff;width:40px;height:40px;font-size:22px}
+.quick-tile small{color:#fff;font-size:10px;opacity:.9}
+#overview>h2{display:none}
+#overview>.quick-grid{margin-top:0}
+.dashboard-panels{grid-template-columns:1.2fr 1fr;gap:10px;margin-top:12px}
+.dashboard-panels .card{border:1px solid #d6e3f2;border-top:4px solid #0b4c9a;border-radius:13px;padding:14px;box-shadow:0 5px 14px #082b6018}
+.panel-title{color:#092e68}
+.footer{background:linear-gradient(180deg,#07377b,#061c49);border:2px solid #eeb52b;border-radius:30px 30px 0 0;margin:20px 0 0;padding:25px}
+.footer:before{background:#f5b72e;top:-34px;height:42px}
+@media(max-width:1050px){
+ nav{width:205px}
+ .hero{min-height:320px}
+ .hero-art{height:115px}
+ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ nav{width:100%;border-right:0;border-bottom:2px solid #edb42e}
+ main{padding:10px}
+ .hero{min-height:300px;padding:13px 10px}
+ .hero-art{height:100px;gap:8px}
+ .main-eagle{font-size:82px}
+ .globe{width:48px;height:48px;flex-basis:48px;font-size:19px}
+ .hero-title{font-size:35px}
+ .hero-ribbon{padding:7px 12px}
+ .hero-grade{padding:6px 12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:6px}
+ .quick-tile{min-height:70px;padding:8px 7px;gap:7px;font-size:11px}
+ .quick-icon,.quick-tile:nth-child(n) .quick-icon{width:32px;height:32px;font-size:17px}
+ .dashboard-panels{grid-template-columns:1fr}
+ .footer{margin-top:15px}
+}
+@media(max-width:380px){.quick-grid{grid-template-columns:1fr}}
+
 @media(max-width:1050px){
  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero-art{width:42%;right:5px}
@@ -232,7 +303,7 @@ a{color:#176ca2}
   <div class="stat">🏆 Results<b id="totalResults">—</b></div>
  </div>
 
- <h2>⚡ Quick Actions</h2>
+ <div class="quick-heading"><span>⚡ Quick Actions</span><span>View All ➜</span></div>
  <div class="quick-grid">
   <button class="quick-tile" onclick="clearCreator();showPage('create')"><span class="quick-icon">➕</span><span>Create Test<small>Build a new exam</small></span></button>
   <button class="quick-tile" onclick="showPage('manage')"><span class="quick-icon">📝</span><span>Manage Tests<small>Edit and organize tests</small></span></button>
@@ -437,7 +508,7 @@ a{color:#176ca2}
 </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
        
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
