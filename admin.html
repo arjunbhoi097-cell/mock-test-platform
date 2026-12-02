@@ -1,19 +1,26 @@
 
+       
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REAL WORLD | Admin Panel</title>
+
 <style>
 :root{
- --navy:#061a33;--panel:#102c4d;--yellow:#ffd34d;
- --orange:#f28c28;--white:#fff;--muted:#b9c9dc;
+ --navy:#061a33;
+ --panel:#102c4d;
+ --yellow:#ffd34d;
+ --orange:#f28c28;
+ --white:#fff;
+ --muted:#b9c9dc;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:white;font-family:Arial,sans-serif}
 header{
- background:#081f3b;padding:17px 20px;border-bottom:3px solid var(--orange);
+ background:#081f3b;padding:17px 20px;
+ border-bottom:3px solid var(--orange);
  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .brand{font-size:25px;font-weight:900;color:var(--yellow)}
@@ -25,33 +32,54 @@ nav button{
  width:100%;padding:13px;margin:4px 0;border:0;border-radius:10px;
  background:transparent;color:white;text-align:left;font-size:15px;cursor:pointer;
 }
-nav button:hover,nav button.active{background:var(--orange);color:#071a30;font-weight:bold}
+nav button:hover,nav button.active{
+ background:var(--orange);color:#071a30;font-weight:bold
+}
 main{padding:22px;width:100%;max-width:1200px;margin:auto}
 h1{font-size:25px;margin-top:5px}
 h2{color:var(--yellow);font-size:21px}
-.card{background:var(--panel);padding:18px;border-radius:15px;margin:12px 0;border:1px solid #294766}
+.card{
+ background:var(--panel);padding:18px;border-radius:15px;
+ margin:12px 0;border:1px solid #294766
+}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stat{padding:17px;border-radius:13px;background:#123b64}
 .stat b{display:block;font-size:27px;color:var(--yellow);margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 input,select,textarea{
- width:100%;padding:12px;margin:7px 0 13px;border:1px solid #55708d;
- border-radius:8px;background:#f7f9fc;color:#15263b;font-size:15px;
+ width:100%;padding:12px;margin:7px 0 13px;
+ border:1px solid #55708d;border-radius:8px;
+ background:#f7f9fc;color:#15263b;font-size:15px
 }
 label{font-size:14px;color:#e4edf7}
 button.action{
  border:0;border-radius:8px;padding:11px 16px;margin:5px;
- background:var(--orange);color:#071a30;font-weight:bold;cursor:pointer;
+ background:var(--orange);color:#071a30;font-weight:bold;cursor:pointer
 }
 button.secondary{background:var(--yellow)}
 button.danger{background:#ef4444;color:white}
 button.green{background:#16a34a;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
 .question{background:#183b5d;padding:13px;border-radius:10px;margin:10px 0}
 .small{font-size:13px;color:var(--muted)}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .logo{font-size:42px;text-align:center;margin:15px}
 .test-row{padding:13px;background:#183b5d;border-radius:10px;margin:10px 0}
 hr{border-color:#38516b}
+a{color:var(--yellow)}
+#loginScreen{
+ position:fixed;inset:0;z-index:9999;
+ background:#061a33;display:flex;align-items:center;
+ justify-content:center;padding:18px
+}
+.login-card{
+ width:100%;max-width:420px;background:#102c4d;
+ border:1px solid #38516b;border-radius:18px;padding:25px
+}
+.login-card h2{text-align:center}
+#loginError{color:#ff7777;font-size:14px}
+#appArea{display:none}
 @media(max-width:700px){
  .layout{display:block}
  nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
@@ -64,7 +92,31 @@ hr{border-color:#38516b}
 }
 </style>
 </head>
+
 <body>
+
+<!-- ADMIN LOGIN -->
+<div id="loginScreen">
+ <div class="login-card">
+  <div class="brand" style="text-align:center">🌍 REAL <span>WORLD</span></div>
+  <h2>ADMIN LOGIN</h2>
+  <p class="small" style="text-align:center">Education For The Real World</p>
+
+  <label>Admin Email</label>
+  <input id="loginEmail" type="email" placeholder="Enter Admin Email">
+
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Enter Password">
+
+  <button class="action green" style="width:100%" onclick="adminLogin()">
+   Login
+  </button>
+
+  <p id="loginError"></p>
+ </div>
+</div>
+
+<div id="appArea">
 
 <header>
  <div>
@@ -75,18 +127,19 @@ hr{border-color:#38516b}
 </header>
 
 <div class="layout">
+
 <nav>
  <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
- <button class="action" onclick="clearCreator();showPage('create',this)">➕ Create Test</button>
+ <button onclick="clearCreator();showPage('create',this)">➕ Create Test</button>
  <button onclick="showPage('bank',this)">📚 Question Bank</button>
  <button onclick="showPage('manage',this)">📝 Manage Tests</button>
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
  <button onclick="showPage('results',this)">📊 Results & Reports</button>
  <button onclick="showPage('materials',this)">📖 Study Material</button>
  <button onclick="showPage('videos',this)">🎥 Video Lectures</button>
-<button onclick="showPage('books',this)">📚 E-Books</button>
-<button onclick="showPage('current',this)">📰 Current Affairs</button>
-<button onclick="showPage('announcements',this)">📢 Announcements</button>
+ <button onclick="showPage('books',this)">📚 E-Books</button>
+ <button onclick="showPage('current',this)">📰 Current Affairs</button>
+ <button onclick="showPage('announcements',this)">📢 Announcements</button>
  <button onclick="showPage('settings',this)">⚙️ Settings</button>
  <button onclick="logout()">🚪 Logout</button>
 </nav>
@@ -97,15 +150,17 @@ hr{border-color:#38516b}
  <h1>Admin Dashboard</h1>
  <p class="small">Welcome to REAL WORLD Admin Panel</p>
  <div class="logo">🦅🌍📖</div>
+
  <div class="stats">
   <div class="stat">Total Tests<b id="totalTests">0</b></div>
   <div class="stat">Total Questions<b id="totalQuestions">0</b></div>
-  <div class="stat">Students<b id="totalStudents">0</b></div>
-  <div class="stat">Results<b id="totalResults">0</b></div>
+  <div class="stat">Students<b id="totalStudents">—</b></div>
+  <div class="stat">Results<b id="totalResults">—</b></div>
  </div>
+
  <h2>Quick Actions</h2>
  <div class="grid">
-  <button class="action" onclick="clearCreator();showPage('create',this)"➕ Create Test</button>
+  <button class="action" onclick="clearCreator();showPage('create')">➕ Create Test</button>
   <button class="action secondary" onclick="showPage('manage')">📝 Manage Tests</button>
   <button class="action" onclick="showPage('bank')">📚 Question Bank</button>
   <button class="action secondary" onclick="showPage('results')">📊 Results</button>
@@ -115,40 +170,59 @@ hr{border-color:#38516b}
 <section id="create" class="page">
  <h1>Create New Test</h1>
  <div class="card">
+
   <label>Test Name</label>
   <input id="testName" placeholder="Example: Police Bharti Mock Test 01">
+
   <div class="grid">
-   <div><label>Time (Minutes)</label><input id="testTime" type="number" value="60"></div>
-   <div><label>Marks Per Question</label><input id="testMarks" type="number" value="1" step="0.25"></div>
+   <div>
+    <label>Time (Minutes)</label>
+    <input id="testTime" type="number" value="60">
+   </div>
+   <div>
+    <label>Marks Per Question</label>
+    <input id="testMarks" type="number" value="1" step="0.25">
+   </div>
   </div>
+
   <label>Negative Marking</label>
   <input id="negative" type="number" value="0.33" step="0.01">
+
   <hr>
   <h2>Add Questions</h2>
+
   <label>Section / Subject</label>
-<div class="grid">
-  <select id="qSection">
+  <div class="grid">
+   <select id="qSection" onchange="renderQuestionPreview()">
     <option value="">Select Section</option>
-  </select>
-  <button class="action" onclick="addSection()">+ Add Section</button>
-</div>
-<div id="sectionList"></div>
+   </select>
+   <button class="action" onclick="addSection()">+ Add Section</button>
+  </div>
+
+  <div id="sectionList"></div>
+
   <label>Question</label>
   <textarea id="qText" rows="2" placeholder="Write your question"></textarea>
+
   <div class="grid">
    <div><label>Option A</label><input id="optA"></div>
    <div><label>Option B</label><input id="optB"></div>
    <div><label>Option C</label><input id="optC"></div>
    <div><label>Option D</label><input id="optD"></div>
   </div>
+
   <label>Correct Answer</label>
   <select id="correct">
-   <option value="0">A</option><option value="1">B</option>
-   <option value="2">C</option><option value="3">D</option>
+   <option value="0">A</option>
+   <option value="1">B</option>
+   <option value="2">C</option>
+   <option value="3">D</option>
   </select>
+
   <button class="action" onclick="addQuestion()">＋ Add Question</button>
   <p id="questionCount" class="small">Questions added: 0</p>
   <div id="questionPreview"></div>
+
   <hr>
   <button class="action green" onclick="saveTest()">💾 Save Test</button>
   <button class="action secondary" onclick="clearCreator()">Clear Form</button>
@@ -170,15 +244,14 @@ hr{border-color:#38516b}
 <section id="students" class="page">
  <h1>Students</h1>
  <div class="card">
-  <p>હાલમાં આ બ્રાઉઝરમાં કોઈ Student Database જોડાયેલું નથી.</p>
-  <p class="small">વિદ્યાર્થીઓના રેકોર્ડ માટે આગળ Online Database જોડવામાં આવશે.</p>
+  <p>વિદ્યાર્થીઓના રેકોર્ડ માટે Student Database જોડવાનું બાકી છે.</p>
  </div>
 </section>
 
 <section id="results" class="page">
  <h1>Results & Reports</h1>
  <div class="card">
-  <p>વિદ્યાર્થીઓનાં પરિણામો જોવા માટે Online Database અને Student Exam System જોડવાની રહેશે.</p>
+  <p>વિદ્યાર્થીઓનાં પરિણામો જોવા માટે Student Exam System સાથે Database જોડવાનું બાકી છે.</p>
  </div>
 </section>
 
@@ -187,732 +260,837 @@ hr{border-color:#38516b}
  <div class="card">
   <label>Material Name</label>
   <input id="materialName" placeholder="Material name">
+
   <label>PDF / Material Link</label>
   <input id="materialLink" placeholder="https://...">
+
   <button class="action" onclick="addMaterial()">Add Material</button>
   <div id="materialList"></div>
  </div>
 </section>
 
- <!-- VIDEO LECTURES -->
 <section id="videos" class="page">
-<h1>🎥 Video Lectures</h1>
-<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
-<div class="card">
-<label>Video Name</label>
-<input id="videoName" placeholder="Video Name">
-<label>Video Link</label>
-<input id="videoLink" placeholder="Video URL">
-<button class="action" onclick="addContent('videos','videoName','videoLink')">＋ Add Video</button>
-<div id="videosList"></div>
-</div>
+ <h1>🎥 Video Lectures</h1>
+ <button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+ <div class="card">
+  <label>Video Name</label>
+  <input id="videoName" placeholder="Video Name">
+  <label>Video Link</label>
+  <input id="videoLink" placeholder="Video URL">
+  <button class="action" onclick="addContent('videos','videoName','videoLink')">＋ Add Video</button>
+  <div id="videosList"></div>
+ </div>
 </section>
 
-<!-- E BOOKS -->
 <section id="books" class="page">
-<h1>📚 E-Books</h1>
-<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
-<div class="card">
-<label>Book Name</label>
-<input id="bookName" placeholder="Book Name">
-<label>PDF Link</label>
-<input id="bookLink" placeholder="PDF URL">
-<button class="action" onclick="addContent('books','bookName','bookLink')">＋ Add Book</button>
-<div id="booksList"></div>
-</div>
+ <h1>📚 E-Books</h1>
+ <button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+ <div class="card">
+  <label>Book Name</label>
+  <input id="bookName" placeholder="Book Name">
+  <label>PDF Link</label>
+  <input id="bookLink" placeholder="PDF URL">
+  <button class="action" onclick="addContent('books','bookName','bookLink')">＋ Add Book</button>
+  <div id="booksList"></div>
+ </div>
 </section>
 
-<!-- CURRENT AFFAIRS -->
 <section id="current" class="page">
-<h1>📰 Current Affairs</h1>
-<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
-<div class="card">
-<label>Title</label>
-<input id="currentName" placeholder="Current Affairs Title">
-<label>PDF / Material Link</label>
-<input id="currentLink" placeholder="PDF URL">
-<button class="action" onclick="addContent('current','currentName','currentLink')">＋ Add Update</button>
-<div id="currentList"></div>
-</div>
+ <h1>📰 Current Affairs</h1>
+ <button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+ <div class="card">
+  <label>Title</label>
+  <input id="currentName" placeholder="Current Affairs Title">
+  <label>PDF / Material Link</label>
+  <input id="currentLink" placeholder="PDF URL">
+  <button class="action" onclick="addContent('current','currentName','currentLink')">＋ Add Update</button>
+  <div id="currentList"></div>
+ </div>
 </section>
 
-<!-- ANNOUNCEMENTS -->
 <section id="announcements" class="page">
-<h1>📢 Announcements</h1>
-<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
-<div class="card">
-<label>Announcement Title</label>
-<input id="announcementName" placeholder="Announcement Title">
-<label>Details</label>
-<textarea id="announcementLink" placeholder="Announcement Details"></textarea>
-<button class="action" onclick="addContent('announcements','announcementName','announcementLink')">＋ Add Announcement</button>
-<div id="announcementsList"></div>
-</div>
+ <h1>📢 Announcements</h1>
+ <button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+ <div class="card">
+  <label>Announcement Title</label>
+  <input id="announcementName" placeholder="Announcement Title">
+  <label>Details</label>
+  <textarea id="announcementLink" placeholder="Announcement Details"></textarea>
+  <button class="action" onclick="addContent('announcements','announcementName','announcementLink')">＋ Add Announcement</button>
+  <div id="announcementsList"></div>
+ </div>
 </section>
+
 <section id="settings" class="page">
  <h1>Settings</h1>
  <div class="card">
   <p>REAL WORLD Examination Settings</p>
-  <p class="small">આવતા તબક્કામાં Admin Login, સુરક્ષા અને Database સેટિંગ ઉમેરવામાં આવશે.</p>
+  <p class="small">Admin Account સુરક્ષિત રીતે Firebase Authentication સાથે જોડાયેલું છે.</p>
+  <p id="adminEmailDisplay" class="small"></p>
  </div>
 </section>
 
 </main>
 </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
- <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <script>
- const firebaseConfig = {
-  apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
-  authDomain: "real-world-ef395.firebaseapp.com",
-  projectId: "real-world-ef395",
-  storageBucket: "real-world-ef395.firebasestorage.app",
-  messagingSenderId: "420982105870",
-  appId: "1:420982105870:web:fc28ca674236bc5458995f",
-  measurementId: "G-WEL0CESLWN"
+const firebaseConfig = {
+ apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
+ authDomain: "real-world-ef395.firebaseapp.com",
+ projectId: "real-world-ef395",
+ storageBucket: "real-world-ef395.firebasestorage.app",
+ messagingSenderId: "420982105870",
+ appId: "1:420982105870:web:fc28ca674236bc5458995f",
+ measurementId: "G-WEL0CESLWN"
 };
 
 firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
 const db = firebase.firestore();
+
+let currentAdmin = null;
 let questions = [];
 let editingId = null;
 let openSection = null;
 let sections = [];
 
-// ===============================
-// LOCAL STORAGE
-// ===============================
+/* =========================
+   ADMIN AUTHENTICATION
+========================= */
 
-function getTests() {
+async function adminLogin(){
+ const email = document.getElementById("loginEmail").value.trim();
+ const password = document.getElementById("loginPassword").value;
+ const errorBox = document.getElementById("loginError");
+
+ errorBox.textContent = "";
+
+ if(!email || !password){
+  errorBox.textContent = "Email અને Password બંને લખો.";
+  return;
+ }
+
+ try{
+  const result = await auth.signInWithEmailAndPassword(email,password);
+  await verifyAdmin(result.user);
+ }catch(error){
+  errorBox.textContent = "Login Error: " + error.message;
+ }
+}
+
+async function verifyAdmin(user){
+ try{
+  if(!user){
+   showLogin();
+   return;
+  }
+
+  const adminDoc = await db.collection("admins").doc(user.uid).get();
+
+  if(!adminDoc.exists || adminDoc.data().role !== "admin"){
+   await auth.signOut();
+   showLogin();
+   document.getElementById("loginError").textContent =
+    "આ Account ને Admin Permission નથી.";
+   return;
+  }
+
+  currentAdmin = user;
+
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appArea").style.display = "block";
+  document.getElementById("adminEmailDisplay").textContent =
+   "Logged in as: " + user.email;
+
+  renderSections();
+  renderQuestionPreview();
+  updateDashboard();
+
+ }catch(error){
+  await auth.signOut();
+  showLogin();
+  document.getElementById("loginError").textContent =
+   "Admin Verification Error: " + error.message;
+ }
+}
+
+function showLogin(){
+ currentAdmin = null;
+ document.getElementById("appArea").style.display = "none";
+ document.getElementById("loginScreen").style.display = "flex";
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(user){
+  await verifyAdmin(user);
+ }else{
+  showLogin();
+ }
+});
+
+async function logout(){
+ if(!confirm("શું તમે Admin Panel માંથી Logout કરવા માંગો છો?")) return;
+
+ try{
+  await auth.signOut();
+  showLogin();
+ }catch(error){
+  alert("Logout Error: " + error.message);
+ }
+}
+
+function requireAdmin(){
+ if(!currentAdmin){
+  alert("પહેલા Admin Login કરો.");
+  return false;
+ }
+ return true;
+}
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+function getTests(){
+ try{
   return JSON.parse(localStorage.getItem("rwTests") || "[]");
+ }catch(error){
+  return [];
+ }
 }
 
-function putTests(data) {
-  localStorage.setItem("rwTests", JSON.stringify(data));
+function putTests(data){
+ localStorage.setItem("rwTests",JSON.stringify(data));
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
 }
 
-function safeURL(value) {
-  try {
-    const url = new URL(value);
-    return ["http:", "https:"].includes(url.protocol)
-      ? escapeHTML(url.href) : "#";
-  } catch {
-    return "#";
-  }
+function safeURL(value){
+ try{
+  const url = new URL(value);
+  return ["http:","https:"].includes(url.protocol)
+   ? escapeHTML(url.href) : "#";
+ }catch(error){
+  return "#";
+ }
 }
 
-// ===============================
-// PAGE NAVIGATION
-// ===============================
+/* =========================
+   PAGE NAVIGATION
+========================= */
 
-function showPage(id, button) {
-  const page = document.getElementById(id);
+function showPage(id,button){
+ if(!requireAdmin()) return;
 
-  if (!page) {
-    alert("Page not found: " + id);
-    return;
-  }
+ const page = document.getElementById(id);
+ if(!page) return;
 
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
 
-  page.classList.add("active");
+ page.classList.add("active");
 
-  document.querySelectorAll("nav button").forEach(b => {
-    b.classList.remove("active");
-  });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
 
-  if (button) button.classList.add("active");
+ if(button && button.closest("nav")){
+  button.classList.add("active");
+ }
 
-  if (id === "manage") renderTests();
-  if (id === "bank") renderBank();
-  if (id === "materials") renderMaterials();
+ if(id==="manage") renderTests();
+ if(id==="bank") renderBank();
+ if(id==="materials") renderMaterials();
 
-  if (["videos", "books", "current", "announcements"].includes(id)) {
-    renderContent(id);
-  }
+ if(["videos","books","current","announcements"].includes(id)){
+  renderContent(id);
+ }
 
-  updateDashboard();
+ updateDashboard();
 }
 
-// ===============================
-// SECTION MANAGEMENT
-// ===============================
+/* =========================
+   SECTION MANAGEMENT
+========================= */
 
-function getSections() {
-  return sections;
+function saveSections(data){
+ sections = data;
 }
 
-function saveSections(data) {
-  sections = data;
-}
+function renderSections(){
+ const select = document.getElementById("qSection");
+ const list = document.getElementById("sectionList");
 
-function renderSections() {
-  const select = document.getElementById("qSection");
-  const list = document.getElementById("sectionList");
+ if(!select || !list) return;
 
-  if (!select || !list) return;
+ const previousValue = select.value;
 
-  select.innerHTML = '<option value="">Select Section</option>';
+ select.innerHTML = '<option value="">Select Section</option>';
 
-  sections.forEach(s => {
-    select.innerHTML += `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`;
-  });
+ sections.forEach(s=>{
+  const option = document.createElement("option");
+  option.value = s;
+  option.textContent = s;
+  select.appendChild(option);
+ });
 
-  list.innerHTML = sections.map(s => {
-    const items = questions
-      .map((q, i) => ({...q, originalIndex: i}))
-      .filter(q => q.section === s);
+ if(sections.includes(previousValue)){
+  select.value = previousValue;
+ }
 
-    return `
-      <div class="question">
-        <div class="section-head"
-          data-section="${escapeHTML(s)}"
-          style="display:flex;justify-content:space-between">
-          <b>${escapeHTML(s)}</b>
-          <button class="action danger delete-section"
-            data-section="${escapeHTML(s)}">Delete Section</button>
-        </div>
+ list.innerHTML = sections.map(s=>{
+  const items = questions
+   .map((q,i)=>({...q,originalIndex:i}))
+   .filter(q=>q.section===s);
 
-        <div style="${openSection === s ? 'display:block' : 'display:none'}">
-          ${items.map((q, i) => `
-            <div class="question">
-              <b>${i + 1}. ${escapeHTML(q.question)}</b>
-              <div>A. ${escapeHTML(q.options[0])}</div>
-              <div>B. ${escapeHTML(q.options[1])}</div>
-              <div>C. ${escapeHTML(q.options[2])}</div>
-              <div>D. ${escapeHTML(q.options[3])}</div>
-              <button class="action danger"
-                data-delete="${q.originalIndex}">Delete</button>
-            </div>
-          `).join("")}
-
-          <button class="action" data-add="${escapeHTML(s)}">
-            + Add Question
-          </button>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  list.querySelectorAll(".section-head").forEach(el => {
-    el.onclick = () => {
-      openSection = openSection === el.dataset.section
-        ? null : el.dataset.section;
-      select.value = el.dataset.section;
-      renderSections();
-    };
-  });
-
-  list.querySelectorAll(".delete-section").forEach(btn => {
-    btn.onclick = e => {
-      e.stopPropagation();
-      deleteSection(btn.dataset.section);
-    };
-  });
-
-  list.querySelectorAll("[data-delete]").forEach(btn => {
-    btn.onclick = () => {
-      removeQuestion(Number(btn.dataset.delete));
-    };
-  });
-
-  list.querySelectorAll("[data-add]").forEach(btn => {
-    btn.onclick = () => {
-      select.value = btn.dataset.add;
-      document.getElementById("qText").focus();
-      renderQuestionPreview();
-    };
-  });
-}
-
-function addSection() {
-  let name = prompt("Enter Section Name:");
-
-  if (!name || !name.trim()) return;
-
-  name = name.trim();
-
-  if (sections.includes(name)) {
-    alert("Section already exists!");
-    return;
-  }
-
-  sections.push(name);
-  saveSections(sections);
-  renderSections();
-
-  document.getElementById("qSection").value = name;
-  openSection = name;
-}
-
-function deleteSection(name) {
-  if (!confirm("Delete this section and its questions?")) return;
-
-  sections = sections.filter(s => s !== name);
-  questions = questions.filter(q => q.section !== name);
-
-  if (openSection === name) openSection = null;
-
-  renderSections();
-  renderQuestionPreview();
-}
-
-// ===============================
-// QUESTION MANAGEMENT
-// ===============================
-
-function addQuestion() {
-  const section = document.getElementById("qSection").value.trim();
-  const question = document.getElementById("qText").value.trim();
-
-  const options = ["optA", "optB", "optC", "optD"]
-    .map(id => document.getElementById(id).value.trim());
-
-  const answer = Number(document.getElementById("correct").value);
-
-  if (!section || !question || options.some(x => !x)) {
-    alert("Section, Question અને ચારેય Options ભરો.");
-    return;
-  }
-
-  questions.push({section, question, options, answer});
-
-  document.getElementById("qText").value = "";
-
-  ["optA", "optB", "optC", "optD"].forEach(id => {
-    document.getElementById(id).value = "";
-  });
-
-  openSection = section;
-
-  renderSections();
-  renderQuestionPreview();
-}
-
-function removeQuestion(index) {
-  questions.splice(index, 1);
-  renderSections();
-  renderQuestionPreview();
-}
-
-function renderQuestionPreview() {
-  const selected = document.getElementById("qSection").value;
-
-  const filtered = questions
-    .map((q, index) => ({...q, originalIndex: index}))
-    .filter(q => q.section === selected);
-
-  document.getElementById("questionCount").textContent =
-    "Questions added: " + filtered.length;
-
-  document.getElementById("questionPreview").innerHTML =
-    filtered.map((q, i) => `
-      <div class="question">
-        <b>${i + 1}. ${escapeHTML(q.question)}</b>
-        <button class="action danger"
-          data-preview-delete="${q.originalIndex}">Delete</button>
-      </div>
-    `).join("");
-
-  document.querySelectorAll("[data-preview-delete]").forEach(btn => {
-    btn.onclick = () => removeQuestion(Number(btn.dataset.previewDelete));
-  });
-}
-
-// ===============================
-// SAVE TEST
-// ===============================
-
-function saveTest() {
-  const name = document.getElementById("testName").value.trim();
-  const time = Number(document.getElementById("testTime").value);
-  const marks = Number(document.getElementById("testMarks").value);
-  const negative = Number(document.getElementById("negative").value);
-
-  if (!name || questions.length === 0 || time <= 0 || marks <= 0 ||
-      !Number.isFinite(negative) || negative < 0) {
-    alert("Test Name, Time, Marks અને ઓછામાં ઓછો એક પ્રશ્ન જરૂરી છે.");
-    return;
-  }
-
-  const tests = getTests();
-
-  const test = {
-    id: editingId || ("rw" + Date.now()),
-    name,
-    time,
-    marks,
-    negative,
-    questions: questions.map(q => ({...q, options: [...q.options]})),
-    sections: sections.slice(),
-    totalQuestions: questions.length,
-    totalMarks: questions.length * marks
-  };
-
-  if (editingId) {
-    const index = tests.findIndex(t => t.id === editingId);
-    if (index >= 0) tests[index] = test;
-    else tests.push(test);
-  } else {
-    tests.push(test);
-  }
-
-  putTests(tests);
-
-  alert("Test Saved Successfully!");
-
-  clearCreator();
-  updateDashboard();
-  showPage("manage");
-}
-
-function clearCreator() {
-  questions = [];
-  sections = [];
-  editingId = null;
-  openSection = null;
-
-  ["testName", "qSection", "qText", "optA", "optB", "optC", "optD"]
-    .forEach(id => document.getElementById(id).value = "");
-
-  document.getElementById("testTime").value = 60;
-  document.getElementById("testMarks").value = 1;
-  document.getElementById("negative").value = 0.33;
-
-  renderSections();
-  renderQuestionPreview();
-}
-
-// ===============================
-// MANAGE TESTS
-// ===============================
-
-function renderTests() {
-  const tests = getTests();
-  const box = document.getElementById("testList");
-
-  if (!tests.length) {
-    box.innerHTML = '<div class="card">હજુ કોઈ ટેસ્ટ બનાવેલી નથી.</div>';
-    return;
-  }
-
-  box.innerHTML = tests.map(t => `
-    <div class="test-row">
-      <h3>${escapeHTML(t.name)}</h3>
-      <p class="small">
-        Questions: ${(t.questions || []).length} |
-        Time: ${t.time} Minutes |
-        Marks: ${t.totalMarks ?? 0}
-      </p>
-
-      <button class="action secondary" data-open="${escapeHTML(t.id)}">
-        Open
-      </button>
-
-      <button class="action" data-edit="${escapeHTML(t.id)}">
-        Edit
-      </button>
-
-      <button class="action danger" data-remove="${escapeHTML(t.id)}">
-        Delete
-      </button>
-
-      <div id="details-${escapeHTML(t.id)}"></div>
+  return `
+   <div class="question">
+    <div class="section-head"
+     data-section="${escapeHTML(s)}"
+     style="display:flex;justify-content:space-between;align-items:center">
+     <b>${escapeHTML(s)}</b>
+     <button class="action danger delete-section"
+      data-section="${escapeHTML(s)}">Delete Section</button>
     </div>
-  `).join("");
 
-  box.querySelectorAll("[data-open]").forEach(btn => {
-    btn.onclick = () => openTest(btn.dataset.open);
-  });
+    <div style="${openSection===s?'display:block':'display:none'}">
+     ${items.map((q,i)=>`
+      <div class="question">
+       <b>${i+1}. ${escapeHTML(q.question)}</b>
+       <div>A. ${escapeHTML(q.options[0])}</div>
+       <div>B. ${escapeHTML(q.options[1])}</div>
+       <div>C. ${escapeHTML(q.options[2])}</div>
+       <div>D. ${escapeHTML(q.options[3])}</div>
+       <button class="action danger" data-delete="${q.originalIndex}">Delete</button>
+      </div>
+     `).join("")}
 
-  box.querySelectorAll("[data-edit]").forEach(btn => {
-    btn.onclick = () => editTest(btn.dataset.edit);
-  });
-
-  box.querySelectorAll("[data-remove]").forEach(btn => {
-    btn.onclick = () => deleteTest(btn.dataset.remove);
-  });
-}
-
-function openTest(id) {
-  const test = getTests().find(t => String(t.id) === String(id));
-  if (!test) return;
-
-  const box = document.getElementById("details-" + id);
-
-  if (box.innerHTML) {
-    box.innerHTML = "";
-    return;
-  }
-
-  box.innerHTML = `
-    <div class="card">
-      <h2>${escapeHTML(test.name)}</h2>
-      <p>Time: ${test.time} Minutes</p>
-      <p>Total Questions: ${(test.questions || []).length}</p>
-      <p>Total Marks: ${test.totalMarks ?? 0}</p>
-      ${(test.questions || []).map((q, i) => `
-        <div class="question">
-          <b>${i + 1}. ${escapeHTML(q.question)}</b>
-          ${(q.options || []).map((o, j) =>
-            `<div>${"ABCD"[j]}. ${escapeHTML(o)}</div>`
-          ).join("")}
-          <p class="small">Correct Answer: ${"ABCD"[q.answer] || ""}</p>
-        </div>
-      `).join("")}
+     <button class="action" data-add="${escapeHTML(s)}">+ Add Question</button>
     </div>
+   </div>
   `;
+ }).join("");
+
+ list.querySelectorAll(".section-head").forEach(el=>{
+  el.onclick=e=>{
+   if(e.target.closest(".delete-section")) return;
+
+   const name = el.dataset.section;
+   openSection = openSection===name ? null : name;
+   select.value = name;
+   renderSections();
+  };
+ });
+
+ list.querySelectorAll(".delete-section").forEach(btn=>{
+  btn.onclick=e=>{
+   e.stopPropagation();
+   deleteSection(btn.dataset.section);
+  };
+ });
+
+ list.querySelectorAll("[data-delete]").forEach(btn=>{
+  btn.onclick=()=>removeQuestion(Number(btn.dataset.delete));
+ });
+
+ list.querySelectorAll("[data-add]").forEach(btn=>{
+  btn.onclick=()=>{
+   select.value=btn.dataset.add;
+   openSection=btn.dataset.add;
+   renderSections();
+   document.getElementById("qText").focus();
+   renderQuestionPreview();
+  };
+ });
 }
 
-function editTest(id) {
-  const t = getTests().find(x => String(x.id) === String(id));
-  if (!t) return;
+function addSection(){
+ if(!requireAdmin()) return;
 
-  editingId = t.id;
+ let name = prompt("Enter Section Name:");
+ if(!name || !name.trim()) return;
 
-  document.getElementById("testName").value = t.name;
-  document.getElementById("testTime").value = t.time;
-  document.getElementById("testMarks").value = t.marks || 1;
-  document.getElementById("negative").value = t.negative ?? 0.33;
+ name=name.trim();
 
-  questions = (t.questions || []).map(q => ({
-    ...q,
-    options: [...(q.options || [])]
-  }));
+ if(sections.includes(name)){
+  alert("Section already exists!");
+  return;
+ }
 
-  sections = Array.isArray(t.sections) && t.sections.length
-    ? t.sections.slice()
-    : [...new Set(questions.map(q => q.section).filter(Boolean))];
+ sections.push(name);
+ saveSections(sections);
+ openSection=name;
 
-  openSection = sections[0] || null;
-
-  renderSections();
-
-  document.getElementById("qSection").value = sections[0] || "";
-
-  renderQuestionPreview();
-  showPage("create");
+ renderSections();
+ document.getElementById("qSection").value=name;
+ renderQuestionPreview();
 }
 
-function deleteTest(id) {
-  if (!confirm("શું તમે આ Test Delete કરવા માંગો છો?")) return;
+function deleteSection(name){
+ if(!confirm("Delete this section and its questions?")) return;
 
-  putTests(getTests().filter(t => String(t.id) !== String(id)));
+ sections=sections.filter(s=>s!==name);
+ questions=questions.filter(q=>q.section!==name);
 
-  renderTests();
-  updateDashboard();
+ if(openSection===name) openSection=null;
 
-  alert("Test Deleted Successfully!");
+ renderSections();
+ renderQuestionPreview();
 }
 
-// ===============================
-// QUESTION BANK
-// ===============================
+/* =========================
+   QUESTION MANAGEMENT
+========================= */
 
-function renderBank() {
-  const all = getTests().flatMap(t =>
-    (t.questions || []).map(q => ({...q, testName: t.name}))
-  );
+function addQuestion(){
+ if(!requireAdmin()) return;
 
-  document.getElementById("bankList").innerHTML = all.length
-    ? all.map((q, i) => `
-      <div class="question">
-        ${i + 1}. ${escapeHTML(q.question)}
-        <div class="small">
-          ${escapeHTML(q.section)} | ${escapeHTML(q.testName)}
-        </div>
-      </div>
-    `).join("")
-    : '<div class="card">હજુ કોઈ પ્રશ્ન નથી.</div>';
+ const section=document.getElementById("qSection").value.trim();
+ const question=document.getElementById("qText").value.trim();
+
+ const options=["optA","optB","optC","optD"]
+  .map(id=>document.getElementById(id).value.trim());
+
+ const answer=Number(document.getElementById("correct").value);
+
+ if(!section || !question || options.some(x=>!x)){
+  alert("Section, Question અને ચારેય Options ભરો.");
+  return;
+ }
+
+ questions.push({section,question,options,answer});
+
+ document.getElementById("qText").value="";
+
+ ["optA","optB","optC","optD"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ openSection=section;
+
+ renderSections();
+ renderQuestionPreview();
 }
 
-// ===============================
-// DASHBOARD
-// ===============================
-
-function updateDashboard() {
-  const tests = getTests();
-
-  document.getElementById("totalTests").textContent = tests.length;
-
-  document.getElementById("totalQuestions").textContent =
-    tests.reduce((n, t) => n + (t.questions || []).length, 0);
-
-  document.getElementById("totalStudents").textContent = "—";
-  document.getElementById("totalResults").textContent = "—";
+function removeQuestion(index){
+ questions.splice(index,1);
+ renderSections();
+ renderQuestionPreview();
 }
 
-// ===============================
-// STUDY MATERIAL
-// ===============================
+function renderQuestionPreview(){
+ const selected=document.getElementById("qSection").value;
 
-async function addMaterial() {
-  const name = document.getElementById("materialName").value.trim();
-  const link = document.getElementById("materialLink").value.trim();
+ const filtered=questions
+  .map((q,index)=>({...q,originalIndex:index}))
+  .filter(q=>q.section===selected);
 
-  if (!name || !safeURL(link) || safeURL(link) === "#") {
-    alert("યોગ્ય Name અને Link લખો.");
-    return;
-  }
+ document.getElementById("questionCount").textContent=
+  "Questions added: "+filtered.length;
 
-  try {
-    await db.collection("studyMaterials").add({
-      name: name,
-      link: link,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    alert("Material Successfully Added!");
-
-    document.getElementById("materialName").value = "";
-    document.getElementById("materialLink").value = "";
-
-    renderMaterials();
-  } catch (error) {
-    alert("Error: " + error.message);
-  }
-}
-
-async function renderMaterials() {
-  const box = document.getElementById("materialList");
-  box.textContent = "Loading...";
-
-  try {
-    const snapshot = await db.collection("studyMaterials").get();
-
-    if (snapshot.empty) {
-      box.textContent = "No Material Available";
-      return;
-    }
-
-    box.innerHTML = "";
-
-    snapshot.forEach(doc => {
-      const data = doc.data();
-      const item = document.createElement("div");
-      item.className = "question";
-
-      const title = document.createElement("b");
-      title.textContent = data.name || "Study Material";
-
-      const link = document.createElement("a");
-      link.href = safeURL(data.link);
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Open Material";
-      link.style.color = "#ffd34d";
-
-      const del = document.createElement("button");
-      del.className = "action danger";
-      del.textContent = "Delete";
-      del.onclick = async () => {
-        if (confirm("Delete this material?")) {
-          await db.collection("studyMaterials").doc(doc.id).delete();
-          renderMaterials();
-        }
-      };
-
-      item.append(title, document.createElement("br"), link, del);
-      box.appendChild(item);
-    });
-  } catch (error) {
-    box.textContent = "Error: " + error.message;
-  }
-}
-
-// ===============================
-// VIDEOS, BOOKS, CURRENT AFFAIRS,
-// ANNOUNCEMENTS
-// ===============================
-
-function addContent(type, nameId, linkId) {
-  const name = document.getElementById(nameId).value.trim();
-  const link = document.getElementById(linkId).value.trim();
-
-  if (!name || !link) {
-    alert("Name અને Details / Link લખો.");
-    return;
-  }
-
-  if (type !== "announcements" &&
-      (!safeURL(link) || safeURL(link) === "#")) {
-    alert("યોગ્ય URL લખો.");
-    return;
-  }
-
-  const key = "rw_" + type;
-  const items = JSON.parse(localStorage.getItem(key) || "[]");
-
-  items.push({name, link});
-  localStorage.setItem(key, JSON.stringify(items));
-
-  document.getElementById(nameId).value = "";
-  document.getElementById(linkId).value = "";
-
-  renderContent(type);
-}
-
-function renderContent(type) {
-  const items = JSON.parse(localStorage.getItem("rw_" + type) || "[]");
-  const box = document.getElementById(type + "List");
-
-  if (!box) return;
-
-  box.innerHTML = items.map((x, i) => `
-    <div class="question">
-      <b>${escapeHTML(x.name)}</b>
-      <div>
-        ${type === "announcements"
-          ? escapeHTML(x.link)
-          : `<a href="${safeURL(x.link)}" target="_blank"
-               rel="noopener" style="color:#ffd34d">Open</a>`}
-      </div>
-      <button class="action danger" data-content-delete="${i}">
-        Delete
-      </button>
-    </div>
+ document.getElementById("questionPreview").innerHTML=
+  filtered.map((q,i)=>`
+   <div class="question">
+    <b>${i+1}. ${escapeHTML(q.question)}</b>
+    <button class="action danger"
+     data-preview-delete="${q.originalIndex}">Delete</button>
+   </div>
   `).join("");
 
-  box.querySelectorAll("[data-content-delete]").forEach(btn => {
-    btn.onclick = () => {
-      const list = JSON.parse(
-        localStorage.getItem("rw_" + type) || "[]"
-      );
+ document.querySelectorAll("[data-preview-delete]").forEach(btn=>{
+  btn.onclick=()=>removeQuestion(Number(btn.dataset.previewDelete));
+ });
+}
 
-      list.splice(Number(btn.dataset.contentDelete), 1);
+/* =========================
+   SAVE TEST
+========================= */
 
-      localStorage.setItem("rw_" + type, JSON.stringify(list));
-      renderContent(type);
-    };
+function saveTest(){
+ if(!requireAdmin()) return;
+
+ const name=document.getElementById("testName").value.trim();
+ const time=Number(document.getElementById("testTime").value);
+ const marks=Number(document.getElementById("testMarks").value);
+ const negative=Number(document.getElementById("negative").value);
+
+ if(!name || questions.length===0 || time<=0 || marks<=0 ||
+  !Number.isFinite(negative) || negative<0){
+  alert("Test Name, Time, Marks અને ઓછામાં ઓછો એક પ્રશ્ન જરૂરી છે.");
+  return;
+ }
+
+ const tests=getTests();
+
+ const test={
+  id:editingId || ("rw"+Date.now()),
+  name,time,marks,negative,
+  questions:questions.map(q=>({...q,options:[...q.options]})),
+  sections:sections.slice(),
+  totalQuestions:questions.length,
+  totalMarks:questions.length*marks
+ };
+
+ if(editingId){
+  const index=tests.findIndex(t=>t.id===editingId);
+  if(index>=0) tests[index]=test;
+  else tests.push(test);
+ }else{
+  tests.push(test);
+ }
+
+ putTests(tests);
+
+ alert("Test Saved Successfully!");
+
+ clearCreator();
+ updateDashboard();
+ showPage("manage");
+}
+
+function clearCreator(){
+ questions=[];
+ sections=[];
+ editingId=null;
+ openSection=null;
+
+ ["testName","qSection","qText","optA","optB","optC","optD"]
+  .forEach(id=>document.getElementById(id).value="");
+
+ document.getElementById("testTime").value=60;
+ document.getElementById("testMarks").value=1;
+ document.getElementById("negative").value=0.33;
+
+ renderSections();
+ renderQuestionPreview();
+}
+
+/* =========================
+   MANAGE TESTS
+========================= */
+
+function renderTests(){
+ const tests=getTests();
+ const box=document.getElementById("testList");
+
+ if(!tests.length){
+  box.innerHTML='<div class="card">હજુ કોઈ ટેસ્ટ બનાવેલી નથી.</div>';
+  return;
+ }
+
+ box.innerHTML=tests.map(t=>`
+  <div class="test-row">
+   <h3>${escapeHTML(t.name)}</h3>
+   <p class="small">
+    Questions: ${(t.questions||[]).length} |
+    Time: ${Number(t.time)||0} Minutes |
+    Marks: ${Number(t.totalMarks)||0}
+   </p>
+
+   <button class="action secondary" data-open="${escapeHTML(t.id)}">Open</button>
+   <button class="action" data-edit="${escapeHTML(t.id)}">Edit</button>
+   <button class="action danger" data-remove="${escapeHTML(t.id)}">Delete</button>
+
+   <div id="details-${escapeHTML(t.id)}"></div>
+  </div>
+ `).join("");
+
+ box.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.onclick=()=>openTest(btn.dataset.open);
+ });
+
+ box.querySelectorAll("[data-edit]").forEach(btn=>{
+  btn.onclick=()=>editTest(btn.dataset.edit);
+ });
+
+ box.querySelectorAll("[data-remove]").forEach(btn=>{
+  btn.onclick=()=>deleteTest(btn.dataset.remove);
+ });
+}
+
+function openTest(id){
+ const test=getTests().find(t=>String(t.id)===String(id));
+ if(!test) return;
+
+ const box=document.getElementById("details-"+id);
+
+ if(box.innerHTML){
+  box.innerHTML="";
+  return;
+ }
+
+ box.innerHTML=`
+  <div class="card">
+   <h2>${escapeHTML(test.name)}</h2>
+   <p>Time: ${Number(test.time)||0} Minutes</p>
+   <p>Total Questions: ${(test.questions||[]).length}</p>
+   <p>Total Marks: ${Number(test.totalMarks)||0}</p>
+
+   ${(test.questions||[]).map((q,i)=>`
+    <div class="question">
+     <b>${i+1}. ${escapeHTML(q.question)}</b>
+     ${(q.options||[]).map((o,j)=>`
+      <div>${"ABCD"[j]}. ${escapeHTML(o)}</div>
+     `).join("")}
+     <p class="small">Correct Answer: ${"ABCD"[q.answer]||""}</p>
+    </div>
+   `).join("")}
+  </div>
+ `;
+}
+
+function editTest(id){
+ const t=getTests().find(x=>String(x.id)===String(id));
+ if(!t) return;
+
+ editingId=t.id;
+
+ document.getElementById("testName").value=t.name;
+ document.getElementById("testTime").value=t.time;
+ document.getElementById("testMarks").value=t.marks||1;
+ document.getElementById("negative").value=t.negative??0.33;
+
+ questions=(t.questions||[]).map(q=>({
+  ...q,options:[...(q.options||[])]
+ }));
+
+ sections=Array.isArray(t.sections)&&t.sections.length
+  ?t.sections.slice()
+  :[...new Set(questions.map(q=>q.section).filter(Boolean))];
+
+ openSection=sections[0]||null;
+
+ renderSections();
+ document.getElementById("qSection").value=sections[0]||"";
+ renderQuestionPreview();
+ showPage("create");
+}
+
+function deleteTest(id){
+ if(!confirm("શું તમે આ Test Delete કરવા માંગો છો?")) return;
+
+ putTests(getTests().filter(t=>String(t.id)!==String(id)));
+
+ renderTests();
+ updateDashboard();
+
+ alert("Test Deleted Successfully!");
+}
+
+/* =========================
+   QUESTION BANK
+========================= */
+
+function renderBank(){
+ const all=getTests().flatMap(t=>
+  (t.questions||[]).map(q=>({...q,testName:t.name}))
+ );
+
+ document.getElementById("bankList").innerHTML=all.length
+  ?all.map((q,i)=>`
+   <div class="question">
+    ${i+1}. ${escapeHTML(q.question)}
+    <div class="small">
+     ${escapeHTML(q.section)} | ${escapeHTML(q.testName)}
+    </div>
+   </div>
+  `).join("")
+  :'<div class="card">હજુ કોઈ પ્રશ્ન નથી.</div>';
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function updateDashboard(){
+ const tests=getTests();
+
+ document.getElementById("totalTests").textContent=tests.length;
+
+ document.getElementById("totalQuestions").textContent=
+  tests.reduce((n,t)=>n+(t.questions||[]).length,0);
+}
+
+/* =========================
+   STUDY MATERIAL - FIRESTORE
+========================= */
+
+async function addMaterial(){
+ if(!requireAdmin()) return;
+
+ const name=document.getElementById("materialName").value.trim();
+ const link=document.getElementById("materialLink").value.trim();
+
+ if(!name || safeURL(link)==="#"){
+  alert("યોગ્ય Name અને Link લખો.");
+  return;
+ }
+
+ try{
+  await db.collection("studyMaterials").add({
+   name:name,
+   link:link,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentAdmin.uid
   });
+
+  alert("Material Successfully Added!");
+
+  document.getElementById("materialName").value="";
+  document.getElementById("materialLink").value="";
+
+  renderMaterials();
+
+ }catch(error){
+  alert("Material Error: "+error.message);
+ }
 }
 
-// ===============================
-// LOGOUT
-// ===============================
+async function renderMaterials(){
+ const box=document.getElementById("materialList");
+ if(!box || !currentAdmin) return;
 
-function logout() {
-  if (confirm("શું તમે Admin Panel માંથી બહાર નીકળવા માંગો છો?")) {
-    alert("Logout માટે Admin Login system જોડવાનું બાકી છે.");
+ box.textContent="Loading...";
+
+ try{
+  const snapshot=await db.collection("studyMaterials")
+   .orderBy("createdAt","desc").get();
+
+  if(snapshot.empty){
+   box.textContent="No Material Available";
+   return;
   }
+
+  box.innerHTML="";
+
+  snapshot.forEach(doc=>{
+   const data=doc.data();
+
+   const item=document.createElement("div");
+   item.className="question";
+
+   const title=document.createElement("b");
+   title.textContent=data.name||"Study Material";
+
+   const link=document.createElement("a");
+   link.href=safeURL(data.link);
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="Open Material";
+
+   const del=document.createElement("button");
+   del.className="action danger";
+   del.textContent="Delete";
+
+   del.onclick=async()=>{
+    if(!confirm("Delete this material?")) return;
+
+    try{
+     await db.collection("studyMaterials").doc(doc.id).delete();
+     renderMaterials();
+    }catch(error){
+     alert("Delete Error: "+error.message);
+    }
+   };
+
+   item.append(title,document.createElement("br"),link,del);
+   box.appendChild(item);
+  });
+
+ }catch(error){
+  box.textContent="Error: "+error.message;
+ }
 }
 
-// ===============================
-// INITIAL LOAD
-// ===============================
+/* =========================
+   VIDEOS, BOOKS, CURRENT,
+   ANNOUNCEMENTS
+========================= */
+
+function addContent(type,nameId,linkId){
+ if(!requireAdmin()) return;
+
+ const name=document.getElementById(nameId).value.trim();
+ const link=document.getElementById(linkId).value.trim();
+
+ if(!name || !link){
+  alert("Name અને Details / Link લખો.");
+  return;
+ }
+
+ if(type!=="announcements" &&
+  safeURL(link)==="#"){
+  alert("યોગ્ય URL લખો.");
+  return;
+ }
+
+ const key="rw_"+type;
+
+ let items=[];
+ try{
+  items=JSON.parse(localStorage.getItem(key)||"[]");
+ }catch(error){
+  items=[];
+ }
+
+ items.push({name,link});
+
+ localStorage.setItem(key,JSON.stringify(items));
+
+ document.getElementById(nameId).value="";
+ document.getElementById(linkId).value="";
+
+ renderContent(type);
+}
+
+function renderContent(type){
+ const items=JSON.parse(localStorage.getItem("rw_"+type)||"[]");
+ const box=document.getElementById(type+"List");
+
+ if(!box) return;
+
+ box.innerHTML=items.map((x,i)=>`
+  <div class="question">
+   <b>${escapeHTML(x.name)}</b>
+   <div>
+    ${type==="announcements"
+     ?escapeHTML(x.link)
+     :`<a href="${safeURL(x.link)}" target="_blank" rel="noopener">Open</a>`}
+   </div>
+   <button class="action danger" data-content-delete="${i}">Delete</button>
+  </div>
+ `).join("");
+
+ box.querySelectorAll("[data-content-delete]").forEach(btn=>{
+  btn.onclick=()=>{
+   const list=JSON.parse(localStorage.getItem("rw_"+type)||"[]");
+
+   list.splice(Number(btn.dataset.contentDelete),1);
+
+   localStorage.setItem("rw_"+type,JSON.stringify(list));
+   renderContent(type);
+  };
+ });
+}
+
+/* =========================
+   INITIAL LOAD
+========================= */
 
 renderSections();
 renderQuestionPreview();
@@ -921,4 +1099,4 @@ updateDashboard();
 </script>
 </body>
 </html>
-
+    
