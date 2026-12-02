@@ -11,105 +11,86 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#031b32;color:#fff;font-family:Arial,sans-serif}
-header{background:#002542;padding:16px;border-bottom:3px solid orange}
-header h2{margin:0;color:#ffbd00}
-header small{font-size:11px}
-.container{max-width:1100px;margin:auto;padding:16px}
-.card{background:#083452;padding:18px;border-radius:12px;margin:15px 0}
-input,button{padding:12px;border:0;border-radius:7px;font-size:15px}
-input{width:100%;margin:8px 0}
-button{cursor:pointer;background:#ff9200;color:#fff;font-weight:bold;margin:4px}
-button:disabled{opacity:.5}
-.green{background:#13a34a}
-.red{background:#dc2626}
-.blue{background:#17618a}
-.purple{background:#8b35c8}
-.yellow{background:#eab308;color:#172033}
+:root{--orange:#f47700;--orange2:#ff9a22;--navy:#17233b;--ink:#20283a;--muted:#667085;--pale:#fff3e7;--line:#f2d7bf}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5}
+header{color:var(--navy)}
+h2{margin:8px 0 12px;color:var(--navy);font-size:30px;font-weight:900;line-height:1.2}
+h3{margin:8px 0 14px;color:var(--navy);font-size:24px;font-weight:850}
+p{line-height:1.55}
+small,.small{font-size:16px;color:var(--muted)}
+.container{max-width:1200px;margin:auto;padding:22px}
+.card{background:#fff;padding:24px;border:1px solid #f1e5dc;border-radius:22px;margin:18px 0;box-shadow:0 7px 22px rgba(23,35,59,.09)}
+input,button{padding:15px 18px;border:1px solid #e7d9ce;border-radius:13px;font-size:17px}
+input{width:100%;margin:9px 0;background:#fff;color:var(--ink)}
+button{cursor:pointer;background:var(--orange);color:#fff;font-weight:800;border:0;margin:5px;box-shadow:0 3px 9px rgba(244,119,0,.18)}
+button:hover{background:#df6500}
+button:disabled{opacity:.5;cursor:not-allowed}
+.green{background:#198754!important;color:#fff!important}
+.red{background:#dc2626!important;color:#fff!important}
+.blue{background:var(--orange)!important;color:#fff!important}
+.purple{background:#6f42c1!important;color:#fff!important}
+.yellow{background:#fff0dc!important;color:var(--navy)!important}
 .hidden{display:none!important}
-.small{font-size:13px;color:#c6d5e1}
-h2,h3{margin-top:8px}
-.section-tabs{display:flex;gap:8px;overflow-x:auto;margin:15px 0}
-.section-tabs button{min-width:100px;flex:1}
-.section-tabs button.active{background:#f5c400;color:#172033}
-.exam-layout{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.question-box{background:white;color:#172033;padding:20px;border-radius:13px}
+.section-tabs{display:flex;gap:9px;overflow-x:auto;margin:18px 0}
+.section-tabs button{min-width:115px;flex:1}
+.section-tabs button.active{background:var(--navy)!important;color:#fff!important}
+.exam-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.question-box{background:#fff;color:var(--navy);padding:23px;border-radius:18px;border:1px solid var(--line)}
 .question-box h3{margin-bottom:22px}
-.option{display:block;padding:12px;border-bottom:1px solid #ddd}
+.option{display:block;padding:15px;border-bottom:1px solid #eee;font-size:18px}
 .option input{width:auto;margin-right:10px}
 .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.palette button{margin:0;background:#e5e7eb;color:#172033}
-.palette .answered{background:#16a34a;color:white}
-.palette .wrong{background:#dc2626;color:white}
-.palette .review{background:#9333ea;color:white}
-.palette .current{outline:3px solid orange}
-.legend{font-size:12px;line-height:2}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.timer{color:#ffdc35;font-size:19px;font-weight:bold}
+.palette button{margin:0;background:#f1f2f4;color:var(--navy)}
+.palette .answered{background:#16a34a;color:#fff}
+.palette .wrong{background:#dc2626;color:#fff}
+.palette .review{background:#9333ea;color:#fff}
+.palette .current{outline:3px solid var(--orange)}
+.legend{font-size:15px;line-height:2}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.timer{color:#e87500;font-size:22px;font-weight:900}
 .result{text-align:center}
-.result h1{color:#ffce25}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#104866;padding:15px;border-radius:9px;text-align:center}
-.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}
-.modal-content{background:white;color:#172033;padding:22px;border-radius:12px;max-width:500px;width:100%;max-height:85vh;overflow:auto}
+.result h1{color:var(--orange);font-size:38px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:var(--pale);color:var(--navy);padding:18px;border-radius:15px;text-align:center;font-size:17px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:15px;z-index:999}
+.modal-content{background:#fff;color:var(--navy);padding:25px;border-radius:18px;max-width:500px;width:100%;max-height:85vh;overflow:auto}
+.exam-eagle{width:100%;min-height:130px;display:flex;align-items:center;justify-content:center;padding:10px;background:linear-gradient(90deg,#fff0df,#fff,#fff0df);border:2px solid var(--orange);border-radius:18px;margin-bottom:15px;overflow:hidden}
+.site-banner{background:linear-gradient(180deg,#fff 0%,#fffaf5 100%);border-bottom:5px solid var(--orange);padding:18px 22px 10px;position:relative;overflow:hidden;text-align:center}
+.banner-brand{color:var(--navy);font-size:clamp(30px,5vw,48px);font-weight:950;letter-spacing:1px;line-height:1.1}
+.banner-brand small{display:block;color:var(--orange);font-size:clamp(15px,2.4vw,21px);font-weight:900;letter-spacing:2px;margin-top:7px}
+.banner-eagle{width:100%;max-width:1000px;height:clamp(125px,24vw,235px);margin:2px auto 0;display:flex;align-items:center;justify-content:center}
+.banner-eagle svg{width:100%;height:100%;display:block;overflow:visible}
+.banner-portal{display:inline-block;margin:4px auto 8px;padding:8px 20px;border:2px solid var(--orange);border-radius:999px;color:var(--navy);background:#fff;font-size:16px;font-weight:900;letter-spacing:1px}
+#dashboard .card{padding:26px}
+#dashboard h2{font-size:clamp(28px,4vw,36px)}
+#studentHome h3{font-size:clamp(24px,3vw,29px);margin:22px 0}
+#studentHome>div[style*="grid"]{gap:14px!important}
+#studentHome button{width:100%;min-height:68px;font-size:clamp(17px,2vw,21px);border-radius:15px;background:linear-gradient(135deg,#ff9a22,#ed6900)!important;box-shadow:0 5px 13px rgba(244,119,0,.2)}
+#studentHome button:hover{transform:translateY(-1px)}
+#login .card{max-width:650px;margin:30px auto}
+#login h2{font-size:29px}
+#login button{min-height:52px}
+#studentPhone{font-size:17px;color:var(--muted)}
 @media(max-width:650px){
+ body{font-size:17px}
+ .container{padding:12px}
+ .site-banner{padding:15px 10px 8px}
+ .banner-brand{font-size:30px}
+ .banner-brand small{font-size:13px;letter-spacing:1px}
+ .banner-eagle{height:145px}
+ .banner-portal{font-size:13px;padding:7px 15px}
+ .card{padding:17px;border-radius:17px}
+ #dashboard .card{padding:17px}
+ h2{font-size:26px}
+ h3{font-size:22px}
  .exam-layout{grid-template-columns:1fr}
  .palette{grid-template-columns:repeat(5,1fr)}
- .container{padding:10px}
+ .stat-grid{grid-template-columns:repeat(2,1fr)}
+ #studentHome>div[style*="grid"]{grid-template-columns:1fr!important}
+ #studentHome button{min-height:62px;font-size:18px;text-align:left;padding-left:20px}
+ input,button{font-size:16px}
 }
- 
-.exam-eagle{
-  width:100%;
-  min-height:130px;
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  padding:10px 25px;
-  font-size:110px;
-  background:linear-gradient(90deg,#ff9933,#ffffff,#002b50);
-  border:3px solid #ffb000;
-  border-radius:15px;
-  margin-bottom:15px;
-  text-shadow:2px 3px 5px #333;
-  overflow:hidden;
-}
-.site-banner {
-  background: linear-gradient(180deg,#001b3d,#00416b);
-  border-bottom: 3px solid #ffb000;
-  min-height: 145px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px;
-  position: relative;
-  overflow: hidden;
-}
-.banner-brand {
-  color: #ffcc00;
-  font-size: 20px;
-  font-weight: bold;
-}
-.banner-brand small {
-  display: block;
-  color: white;
-  font-size: 10px;
-}
-.banner-eagle {
-  font-size: 100px;
-}
-.banner-portal {
-  color: #ffcc00;
-  font-size: 13px;
-  font-weight: bold;
-}
-@media(max-width:650px) {
-  .site-banner {min-height:110px;padding:6px}
-  .banner-eagle {font-size:65px}
-  .banner-brand {font-size:14px}
-  .banner-portal {font-size:10px}
-}
-
-
 </style>
 </head>
 
@@ -121,7 +102,55 @@ h2,h3{margin-top:8px}
     🌐 REAL WORLD
     <small>EDUCATION FOR THE REAL WORLD</small>
   </div>
-  <div class="banner-eagle">🦅</div>
+
+  <div class="banner-eagle" aria-label="Flying eagle with wings spread">
+    <svg viewBox="0 0 1000 250" role="img" aria-label="Large flying eagle with wings spread" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wingGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb347"/>
+          <stop offset=".55" stop-color="#c65b12"/>
+          <stop offset="1" stop-color="#663018"/>
+        </linearGradient>
+        <linearGradient id="bodyWhite" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".55" stop-color="#d9dce2"/>
+          <stop offset="1" stop-color="#8b929d"/>
+        </linearGradient>
+        <linearGradient id="bodyDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#344258"/>
+          <stop offset="1" stop-color="#111b2d"/>
+        </linearGradient>
+      </defs>
+      <!-- Broad, swept wings -->
+      <path d="M478 111 C390 80 310 47 215 34 C143 24 79 32 15 8 C48 59 91 83 142 99 C92 99 53 92 10 72 C54 132 126 149 203 145 C151 165 106 169 65 162 C133 211 238 203 321 174 C380 157 427 149 478 157 Z" fill="url(#wingGold)" stroke="#8a4318" stroke-width="5"/>
+      <path d="M522 111 C610 80 690 47 785 34 C857 24 921 32 985 8 C952 59 909 83 858 99 C908 99 947 92 990 72 C946 132 874 149 797 145 C849 165 894 169 935 162 C867 211 762 203 679 174 C620 157 573 149 522 157 Z" fill="url(#wingGold)" stroke="#8a4318" stroke-width="5"/>
+      <!-- Individual feather strokes -->
+      <g fill="none" stroke="#5c2b18" stroke-width="5" stroke-linecap="round" opacity=".9">
+        <path d="M455 130 Q310 44 30 19 M430 139 Q260 82 54 83 M407 147 Q255 125 105 112 M386 157 Q263 169 159 157 M359 166 Q267 199 207 187"/>
+        <path d="M545 130 Q690 44 970 19 M570 139 Q740 82 946 83 M593 147 Q745 125 895 112 M614 157 Q737 169 841 157 M641 166 Q733 199 793 187"/>
+      </g>
+      <g fill="none" stroke="#ffd18a" stroke-width="3" opacity=".85">
+        <path d="M450 112 Q290 48 70 35 M430 125 Q270 91 93 91 M410 140 Q260 140 142 132"/>
+        <path d="M550 112 Q710 48 930 35 M570 125 Q730 91 907 91 M590 140 Q740 140 858 132"/>
+      </g>
+      <!-- Tail and body -->
+      <path d="M445 132 L390 207 L470 190 L500 222 L530 190 L610 207 L555 132 Z" fill="url(#bodyDark)" stroke="#17233b" stroke-width="4"/>
+      <path d="M431 100 C447 70 477 63 500 68 C523 63 553 70 569 100 L555 178 C540 207 460 207 445 178 Z" fill="url(#bodyDark)" stroke="#17233b" stroke-width="4"/>
+      <!-- White head and neck -->
+      <path d="M447 105 C437 65 460 31 500 27 C540 31 563 65 553 105 C546 137 526 158 500 164 C474 158 454 137 447 105 Z" fill="url(#bodyWhite)" stroke="#7d8794" stroke-width="4"/>
+      <path d="M459 65 Q478 45 497 53 M456 82 Q476 65 493 69 M458 101 Q478 88 493 88 M542 65 Q522 45 503 53 M544 82 Q524 65 507 69 M542 101 Q522 88 507 88" fill="none" stroke="#aab1bb" stroke-width="4" stroke-linecap="round"/>
+      <!-- Beak -->
+      <path d="M542 78 Q585 65 613 91 Q593 104 563 104 L545 94 Z" fill="#f4a900" stroke="#9b5b00" stroke-width="4"/>
+      <path d="M605 91 Q598 113 580 119" fill="none" stroke="#9b5b00" stroke-width="5" stroke-linecap="round"/>
+      <!-- Eye -->
+      <ellipse cx="544" cy="68" rx="9" ry="7" fill="#f4a900"/>
+      <circle cx="546" cy="68" r="4.5" fill="#17233b"/>
+      <circle cx="547" cy="66" r="1.5" fill="#fff"/>
+      <!-- Claws -->
+      <path d="M465 192 Q452 215 440 218 M535 192 Q548 215 560 218" fill="none" stroke="#d28a16" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+
   <div class="banner-portal">🎓 STUDENT PORTAL</div>
 </header>
 
