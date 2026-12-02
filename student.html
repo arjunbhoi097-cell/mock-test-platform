@@ -1,5 +1,5 @@
 
-      <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -9,21 +9,79 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <style>
 *{box-sizing:border-box}
-:root{--orange:#f47700;--orange2:#ff9a22;--navy:#17233b;--ink:#20283a;--muted:#667085;--pale:#fff3e7;--line:#f2d7bf}
+:root{
+--orange:#f47700;
+--orange2:#ff9a22;
+--navy:#17233b;
+--ink:#20283a;
+--muted:#667085;
+--pale:#fff3e7;
+--line:#f2d7bf;
+--rw-blue:#0866d8;
+--rw-gold:#ffc400;
+}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5}
+body{
+margin:0;
+background:linear-gradient(180deg,#e9f7ff,#fff 55%,#eaf4ff);
+color:#092b68;
+font-family:Arial,Helvetica,sans-serif;
+font-size:18px;
+line-height:1.5;
+}
 header{color:var(--navy)}
-h2{margin:8px 0 12px;color:var(--navy);font-size:30px;font-weight:900;line-height:1.2}
-h3{margin:8px 0 14px;color:var(--navy);font-size:24px;font-weight:850}
+h2{
+margin:8px 0 12px;
+color:var(--navy);
+font-size:30px;
+font-weight:900;
+line-height:1.2;
+}
+h3{
+margin:8px 0 14px;
+color:var(--navy);
+font-size:24px;
+font-weight:850;
+}
 p{line-height:1.55}
 small,.small{font-size:16px;color:var(--muted)}
-.container{max-width:1200px;margin:auto;padding:22px}
-.card{background:#fff;padding:24px;border:1px solid #f1e5dc;border-radius:22px;margin:18px 0;box-shadow:0 7px 22px rgba(23,35,59,.09)}
-input,button{padding:15px 18px;border:1px solid #e7d9ce;border-radius:13px;font-size:17px}
-input{width:100%;margin:9px 0;background:#fff;color:var(--ink)}
-button{cursor:pointer;background:var(--orange);color:#fff;font-weight:800;border:0;margin:5px;box-shadow:0 3px 9px rgba(244,119,0,.18)}
+.container{
+max-width:1400px;
+margin:auto;
+padding:clamp(8px,2vw,22px);
+}
+.card{
+background:#fff;
+padding:24px;
+border:1px solid #f1e5dc;
+border-radius:22px;
+margin:18px 0;
+box-shadow:0 7px 22px rgba(23,35,59,.09);
+}
+input,button{
+padding:15px 18px;
+border:1px solid #e7d9ce;
+border-radius:13px;
+font-size:17px;
+}
+input{
+width:100%;
+margin:9px 0;
+background:#fff;
+color:var(--ink);
+}
+button{
+cursor:pointer;
+background:var(--orange);
+color:#fff;
+font-weight:800;
+border:0;
+margin:5px;
+box-shadow:0 3px 9px rgba(244,119,0,.18);
+}
 button:hover{background:#df6500}
 button:disabled{opacity:.5;cursor:not-allowed}
 .green{background:#198754!important;color:#fff!important}
@@ -32,114 +90,2082 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .purple{background:#6f42c1!important;color:#fff!important}
 .yellow{background:#fff0dc!important;color:var(--navy)!important}
 .hidden{display:none!important}
-.section-tabs{display:flex;gap:9px;overflow-x:auto;margin:18px 0}
+.section-tabs{
+display:flex;
+gap:9px;
+overflow-x:auto;
+margin:18px 0;
+}
 .section-tabs button{min-width:115px;flex:1}
-.section-tabs button.active{background:var(--navy)!important;color:#fff!important}
-.exam-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
-.question-box{background:#fff;color:var(--navy);padding:23px;border-radius:18px;border:1px solid var(--line)}
+.section-tabs button.active{
+background:var(--navy)!important;
+color:#fff!important;
+}
+.exam-layout{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:16px;
+}
+.question-box{
+background:#fff;
+color:var(--navy);
+padding:23px;
+border-radius:18px;
+border:1px solid var(--line);
+}
 .question-box h3{margin-bottom:22px}
-.option{display:block;padding:15px;border-bottom:1px solid #eee;font-size:18px}
+.option{
+display:block;
+padding:15px;
+border-bottom:1px solid #eee;
+font-size:18px;
+}
 .option input{width:auto;margin-right:10px}
-.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.palette button{margin:0;background:#f1f2f4;color:var(--navy)}
+.palette{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+.palette button{
+margin:0;
+background:#f1f2f4;
+color:var(--navy);
+}
 .palette .answered{background:#16a34a;color:#fff}
 .palette .wrong{background:#dc2626;color:#fff}
 .palette .review{background:#9333ea;color:#fff}
 .palette .current{outline:3px solid var(--orange)}
 .legend{font-size:15px;line-height:2}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:9px;
+flex-wrap:wrap;
+}
 .timer{color:#e87500;font-size:22px;font-weight:900}
 .result{text-align:center}
 .result h1{color:var(--orange);font-size:38px}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:var(--pale);color:var(--navy);padding:18px;border-radius:15px;text-align:center;font-size:17px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:15px;z-index:999}
-.modal-content{background:#fff;color:var(--navy);padding:25px;border-radius:18px;max-width:500px;width:100%;max-height:85vh;overflow:auto}
-.exam-eagle{width:100%;min-height:130px;display:flex;align-items:center;justify-content:center;padding:10px;background:linear-gradient(90deg,#fff0df,#fff,#fff0df);border:2px solid var(--orange);border-radius:18px;margin-bottom:15px;overflow:hidden}
-.site-banner{background:linear-gradient(180deg,#fff 0%,#fffaf5 100%);border-bottom:5px solid var(--orange);padding:18px 22px 10px;position:relative;overflow:hidden;text-align:center}
-.banner-brand{color:var(--navy);font-size:clamp(30px,5vw,48px);font-weight:950;letter-spacing:1px;line-height:1.1}
-.banner-brand small{display:block;color:var(--orange);font-size:clamp(15px,2.4vw,21px);font-weight:900;letter-spacing:2px;margin-top:7px}
-.banner-eagle{width:100%;max-width:1000px;height:clamp(125px,24vw,235px);margin:2px auto 0;display:flex;align-items:center;justify-content:center}
-.banner-eagle svg{width:100%;height:100%;display:block;overflow:visible}
-.banner-portal{display:inline-block;margin:4px auto 8px;padding:8px 20px;border:2px solid var(--orange);border-radius:999px;color:var(--navy);background:#fff;font-size:16px;font-weight:900;letter-spacing:1px}
-#dashboard .card{padding:26px}
-#dashboard h2{font-size:clamp(28px,4vw,36px)}
-#studentHome h3{font-size:clamp(24px,3vw,29px);margin:22px 0}
-#studentHome>div[style*="grid"]{gap:14px!important}
-#studentHome button{width:100%;min-height:68px;font-size:clamp(17px,2vw,21px);border-radius:15px;background:linear-gradient(135deg,#ff9a22,#ed6900)!important;box-shadow:0 5px 13px rgba(244,119,0,.2)}
-#studentHome button:hover{transform:translateY(-1px)}
-#login .card{max-width:650px;margin:30px auto}
-#login h2{font-size:29px}
-#login button{min-height:52px}
-#studentPhone{font-size:17px;color:var(--muted)}
+.stat-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.stat{
+background:var(--pale);
+color:var(--navy);
+padding:18px;
+border-radius:15px;
+text-align:center;
+font-size:17px;
+}
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.68);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+z-index:999;
+}
+.modal-content{
+background:#fff;
+color:var(--navy);
+padding:25px;
+border-radius:18px;
+max-width:500px;
+width:100%;
+max-height:85vh;
+overflow:auto;
+}
+.exam-eagle{
+width:100%;
+min-height:130px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+background:#fff;
+border:2px solid var(--orange);
+border-radius:18px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.site-banner{
+width:100%;
+margin:0 auto;
+padding:0 0 10px;
+background:linear-gradient(180deg,#e6f7ff,#fff);
+text-align:center;
+overflow:hidden;
+border:0;
+box-shadow:0 5px 18px rgba(0,45,120,.12);
+}
+
+.banner-brand{
+padding:10px 8px 0;
+color:#073b91;
+font-size:clamp(25px,4vw,42px);
+font-weight:1000;
+line-height:1.05;
+letter-spacing:1px;
+}
+
+.banner-brand small{
+display:block;
+color:#0b347d;
+font-size:clamp(12px,2vw,19px);
+letter-spacing:1.4px;
+margin-top:4px;
+}
+
+.brand-globe{font-size:.85em}
+
+.banner-eagle{
+width:100%;
+max-width:1500px;
+height:clamp(260px,39vw,500px);
+margin:-3px auto 0;
+padding:0 3px;
+}
+
+.banner-eagle svg{
+width:100%;
+height:100%;
+display:block;
+overflow:visible;
+}
+
+.banner-portal{
+display:inline-block;
+margin:0 auto;
+padding:7px 18px;
+border:2px solid #ffb900;
+border-radius:50px;
+background:linear-gradient(90deg,#052b78,#0758bb,#052b78);
+color:white;
+font-size:clamp(12px,1.8vw,17px);
+letter-spacing:1px;
+font-weight:900;
+}
+
 @media(max-width:650px){
- body{font-size:17px}
- .container{padding:12px}
- .site-banner{padding:15px 10px 8px}
- .banner-brand{font-size:30px}
- .banner-brand small{font-size:13px;letter-spacing:1px}
- .banner-eagle{height:145px}
- .banner-portal{font-size:13px;padding:7px 15px}
- .card{padding:17px;border-radius:17px}
- #dashboard .card{padding:17px}
- h2{font-size:26px}
- h3{font-size:22px}
- .exam-layout{grid-template-columns:1fr}
- .palette{grid-template-columns:repeat(5,1fr)}
- .stat-grid{grid-template-columns:repeat(2,1fr)}
- #studentHome>div[style*="grid"]{grid-template-columns:1fr!important}
- #studentHome button{min-height:62px;font-size:18px;text-align:left;padding-left:20px}
- input,button{font-size:16px}
+.banner-brand{font-size:27px;padding-top:8px}
+.banner-brand small{font-size:12px}
+.banner-eagle{height:clamp(245px,68vw,340px)}
+.banner-portal{font-size:12px;padding:6px 12px}
 }
-
-/* REAL WORLD final branded eagle banner */
-.site-banner{width:100%;margin:0 auto;background:#fff;border-bottom:4px solid #f47700;padding:0;overflow:hidden;text-align:center}
-.site-banner-image{display:block;width:100%;max-width:1050px;height:auto;margin:0 auto;object-fit:contain}
-@media(max-width:650px){.site-banner-image{width:100%;height:auto}}
-
-
-/* ===== REAL WORLD DASHBOARD DESIGN REFRESH (functionality untouched) ===== */
-:root{--orange:#f47700;--orange2:#ffad36;--navy:#14264a;--ink:#202b40;--muted:#667085;--pale:#fff5e9;--line:#e8edf5}
-body{background:linear-gradient(180deg,#f4f8ff 0%,#fff 46%,#fff8f0 100%);color:var(--ink)}
-.site-banner{background:#fff;border-bottom:5px solid #f47700;box-shadow:0 5px 18px rgba(20,38,74,.08)}
-.site-banner-image{max-width:1050px}
-.container{max-width:1180px;padding:clamp(12px,2.4vw,26px)}
-#dashboard>.card{border:1px solid #e5eaf3;border-radius:26px;padding:clamp(17px,3vw,32px);box-shadow:0 12px 34px rgba(20,38,74,.09);background:rgba(255,255,255,.97)}
-#dashboard h2{font-size:clamp(25px,4vw,36px);font-weight:950;color:#14264a;margin:4px 0 8px}
-#studentPhone{display:inline-block;padding:8px 14px;border-radius:999px;background:#eef4ff;color:#31466c;font-weight:700}
-#studentHome h3{font-size:clamp(22px,3vw,30px);font-weight:950;text-align:center;color:#14264a;margin:25px 0 20px}
-#studentHome>div[style*="grid"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
-#studentHome button{position:relative;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-height:112px;padding:20px 17px 20px 22px!important;border:1px solid #ffd4a7!important;border-radius:20px!important;background:linear-gradient(145deg,#fff 0%,#fff4e8 100%)!important;color:#172b50!important;font-size:clamp(16px,1.8vw,20px)!important;font-weight:900;line-height:1.3;box-shadow:0 8px 20px rgba(244,119,0,.12)!important;transition:transform .18s,box-shadow .18s}
-#studentHome button:nth-child(even){background:linear-gradient(145deg,#fff 0%,#edf4ff 100%)!important;border-color:#cbdcff!important;box-shadow:0 8px 20px rgba(35,75,145,.10)!important}
-#studentHome button:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(20,38,74,.15)!important}
-#studentHome button:active{transform:scale(.98)}
-#dashboard .card>button.red{display:block;width:100%;max-width:240px;margin:25px auto 4px;border-radius:14px;min-height:54px;font-size:17px}
-#dashboard>.card:after{content:'GUJARAT GOVERNMENT EXAM PREPARATION  •  GSEB – GSHSEB';display:block;text-align:center;margin:26px -5px 0;padding:14px 8px 2px;border-top:1px solid #e8edf5;color:#65718a;font-size:12px;font-weight:900;letter-spacing:1px}
-#student-study,#student-video,#student-tests,#student-current,#student-books,#student-performance,#student-news{padding-top:8px}
-#student-study h3,#student-video h3,#student-tests h3,#student-current h3,#student-books h3,#student-performance h3,#student-news h3{padding:14px 16px;background:linear-gradient(90deg,#fff1e1,#eef4ff);border-radius:14px}
-#student-study>button:first-child,#student-video>button:first-child,#student-tests>button:first-child,#student-current>button:first-child,#student-books>button:first-child,#student-performance>button:first-child,#student-news>button:first-child{background:#172b50!important;border-radius:12px}
-#login .card{border:1px solid #e5eaf3;border-radius:24px;box-shadow:0 12px 34px rgba(20,38,74,.09)}
-#login h2{color:#14264a}
-#exam>.card,#result>.card{border-radius:22px;box-shadow:0 10px 30px rgba(20,38,74,.09)}
-@media(max-width:760px){
- .site-banner-image{width:100%;height:auto}
- #studentHome>div[style*="grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
- #studentHome button{min-height:100px;padding:14px 11px!important;font-size:16px!important;border-radius:16px!important}
- #dashboard>.card{padding:16px}
- #studentHome h3{margin:20px 0 15px}
- #dashboard>.card:after{font-size:10px;letter-spacing:.5px}
-}
-@media(max-width:360px){#studentHome>div[style*="grid"]{gap:8px!important}#studentHome button{font-size:14px!important;padding:11px 8px!important;min-height:88px}}
 
 </style>
 </head>
 
 <body>
 
+<header class="site-banner" aria-label="REAL WORLD Student Portal">
 
-<header class="site-banner" aria-label="REAL WORLD - Education for the Real World Student Portal">
-  <img class="site-banner-image" alt="REAL WORLD — Education for the Real World; flying eagle with orange-gold wings and graduation cap, Earth globes and open book" id="rwBannerImage">
+<div class="banner-brand">
+<span class="brand-globe">🌐</span> REAL WORLD
+<small>EDUCATION FOR THE REAL WORLD</small>
+</div>
+
+<div class="banner-eagle" role="img" aria-label="Large golden eagle with wide wings, graduation cap, globe and open book">
+
+<svg viewBox="0 0 1200 430" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="rwGold" x1="0" y1="0" x2="0.8" y2="1">
+<stop offset="0" stop-color="#fff36a"/>
+<stop offset=".32" stop-color="#ffb000"/>
+<stop offset=".72" stop-color="#f36a00"/>
+<stop offset="1" stop-color="#a83200"/>
+</linearGradient>
+
+<linearGradient id="rwFeather" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff2a0"/>
+<stop offset=".4" stop-color="#ff9c00"/>
+<stop offset="1" stop-color="#b93b00"/>
+</linearGradient>
+
+<linearGradient id="rwWhite" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#cbd5e1"/>
+</linearGradient>
+
+<radialGradient id="rwEarth">
+<stop offset="0" stop-color="#ffe66d"/>
+<stop offset=".58" stop-color="#f9a602"/>
+<stop offset="1" stop-color="#0758b9"/>
+</radialGradient>
+
+<filter id="rwShadow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+<feOffset dy="7"/>
+<feComponentTransfer>
+<feFuncA type="linear" slope=".35"/>
+</feComponentTransfer>
+<feMerge>
+<feMergeNode/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+</defs>
+
+<!-- HUGE WIDE GOLDEN EAGLE WINGS -->
+<path d="M600 230 C475 140 300 75 18 38 C100 105 160 170 245 204 C150 178 85 165 8 166 C120 245 250 280 395 270 C475 330 530 335 600 322 C670 335 725 330 805 270 C950 280 1080 245 1192 166 C1115 165 1050 178 955 204 C1040 170 1100 105 1182 38 C900 75 725 140 600 230Z"
+fill="url(#rwGold)"
+stroke="#8f3100"
+stroke-width="9"
+filter="url(#rwShadow)"/>
+
+<g stroke="#a83b00" stroke-width="5" stroke-linejoin="round">
+
+<path d="M570 226 Q410 110 65 57 Q180 145 320 218 Q195 180 45 183 Q220 275 420 263 Q490 305 570 290Z"
+fill="url(#rwFeather)"/>
+
+<path d="M630 226 Q790 110 1135 57 Q1020 145 880 218 Q1005 180 1155 183 Q980 275 780 263 Q710 305 630 290Z"
+fill="url(#rwFeather)"/>
+
+</g>
+
+<g fill="url(#rwFeather)" stroke="#9b3700" stroke-width="3">
+
+<path d="M520 220 Q380 95 120 35 Q245 135 400 225Z"/>
+<path d="M490 235 Q330 130 75 100 Q220 200 390 250Z"/>
+<path d="M465 250 Q300 185 45 170 Q205 250 390 275Z"/>
+
+<path d="M680 220 Q820 95 1080 35 Q955 135 800 225Z"/>
+<path d="M710 235 Q870 130 1125 100 Q980 200 810 250Z"/>
+<path d="M735 250 Q900 185 1155 170 Q995 250 810 275Z"/>
+
+</g>
+
+<g fill="#ffca24" stroke="#a83b00" stroke-width="2">
+<path d="M525 235 Q405 175 285 145 Q385 230 500 270Z"/>
+<path d="M675 235 Q795 175 915 145 Q815 230 700 270Z"/>
+<path d="M500 255 Q400 220 335 210 Q415 270 505 285Z"/>
+<path d="M700 255 Q800 220 865 210 Q785 270 695 285Z"/>
+</g>
+
+<!-- BODY AND HEAD -->
+<path d="M520 185 Q600 130 680 185 L720 320 Q690 380 600 385 Q510 380 480 320Z"
+fill="#9a3b12" stroke="#702400" stroke-width="7"/>
+
+<path d="M520 205 Q600 160 680 205 L670 292 Q600 335 530 292Z"
+fill="url(#rwWhite)" stroke="#aeb8c4" stroke-width="4"/>
+
+<path d="M530 185 Q600 155 670 185 L650 250 Q600 275 550 250Z"
+fill="#fff"/>
+
+<path d="M540 225 Q565 208 585 230 L570 250Z" fill="#17233b"/>
+<path d="M615 230 Q635 208 660 225 L630 250Z" fill="#17233b"/>
+
+<ellipse cx="565" cy="236" rx="8" ry="11" fill="#ffca28"/>
+<ellipse cx="635" cy="236" rx="8" ry="11" fill="#ffca28"/>
+
+<!-- EAGLE BEAK -->
+<path d="M600 245 L570 292 L600 305 L630 292Z"
+fill="#ff9a00" stroke="#a83b00" stroke-width="4"/>
+
+<path d="M600 302 Q580 330 558 318 Q575 350 600 337 Q625 350 642 318 Q620 330 600 302Z"
+fill="#fff" stroke="#aeb8c4" stroke-width="3"/>
+
+<!-- GRADUATION CAP -->
+<path d="M450 125 L600 75 L750 125 L600 178Z"
+fill="#080e20" stroke="#ffb900" stroke-width="8"/>
+
+<path d="M540 142 L600 160 L660 142 L650 172 L550 172Z"
+fill="#111827"/>
+
+<path d="M730 126 L730 215" stroke="#e4a000" stroke-width="8"/>
+<path d="M717 210 Q730 250 744 210Z" fill="#ffb900"/>
+
+<!-- LARGE GLOBE -->
+<circle cx="600" cy="340" r="112"
+fill="url(#rwEarth)" stroke="#ffbd18" stroke-width="9"/>
+
+<path d="M535 275 Q565 260 575 288 L565 312 L580 330 L555 350 L540 330 L520 322Z"
+fill="#147d45"/>
+
+<path d="M610 265 L650 280 L662 305 L642 320 L655 345 L625 370 L610 342 L590 322Z"
+fill="#147d45"/>
+
+<path d="M680 335 L710 350 L690 380 L665 370Z"
+fill="#147d45"/>
+
+<ellipse cx="600" cy="340" rx="155" ry="43"
+fill="none" stroke="#ffb900" stroke-width="10"
+transform="rotate(-13 600 340)"/>
+
+<!-- OPEN BOOK -->
+<path d="M380 390 Q470 350 600 405 Q730 350 820 390 L805 422 Q700 390 600 428 Q500 390 395 422Z"
+fill="#fff4d9" stroke="#8b4513" stroke-width="7"/>
+
+<path d="M600 405 Q485 350 390 390 L405 415 Q500 385 600 428Z"
+fill="#fff" stroke="#b76b23" stroke-width="4"/>
+
+<path d="M600 405 Q715 350 810 390 L795 415 Q700 385 600 428Z"
+fill="#fff" stroke="#b76b23" stroke-width="4"/>
+
+<path d="M600 405 L600 430" stroke="#8b4513" stroke-width="6"/>
+
+</svg>
+</div>
+
+<div class="banner-portal">
+🦅 REAL WORLD STUDENT PORTAL 🦅
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<section id="login">
+ <div class="card">
+  <h2>Student Registration / Login</h2>
+  <p class="small">Enter your mobile number to receive OTP.</p>
+
+  <input id="phone" type="tel" placeholder="+91 9876543210">
+
+  <div id="recaptcha-container"></div>
+
+  <button onclick="sendOTP()">Send OTP</button>
+
+  <div id="otpArea" class="hidden">
+   <input id="otp" placeholder="Enter OTP">
+   <button class="green" onclick="verifyOTP()">Verify OTP</button>
+  </div>
+
+  <p id="loginMsg" class="small"></p>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+<div class="card">
+
+<div class="rw-profile-strip">
+
+ <div class="rw-avatar">👤</div>
+
+ <div class="rw-profile-info">
+  <strong>Welcome, Student 🎓</strong>
+  <span id="studentPhone"></span>
+ </div>
+
+ <div class="rw-profile-actions">
+  <button type="button"
+  class="rw-icon-button rw-notice"
+  aria-label="Announcements"
+  onclick="showStudentSection('news')">🔔</button>
+
+  <button type="button"
+  class="rw-icon-button"
+  aria-label="My Profile"
+  onclick="showStudentSection('performance')">👤</button>
+ </div>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="studentHome">
+
+<h3 class="rw-dashboard-title">
+<span class="rw-books">📚</span>
+REAL WORLD Learning Dashboard
+</h3>
+
+<div class="rw-feature-grid">
+
+<button class="rw-tile" onclick="showStudentSection('study')">
+<span class="rw-tile-icon">📚</span>
+<span>Study<br>Material</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('video')">
+<span class="rw-tile-icon">▶️</span>
+<span>Video<br>Lectures</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('tests')">
+<span class="rw-tile-icon">📝</span>
+<span>Mock<br>Tests</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('current')">
+<span class="rw-tile-icon">📰</span>
+<span>Current<br>Affairs</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('books')">
+<span class="rw-tile-icon">📖</span>
+<span>E-Books</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('performance')">
+<span class="rw-tile-icon">📊</span>
+<span>My<br>Performance</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('news')">
+<span class="rw-tile-icon">📢</span>
+<span>Announcements</span>
+</button>
+
+<button class="rw-tile" onclick="showSupportHelp()">
+<span class="rw-tile-icon">🎧</span>
+<span>Support /<br>Help</span>
+</button>
+
+</div>
+
+<button class="rw-logout" onclick="logout()">⇥ Logout</button>
+
+<div class="rw-footer">
+
+<div class="rw-footer-gj">
+🇮🇳 ગુજરાત<br>
+સરકારી પરીક્ષા તૈયારી
+</div>
+
+<div class="rw-footer-pill">
+🎓 ધો. 10–12 (GSEB – GSHSEB)
+</div>
+
+<div class="rw-footer-book">📖</div>
+
+</div>
+</div>
+
+<!-- STUDY MATERIAL -->
+<div id="student-study" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📚 Study Material</h3>
+<div id="studentMaterials">No Material Available</div>
+</div>
+
+<!-- VIDEO LECTURES -->
+<div id="student-video" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>🎥 Video Lectures</h3>
+<div id="studentVideos">No Videos Available</div>
+</div>
+
+<!-- MOCK TESTS -->
+<div id="student-tests" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📝 Available Tests</h3>
+<div id="testList"></div>
+</div>
+
+<!-- CURRENT AFFAIRS -->
+<div id="student-current" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📰 Current Affairs</h3>
+<div id="studentCurrent">No Updates Available</div>
+</div>
+
+<!-- E-BOOKS -->
+<div id="student-books" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📖 E-Books</h3>
+<div id="studentBooks">No Books Available</div>
+</div>
+
+<!-- PERFORMANCE -->
+<div id="student-performance" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📊 My Performance</h3>
+<div id="studentPerformance">
+Your Results Will Appear Here
+</div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<div id="student-news" class="hidden">
+<button class="blue" onclick="showStudentSection('home')">
+← Back to Student Panel
+</button>
+<h3>📢 Announcements</h3>
+<div id="studentAnnouncements">No Announcements</div>
+</div>
+
+</div>
+</section>
+
+<!-- NAVIGATION SCRIPT -->
 <script>
-(function(){
 
- const rwBannerParts = [
+// In-app navigation
+let rwCurrentRoute = { page: "login" };
+let rwRouteReady = false;
+let examPaused = false;
+let activeTestIndex = null;
+
+function renderStudentSection(section) {
+
+ const sections = [
+ "home","study","video","tests",
+ "current","books","performance","news"
+ ];
+
+ sections.forEach(name => {
+
+  const el = document.getElementById(
+   name === "home" ? "studentHome" : "student-" + name
+  );
+
+  if(el) el.classList.add("hidden");
+
+ });
+
+ const target = document.getElementById(
+  section === "home" ? "studentHome" : "student-" + section
+ );
+
+ if(target) target.classList.remove("hidden");
+
+ if(section === "tests") renderTestList();
+
+ if(section === "study") loadStudyMaterials();
+
+}
+
+function navigateApp(route, push=true) {
+
+ rwCurrentRoute = route;
+
+ if(push && rwRouteReady) {
+  history.pushState(
+   {rwApp:true,route},
+   "",
+   "#" + route.page + (route.section ? "-" + route.section : "")
+  );
+ }
+
+ renderAppRoute(route);
+
+}
+
+function renderAppRoute(route) {
+
+ if(!route) {
+  route = {page:"dashboard",section:"home"};
+ }
+
+ if(
+ route.page !== "exam" &&
+ !document.getElementById("exam").classList.contains("hidden")
+ ) {
+
+  clearInterval(timerInterval);
+  clearInterval(sectionTimerInterval);
+
+  if(test && !submitted) examPaused = true;
+
+ }
+
+ if(route.page === "login") {
+
+  show("login");
+
+ } else if(route.page === "dashboard") {
+
+  show("dashboard");
+  renderStudentSection(route.section || "home");
+
+ } else if(route.page === "exam") {
+
+  show("exam");
+
+  if(examPaused && test && !submitted) {
+
+   examPaused = false;
+   renderTabs();
+   renderQuestion();
+   startTimer();
+   startSectionTimer();
+
+  }
+
+ } else if(route.page === "result") {
+
+  show("result");
+
+ }
+
+}
+
+function showStudentSection(section) {
+ navigateApp({page:"dashboard",section});
+}
+
+function goBackPage() {
+
+ if(history.state && history.state.rwApp) {
+
+  history.back();
+
+ } else if(
+ !document.getElementById("exam").classList.contains("hidden")
+ ) {
+
+  clearInterval(timerInterval);
+  clearInterval(sectionTimerInterval);
+  examPaused = true;
+
+  navigateApp(
+   {page:"dashboard",section:"tests"},
+   false
+  );
+
+ } else {
+
+  navigateApp(
+   {page:"dashboard",section:"home"},
+   false
+  );
+
+ }
+
+}
+
+window.addEventListener("popstate",event=>{
+
+ const route = event.state && event.state.rwApp
+ ? event.state.route
+ : {page:"dashboard",section:"home"};
+
+ rwCurrentRoute = route;
+ renderAppRoute(route);
+
+});
+
+</script>
+
+<!-- EXAM -->
+<section id="exam" class="hidden">
+
+<div class="card topbar">
+
+ <div>
+  <h3 id="testTitle"></h3>
+  <div class="small" id="testDetails"></div>
+ </div>
+
+ <div class="timer" id="timer">00:00</div>
+
+ <div class="timer" id="sectionTimer">00:00</div>
+
+ <div id="currentSectionName">Section Time</div>
+
+ <button class="blue" onclick="showInstructions()">
+ ⓘ Instructions
+ </button>
+
+ <button class="blue" onclick="goBackPage()">
+ ← Back
+ </button>
+
+</div>
+
+<div id="sectionTabs" class="section-tabs"></div>
+
+<div class="exam-layout">
+
+ <div class="question-box">
+
+  <div class="topbar">
+   <b id="questionNumber"></b>
+   <b id="questionMarks"></b>
+  </div>
+
+  <h3 id="questionText"></h3>
+
+  <div id="options"></div>
+
+  <div style="margin-top:20px">
+   <button class="blue" onclick="clearAnswer()">Clear</button>
+   <button class="purple" onclick="markReview()">Mark Review</button>
+  </div>
+
+  <div style="margin-top:15px">
+   <button class="blue" onclick="previousQuestion()">
+   ‹ Previous
+   </button>
+
+   <button class="green" onclick="saveNext()">
+   Save & Next ›
+   </button>
+  </div>
+
+ </div>
+
+ <div class="card">
+
+  <h3>Question Palette</h3>
+
+  <div id="palette" class="palette"></div>
+
+  <hr>
+
+  <div class="legend">
+   🟩 Answered<br>
+   🟥 Not Answered<br>
+   🟪 Marked for Review<br>
+   ⬜ Not Visited
+  </div>
+
+  <hr>
+
+  <div id="examSummary" class="small"></div>
+
+  <button class="red"
+  style="width:100%"
+  onclick="submitExam(false)">
+  Submit Test
+  </button>
+
+ </div>
+
+</div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden">
+
+<div class="card result">
+
+ <h2>🎉 Test Submitted</h2>
+
+ <h1 id="finalScore"></h1>
+
+ <div class="stat-grid">
+
+  <div class="stat">
+   Total Questions
+   <h2 id="rTotal"></h2>
+  </div>
+
+  <div class="stat">
+   Correct
+   <h2 id="rCorrect"></h2>
+  </div>
+
+  <div class="stat">
+   Wrong
+   <h2 id="rWrong"></h2>
+  </div>
+
+  <div class="stat">
+   Not Attempted
+   <h2 id="rSkipped"></h2>
+  </div>
+
+  <div class="stat">
+   Negative Marks
+   <h2 id="rNegative"></h2>
+  </div>
+
+  <div class="stat">
+   Final Marks
+   <h2 id="rFinal"></h2>
+  </div>
+
+ </div>
+
+ <h3>Section-wise Result</h3>
+
+ <div id="sectionResult"></div>
+
+ <button onclick="showDashboard()">
+ Back to Dashboard
+ </button>
+
+</div>
+</section>
+
+</div>
+
+<!-- INSTRUCTIONS MODAL -->
+<div id="instructionModal" class="modal hidden">
+
+ <div class="modal-content">
+
+  <h2>ⓘ Exam Instructions</h2>
+
+  <div id="instructionText"></div>
+
+  <button class="green" onclick="closeInstructions()">
+  Close
+  </button>
+
+ </div>
+
+</div>
+
+<script>
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
+
+authDomain: "real-world-ef395.firebaseapp.com",
+
+projectId: "real-world-ef395",
+
+storageBucket: "real-world-ef395.firebasestorage.app",
+
+messagingSenderId: "420982105870",
+
+appId: "1:420982105870:web:fc28ca674236bc5458995f",
+
+measurementId: "G-WEL0CESLWN"
+
+};
+
+let auth = null;
+let db = null;
+let confirmation = null;
+let recaptcha = null;
+
+try {
+
+ if(firebaseConfig.apiKey !== "YOUR_API_KEY") {
+
+  firebase.initializeApp(firebaseConfig);
+
+  auth = firebase.auth();
+
+  db = firebase.firestore();
+
+ }
+
+} catch(e) {
+
+ console.error(e);
+
+}
+
+
+// LOAD STUDY MATERIALS
+
+async function loadStudyMaterials(){
+
+ const box = document.getElementById("studentMaterials");
+
+ if(!db){
+  box.textContent = "Firebase connection not available";
+  return;
+ }
+
+ box.innerHTML = "Loading...";
+
+ try {
+
+  const snapshot = await db.collection("studyMaterials").get();
+
+  box.innerHTML = "";
+
+  if(snapshot.empty){
+   box.textContent = "No Material Available";
+   return;
+  }
+
+  snapshot.forEach(doc => {
+
+   const data = doc.data();
+
+   const item = document.createElement("div");
+
+   item.style.cssText = `
+    background:#ffffff;
+    color:#06233d;
+    padding:18px;
+    margin:14px 0;
+    border-radius:14px;
+    border-left:6px solid #f5b400;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+   `;
+
+   const title = document.createElement("h3");
+
+   title.textContent = "📕 " + (data.name || "Study Material");
+
+   title.style.cssText = `
+    font-size:21px;
+    font-weight:800;
+    margin:0 0 16px;
+    line-height:1.5;
+   `;
+
+   const buttons = document.createElement("div");
+
+   buttons.style.cssText = `
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+   `;
+
+   const open = document.createElement("a");
+
+   open.textContent = "📖 Open PDF";
+   open.href = data.link || "#";
+   open.target = "_blank";
+   open.rel = "noopener";
+
+   open.style.cssText = `
+    background:#075bbb;
+    color:white;
+    padding:13px 20px;
+    border-radius:9px;
+    font-size:17px;
+    font-weight:bold;
+    text-decoration:none;
+   `;
+
+   const download = document.createElement("a");
+
+   download.textContent = "⬇ Download";
+   download.href = data.link || "#";
+   download.target = "_blank";
+   download.rel = "noopener";
+
+   download.style.cssText = `
+    background:#07852b;
+    color:white;
+    padding:13px 20px;
+    border-radius:9px;
+    font-size:17px;
+    font-weight:bold;
+    text-decoration:none;
+   `;
+
+   buttons.appendChild(open);
+   buttons.appendChild(download);
+
+   item.appendChild(title);
+   item.appendChild(buttons);
+
+   box.appendChild(item);
+
+  });
+
+ } catch(error) {
+
+  console.error(error);
+
+  box.textContent = "Material load error: " + error.message;
+
+ }
+
+}
+
+// LOGIN
+
+function sendOTP(){
+
+ if(!auth){
+  alert("Firebase Web App Configuration ઉમેરો.");
+  return;
+ }
+
+ let phone = document.getElementById("phone").value.trim();
+
+ if(!/^\+91[6-9]\d{9}$/.test(phone)){
+  alert("Enter valid number with +91");
+  return;
+ }
+
+ try {
+
+  if(!recaptcha){
+
+   recaptcha = new firebase.auth.RecaptchaVerifier(
+    "recaptcha-container",
+    {size:"normal"}
+   );
+
+  }
+
+  auth.signInWithPhoneNumber(phone,recaptcha)
+
+   .then(c=>{
+
+    confirmation = c;
+
+    document.getElementById("otpArea")
+    .classList.remove("hidden");
+
+    document.getElementById("loginMsg")
+    .textContent = "OTP Sent!";
+
+   })
+
+   .catch(e=>alert(e.message));
+
+ } catch(e) {
+
+  alert(e.message);
+
+ }
+
+}
+
+
+function verifyOTP(){
+
+ let code = document.getElementById("otp").value.trim();
+
+ if(!confirmation){
+  alert("First request OTP");
+  return;
+ }
+
+ confirmation.confirm(code)
+
+ .then(result=>{
+
+  localStorage.setItem(
+   "rwStudent",
+   result.user.phoneNumber
+  );
+
+  openDashboard();
+
+ })
+
+ .catch(()=>alert("Incorrect OTP"));
+
+}
+
+
+// LOGOUT
+
+function logout(){
+
+ if(auth) auth.signOut();
+
+ localStorage.removeItem("rwStudent");
+
+ location.reload();
+
+}
+
+// DASHBOARD
+
+function showSupportHelp(){
+
+ alert(
+  "REAL WORLD Support / Help: કૃપા કરીને તમારા Admin નો સંપર્ક કરો."
+ );
+
+}
+
+
+function show(id){
+
+ ["login","dashboard","exam","result"].forEach(x=>{
+
+  document.getElementById(x).classList.add("hidden");
+
+ });
+
+ document.getElementById(id).classList.remove("hidden");
+
+}
+
+
+function openDashboard(push=true){
+
+ let phone = localStorage.getItem("rwStudent");
+
+ if(!phone)return;
+
+ document.getElementById("studentPhone").textContent = phone;
+
+ navigateApp(
+  {page:"dashboard",section:"home"},
+  push
+ );
+
+}
+
+
+// GET TESTS
+
+function getTests(){
+
+ try{
+
+  return JSON.parse(localStorage.getItem("rwTests")) || [];
+
+ }catch(e){
+
+  return [];
+
+ }
+
+}
+
+
+// AVAILABLE TEST LIST
+
+function renderTestList(){
+
+ let tests = getTests();
+
+ let box = document.getElementById("testList");
+
+ if(!tests.length){
+
+  box.innerHTML = "<p>No tests available yet.</p>";
+
+  return;
+
+ }
+
+ box.innerHTML = "";
+
+ tests.forEach((t,i)=>{
+
+  let b = document.createElement("div");
+
+  b.className = "card";
+
+  let title = document.createElement("h3");
+
+  title.textContent = t.name;
+
+  let info = document.createElement("p");
+
+  info.className = "small";
+
+  info.textContent =
+   "Questions: " + t.questions.length +
+   " | Time: " + t.time + " Minutes";
+
+  let btn = document.createElement("button");
+
+  btn.textContent = "Start Test";
+
+  btn.onclick = ()=>startExam(i);
+
+  b.append(title,info,btn);
+
+  box.appendChild(b);
+
+ });
+
+}
+
+// EXAM ENGINE
+
+let test = null;
+
+let questions = [];
+
+let sections = [];
+
+let currentSection = "";
+
+let currentIndex = 0;
+
+let answers = {};
+
+let reviews = {};
+
+let visited = {};
+
+let remaining = 0;
+
+let sectionRemaining = 0;
+
+let sectionTimerInterval = null;
+
+let timerInterval = null;
+
+let completedSections = [];
+
+let sectionResults = {};
+
+let submitted = false;
+
+
+function startExam(index){
+
+ if(
+ examPaused &&
+ activeTestIndex === index &&
+ test &&
+ !submitted
+ ){
+
+  navigateApp({page:"exam"});
+
+  return;
+
+ }
+
+ test = getTests()[index];
+
+ if(!test || !test.questions.length){
+
+  alert("No questions in this test");
+
+  return;
+
+ }
+
+ questions = test.questions;
+
+ sections = Array.isArray(test.sections)
+ ? test.sections
+ : [];
+
+ if(!sections.length){
+
+  sections = [
+   ...new Set(questions.map(q=>q.section))
+  ];
+
+ }
+
+ if(!sections.length){
+
+  alert("Test sections missing");
+
+  return;
+
+ }
+
+ answers = {};
+
+ reviews = {};
+
+ visited = {};
+
+ submitted = false;
+
+ examPaused = false;
+
+ activeTestIndex = index;
+
+ currentSection = sections[0];
+
+ currentIndex = 0;
+
+ remaining = (Number(test.time) || 60) * 60;
+
+ sectionRemaining =
+ (Number(test.sectionTimes?.[currentSection]) || 10) * 60;
+
+ completedSections = [];
+
+ sectionResults = {};
+
+ navigateApp({page:"exam"});
+
+ document.getElementById("testTitle").textContent = test.name;
+
+ document.getElementById("testDetails").textContent =
+ questions.length + " Questions | " + test.marks + " Marks";
+
+ renderTabs();
+
+ renderQuestion();
+
+ startTimer();
+
+ startSectionTimer();
+
+}
+function sectionQuestions(){
+
+ return questions.map((q,i)=>({
+  ...q,
+  originalIndex:i
+ }))
+
+ .filter(q=>q.section===currentSection);
+
+}
+
+
+// SECTION TABS
+
+function renderTabs(){
+
+ let box = document.getElementById("sectionTabs");
+
+ box.innerHTML = "";
+
+ sections.forEach(s=>{
+
+  let btn = document.createElement("button");
+
+  btn.textContent =
+   s + " (" +
+   questions.filter(q=>q.section===s).length +
+   ")";
+
+  btn.className =
+   s===currentSection ? "active" : "blue";
+
+  btn.onclick = ()=>{
+
+   currentSection = s;
+
+   currentIndex = 0;
+
+   renderTabs();
+
+   renderQuestion();
+
+  };
+
+  box.appendChild(btn);
+
+ });
+
+}
+
+
+// RENDER QUESTION
+
+function renderQuestion(){
+
+ let list = sectionQuestions();
+
+ if(!list.length)return;
+
+ currentIndex = Math.max(
+  0,
+  Math.min(currentIndex,list.length-1)
+ );
+
+ let q = list[currentIndex];
+
+ let id = q.originalIndex;
+
+ visited[id] = true;
+
+ document.getElementById("questionNumber").textContent =
+  "Q. " + (currentIndex+1) + " (" + currentSection + ")";
+
+ document.getElementById("questionMarks").textContent =
+  (test.marks || 1) + " Marks";
+
+ document.getElementById("questionText").textContent =
+  q.question;
+
+ let box = document.getElementById("options");
+
+ box.innerHTML = "";
+
+ (q.options || []).forEach((op,i)=>{
+
+  let label = document.createElement("label");
+
+  label.className = "option";
+
+  let radio = document.createElement("input");
+
+  radio.type = "radio";
+
+  radio.name = "answer";
+
+  radio.checked = answers[id] === i;
+
+  radio.onchange = ()=>{
+
+   answers[id] = i;
+
+   renderPalette();
+
+   updateSummary();
+
+  };
+
+  label.append(
+   radio,
+   String.fromCharCode(65+i) + ". " + op
+  );
+
+  box.appendChild(label);
+
+ });
+
+ renderPalette();
+
+ updateSummary();
+
+}
+      
+// QUESTION PALETTE
+
+function renderPalette(){
+
+ let box = document.getElementById("palette");
+
+ box.innerHTML = "";
+
+ let list = sectionQuestions();
+
+ list.forEach((q,i)=>{
+
+  let id = q.originalIndex;
+
+  let btn = document.createElement("button");
+
+  btn.textContent = i+1;
+
+  if(answers[id] !== undefined){
+
+   btn.classList.add("answered");
+
+  }else if(reviews[id]){
+
+   btn.classList.add("review");
+
+  }else if(visited[id]){
+
+   btn.classList.add("wrong");
+
+  }
+
+  if(i === currentIndex){
+
+   btn.classList.add("current");
+
+  }
+
+  btn.onclick = ()=>{
+
+   currentIndex = i;
+
+   renderQuestion();
+
+  };
+
+  box.appendChild(btn);
+
+ });
+
+}
+
+
+// SAVE AND NEXT
+
+function saveNext(){
+
+ let list = sectionQuestions();
+
+ if(currentIndex < list.length-1){
+
+  currentIndex++;
+
+  renderQuestion();
+
+ }else{
+
+  let currentPos = sections.indexOf(currentSection);
+
+  if(!completedSections.includes(currentSection)){
+
+   completedSections.push(currentSection);
+
+  }
+
+  if(currentPos < sections.length-1){
+
+   currentSection = sections[currentPos+1];
+
+   currentIndex = 0;
+
+   sectionRemaining =
+   Number(test.sectionTimes?.[currentSection] || 0) * 60;
+
+   renderTabs();
+
+   renderQuestion();
+
+   startSectionTimer();
+
+  }else{
+
+   alert("બધા વિભાગ પૂર્ણ થયા છે. હવે ટેસ્ટ Submit કરો.");
+
+  }
+
+ }
+
+}
+
+
+// PREVIOUS QUESTION
+
+function previousQuestion(){
+
+ if(currentIndex>0){
+
+  currentIndex--;
+
+  renderQuestion();
+
+ }
+
+}
+
+
+// CLEAR ANSWER
+
+function clearAnswer(){
+
+ delete answers[
+  sectionQuestions()[currentIndex].originalIndex
+ ];
+
+ renderQuestion();
+
+}
+
+
+// MARK FOR REVIEW
+
+function markReview(){
+
+ let id = sectionQuestions()[currentIndex].originalIndex;
+
+ reviews[id] = !reviews[id];
+
+ renderPalette();
+
+}
+
+
+// EXAM SUMMARY
+
+function updateSummary(){
+
+ let attempted = Object.keys(answers).length;
+
+ document.getElementById("examSummary").textContent =
+
+  "Total: " + questions.length +
+
+  "\nAttempted: " + attempted +
+
+  "\nNot Attempted: " +
+  (questions.length-attempted) +
+
+  "\nReview: " +
+  Object.keys(reviews).filter(k=>reviews[k]).length;
+
+}
+
+// MAIN TEST TIMER
+
+function startTimer(){
+
+ clearInterval(timerInterval);
+
+ updateTimer();
+
+ timerInterval = setInterval(()=>{
+
+  remaining--;
+
+  updateTimer();
+
+  if(remaining <= 0){
+
+   submitExam(true);
+
+  }
+
+ },1000);
+
+}
+
+
+// SECTION TIMER
+
+function startSectionTimer(){
+
+ clearInterval(sectionTimerInterval);
+
+ sectionTimerInterval = setInterval(()=>{
+
+  sectionRemaining--;
+
+  let m = Math.floor(sectionRemaining/60);
+
+  let s = sectionRemaining%60;
+
+  document.getElementById("sectionTimer").textContent =
+
+   String(m).padStart(2,"0") + ":" +
+
+   String(s).padStart(2,"0");
+
+
+  if(sectionRemaining <= 0){
+
+   clearInterval(sectionTimerInterval);
+
+   let currentPos = sections.indexOf(currentSection);
+
+   if(!completedSections.includes(currentSection)){
+
+    completedSections.push(currentSection);
+
+   }
+
+   if(currentPos < sections.length-1){
+
+    currentSection = sections[currentPos+1];
+
+    currentIndex = 0;
+
+    sectionRemaining =
+
+    Number(test.sectionTimes?.[currentSection] || 0) * 60;
+
+    renderTabs();
+
+    renderQuestion();
+
+    startSectionTimer();
+
+   }else{
+
+    document.getElementById("sectionTimer").textContent = "00:00";
+
+   }
+
+  }
+
+ },1000);
+
+}
+
+
+// UPDATE MAIN TIMER
+
+function updateTimer(){
+
+ let m = Math.floor(remaining/60);
+
+ let s = remaining%60;
+
+ document.getElementById("timer").textContent =
+
+  String(m).padStart(2,"0") + ":" +
+
+  String(s).padStart(2,"0");
+
+}
+
+// EXAM INSTRUCTIONS
+
+function showInstructions(){
+
+ let txt = document.getElementById("instructionText");
+
+ txt.innerHTML = "";
+
+ sections.forEach(s=>{
+
+  let count = questions.filter(q=>q.section===s).length;
+
+  let p = document.createElement("p");
+
+  p.textContent = s + ": " + count + " Questions";
+
+  txt.appendChild(p);
+
+ });
+
+ let p = document.createElement("p");
+
+ p.textContent =
+
+  "Total Questions: " + questions.length +
+
+  " | Attempted: " + Object.keys(answers).length +
+
+  " | Not Attempted: " +
+  (questions.length-Object.keys(answers).length);
+
+ txt.appendChild(p);
+
+ document.getElementById("instructionModal")
+ .classList.remove("hidden");
+
+}
+
+
+// CLOSE INSTRUCTIONS
+
+function closeInstructions(){
+
+ document.getElementById("instructionModal")
+ .classList.add("hidden");
+
+}
+
+
+// SUBMIT TEST
+
+function submitExam(auto){
+
+ if(submitted)return;
+
+ if(!auto && !confirm("Are you sure you want to submit this test?")){
+
+  return;
+
+ }
+
+ submitted = true;
+
+ clearInterval(timerInterval);
+
+ clearInterval(sectionTimerInterval);
+
+ calculateResult();
+
+}
+
+function calculateResult(){
+
+ let correct = 0;
+
+ let wrong = 0;
+
+ let skipped = 0;
+
+ let negative = Number(test.negative) || 0;
+
+ let mark = Number(test.marks) || 1;
+
+ let sectionHTML = "";
+
+ let sectionStats = {};
+
+
+ questions.forEach((q,i)=>{
+
+  if(!sectionStats[q.section]){
+
+   sectionStats[q.section] = {
+    correct:0,
+    wrong:0,
+    skipped:0
+   };
+
+  }
+
+  let selected = answers[i];
+
+  if(selected === undefined){
+
+   skipped++;
+
+   sectionStats[q.section].skipped++;
+
+  }else if(Number(selected) === Number(q.answer)){
+
+   correct++;
+
+   sectionStats[q.section].correct++;
+
+  }else{
+
+   wrong++;
+
+   sectionStats[q.section].wrong++;
+
+  }
+
+ });
+
+
+ // NEGATIVE MARKING
+
+ let totalNegative = wrong * negative;
+
+ let finalMarks = (correct * mark) - totalNegative;
+
+
+ // DISPLAY RESULT
+
+ document.getElementById("finalScore").textContent =
+
+ "Your Score: " + finalMarks.toFixed(2);
+
+ document.getElementById("rTotal").textContent =
+ questions.length;
+
+ document.getElementById("rCorrect").textContent =
+ correct;
+
+ document.getElementById("rWrong").textContent =
+ wrong;
+
+ document.getElementById("rSkipped").textContent =
+ skipped;
+
+ document.getElementById("rNegative").textContent =
+ totalNegative.toFixed(2);
+
+ document.getElementById("rFinal").textContent =
+ finalMarks.toFixed(2);
+
+
+ // SECTION-WISE RESULT
+
+ sections.forEach(s=>{
+
+  let x = sectionStats[s] || {
+   correct:0,
+   wrong:0,
+   skipped:0
+  };
+
+  let sectionNegative = x.wrong * negative;
+
+  let sectionFinal =
+   (x.correct * mark) - sectionNegative;
+
+  sectionHTML +=
+
+  "<div class='card'><b>" + s + "</b><p>Correct: " +
+
+  x.correct + " | Wrong: " + x.wrong +
+
+  " | Not Attempted: " + x.skipped +
+
+  " | Negative Marks: " + sectionNegative.toFixed(2) +
+
+  " | Final Marks: " + sectionFinal.toFixed(2) +
+
+  "</p></div>";
+
+ });
+
+ document.getElementById("sectionResult").innerHTML =
+ sectionHTML;
+
+ show("result");
+
+}
+
+// SAVE STUDENT RESULT
+
+function saveStudentResultHistory(){
+
+ try{
+
+  let historyData = JSON.parse(
+   localStorage.getItem("rwStudentResults") || "[]"
+  );
+
+  let resultData = {
+
+   student:localStorage.getItem("rwStudent"),
+
+   test:test ? test.name : "Mock Test",
+
+   score:document.getElementById("rFinal").textContent,
+
+   total:document.getElementById("rTotal").textContent,
+
+   correct:document.getElementById("rCorrect").textContent,
+
+   wrong:document.getElementById("rWrong").textContent,
+
+   skipped:document.getElementById("rSkipped").textContent,
+
+   negative:document.getElementById("rNegative").textContent,
+
+   date:new Date().toLocaleString()
+
+  };
+
+  historyData.push(resultData);
+
+  localStorage.setItem(
+   "rwStudentResults",
+   JSON.stringify(historyData)
+  );
+
+ }catch(error){
+
+  console.error("Result Save Error:",error);
+
+ }
+
+}
+
+
+// CONNECT RESULT WITH HISTORY
+
+const rwOriginalCalculateResult = calculateResult;
+
+calculateResult = function(){
+
+ rwOriginalCalculateResult();
+
+ saveStudentResultHistory();
+
+};
+// STUDENT PERFORMANCE
+
+function renderMyPerformance(){
+
+ const box = document.getElementById("studentPerformance");
+
+ if(!box)return;
+
+ let historyData = [];
+
+ try{
+
+  historyData = JSON.parse(
+   localStorage.getItem("rwStudentResults") || "[]"
+  );
+
+ }catch(error){
+
+  historyData = [];
+
+ }
+
+ if(!historyData.length){
+
+  box.innerHTML = "<p>હજુ કોઈ Test Result ઉપલબ્ધ નથી.</p>";
+
+  return;
+
+ }
+
+ box.innerHTML = "";
+
+ historyData.slice().reverse().forEach(item=>{
+
+  let card = document.createElement("div");
+
+  card.className = "card";
+
+  let title = document.createElement("h3");
+
+  title.textContent = "📝 " + item.test;
+
+  let score = document.createElement("p");
+
+  score.textContent =
+   "Final Marks: " + item.score;
+
+  let details = document.createElement("p");
+
+  details.textContent =
+   "Total: " + item.total +
+   " | Correct: " + item.correct +
+   " | Wrong: " + item.wrong +
+   " | Skipped: " + item.skipped;
+
+  let negative = document.createElement("p");
+
+  negative.textContent =
+   "Negative Marks: " + item.negative;
+
+  let date = document.createElement("small");
+
+  date.textContent = item.date;
+
+  card.append(
+   title,
+   score,
+   details,
+   negative,
+   date
+  );
+
+  box.appendChild(card);
+
+ });
+
+}
+      
+// CONNECT PERFORMANCE WITH DASHBOARD
+
+const rwOriginalRenderStudentSection = renderStudentSection;
+
+renderStudentSection = function(section){
+
+ rwOriginalRenderStudentSection(section);
+
+ if(section === "performance"){
+
+  renderMyPerformance();
+
+ }
+
+};
+
+
+// BACK TO DASHBOARD
+
+function showDashboard(){
+
+ openDashboard();
+
+}
+
+// WEBSITE START
+
+window.onload = ()=>{
+
+ rwRouteReady = true;
+
+ if(localStorage.getItem("rwStudent")){
+
+  openDashboard(false);
+
+ }else{
+
+  navigateApp({page:"login"},false);
+
+ }
+
+ history.replaceState(
+  {rwApp:true,route:rwCurrentRoute},
+  "",
+  location.pathname + location.search + location.hash
+ );
+
+};
+
+</script>
+
+</body>
+</html>
