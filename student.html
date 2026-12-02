@@ -266,6 +266,7 @@ function showStudentSection(section) {
   if(target) target.classList.remove("hidden");
 
   if(section === "tests") renderTestList();
+ if(section === "study") loadStudyMaterials();
 }
 </script>
 
@@ -384,7 +385,49 @@ if(firebaseConfig.apiKey!=="YOUR_API_KEY"){
 }catch(e){
  console.error(e);
 }
+async function loadStudyMaterials(){
+  const box = document.getElementById("studentMaterials");
 
+  if(!db){
+    box.textContent = "Firebase connection not available";
+    return;
+  }
+
+  box.textContent = "Loading...";
+
+  try{
+    const snapshot = await db.collection("studyMaterials").get();
+
+    box.innerHTML = "";
+
+    if(snapshot.empty){
+      box.textContent = "No Material Available";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      const item = document.createElement("div");
+      const title = document.createElement("h4");
+      const link = document.createElement("a");
+
+      title.textContent = data.name || "Study Material";
+      link.textContent = "📄 Open PDF";
+      link.href = data.link || "#";
+      link.target = "_blank";
+      link.rel = "noopener";
+
+      item.appendChild(title);
+      item.appendChild(link);
+      box.appendChild(item);
+    });
+
+  }catch(error){
+    console.error(error);
+    box.textContent = "Material load error: " + error.message;
+  }
+}
 // LOGIN
 function sendOTP(){
  if(!auth){
