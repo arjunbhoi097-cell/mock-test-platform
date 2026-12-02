@@ -619,32 +619,51 @@ function renderSections(){
  });
 }
 
+
 function addSection(){
- if(!requireAdmin()) return;
+  if(!requireAdmin()) return;
 
- let name = prompt("Enter Section Name:");
- if(!name || !name.trim()) return;
+  let name = prompt("Enter Section Name:");
+  if(!name || !name.trim()) return;
 
- name=name.trim();
+  name = name.trim();
 
- if(sections.includes(name)){
-  alert("Section already exists!");
-  return;
- }
+  if(sections.includes(name)){
+    alert("Section already exists!");
+    return;
+  }
 
- sections.push(name);
- saveSections(sections);
- openSection=name;
+  let timeInput = prompt("Enter Section Time in Minutes:");
 
- renderSections();
- document.getElementById("qSection").value=name;
- renderQuestionPreview();
+  if(timeInput === null) return;
+
+  let minutes = Number(timeInput);
+
+  if(!Number.isFinite(minutes) || minutes <= 0){
+    alert("Please enter valid section time.");
+    return;
+  }
+
+  window.sectionTimes = window.sectionTimes || {};
+  window.sectionTimes[name] = minutes;
+
+  sections.push(name);
+  saveSections(sections);
+  openSection = name;
+
+  renderSections();
+
+  document.getElementById("qSection").value = name;
+
+  renderQuestionPreview();
 }
+
 
 function deleteSection(name){
  if(!confirm("Delete this section and its questions?")) return;
 
  sections=sections.filter(s=>s!==name);
+      delete window.sectionTimes?.[name]; 
  questions=questions.filter(q=>q.section!==name);
 
  if(openSection===name) openSection=null;
@@ -737,14 +756,17 @@ function saveTest(){
 
  const tests=getTests();
 
- const test={
+ 
+const test={
   id:editingId || ("rw"+Date.now()),
   name,time,marks,negative,
   questions:questions.map(q=>({...q,options:[...q.options]})),
   sections:sections.slice(),
+  sectionTimes:{...(window.sectionTimes || {})},
   totalQuestions:questions.length,
   totalMarks:questions.length*marks
- };
+};
+
 
  if(editingId){
   const index=tests.findIndex(t=>t.id===editingId);
@@ -859,7 +881,7 @@ function editTest(id){
  if(!t) return;
 
  editingId=t.id;
-
+window.sectionTimes = {...(t.sectionTimes || {})};
  document.getElementById("testName").value=t.name;
  document.getElementById("testTime").value=t.time;
  document.getElementById("testMarks").value=t.marks||1;
