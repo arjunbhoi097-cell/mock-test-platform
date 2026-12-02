@@ -261,95 +261,128 @@ hr{border-color:#38516b}
 </div>
 
 <script>
-let questions=[];
-let editingId=null;
-let openSection=null;
- let sections = [];
-function getTests(){
- return JSON.parse(localStorage.getItem("rwTests")||"[]");
-}
-function putTests(data){
- localStorage.setItem("rwTests",JSON.stringify(data));
-}
-
-
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
- let page=document.getElementById(id);
-
- if(!page){
-  alert("Page not found: "+id);
-  return;
- }
-
- page.classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
- if(button) button.classList.add("active");
-
- if(id==="manage") renderTests();
- if(id==="bank") renderBank();
- if(id==="materials") renderMaterials();
-
- if(["videos","books","current","announcements"].includes(id)){
-  renderContent(id);
- }
-
- updateDashboard();
-}
-
-function getSections(){
-    return sections;
-}
-
-function saveSections(data){
-    sections = data;
-}
  
+let questions = [];
+let editingId = null;
+let openSection = null;
+let sections = [];
 
+// ===============================
+// LOCAL STORAGE
+// ===============================
 
-function renderSections(){
-  let sections=getSections();
-  let select=document.getElementById("qSection");
-  let list=document.getElementById("sectionList");
+function getTests() {
+  return JSON.parse(localStorage.getItem("rwTests") || "[]");
+}
 
-  select.innerHTML='<option value="">Select Section</option>';
+function putTests(data) {
+  localStorage.setItem("rwTests", JSON.stringify(data));
+}
 
-  sections.forEach(s=>{
-    select.innerHTML+='<option value="'+escapeHTML(s)+'">'+escapeHTML(s)+'</option>';
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol)
+      ? escapeHTML(url.href) : "#";
+  } catch {
+    return "#";
+  }
+}
+
+// ===============================
+// PAGE NAVIGATION
+// ===============================
+
+function showPage(id, button) {
+  const page = document.getElementById(id);
+
+  if (!page) {
+    alert("Page not found: " + id);
+    return;
+  }
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
   });
 
-  list.innerHTML=sections.map(s=>{
-    let items=questions.map((q,i)=>({...q,originalIndex:i}))
-      .filter(q=>q.section===s);
+  page.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  if (id === "manage") renderTests();
+  if (id === "bank") renderBank();
+  if (id === "materials") renderMaterials();
+
+  if (["videos", "books", "current", "announcements"].includes(id)) {
+    renderContent(id);
+  }
+
+  updateDashboard();
+}
+
+// ===============================
+// SECTION MANAGEMENT
+// ===============================
+
+function getSections() {
+  return sections;
+}
+
+function saveSections(data) {
+  sections = data;
+}
+
+function renderSections() {
+  const select = document.getElementById("qSection");
+  const list = document.getElementById("sectionList");
+
+  if (!select || !list) return;
+
+  select.innerHTML = '<option value="">Select Section</option>';
+
+  sections.forEach(s => {
+    select.innerHTML += `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`;
+  });
+
+  list.innerHTML = sections.map(s => {
+    const items = questions
+      .map((q, i) => ({...q, originalIndex: i}))
+      .filter(q => q.section === s);
 
     return `
       <div class="question">
-        <div class="section-head" data-section="${escapeHTML(s)}"
-          style="display:flex;justify-content:space-between;align-items:center">
+        <div class="section-head"
+          data-section="${escapeHTML(s)}"
+          style="display:flex;justify-content:space-between">
           <b>${escapeHTML(s)}</b>
           <button class="action danger delete-section"
             data-section="${escapeHTML(s)}">Delete Section</button>
         </div>
 
-        <div class="section-questions" style="${openSection===s?'display:block':'display:none'}">
-          ${items.map((q,i)=>`
+        <div style="${openSection === s ? 'display:block' : 'display:none'}">
+          ${items.map((q, i) => `
             <div class="question">
-              <b>${i+1}. ${escapeHTML(q.question)}</b>
+              <b>${i + 1}. ${escapeHTML(q.question)}</b>
               <div>A. ${escapeHTML(q.options[0])}</div>
               <div>B. ${escapeHTML(q.options[1])}</div>
               <div>C. ${escapeHTML(q.options[2])}</div>
               <div>D. ${escapeHTML(q.options[3])}</div>
               <button class="action danger"
                 data-delete="${q.originalIndex}">Delete</button>
-              <button class="action"
-                data-add="${escapeHTML(s)}">+ Add Question</button>
             </div>
           `).join("")}
 
@@ -361,52 +394,45 @@ function renderSections(){
     `;
   }).join("");
 
-  list.querySelectorAll(".section-head").forEach(el=>{
-    el.onclick=()=>{
-      let name=el.dataset.section;
-      openSection=openSection===name?null:name;
-      select.value=name;
+  list.querySelectorAll(".section-head").forEach(el => {
+    el.onclick = () => {
+      openSection = openSection === el.dataset.section
+        ? null : el.dataset.section;
+      select.value = el.dataset.section;
       renderSections();
     };
   });
 
-  list.querySelectorAll(".delete-section").forEach(btn=>{
-    btn.onclick=e=>{
+  list.querySelectorAll(".delete-section").forEach(btn => {
+    btn.onclick = e => {
       e.stopPropagation();
       deleteSection(btn.dataset.section);
     };
   });
 
-  list.querySelectorAll("[data-delete]").forEach(btn=>{
-    btn.onclick=()=>{
+  list.querySelectorAll("[data-delete]").forEach(btn => {
+    btn.onclick = () => {
       removeQuestion(Number(btn.dataset.delete));
-      renderSections();
     };
   });
 
-  list.querySelectorAll("[data-add]").forEach(btn=>{
-    btn.onclick=()=>{
-      select.value=btn.dataset.add;
+  list.querySelectorAll("[data-add]").forEach(btn => {
+    btn.onclick = () => {
+      select.value = btn.dataset.add;
       document.getElementById("qText").focus();
       renderQuestionPreview();
     };
   });
 }
 
-function selectSection(name){
-  document.getElementById("qSection").value=name;
-  renderQuestionPreview();
-}
-function addSection(){
-  let name=prompt("Enter Section Name:");
+function addSection() {
+  let name = prompt("Enter Section Name:");
 
-  if(!name || !name.trim()) return;
+  if (!name || !name.trim()) return;
 
-  name=name.trim();
+  name = name.trim();
 
-  let sections=getSections();
-
-  if(sections.includes(name)){
+  if (sections.includes(name)) {
     alert("Section already exists!");
     return;
   }
@@ -415,307 +441,438 @@ function addSection(){
   saveSections(sections);
   renderSections();
 
-  document.getElementById("qSection").value=name;
+  document.getElementById("qSection").value = name;
+  openSection = name;
 }
 
-function deleteSection(name){
-  if(!confirm("Delete this Section and its current questions?")) return;
+function deleteSection(name) {
+  if (!confirm("Delete this section and its questions?")) return;
 
-  let sections=getSections().filter(s=>s!==name);
-  saveSections(sections);
+  sections = sections.filter(s => s !== name);
+  questions = questions.filter(q => q.section !== name);
 
-  questions=questions.filter(q=>q.section!==name);
+  if (openSection === name) openSection = null;
 
   renderSections();
   renderQuestionPreview();
 }
-function addQuestion(){
- let section=document.getElementById("qSection").value.trim();
- let question=document.getElementById("qText").value.trim();
- let options=[
-  document.getElementById("optA").value.trim(),
-  document.getElementById("optB").value.trim(),
-  document.getElementById("optC").value.trim(),
-  document.getElementById("optD").value.trim()
- ];
- let answer=Number(document.getElementById("correct").value);
 
- if(!section||!question||options.some(x=>!x)){
-  alert("Section, Question અને ચારેય Options ભરો.");
-  return;
- }
+// ===============================
+// QUESTION MANAGEMENT
+// ===============================
 
-questions.push({section,question,options,answer});
+function addQuestion() {
+  const section = document.getElementById("qSection").value.trim();
+  const question = document.getElementById("qText").value.trim();
 
-document.getElementById("qText").value="";
-["optA","optB","optC","optD"].forEach(id=>{
-  document.getElementById(id).value="";
-});
+  const options = ["optA", "optB", "optC", "optD"]
+    .map(id => document.getElementById(id).value.trim());
 
-document.getElementById("qSection").value=section;
+  const answer = Number(document.getElementById("correct").value);
 
-openSection=section;
-renderSections();
-renderQuestionPreview();
+  if (!section || !question || options.some(x => !x)) {
+    alert("Section, Question અને ચારેય Options ભરો.");
+    return;
+  }
 
+  questions.push({section, question, options, answer});
+
+  document.getElementById("qText").value = "";
+
+  ["optA", "optB", "optC", "optD"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  openSection = section;
+
+  renderSections();
+  renderQuestionPreview();
 }
 
-function renderQuestionPreview(){
+function removeQuestion(index) {
+  questions.splice(index, 1);
+  renderSections();
+  renderQuestionPreview();
+}
 
-  let selected=document.getElementById("qSection").value;
+function renderQuestionPreview() {
+  const selected = document.getElementById("qSection").value;
 
-  let filtered=questions
-    .map((q,index)=>({...q,originalIndex:index}))
-    .filter(q=>q.section===selected);
+  const filtered = questions
+    .map((q, index) => ({...q, originalIndex: index}))
+    .filter(q => q.section === selected);
 
-  document.getElementById("questionCount").textContent=
-    "Questions added: "+filtered.length;
+  document.getElementById("questionCount").textContent =
+    "Questions added: " + filtered.length;
 
-  document.getElementById("questionPreview").innerHTML=
-    filtered.map((q,i)=>`
+  document.getElementById("questionPreview").innerHTML =
+    filtered.map((q, i) => `
       <div class="question">
-        <b>${i+1}. ${escapeHTML(q.question)}</b>
+        <b>${i + 1}. ${escapeHTML(q.question)}</b>
         <button class="action danger"
-          onclick="removeQuestion(${q.originalIndex})">
-          Delete
-        </button>
+          data-preview-delete="${q.originalIndex}">Delete</button>
       </div>
     `).join("");
-}
-function removeQuestion(i){
- questions.splice(i,1);renderQuestionPreview();
+
+  document.querySelectorAll("[data-preview-delete]").forEach(btn => {
+    btn.onclick = () => removeQuestion(Number(btn.dataset.previewDelete));
+  });
 }
 
-function saveTest(){
- let name=document.getElementById("testName").value.trim();
- let time=Number(document.getElementById("testTime").value);
- let marks=Number(document.getElementById("testMarks").value);
- let negative=Number(document.getElementById("negative").value);
- if(!name||questions.length===0||time<=0||marks<=0){
-  alert("Test Name, Time, Marks અને ઓછામાં ઓછો એક પ્રશ્ન જરૂરી છે.");
-  return;
- }
- let tests=getTests();
- let test={
-  id:editingId||("rw"+Date.now()),
-  name:name,
-  time:time,
-  marks:marks,
-  negative:negative,
-  questions:questions.map(q=>({...q})),
-  sections:getSections().slice(),
-  totalQuestions:questions.length,
-  totalMarks:questions.length*marks
- };
- if(editingId){
-  let index=tests.findIndex(t=>t.id===editingId);
-  if(index>=0)tests[index]=test;
-  editingId=null;
- }else{
-  tests.push(test);
- }
- putTests(tests);
- alert("Test Saved Successfully!");
- clearCreator();
- updateDashboard();
- showPage("manage");
+// ===============================
+// SAVE TEST
+// ===============================
+
+function saveTest() {
+  const name = document.getElementById("testName").value.trim();
+  const time = Number(document.getElementById("testTime").value);
+  const marks = Number(document.getElementById("testMarks").value);
+  const negative = Number(document.getElementById("negative").value);
+
+  if (!name || questions.length === 0 || time <= 0 || marks <= 0 ||
+      !Number.isFinite(negative) || negative < 0) {
+    alert("Test Name, Time, Marks અને ઓછામાં ઓછો એક પ્રશ્ન જરૂરી છે.");
+    return;
+  }
+
+  const tests = getTests();
+
+  const test = {
+    id: editingId || ("rw" + Date.now()),
+    name,
+    time,
+    marks,
+    negative,
+    questions: questions.map(q => ({...q, options: [...q.options]})),
+    sections: sections.slice(),
+    totalQuestions: questions.length,
+    totalMarks: questions.length * marks
+  };
+
+  if (editingId) {
+    const index = tests.findIndex(t => t.id === editingId);
+    if (index >= 0) tests[index] = test;
+    else tests.push(test);
+  } else {
+    tests.push(test);
+  }
+
+  putTests(tests);
+
+  alert("Test Saved Successfully!");
+
+  clearCreator();
+  updateDashboard();
+  showPage("manage");
 }
 
-function clearCreator(){
- questions=[];
- sections=[];
- editingId=null;
- ["testName","qSection","qText","optA","optB","optC","optD"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("testTime").value=60;
- document.getElementById("testMarks").value=1;
- document.getElementById("negative").value=0.33;
- renderSections();
- renderQuestionPreview();
+function clearCreator() {
+  questions = [];
+  sections = [];
+  editingId = null;
+  openSection = null;
+
+  ["testName", "qSection", "qText", "optA", "optB", "optC", "optD"]
+    .forEach(id => document.getElementById(id).value = "");
+
+  document.getElementById("testTime").value = 60;
+  document.getElementById("testMarks").value = 1;
+  document.getElementById("negative").value = 0.33;
+
+  renderSections();
+  renderQuestionPreview();
 }
 
-function renderTests(){
- let tests=getTests();
- let box=document.getElementById("testList");
- if(!tests.length){box.innerHTML='<div class="card">હજુ કોઈ ટેસ્ટ બનાવેલી નથી.</div>';return;}
- box.innerHTML=tests.map(t=>`
-  <div class="test-row">
-   <h3>${escapeHTML(t.name)}</h3>
-   <p class="small">Questions: ${t.questions.length} | Time: ${t.time} Minutes | Marks: ${t.totalMarks}</p>
-   <button class="action secondary" onclick="editTest('${t.id}')">Edit</button>
-   <button class="action danger" onclick="deleteTest('${t.id}')">Delete</button>
-  </div>`).join("");
+// ===============================
+// MANAGE TESTS
+// ===============================
+
+function renderTests() {
+  const tests = getTests();
+  const box = document.getElementById("testList");
+
+  if (!tests.length) {
+    box.innerHTML = '<div class="card">હજુ કોઈ ટેસ્ટ બનાવેલી નથી.</div>';
+    return;
+  }
+
+  box.innerHTML = tests.map(t => `
+    <div class="test-row">
+      <h3>${escapeHTML(t.name)}</h3>
+      <p class="small">
+        Questions: ${(t.questions || []).length} |
+        Time: ${t.time} Minutes |
+        Marks: ${t.totalMarks ?? 0}
+      </p>
+
+      <button class="action secondary" data-open="${escapeHTML(t.id)}">
+        Open
+      </button>
+
+      <button class="action" data-edit="${escapeHTML(t.id)}">
+        Edit
+      </button>
+
+      <button class="action danger" data-remove="${escapeHTML(t.id)}">
+        Delete
+      </button>
+
+      <div id="details-${escapeHTML(t.id)}"></div>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-open]").forEach(btn => {
+    btn.onclick = () => openTest(btn.dataset.open);
+  });
+
+  box.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.onclick = () => editTest(btn.dataset.edit);
+  });
+
+  box.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.onclick = () => deleteTest(btn.dataset.remove);
+  });
 }
 
-function editTest(id){
- let t=getTests().find(x=>x.id===id);
- if(!t)return;
- editingId=id;
- document.getElementById("testName").value=t.name;
- document.getElementById("testTime").value=t.time;
- document.getElementById("testMarks").value=t.marks||1;
- document.getElementById("negative").value=t.negative??0.33;
- sections=Array.isArray(t.sections)&&t.sections.length
-?t.sections.slice()
-:[...new Set((t.questions||[]).map(q=>q.section).filter(Boolean))];
- questions=t.questions.map(q=>({...q}));
- openSection=sections.length?sections[0]:null;
+function openTest(id) {
+  const test = getTests().find(t => String(t.id) === String(id));
+  if (!test) return;
+
+  const box = document.getElementById("details-" + id);
+
+  if (box.innerHTML) {
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="card">
+      <h2>${escapeHTML(test.name)}</h2>
+      <p>Time: ${test.time} Minutes</p>
+      <p>Total Questions: ${(test.questions || []).length}</p>
+      <p>Total Marks: ${test.totalMarks ?? 0}</p>
+      ${(test.questions || []).map((q, i) => `
+        <div class="question">
+          <b>${i + 1}. ${escapeHTML(q.question)}</b>
+          ${(q.options || []).map((o, j) =>
+            `<div>${"ABCD"[j]}. ${escapeHTML(o)}</div>`
+          ).join("")}
+          <p class="small">Correct Answer: ${"ABCD"[q.answer] || ""}</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function editTest(id) {
+  const t = getTests().find(x => String(x.id) === String(id));
+  if (!t) return;
+
+  editingId = t.id;
+
+  document.getElementById("testName").value = t.name;
+  document.getElementById("testTime").value = t.time;
+  document.getElementById("testMarks").value = t.marks || 1;
+  document.getElementById("negative").value = t.negative ?? 0.33;
+
+  questions = (t.questions || []).map(q => ({
+    ...q,
+    options: [...(q.options || [])]
+  }));
+
+  sections = Array.isArray(t.sections) && t.sections.length
+    ? t.sections.slice()
+    : [...new Set(questions.map(q => q.section).filter(Boolean))];
+
+  openSection = sections[0] || null;
+
+  renderSections();
+
+  document.getElementById("qSection").value = sections[0] || "";
+
+  renderQuestionPreview();
+  showPage("create");
+}
+
+function deleteTest(id) {
+  if (!confirm("શું તમે આ Test Delete કરવા માંગો છો?")) return;
+
+  putTests(getTests().filter(t => String(t.id) !== String(id)));
+
+  renderTests();
+  updateDashboard();
+
+  alert("Test Deleted Successfully!");
+}
+
+// ===============================
+// QUESTION BANK
+// ===============================
+
+function renderBank() {
+  const all = getTests().flatMap(t =>
+    (t.questions || []).map(q => ({...q, testName: t.name}))
+  );
+
+  document.getElementById("bankList").innerHTML = all.length
+    ? all.map((q, i) => `
+      <div class="question">
+        ${i + 1}. ${escapeHTML(q.question)}
+        <div class="small">
+          ${escapeHTML(q.section)} | ${escapeHTML(q.testName)}
+        </div>
+      </div>
+    `).join("")
+    : '<div class="card">હજુ કોઈ પ્રશ્ન નથી.</div>';
+}
+
+// ===============================
+// DASHBOARD
+// ===============================
+
+function updateDashboard() {
+  const tests = getTests();
+
+  document.getElementById("totalTests").textContent = tests.length;
+
+  document.getElementById("totalQuestions").textContent =
+    tests.reduce((n, t) => n + (t.questions || []).length, 0);
+
+  document.getElementById("totalStudents").textContent = "—";
+  document.getElementById("totalResults").textContent = "—";
+}
+
+// ===============================
+// STUDY MATERIAL
+// ===============================
+
+function addMaterial() {
+  const name = document.getElementById("materialName").value.trim();
+  const link = document.getElementById("materialLink").value.trim();
+
+  if (!name || !safeURL(link) || safeURL(link) === "#") {
+    alert("યોગ્ય Name અને Link લખો.");
+    return;
+  }
+
+  const items = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
+  items.push({name, link});
+
+  localStorage.setItem("rwMaterials", JSON.stringify(items));
+
+  document.getElementById("materialName").value = "";
+  document.getElementById("materialLink").value = "";
+
+  renderMaterials();
+}
+
+function renderMaterials() {
+  const items = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
+
+  document.getElementById("materialList").innerHTML = items.map((x, i) => `
+    <div class="question">
+      ${escapeHTML(x.name)}
+      <a style="color:#ffd34d" href="${safeURL(x.link)}"
+         target="_blank" rel="noopener">Open Material</a>
+      <button class="action danger" data-material-delete="${i}">Delete</button>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("[data-material-delete]").forEach(btn => {
+    btn.onclick = () => {
+      const list = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
+      list.splice(Number(btn.dataset.materialDelete), 1);
+      localStorage.setItem("rwMaterials", JSON.stringify(list));
+      renderMaterials();
+    };
+  });
+}
+
+// ===============================
+// VIDEOS, BOOKS, CURRENT AFFAIRS,
+// ANNOUNCEMENTS
+// ===============================
+
+function addContent(type, nameId, linkId) {
+  const name = document.getElementById(nameId).value.trim();
+  const link = document.getElementById(linkId).value.trim();
+
+  if (!name || !link) {
+    alert("Name અને Details / Link લખો.");
+    return;
+  }
+
+  if (type !== "announcements" &&
+      (!safeURL(link) || safeURL(link) === "#")) {
+    alert("યોગ્ય URL લખો.");
+    return;
+  }
+
+  const key = "rw_" + type;
+  const items = JSON.parse(localStorage.getItem(key) || "[]");
+
+  items.push({name, link});
+  localStorage.setItem(key, JSON.stringify(items));
+
+  document.getElementById(nameId).value = "";
+  document.getElementById(linkId).value = "";
+
+  renderContent(type);
+}
+
+function renderContent(type) {
+  const items = JSON.parse(localStorage.getItem("rw_" + type) || "[]");
+  const box = document.getElementById(type + "List");
+
+  if (!box) return;
+
+  box.innerHTML = items.map((x, i) => `
+    <div class="question">
+      <b>${escapeHTML(x.name)}</b>
+      <div>
+        ${type === "announcements"
+          ? escapeHTML(x.link)
+          : `<a href="${safeURL(x.link)}" target="_blank"
+               rel="noopener" style="color:#ffd34d">Open</a>`}
+      </div>
+      <button class="action danger" data-content-delete="${i}">
+        Delete
+      </button>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-content-delete]").forEach(btn => {
+    btn.onclick = () => {
+      const list = JSON.parse(
+        localStorage.getItem("rw_" + type) || "[]"
+      );
+
+      list.splice(Number(btn.dataset.contentDelete), 1);
+
+      localStorage.setItem("rw_" + type, JSON.stringify(list));
+      renderContent(type);
+    };
+  });
+}
+
+// ===============================
+// LOGOUT
+// ===============================
+
+function logout() {
+  if (confirm("શું તમે Admin Panel માંથી બહાર નીકળવા માંગો છો?")) {
+    alert("Logout માટે Admin Login system જોડવાનું બાકી છે.");
+  }
+}
+
+// ===============================
+// INITIAL LOAD
+// ===============================
+
 renderSections();
-
-if(sections.length){
-    document.getElementById("qSection").value=sections[0];
-}
-
 renderQuestionPreview();
- showPage("create");
-}
-
-
-function deleteTest(id){
- if(!confirm("શું તમે ખરેખર આ ટેસ્ટ Delete કરવા માંગો છો?")){
-  return;
- }
-
- let tests=getTests();
- let updatedTests=tests.filter(t=>String(t.id)!==String(id));
-
- if(updatedTests.length===tests.length){
-  alert("Test મળી નથી. ફરી તપાસો.");
-  return;
- }
-
- putTests(updatedTests);
- renderTests();
- updateDashboard();
-
- alert("Test Successfully Deleted!");
-}
-
-
-function renderBank(){
- let all=getTests().flatMap(t=>t.questions.map(q=>({...q,testName:t.name})));
- document.getElementById("bankList").innerHTML=all.length?
- all.map((q,i)=>`<div class="question">${i+1}. ${escapeHTML(q.question)}<div class="small">${escapeHTML(q.section)} | ${escapeHTML(q.testName)}</div></div>`).join("")
- :'<div class="card">હજુ કોઈ પ્રશ્ન નથી. Create Test માં પ્રશ્નો ઉમેરો.</div>';
-}
-
-function updateDashboard(){
- let tests=getTests();
- document.getElementById("totalTests").textContent=tests.length;
- document.getElementById("totalQuestions").textContent=tests.reduce((n,t)=>n+t.questions.length,0);
- document.getElementById("totalStudents").textContent="—";
- document.getElementById("totalResults").textContent="—";
-}
-
-function addMaterial(){
- let name=document.getElementById("materialName").value.trim();
- let link=document.getElementById("materialLink").value.trim();
- if(!name||!link){alert("Name અને Link લખો.");return;}
- let items=JSON.parse(localStorage.getItem("rwMaterials")||"[]");
- items.push({name,link});
- localStorage.setItem("rwMaterials",JSON.stringify(items));
- renderMaterials();
- document.getElementById("materialName").value="";
- document.getElementById("materialLink").value="";
-}
-function renderMaterials(){
- let items=JSON.parse(localStorage.getItem("rwMaterials")||"[]");
- document.getElementById("materialList").innerHTML=items.map(x=>
-  `<div class="question"><a style="color:#ffd34d" href="${safeURL(x.link)}" target="_blank" rel="noopener">${escapeHTML(x.name)}</a></div>`
- ).join("");
-}
-function safeURL(value){
- try{let u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"#";}
- catch(e){return "#";}
-}
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- 
-function addContent(type,nameId,linkId){
- let name=document.getElementById(nameId).value.trim();
- let link=document.getElementById(linkId).value.trim();
-
- if(!name||!link){
-  alert("બધી વિગતો ભરો.");
-  return;
- }
-
- let key="rw_"+type;
- let items=JSON.parse(localStorage.getItem(key)||"[]");
-
- items.push({name,link});
- localStorage.setItem(key,JSON.stringify(items));
-
- renderContent(type);
-
- document.getElementById(nameId).value="";
- document.getElementById(linkId).value="";
-
- alert("Successfully Added!");
-}
-
-function renderContent(type){
- let items=JSON.parse(localStorage.getItem("rw_"+type)||"[]");
- let box=document.getElementById(type+"List");
-
- if(!items.length){
-  box.innerHTML='<p>No Data Available</p>';
-  return;
- }
-
- box.innerHTML=items.map((x,i)=>`
-  <div class="question">
-   <b>${escapeHTML(x.name)}</b>
-   <p>${type==="announcements"
-    ?escapeHTML(x.link)
-    :`<a style="color:#ffd34d" href="${safeURL(x.link)}" target="_blank">Open Material</a>`}
-   </p>
-   <button class="action secondary" onclick="editContent('${type}',${i})">Edit</button>
-   <button class="action danger" onclick="deleteContent('${type}',${i})">Delete</button>
-  </div>
- `).join("");
-}
-
-function editContent(type,index){
- let key="rw_"+type;
- let items=JSON.parse(localStorage.getItem(key)||"[]");
-
- let name=prompt("Enter Name:",items[index].name);
- if(name===null)return;
-
- let link=prompt("Enter Link / Details:",items[index].link);
- if(link===null)return;
-
- if(!name.trim()||!link.trim())return;
-
- items[index]={name:name.trim(),link:link.trim()};
- localStorage.setItem(key,JSON.stringify(items));
- renderContent(type);
-}
-
-function deleteContent(type,index){
- if(!confirm("શું Delete કરવું છે?"))return;
-
- let key="rw_"+type;
- let items=JSON.parse(localStorage.getItem(key)||"[]");
-
- items.splice(index,1);
- localStorage.setItem(key,JSON.stringify(items));
-
- renderContent(type);
-}
-
-function renderAllContent(){
- ["videos","books","current","announcements"].forEach(renderContent);
-}
-
-
-function logout(){
- if(confirm("Admin Panel બંધ કરવું છે?"))location.href="index.html";
-}
 updateDashboard();
-renderMaterials();
-renderAllContent();
-renderSections();
+
 </script>
 </body>
 </html>
