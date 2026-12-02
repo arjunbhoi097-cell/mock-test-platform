@@ -83,6 +83,10 @@ hr{border-color:#38516b}
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
  <button onclick="showPage('results',this)">📊 Results & Reports</button>
  <button onclick="showPage('materials',this)">📖 Study Material</button>
+ <button onclick="showPage('videos',this)">🎥 Video Lectures</button>
+<button onclick="showPage('books',this)">📚 E-Books</button>
+<button onclick="showPage('current',this)">📰 Current Affairs</button>
+<button onclick="showPage('announcements',this)">📢 Announcements</button>
  <button onclick="showPage('settings',this)">⚙️ Settings</button>
  <button onclick="logout()">🚪 Logout</button>
 </nav>
@@ -190,6 +194,61 @@ hr{border-color:#38516b}
  </div>
 </section>
 
+ <!-- VIDEO LECTURES -->
+<section id="videos" class="page">
+<h1>🎥 Video Lectures</h1>
+<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+<div class="card">
+<label>Video Name</label>
+<input id="videoName" placeholder="Video Name">
+<label>Video Link</label>
+<input id="videoLink" placeholder="Video URL">
+<button class="action" onclick="addContent('videos','videoName','videoLink')">＋ Add Video</button>
+<div id="videosList"></div>
+</div>
+</section>
+
+<!-- E BOOKS -->
+<section id="books" class="page">
+<h1>📚 E-Books</h1>
+<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+<div class="card">
+<label>Book Name</label>
+<input id="bookName" placeholder="Book Name">
+<label>PDF Link</label>
+<input id="bookLink" placeholder="PDF URL">
+<button class="action" onclick="addContent('books','bookName','bookLink')">＋ Add Book</button>
+<div id="booksList"></div>
+</div>
+</section>
+
+<!-- CURRENT AFFAIRS -->
+<section id="current" class="page">
+<h1>📰 Current Affairs</h1>
+<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+<div class="card">
+<label>Title</label>
+<input id="currentName" placeholder="Current Affairs Title">
+<label>PDF / Material Link</label>
+<input id="currentLink" placeholder="PDF URL">
+<button class="action" onclick="addContent('current','currentName','currentLink')">＋ Add Update</button>
+<div id="currentList"></div>
+</div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section id="announcements" class="page">
+<h1>📢 Announcements</h1>
+<button class="action secondary" onclick="showPage('overview')">← Back to Dashboard</button>
+<div class="card">
+<label>Announcement Title</label>
+<input id="announcementName" placeholder="Announcement Title">
+<label>Details</label>
+<textarea id="announcementLink" placeholder="Announcement Details"></textarea>
+<button class="action" onclick="addContent('announcements','announcementName','announcementLink')">＋ Add Announcement</button>
+<div id="announcementsList"></div>
+</div>
+</section>
 <section id="settings" class="page">
  <h1>Settings</h1>
  <div class="card">
@@ -547,13 +606,93 @@ function safeURL(value){
 }
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ 
+function addContent(type,nameId,linkId){
+ let name=document.getElementById(nameId).value.trim();
+ let link=document.getElementById(linkId).value.trim();
+
+ if(!name||!link){
+  alert("બધી વિગતો ભરો.");
+  return;
+ }
+
+ let key="rw_"+type;
+ let items=JSON.parse(localStorage.getItem(key)||"[]");
+
+ items.push({name,link});
+ localStorage.setItem(key,JSON.stringify(items));
+
+ renderContent(type);
+
+ document.getElementById(nameId).value="";
+ document.getElementById(linkId).value="";
+
+ alert("Successfully Added!");
 }
+
+function renderContent(type){
+ let items=JSON.parse(localStorage.getItem("rw_"+type)||"[]");
+ let box=document.getElementById(type+"List");
+
+ if(!items.length){
+  box.innerHTML='<p>No Data Available</p>';
+  return;
+ }
+
+ box.innerHTML=items.map((x,i)=>`
+  <div class="question">
+   <b>${escapeHTML(x.name)}</b>
+   <p>${type==="announcements"
+    ?escapeHTML(x.link)
+    :`<a style="color:#ffd34d" href="${safeURL(x.link)}" target="_blank">Open Material</a>`}
+   </p>
+   <button class="action secondary" onclick="editContent('${type}',${i})">Edit</button>
+   <button class="action danger" onclick="deleteContent('${type}',${i})">Delete</button>
+  </div>
+ `).join("");
+}
+
+function editContent(type,index){
+ let key="rw_"+type;
+ let items=JSON.parse(localStorage.getItem(key)||"[]");
+
+ let name=prompt("Enter Name:",items[index].name);
+ if(name===null)return;
+
+ let link=prompt("Enter Link / Details:",items[index].link);
+ if(link===null)return;
+
+ if(!name.trim()||!link.trim())return;
+
+ items[index]={name:name.trim(),link:link.trim()};
+ localStorage.setItem(key,JSON.stringify(items));
+ renderContent(type);
+}
+
+function deleteContent(type,index){
+ if(!confirm("શું Delete કરવું છે?"))return;
+
+ let key="rw_"+type;
+ let items=JSON.parse(localStorage.getItem(key)||"[]");
+
+ items.splice(index,1);
+ localStorage.setItem(key,JSON.stringify(items));
+
+ renderContent(type);
+}
+
+function renderAllContent(){
+ ["videos","books","current","announcements"].forEach(renderContent);
+}
+
+
 function logout(){
  if(confirm("Admin Panel બંધ કરવું છે?"))location.href="index.html";
 }
 updateDashboard();
 renderMaterials();
- renderSections();
+renderAllContent();
+renderSections();
 </script>
 </body>
 </html>
