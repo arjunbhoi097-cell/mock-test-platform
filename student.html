@@ -279,7 +279,11 @@ function showStudentSection(section) {
    <h3 id="testTitle"></h3>
    <div class="small" id="testDetails"></div>
   </div>
-  <div class="timer" id="timer">00:00</div>
+  
+<div class="timer" id="timer">00:00</div>
+<div class="timer" id="sectionTimer">00:00</div>
+<div id="currentSectionName">Section Time</div>
+  
 
 <button class="blue" onclick="showInstructions()">ⓘ Instructions</button>
 <button class="blue" onclick="openDashboard()">← Back to Student Panel</button>
@@ -575,8 +579,14 @@ let currentIndex=0;
 let answers={};
 let reviews={};
 let visited={};
+
 let remaining=0;
+let sectionRemaining=0;
+let sectionTimerInterval=null;
 let timerInterval=null;
+let completedSections=[];
+let sectionResults={};
+
 let submitted=false;
 
 function startExam(index){
@@ -601,7 +611,9 @@ function startExam(index){
  currentSection=sections[0];
  currentIndex=0;
  remaining=(Number(test.time)||60)*60;
-
+sectionRemaining=(Number(test.sectionTimes?.[currentSection])||10)*60;
+completedSections=[];
+sectionResults={};
  show("exam");
  document.getElementById("testTitle").textContent=test.name;
  document.getElementById("testDetails").textContent=
@@ -609,6 +621,7 @@ function startExam(index){
  renderTabs();
  renderQuestion();
  startTimer();
+ startSectionTimer();
 }
 
 function sectionQuestions(){
@@ -681,15 +694,35 @@ function renderPalette(){
  });
 }
 
+
 function saveNext(){
- let list=sectionQuestions();
- if(currentIndex<list.length-1){
-  currentIndex++;
-  renderQuestion();
- }else{
-  alert("This section completed. Select another section.");
- }
+  let list = sectionQuestions();
+
+  if(currentIndex < list.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    let currentPos = sections.indexOf(currentSection);
+
+    if(!completedSections.includes(currentSection)){
+      completedSections.push(currentSection);
+    }
+
+    if(currentPos < sections.length - 1){
+      currentSection = sections[currentPos + 1];
+      currentIndex = 0;
+
+      sectionRemaining = Number(test.sectionTimes?.[currentSection] || 0) * 60;
+
+      renderTabs();
+      renderQuestion();
+      startSectionTimer();
+    } else {
+      alert("બધા વિભાગ પૂર્ણ થયા છે. હવે ટેસ્ટ Submit કરો.");
+    }
+  }
 }
+
 
 function previousQuestion(){
  if(currentIndex>0){currentIndex--;renderQuestion()}
@@ -716,22 +749,67 @@ function updateSummary(){
 }
 
 // TIMER
+
 function startTimer(){
- clearInterval(timerInterval);
- updateTimer();
- timerInterval=setInterval(()=>{
-  remaining--;
+  clearInterval(timerInterval);
   updateTimer();
-  if(remaining<=0)submitExam(true);
- },1000);
+
+  timerInterval = setInterval(()=>{
+    remaining--;
+    updateTimer();
+
+    if(remaining <= 0){
+      submitExam(true);
+    }
+  },1000);
+}
+
+function startSectionTimer(){
+  clearInterval(sectionTimerInterval);
+
+  sectionTimerInterval = setInterval(()=>{
+    sectionRemaining--;
+
+    let m = Math.floor(sectionRemaining / 60);
+    let s = sectionRemaining % 60;
+
+    document.getElementById("sectionTimer").textContent =
+      String(m).padStart(2,"0") + ":" +
+      String(s).padStart(2,"0");
+
+    if(sectionRemaining <= 0){
+      clearInterval(sectionTimerInterval);
+
+      let currentPos = sections.indexOf(currentSection);
+
+      if(!completedSections.includes(currentSection)){
+        completedSections.push(currentSection);
+      }
+
+      if(currentPos < sections.length - 1){
+        currentSection = sections[currentPos + 1];
+        currentIndex = 0;
+
+        sectionRemaining =
+          Number(test.sectionTimes?.[currentSection] || 0) * 60;
+
+        renderTabs();
+        renderQuestion();
+        startSectionTimer();
+      } else {
+        document.getElementById("sectionTimer").textContent = "00:00";
+      }
+    }
+  },1000);
 }
 
 function updateTimer(){
- let m=Math.floor(remaining/60);
- let s=remaining%60;
- document.getElementById("timer").textContent=
-  String(m).padStart(2,"0")+":"+
-  String(s).padStart(2,"0");
+  let m = Math.floor(remaining / 60);
+  let s = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(m).padStart(2,"0") + ":" +
+    String(s).padStart(2,"0");
 }
 
 function showInstructions(){
