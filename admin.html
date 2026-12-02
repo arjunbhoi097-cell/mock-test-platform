@@ -262,7 +262,18 @@ hr{border-color:#38516b}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
- 
+ const firebaseConfig = {
+  apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
+  authDomain: "real-world-ef395.firebaseapp.com",
+  projectId: "real-world-ef395",
+  storageBucket: "real-world-ef395.firebasestorage.app",
+  messagingSenderId: "420982105870",
+  appId: "1:420982105870:web:fc28ca674236bc5458995f",
+  measurementId: "G-WEL0CESLWN"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 let questions = [];
 let editingId = null;
 let openSection = null;
@@ -747,7 +758,7 @@ function updateDashboard() {
 // STUDY MATERIAL
 // ===============================
 
-function addMaterial() {
+async function addMaterial() {
   const name = document.getElementById("materialName").value.trim();
   const link = document.getElementById("materialLink").value.trim();
 
@@ -756,37 +767,69 @@ function addMaterial() {
     return;
   }
 
-  const items = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
-  items.push({name, link});
+  try {
+    await db.collection("studyMaterials").add({
+      name: name,
+      link: link,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
 
-  localStorage.setItem("rwMaterials", JSON.stringify(items));
+    alert("Material Successfully Added!");
 
-  document.getElementById("materialName").value = "";
-  document.getElementById("materialLink").value = "";
+    document.getElementById("materialName").value = "";
+    document.getElementById("materialLink").value = "";
 
-  renderMaterials();
+    renderMaterials();
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
 }
 
-function renderMaterials() {
-  const items = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
+async function renderMaterials() {
+  const box = document.getElementById("materialList");
+  box.textContent = "Loading...";
 
-  document.getElementById("materialList").innerHTML = items.map((x, i) => `
-    <div class="question">
-      ${escapeHTML(x.name)}
-      <a style="color:#ffd34d" href="${safeURL(x.link)}"
-         target="_blank" rel="noopener">Open Material</a>
-      <button class="action danger" data-material-delete="${i}">Delete</button>
-    </div>
-  `).join("");
+  try {
+    const snapshot = await db.collection("studyMaterials").get();
 
-  document.querySelectorAll("[data-material-delete]").forEach(btn => {
-    btn.onclick = () => {
-      const list = JSON.parse(localStorage.getItem("rwMaterials") || "[]");
-      list.splice(Number(btn.dataset.materialDelete), 1);
-      localStorage.setItem("rwMaterials", JSON.stringify(list));
-      renderMaterials();
-    };
-  });
+    if (snapshot.empty) {
+      box.textContent = "No Material Available";
+      return;
+    }
+
+    box.innerHTML = "";
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const item = document.createElement("div");
+      item.className = "question";
+
+      const title = document.createElement("b");
+      title.textContent = data.name || "Study Material";
+
+      const link = document.createElement("a");
+      link.href = safeURL(data.link);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Open Material";
+      link.style.color = "#ffd34d";
+
+      const del = document.createElement("button");
+      del.className = "action danger";
+      del.textContent = "Delete";
+      del.onclick = async () => {
+        if (confirm("Delete this material?")) {
+          await db.collection("studyMaterials").doc(doc.id).delete();
+          renderMaterials();
+        }
+      };
+
+      item.append(title, document.createElement("br"), link, del);
+      box.appendChild(item);
+    });
+  } catch (error) {
+    box.textContent = "Error: " + error.message;
+  }
 }
 
 // ===============================
