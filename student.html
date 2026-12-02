@@ -877,13 +877,21 @@ function calculateResult(){
  document.getElementById("rNegative").textContent=totalNegative.toFixed(2);
  document.getElementById("rFinal").textContent=finalMarks.toFixed(2);
 
- sections.forEach(s=>{
+ 
+sections.forEach(s=>{
   let x=sectionStats[s]||{correct:0,wrong:0,skipped:0};
+  let sectionNegative=x.wrong*negative;
+  let sectionFinal=(x.correct*mark)-sectionNegative;
+
   sectionHTML+=
-   "<div class='card'><b>"+s+"</b><p>Correct: "+
-   x.correct+" | Wrong: "+x.wrong+
-   " | Not Attempted: "+x.skipped+"</p></div>";
- });
+  "<div class='card'><b>"+s+"</b><p>Correct: "+
+  x.correct+" | Wrong: "+x.wrong+
+  " | Not Attempted: "+x.skipped+
+  " | Negative Marks: "+sectionNegative.toFixed(2)+
+  " | Final Marks: "+sectionFinal.toFixed(2)+
+  "</p></div>";
+});
+
  document.getElementById("sectionResult").innerHTML=sectionHTML;
  show("result");
 }
