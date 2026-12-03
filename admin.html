@@ -1520,6 +1520,16 @@ if(event.target === menu) return;
  menu.checked = false;
 
 });
+ /* FIX MENU BUTTON CLICK */
+const menuButton = document.querySelector(".rw-menu-button");
+const menuToggle = document.getElementById("rwMenuToggle");
+
+if(menuButton && menuToggle){
+ menuButton.addEventListener("click", function(event){
+  event.preventDefault();
+  menuToggle.checked = !menuToggle.checked;
+ });
+}
 </script>
 </body>
 </html>
