@@ -1774,13 +1774,36 @@ function saveNext(){
 
 function previousQuestion(){
 
- if(currentIndex>0){
+  if(currentIndex > 0){
 
-  currentIndex--;
+    currentIndex--;
 
-  renderQuestion();
+    renderQuestion();
 
- }
+  }else{
+
+    let currentPos = sections.indexOf(currentSection);
+
+    if(currentPos > 0){
+
+      currentSection = sections[currentPos - 1];
+
+      let previousList = sectionQuestions();
+
+      currentIndex = previousList.length - 1;
+
+      sectionRemaining =
+        (Number(test.sectionTimes?.[currentSection]) || 10) * 60;
+
+      renderTabs();
+
+      renderQuestion();
+
+      startSectionTimer();
+
+    }
+
+  }
 
 }
 
