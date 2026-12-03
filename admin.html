@@ -1504,7 +1504,22 @@ document.querySelectorAll("nav button").forEach(button=>{
   if(menu) menu.checked=false;
  });
 });
+/* Close sidebar when clicking outside */
+document.addEventListener("click", function(event){
 
+ const menu = document.getElementById("rwMenuToggle");
+ const nav = document.querySelector(".layout nav");
+ const toggle = document.querySelector(".rw-menu-button");
+
+ if(!menu || !menu.checked) return;
+
+ if(nav && nav.contains(event.target)) return;
+
+ if(toggle && toggle.contains(event.target)) return;
+
+ menu.checked = false;
+
+});
 </script>
 </body>
 </html>
