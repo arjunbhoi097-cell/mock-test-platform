@@ -134,14 +134,30 @@ main{padding:17px 16px 24px;max-width:none}
 .stat b{font-size:clamp(22px,2.3vw,30px);color:#092e68}
 .quick-heading{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#06265d,#0755a5);color:#fff;border-radius:12px;padding:9px 14px;margin:14px 0 9px;font-size:18px;font-weight:900}
 .quick-heading span{color:#ffe35b}
-.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#fff;border:1px solid #d7e4f1;border-radius:15px;box-shadow:0 5px 14px #082b6018}
-.quick-tile{min-height:66px;border:1px solid #ffffff70;border-radius:12px;padding:9px 11px;color:#fff;background:linear-gradient(110deg,#0876dc,#0646a8);box-shadow:0 3px 8px #092b6030}
-.quick-tile:nth-child(3n+2){background:linear-gradient(110deg,#ffb51d,#ef7100)}
-.quick-tile:nth-child(3n){background:linear-gradient(110deg,#22b64d,#078331)}
-.quick-tile:nth-child(4n){background:linear-gradient(110deg,#8b24d7,#4b0da5)}
-.quick-tile:nth-child(5n){background:linear-gradient(110deg,#00a9e8,#0759bd)}
-.quick-icon,.quick-tile:nth-child(n) .quick-icon{background:#ffffff25;color:#fff;width:40px;height:40px;font-size:22px}
-.quick-tile small{color:#fff;font-size:10px;opacity:.9}
+.quick-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ padding:8px;
+ background:#fff;
+ border:1px solid #d7e4f1;
+ border-radius:15px;
+ box-shadow:0 5px 14px #082b6018;
+}
+.quick-tile{
+ min-height:82px;
+ padding:12px 14px;
+ font-size:15px;
+ border-radius:13px;
+}
+.quick-icon{
+ width:42px;
+ height:42px;
+ font-size:23px;
+}
+.quick-tile small{
+ font-size:12px;
+ color:#fff;
+}
 #overview>h2{display:none}
 #overview>.quick-grid{margin-top:0}
 .dashboard-panels{grid-template-columns:1.2fr 1fr;gap:10px;margin-top:12px}
@@ -507,34 +523,7 @@ header{position:sticky!important;top:0!important;z-index:10000!important;}
   </button>
  </div>
 
- <h2>📈 Platform Overview</h2>
-
- <div class="dashboard-panels">
-  <div class="card">
-   <div class="panel-title">REAL WORLD Learning Platform</div>
-   <p class="small">Your admin workspace brings examination tools and learning resources together in one place.</p>
-
-   <div class="mini-bars" aria-label="Decorative dashboard graphic">
-    <span style="height:38%"></span>
-    <span style="height:58%"></span>
-    <span style="height:48%"></span>
-    <span style="height:76%"></span>
-    <span style="height:65%"></span>
-    <span style="height:92%"></span>
-    <span style="height:80%"></span>
-   </div>
-
-   <p class="small">Use the quick actions above to manage tests, questions and educational content.</p>
-  </div>
-
-  <div class="card">
-   <div class="panel-title">System Overview</div>
-   <div class="status-line"><span>Admin Authentication</span><b style="color:#16845e">Firebase</b></div>
-   <div class="status-line"><span>Test Storage</span><b style="color:#d48625">This device</b></div>
-   <div class="status-line"><span>Study Material</span><b style="color:#16845e">Firestore</b></div>
-   <div class="status-line"><span>Student / Result Database</span><b style="color:#bd7b2b">To be connected</b></div>
-  </div>
- </div>
+ 
 </section>
 
 <section id="create" class="page">
@@ -711,10 +700,10 @@ header{position:sticky!important;top:0!important;z-index:10000!important;}
 </div>
 
 <div class="footer">
- <div class="footer-mark">📖 &nbsp; 🦅 &nbsp; 🌍</div>
- <div class="footer-text">REAL WORLD • EDUCATION FOR THE REAL WORLD</div>
+  <img src="Real_World_Footer_Banner.png"
+       alt="REAL WORLD Education Footer"
+       style="width:100%;height:auto;display:block;border-radius:12px;">
 </div>
-
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
