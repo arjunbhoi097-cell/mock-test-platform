@@ -249,6 +249,42 @@ main{padding:17px 16px 24px;max-width:none}
   .hero{min-height:400px !important;}
   .hero-art{height:230px !important;}
 }
+
+/* ===== MOBILE HAMBURGER + LARGE EAGLE: DESIGN ONLY ===== */
+#rwMenuToggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rw-menu-button{display:none;width:42px;height:40px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;cursor:pointer;order:2}
+.rw-menu-button span{display:block;width:21px;height:2px;border-radius:3px;background:#fff;transition:transform .2s,opacity .2s}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(2){opacity:0}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Larger existing eagle image; all banner wording and content remain unchanged */
+.hero{min-height:520px !important;padding:12px 12px 18px !important}
+.hero-art{width:100% !important;height:360px !important;margin:0 auto 8px !important}
+.hero-art img{width:100% !important;height:100% !important;object-fit:contain !important}
+@media(max-width:700px){
+ header{display:flex;align-items:center;gap:9px;padding:10px 12px !important}
+ header>div:first-child{flex:1;min-width:0}
+ .brand{font-size:20px !important}
+ header small{font-size:9px;letter-spacing:1px}
+ .rw-menu-button{display:flex}
+ .admin-chip{order:3;white-space:nowrap}
+ .layout{display:block !important}
+ nav{display:block !important;position:fixed !important;top:0 !important;left:0 !important;bottom:0 !important;z-index:9998 !important;width:min(285px,82vw) !important;height:100dvh !important;overflow-y:auto !important;padding:78px 12px 22px !important;border:0 !important;border-right:3px solid #efb52f !important;border-radius:0 16px 16px 0;box-shadow:10px 0 30px #00152d55;transform:translateX(-110%);transition:transform .25s ease}
+ #rwMenuToggle:checked ~ .layout nav{transform:translateX(0)}
+ nav .nav-label{display:block !important}
+ nav button{display:flex !important;width:100% !important;min-width:0 !important;margin:4px 0 !important;padding:12px 13px !important;font-size:13px !important}
+ main{padding:12px !important}
+ .hero{min-height:480px !important;padding:10px 8px 15px !important}
+ .hero-art{height:320px !important;margin-bottom:6px !important}
+ .hero-content{padding:0 !important}
+ .hero-title{font-size:clamp(30px,8vw,42px) !important}
+}
+@media(max-width:380px){
+ .admin-chip{font-size:9px !important;padding:7px 8px !important}
+ .hero-art{height:285px !important}
+ .hero{min-height:445px !important}
+}
+
 </style>
 </head>
 
@@ -277,11 +313,13 @@ main{padding:17px 16px 24px;max-width:none}
 
 <div id="appArea">
 
+<input type="checkbox" id="rwMenuToggle" aria-label="Toggle navigation menu">
 <header>
  <div>
   <div class="brand">🌍 REAL <span>WORLD</span></div>
   <small>EDUCATION FOR THE REAL WORLD</small>
  </div>
+ <label class="rw-menu-button" for="rwMenuToggle" aria-label="Open navigation menu"><span></span><span></span><span></span></label>
  <div class="admin-chip"><span>🛡️</span> ADMIN PANEL</div>
 </header>
 
@@ -1323,6 +1361,14 @@ function renderContent(type){
 renderSections();
 renderQuestionPreview();
 updateDashboard();
+
+/* Close mobile navigation after selecting an existing menu item. */
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const menu=document.getElementById("rwMenuToggle");
+  if(menu) menu.checked=false;
+ });
+});
 
 </script>
 </body>
