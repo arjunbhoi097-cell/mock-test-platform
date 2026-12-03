@@ -252,7 +252,7 @@ main{padding:17px 16px 24px;max-width:none}
 
 /* ===== FINAL DESIGN OVERRIDES: MENU + CLEAN EAGLE BANNER ===== */
 #rwMenuToggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.rw-menu-button{display:none;width:42px;height:40px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;cursor:pointer;order:2}
+.rw-menu-button{display:flex;width:42px;height:40px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;cursor:pointer;order:2}
 .rw-menu-button span{display:block;width:21px;height:2px;border-radius:3px;background:#fff;transition:transform .2s,opacity .2s}
 #rwMenuToggle:checked + header .rw-menu-button span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 #rwMenuToggle:checked + header .rw-menu-button span:nth-child(2){opacity:0}
@@ -317,6 +317,7 @@ main{padding:17px 16px 24px;max-width:none}
   transition:transform .25s ease;
  }
  #rwMenuToggle:checked ~ .layout nav{transform:translateX(0)}
+ #rwMenuToggle:checked ~ .layout main .hero-art img{transform:scale(.95);transition:transform .3s ease}
  nav .nav-label{display:block !important}
  nav button{display:flex !important;width:100% !important;min-width:0 !important;margin:4px 0 !important;padding:12px 13px !important;font-size:13px !important}
  main{padding:12px !important}
