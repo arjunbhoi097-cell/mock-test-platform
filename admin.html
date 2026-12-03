@@ -1516,7 +1516,7 @@ document.addEventListener("click", function(event){
  if(nav && nav.contains(event.target)) return;
 
  if(toggle && toggle.contains(event.target)) return;
-
+if(event.target === menu) return;
  menu.checked = false;
 
 });
