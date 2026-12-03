@@ -1690,19 +1690,19 @@ function renderPalette(){
 
   btn.textContent = i+1;
 
-  if(answers[id] !== undefined){
-
-   btn.classList.add("answered");
-
-  }else if(reviews[id]){
+  if(reviews[id]){
 
    btn.classList.add("review");
 
-  }else if(visited[id]){
+}else if(answers[id] !== undefined){
+
+   btn.classList.add("answered");
+
+}else if(visited[id]){
 
    btn.classList.add("wrong");
 
-  }
+}
 
   if(i === currentIndex){
 
