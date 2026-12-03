@@ -1530,6 +1530,129 @@ if(menuButton && menuToggle){
   menuToggle.checked = !menuToggle.checked;
  });
 }
+ /* REAL WORLD - MOBILE BACK NAVIGATION */
+
+(function(){
+
+ const startPage =
+  document.querySelector(".page.active")?.id || "overview";
+
+ let pageHistory = [startPage];
+ let currentPage = startPage;
+ let goingBack = false;
+ let openDetailId = null;
+
+ history.replaceState(
+  {rwAdmin:true,page:startPage,root:true},
+  "",
+  location.href
+ );
+
+ history.pushState(
+  {rwAdmin:true,page:startPage,root:true},
+  "",
+  location.href
+ );
+
+ const originalShowPage = window.showPage;
+
+ window.showPage = function(id,button){
+
+  if(!goingBack && id && id !== currentPage){
+   pageHistory.push(id);
+   currentPage = id;
+
+   history.pushState(
+    {rwAdmin:true,page:id},
+    "",
+    location.href
+   );
+  }
+
+  return originalShowPage(id,button);
+ };
+
+ const originalOpenTest = window.openTest;
+
+ window.openTest = function(id){
+
+  const box = document.getElementById("details-"+id);
+  const wasOpen = !!(box && box.innerHTML.trim());
+
+  originalOpenTest(id);
+
+  if(!wasOpen && box && box.innerHTML.trim()){
+   openDetailId = id;
+
+   history.pushState(
+    {rwAdmin:true,page:currentPage,detail:id},
+    "",
+    location.href
+   );
+  }
+  else if(wasOpen){
+   openDetailId = null;
+
+   history.replaceState(
+    {rwAdmin:true,page:currentPage},
+    "",
+    location.href
+   );
+  }
+ };
+
+ window.addEventListener("popstate",function(){
+
+  const menu = document.getElementById("rwMenuToggle");
+
+  if(menu && menu.checked){
+   menu.checked = false;
+   history.pushState(
+    {rwAdmin:true,page:currentPage},
+    "",
+    location.href
+   );
+   return;
+  }
+
+  if(openDetailId !== null){
+   const box = document.getElementById("details-"+openDetailId);
+   if(box) box.innerHTML = "";
+   openDetailId = null;
+   return;
+  }
+
+  if(pageHistory.length > 1){
+
+   pageHistory.pop();
+
+   const previousPage =
+    pageHistory[pageHistory.length-1];
+
+   currentPage = previousPage;
+
+   goingBack = true;
+   originalShowPage(previousPage);
+   goingBack = false;
+
+   return;
+  }
+
+  currentPage = startPage;
+
+  goingBack = true;
+  originalShowPage(startPage);
+  goingBack = false;
+
+  history.pushState(
+   {rwAdmin:true,page:startPage,root:true},
+   "",
+   location.href
+  );
+
+ });
+
+})();
 </script>
 </body>
 </html>
