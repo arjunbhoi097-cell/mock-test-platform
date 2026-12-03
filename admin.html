@@ -104,7 +104,6 @@ a{color:#176ca2}
 .footer-mark{font-size:26px;color:#ffdb78}
 .footer-text{font-size:11px;letter-spacing:2px;font-weight:900;color:#f8e4b0;margin-top:5px}
 
-
 /* REAL WORLD reference-inspired dashboard skin (presentation only) */
 header{min-height:68px;padding:10px 22px;background:linear-gradient(100deg,#061d3d,#092f69 58%,#071d42);border-bottom:3px solid #f4bd32}
 .brand{font-size:26px;letter-spacing:.5px}
@@ -216,7 +215,8 @@ main{padding:17px 16px 24px;max-width:none}
  .hero-title{font-size:27px}
  .admin-chip span{display:none}
 }
- /* REAL WORLD BIG EAGLE DESIGN */
+
+/* REAL WORLD BIG EAGLE DESIGN */
 .hero{
   min-height:430px !important;
   padding:12px 10px !important;
@@ -225,7 +225,6 @@ main{padding:17px 16px 24px;max-width:none}
   align-items:center;
   justify-content:flex-end;
 }
-
 .hero-art{
   position:relative !important;
   inset:auto !important;
@@ -237,14 +236,12 @@ main{padding:17px 16px 24px;max-width:none}
   order:-1;
   margin:0 auto 5px !important;
 }
-
 .hero-art img{
   width:100%;
   height:100%;
   object-fit:contain;
   display:block;
 }
-
 @media(max-width:700px){
   .hero{min-height:400px !important;}
   .hero-art{height:230px !important;}
@@ -252,15 +249,15 @@ main{padding:17px 16px 24px;max-width:none}
 
 /* ===== FINAL DESIGN OVERRIDES: MENU + CLEAN EAGLE BANNER ===== */
 #rwMenuToggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
- header{display:flex!important;align-items:center!important}
-.rw-menu-button{display:flex;order:-1;width:42px;height:40px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;;cursor:pointer;
+header{display:flex!important;align-items:center!important}
+.rw-menu-button{display:flex;order:-1;width:42px;height:40px;flex:0 0 42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;cursor:pointer;}
 
 .rw-menu-button span{display:block;width:21px;height:2px;border-radius:3px;background:#ff9800 !important;transition:transform .2s,opacity .2s}
 #rwMenuToggle:checked + header .rw-menu-button span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 #rwMenuToggle:checked + header .rw-menu-button span:nth-child(2){opacity:0}
 #rwMenuToggle:checked + header .rw-menu-button span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* Hero now contains only the existing eagle artwork: no extra welcome/title text. */
+/* Hero artwork only */
 .hero{
   position:relative !important;
   display:block !important;
@@ -312,7 +309,8 @@ main{padding:17px 16px 24px;max-width:none}
   height:100dvh !important;
   overflow-y:auto !important;
   padding:78px 12px 22px !important;
-  border:0 !important;border-right:3px solid #efb52f !important;
+  border:0 !important;
+  border-right:3px solid #efb52f !important;
   border-radius:0 16px 16px 0;
   box-shadow:10px 0 30px #00152d55;
   transform:translateX(-110%);
@@ -331,11 +329,31 @@ main{padding:17px 16px 24px;max-width:none}
  .hero{aspect-ratio:1.9 / 1 !important}
 }
 
+/* FINAL SIDEBAR ONLY: closed by default, orange-and-white slide-out menu */
+#rwMenuToggle{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;}
+header{position:sticky!important;top:0!important;z-index:10000!important;}
+.rw-menu-button{display:flex!important;order:-1!important;width:42px!important;height:40px!important;flex:0 0 42px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;border:1px solid #ffb24a!important;border-radius:9px!important;background:linear-gradient(135deg,#ffad19,#f07800)!important;cursor:pointer!important;}
+.rw-menu-button span{display:block!important;width:22px!important;height:3px!important;border-radius:3px!important;background:#fff!important;transition:transform .2s,opacity .2s!important;}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(1){transform:translateY(8px) rotate(45deg)!important;}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(2){opacity:0!important;}
+#rwMenuToggle:checked + header .rw-menu-button span:nth-child(3){transform:translateY(-8px) rotate(-45deg)!important;}
+.layout{display:block!important;}
+.layout nav{display:block!important;position:fixed!important;top:68px!important;left:0!important;bottom:0!important;z-index:9999!important;width:min(285px,82vw)!important;height:calc(100dvh - 68px)!important;overflow-y:auto!important;padding:14px 12px 24px!important;margin:0!important;background:linear-gradient(180deg,#fff 0%,#fffaf3 100%)!important;border:0!important;border-right:4px solid #f28a13!important;border-radius:0 14px 14px 0!important;box-shadow:10px 0 28px #142b4433!important;transform:translateX(-110%)!important;transition:transform .25s ease!important;}
+#rwMenuToggle:checked ~ .layout nav{transform:translateX(0)!important;}
+.layout nav .nav-label{display:block!important;padding:14px 10px 6px!important;color:#e87500!important;font-size:10px!important;font-weight:900!important;letter-spacing:1px!important;}
+.layout nav button{display:flex!important;width:100%!important;min-width:0!important;min-height:40px!important;margin:4px 0!important;padding:10px 12px!important;border:1px solid #f1e5d8!important;border-radius:9px!important;background:#fff!important;color:#18324c!important;text-align:left!important;font-size:13px!important;font-weight:700!important;transform:none!important;box-shadow:0 2px 6px #8a4a1010!important;}
+.layout nav button:hover,.layout nav button.active{background:linear-gradient(100deg,#ffbd36,#f28a13)!important;border-color:#f28a13!important;color:#fff!important;box-shadow:0 4px 10px #e8750033!important;}
+@media(max-width:700px){
+ header{padding:10px 12px!important;}
+ .layout nav{top:64px!important;height:calc(100dvh - 64px)!important;width:min(280px,84vw)!important;}
+ main{padding:13px!important;}
+}
+@media(prefers-reduced-motion:reduce){.layout nav,.rw-menu-button span{transition:none!important;}}
+
 </style>
 </head>
 
 <body>
-
 <!-- ADMIN LOGIN -->
 <div id="loginScreen">
  <div class="login-card">
@@ -360,13 +378,17 @@ main{padding:17px 16px 24px;max-width:none}
 <div id="appArea">
 
 <input type="checkbox" id="rwMenuToggle" aria-label="Toggle navigation menu">
+
 <header>
-<label class="rw-menu-button" for="rwMenuToggle" aria-label="Open navigation menu">...</label>
-<div>
+ <label class="rw-menu-button" for="rwMenuToggle" aria-label="Toggle navigation menu">
+  <span></span><span></span><span></span>
+ </label>
+
+ <div>
   <div class="brand">🌍 REAL <span>WORLD</span></div>
   <small>EDUCATION FOR THE REAL WORLD</small>
  </div>
- 
+
  <div class="admin-chip"><span>🛡️</span> ADMIN PANEL</div>
 </header>
 
@@ -375,38 +397,41 @@ main{padding:17px 16px 24px;max-width:none}
 <nav>
  <div class="nav-label">Dashboard</div>
  <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
+
  <div class="nav-label">Exam Management</div>
  <button onclick="clearCreator();showPage('create',this)">➕ Create Test</button>
  <button onclick="showPage('bank',this)">📚 Question Bank</button>
  <button onclick="showPage('manage',this)">📝 Manage Tests</button>
+
  <div class="nav-label">Students & Reports</div>
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
  <button onclick="showPage('results',this)">📊 Results & Reports</button>
+
  <div class="nav-label">Content Management</div>
  <button onclick="showPage('materials',this)">📖 Study Material</button>
  <button onclick="showPage('videos',this)">🎥 Video Lectures</button>
  <button onclick="showPage('books',this)">📚 E-Books</button>
  <button onclick="showPage('current',this)">📰 Current Affairs</button>
  <button onclick="showPage('announcements',this)">📢 Announcements</button>
+
  <div class="nav-label">System</div>
  <button onclick="showPage('settings',this)">⚙️ Settings</button>
  <button onclick="logout()">🚪 Logout</button>
 </nav>
 
 <main>
-<!-- CLEAN EAGLE BANNER: ARTWORK ONLY; EXTRA WELCOME TEXT REMOVED -->
+
+<!-- EAGLE BANNER -->
 <div class="hero">
  <div class="hero-art">
   <img src="real-world-admin-eagle-banner.webp"
        alt="REAL WORLD Eagle Banner">
  </div>
 </div>
-<!-- END EAGLE BANNER -->
+
 <section id="overview" class="page active">
  <h1>Admin Dashboard</h1>
  <p class="small">Welcome to your REAL WORLD Education Management System</p>
-
-
 
  <div class="stats">
   <div class="stat">📝 Total Tests<b id="totalTests">0</b></div>
@@ -415,30 +440,93 @@ main{padding:17px 16px 24px;max-width:none}
   <div class="stat">🏆 Results<b id="totalResults">—</b></div>
  </div>
 
- <div class="quick-heading"><span>⚡ Quick Actions</span><span>View All ➜</span></div>
+ <div class="quick-heading">
+  <span>⚡ Quick Actions</span>
+  <span>View All ➜</span>
+ </div>
+
  <div class="quick-grid">
-  <button class="quick-tile" onclick="clearCreator();showPage('create')"><span class="quick-icon">➕</span><span>Create Test<small>Build a new exam</small></span></button>
-  <button class="quick-tile" onclick="showPage('manage')"><span class="quick-icon">📝</span><span>Manage Tests<small>Edit and organize tests</small></span></button>
-  <button class="quick-tile" onclick="showPage('bank')"><span class="quick-icon">📚</span><span>Question Bank<small>Manage questions</small></span></button>
-  <button class="quick-tile" onclick="showPage('students')"><span class="quick-icon">👨‍🎓</span><span>Students<small>Student records</small></span></button>
-  <button class="quick-tile" onclick="showPage('results')"><span class="quick-icon">📊</span><span>Results & Reports<small>Exam performance</small></span></button>
-  <button class="quick-tile" onclick="showPage('materials')"><span class="quick-icon">📖</span><span>Study Material<small>PDF and notes links</small></span></button>
-  <button class="quick-tile" onclick="showPage('videos')"><span class="quick-icon">🎥</span><span>Video Lectures<small>Learning videos</small></span></button>
-  <button class="quick-tile" onclick="showPage('books')"><span class="quick-icon">📘</span><span>E-Books<small>Digital library</small></span></button>
-  <button class="quick-tile" onclick="showPage('current')"><span class="quick-icon">📰</span><span>Current Affairs<small>Latest updates</small></span></button>
-  <button class="quick-tile" onclick="showPage('announcements')"><span class="quick-icon">📢</span><span>Announcements<small>Publish notices</small></span></button>
-  <button class="quick-tile" onclick="showPage('settings')"><span class="quick-icon">⚙️</span><span>Settings<small>Admin preferences</small></span></button>
-  <button class="quick-tile" onclick="logout()"><span class="quick-icon">🚪</span><span>Logout<small>Secure sign out</small></span></button>
+  <button class="quick-tile" onclick="clearCreator();showPage('create')">
+   <span class="quick-icon">➕</span>
+   <span>Create Test<small>Build a new exam</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('manage')">
+   <span class="quick-icon">📝</span>
+   <span>Manage Tests<small>Edit and organize tests</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('bank')">
+   <span class="quick-icon">📚</span>
+   <span>Question Bank<small>Manage questions</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('students')">
+   <span class="quick-icon">👨‍🎓</span>
+   <span>Students<small>Student records</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('results')">
+   <span class="quick-icon">📊</span>
+   <span>Results & Reports<small>Exam performance</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('materials')">
+   <span class="quick-icon">📖</span>
+   <span>Study Material<small>PDF and notes links</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('videos')">
+   <span class="quick-icon">🎥</span>
+   <span>Video Lectures<small>Learning videos</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('books')">
+   <span class="quick-icon">📘</span>
+   <span>E-Books<small>Digital library</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('current')">
+   <span class="quick-icon">📰</span>
+   <span>Current Affairs<small>Latest updates</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('announcements')">
+   <span class="quick-icon">📢</span>
+   <span>Announcements<small>Publish notices</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="showPage('settings')">
+   <span class="quick-icon">⚙️</span>
+   <span>Settings<small>Admin preferences</small></span>
+  </button>
+
+  <button class="quick-tile" onclick="logout()">
+   <span class="quick-icon">🚪</span>
+   <span>Logout<small>Secure sign out</small></span>
+  </button>
  </div>
 
  <h2>📈 Platform Overview</h2>
+
  <div class="dashboard-panels">
   <div class="card">
    <div class="panel-title">REAL WORLD Learning Platform</div>
    <p class="small">Your admin workspace brings examination tools and learning resources together in one place.</p>
-   <div class="mini-bars" aria-label="Decorative dashboard graphic"><span style="height:38%"></span><span style="height:58%"></span><span style="height:48%"></span><span style="height:76%"></span><span style="height:65%"></span><span style="height:92%"></span><span style="height:80%"></span></div>
+
+   <div class="mini-bars" aria-label="Decorative dashboard graphic">
+    <span style="height:38%"></span>
+    <span style="height:58%"></span>
+    <span style="height:48%"></span>
+    <span style="height:76%"></span>
+    <span style="height:65%"></span>
+    <span style="height:92%"></span>
+    <span style="height:80%"></span>
+   </div>
+
    <p class="small">Use the quick actions above to manage tests, questions and educational content.</p>
   </div>
+
   <div class="card">
    <div class="panel-title">System Overview</div>
    <div class="status-line"><span>Admin Authentication</span><b style="color:#16845e">Firebase</b></div>
@@ -448,6 +536,7 @@ main{padding:17px 16px 24px;max-width:none}
   </div>
  </div>
 </section>
+
 <section id="create" class="page">
  <h1>Create New Test</h1>
  <div class="card">
@@ -509,7 +598,6 @@ main{padding:17px 16px 24px;max-width:none}
   <button class="action secondary" onclick="clearCreator()">Clear Form</button>
  </div>
 </section>
-
 <section id="manage" class="page">
  <h1>Manage Tests</h1>
  <p class="small">તમારી બનાવેલી ટેસ્ટ અહીં દેખાશે.</p>
@@ -556,8 +644,10 @@ main{padding:17px 16px 24px;max-width:none}
  <div class="card">
   <label>Video Name</label>
   <input id="videoName" placeholder="Video Name">
+
   <label>Video Link</label>
   <input id="videoLink" placeholder="Video URL">
+
   <button class="action" onclick="addContent('videos','videoName','videoLink')">＋ Add Video</button>
   <div id="videosList"></div>
  </div>
@@ -569,8 +659,10 @@ main{padding:17px 16px 24px;max-width:none}
  <div class="card">
   <label>Book Name</label>
   <input id="bookName" placeholder="Book Name">
+
   <label>PDF Link</label>
   <input id="bookLink" placeholder="PDF URL">
+
   <button class="action" onclick="addContent('books','bookName','bookLink')">＋ Add Book</button>
   <div id="booksList"></div>
  </div>
@@ -582,8 +674,10 @@ main{padding:17px 16px 24px;max-width:none}
  <div class="card">
   <label>Title</label>
   <input id="currentName" placeholder="Current Affairs Title">
+
   <label>PDF / Material Link</label>
   <input id="currentLink" placeholder="PDF URL">
+
   <button class="action" onclick="addContent('current','currentName','currentLink')">＋ Add Update</button>
   <div id="currentList"></div>
  </div>
@@ -595,8 +689,10 @@ main{padding:17px 16px 24px;max-width:none}
  <div class="card">
   <label>Announcement Title</label>
   <input id="announcementName" placeholder="Announcement Title">
+
   <label>Details</label>
   <textarea id="announcementLink" placeholder="Announcement Details"></textarea>
+
   <button class="action" onclick="addContent('announcements','announcementName','announcementLink')">＋ Add Announcement</button>
   <div id="announcementsList"></div>
  </div>
@@ -618,12 +714,13 @@ main{padding:17px 16px 24px;max-width:none}
  <div class="footer-mark">📖 &nbsp; 🦅 &nbsp; 🌍</div>
  <div class="footer-text">REAL WORLD • EDUCATION FOR THE REAL WORLD</div>
 </div>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-       
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
  apiKey: "AIzaSyCfWp4pygPmOpYNtPzmrcPPefw8XuXNB7s",
@@ -904,7 +1001,6 @@ function renderSections(){
   };
  });
 }
-
 function addSection(){
  if(!requireAdmin()) return;
 
@@ -1019,7 +1115,8 @@ function renderQuestionPreview(){
   btn.onclick=()=>removeQuestion(Number(btn.dataset.previewDelete));
  });
 }
-       /* =========================
+
+/* =========================
    SAVE TEST
 ========================= */
 
@@ -1400,7 +1497,7 @@ renderSections();
 renderQuestionPreview();
 updateDashboard();
 
-/* Close mobile navigation after selecting an existing menu item. */
+/* Close sidebar after selecting a navigation item */
 document.querySelectorAll("nav button").forEach(button=>{
  button.addEventListener("click",()=>{
   const menu=document.getElementById("rwMenuToggle");
