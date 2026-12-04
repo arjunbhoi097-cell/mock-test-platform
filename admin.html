@@ -886,6 +886,7 @@ let editingId = null;
  let editingQuestionIndex = null;
 let openSection = null;
 let sections = [];
+ let inlineEditingQuestionIndex = null;
 
 /* =========================
    ADMIN AUTHENTICATION
@@ -1096,21 +1097,51 @@ function renderSections(){
     </div>
 
     <div style="${openSection===s?'display:block':'display:none'}">
-     ${items.map((q,i)=>`
-      <div class="question">
-       <b>${i+1}. ${escapeHTML(q.question)}</b>
-       <div>A. ${escapeHTML(q.options[0])}</div>
-       <div>B. ${escapeHTML(q.options[1])}</div>
-       <div>C. ${escapeHTML(q.options[2])}</div>
-       <div>D. ${escapeHTML(q.options[3])}</div>
-       <p style="color:green;font-weight:bold">
- સાચો જવાબ: ${escapeHTML(q.options[q.answer]||"")}
-</p>
+     
+            ${items.map((q,i)=>`
+       <div class="question">
 
-<button class="action" data-edit-question="${q.originalIndex}">Edit</button>
-<button class="action danger" data-delete="${q.originalIndex}">Delete</button>
-      </div>
-     `).join("")}
+        ${inlineEditingQuestionIndex===q.originalIndex ? `
+         <label>પ્રશ્ન સુધારો</label>
+         <textarea id="inlineQ${q.originalIndex}" rows="4">${escapeHTML(q.question)}</textarea>
+
+         ${[0,1,2,3].map(n=>`
+          <label>વિકલ્પ ${"ABCD"[n]}</label>
+          <textarea id="inlineOpt${q.originalIndex}_${n}" rows="2">${escapeHTML(q.options[n]||"")}</textarea>
+         `).join("")}
+
+         <label>સાચો જવાબ પસંદ કરો</label>
+         <select id="inlineAns${q.originalIndex}">
+          ${[0,1,2,3].map(n=>`
+           <option value="${n}" ${q.answer===n?"selected":""}>
+            ${"ABCD"[n]}
+           </option>
+          `).join("")}
+         </select>
+
+         <button class="action green" data-save-inline="${q.originalIndex}">Save</button>
+         <button class="action danger" data-delete="${q.originalIndex}">Delete</button>
+
+        ` : `
+
+         <b>${i+1}. ${escapeHTML(q.question)}</b>
+         <div>A. ${escapeHTML(q.options[0])}</div>
+         <div>B. ${escapeHTML(q.options[1])}</div>
+         <div>C. ${escapeHTML(q.options[2])}</div>
+         <div>D. ${escapeHTML(q.options[3])}</div>
+
+         <p style="color:green;font-weight:bold">
+          સાચો જવાબ: ${escapeHTML(q.options[q.answer]||"")}
+         </p>
+
+         <button class="action" data-edit-question="${q.originalIndex}">Edit</button>
+         <button class="action danger" data-delete="${q.originalIndex}">Delete</button>
+
+        `}
+
+       </div>
+      `).join("")}
+     
 
      <button class="action" data-add="${escapeHTML(s)}">+ Add Question</button>
     </div>
