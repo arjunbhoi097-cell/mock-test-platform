@@ -1408,8 +1408,27 @@ function startEditQuestion(index){
 
 
  
+
+
 function removeQuestion(index){
+ if(!confirm("શું આ પ્રશ્ન Delete કરવો છે?")) return;
+
  questions.splice(index,1);
+
+ // દરેક Section ના પ્રશ્ન નંબર ફરી ગોઠવો
+ const sectionNames=[...new Set(questions.map(q=>q.section))];
+
+ sectionNames.forEach(section=>{
+  let number=1;
+
+  questions.forEach(q=>{
+   if(q.section===section){
+    q.questionNumber=number++;
+   }
+  });
+ });
+
+ inlineEditingQuestionIndex=null;
  renderSections();
  renderQuestionPreview();
 }
