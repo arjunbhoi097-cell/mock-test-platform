@@ -1495,45 +1495,6 @@ document.getElementById("qText").addEventListener("paste", function(e) {
 
             
 
-    if (!parsed.length) {
-        alert("પ્રશ્નો ઓળખાયા નથી. ચાર વિકલ્પ અને સાચા જવાબની વિગતો તપાસો.");
-        return;
-    }
-
-    const nextNumber = questions.filter(
-        q => q.section === section
-    ).length + 1;
-
-    parsed.forEach((q, i) => {
-        questions.push({
-            section: section,
-            question: q.question,
-            options: q.options,
-            answer: q.answer,
-            questionNumber: nextNumber + i
-        });
-    });
-
-    document.getElementById("qText").value = "";
-
-    ["optA", "optB", "optC", "optD"].forEach(id => {
-        document.getElementById(id).value = "";
-    });
-
-    document.getElementById("correct").value = "";
-
-    openSection = section;
-    renderSections();
-    renderQuestionPreview();
-
-    document.getElementById("questionCount").textContent =
-        "Questions added: " + parsed.length +
-        " | Total: " +
-        questions.filter(q => q.section === section).length;
-
-    alert(parsed.length + " પ્રશ્નો સફળતાપૂર્વક ઉમેરાયા!");
-});
-
 
 
                 
