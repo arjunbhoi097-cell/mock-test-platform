@@ -1498,6 +1498,7 @@ function deleteTest(id){
    QUESTION BANK
 ========================= */
 
+
 function renderBank(){
  const all=getTests().flatMap(t=>
   (t.questions||[]).map(q=>({...q,testName:t.name}))
@@ -1506,14 +1507,20 @@ function renderBank(){
  document.getElementById("bankList").innerHTML=all.length
   ?all.map((q,i)=>`
    <div class="question">
-    ${i+1}. ${escapeHTML(q.question)}
+    <b>${i+1}. ${escapeHTML(q.question)}</b>
+
     <div class="small">
-     ${escapeHTML(q.section)} | ${escapeHTML(q.testName)}
+     ${escapeHTML(q.section||"")} | ${escapeHTML(q.testName||"")}
     </div>
+
+    <p style="color:green;font-weight:bold">
+     સાચો જવાબ: ${"ABCD"[Number(q.answer)]||"જવાબ ઉપલબ્ધ નથી"}
+    </p>
    </div>
   `).join("")
   :'<div class="card">હજુ કોઈ પ્રશ્ન નથી.</div>';
 }
+
 
 /* =========================
    DASHBOARD
