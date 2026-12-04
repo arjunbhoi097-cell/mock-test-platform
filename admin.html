@@ -468,6 +468,32 @@ font-weight:700 !important;
     line-height: 1.5 !important;
   }
 }
+ /* EASY COPY PASTE QUESTION EDITOR */
+
+#qText,
+#optA,
+#optB,
+#optC,
+#optD{
+ width:100%;
+ min-height:75px;
+ padding:14px;
+ font-size:16px;
+ line-height:1.6;
+ resize:vertical;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ -webkit-user-select:text;
+ user-select:text;
+}
+
+#qText{
+ min-height:130px;
+}
+
+#optA,#optB,#optC,#optD{
+ min-height:90px;
+}
 </style>
 </head>
 
@@ -666,15 +692,40 @@ font-weight:700 !important;
 
   <div id="sectionList"></div>
 
-  <label>Question</label>
-  <textarea id="qText" rows="2" placeholder="Write your question"></textarea>
+  <label>Question / પ્રશ્ન</label>
+<textarea
+ id="qText"
+ rows="5"
+ placeholder="અહીં પ્રશ્ન લખો અથવા બહારથી Copy કરેલો પ્રશ્ન Paste કરો..."
+></textarea>
 
-  <div class="grid">
-   <div><label>Option A</label><input id="optA"></div>
-   <div><label>Option B</label><input id="optB"></div>
-   <div><label>Option C</label><input id="optC"></div>
-   <div><label>Option D</label><input id="optD"></div>
-  </div>
+<div class="grid">
+
+ <div>
+  <label>Option A</label>
+  <textarea id="optA" rows="3"
+   placeholder="Option A અહીં Paste કરો"></textarea>
+ </div>
+
+ <div>
+  <label>Option B</label>
+  <textarea id="optB" rows="3"
+   placeholder="Option B અહીં Paste કરો"></textarea>
+ </div>
+
+ <div>
+  <label>Option C</label>
+  <textarea id="optC" rows="3"
+   placeholder="Option C અહીં Paste કરો"></textarea>
+ </div>
+
+ <div>
+  <label>Option D</label>
+  <textarea id="optD" rows="3"
+   placeholder="Option D અહીં Paste કરો"></textarea>
+ </div>
+
+</div>
 
   <label>Correct Answer</label>
   <select id="correct">
