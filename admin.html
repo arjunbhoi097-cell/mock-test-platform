@@ -1223,11 +1223,11 @@ function deleteSection(name){
             return;
         }
 
-        let opt = s.match(/^(?:વિકલ્પ\s*)?[\(\[]?([ABCD])[\)\].:\-]\s*(.*)$/i)
-            || s.match(/^Option\s*([ABCD])\s*[:\-]\s*(.*)$/i);
+        let opt = s.match(/^(?:વિકલ્પ\s*)?[\(\[]?([ABCD1-4])[\)\].:\-]\s*(.*)$/i)
+    || s.match(/^Option\s*([ABCD])\s*[:\-]\s*(.*)$/i);
 
         if (opt) {
-            current = "ABCD".indexOf(opt[1].toUpperCase());
+            current = /^[1-4]$/.test(opt[1]) ? Number(opt[1]) - 1 : "ABCD".indexOf(opt[1].toUpperCase());
             options[current] = opt[2].trim();
         } else if (/^વિકલ્પ\s*\([ABCD]\)/i.test(s)) {
             let m = s.match(/^વિકલ્પ\s*\(([ABCD])\)\s*(.*)$/i);
