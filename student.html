@@ -553,7 +553,88 @@ body{
     height:45px;
   }
 }
+/* ===== REAL WORLD EXAM QUESTION PALETTE ===== */
 
+#palette{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:100%;
+  max-height:65vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:10px;
+  background:#f8fbff;
+  border:1px solid #d9e6f5;
+  border-radius:14px;
+}
+
+.palette-section{
+  width:100%;
+  padding:10px;
+  background:#fff;
+  border:1px solid #dce7f5;
+  border-radius:12px;
+}
+
+.palette-section-title{
+  display:block;
+  width:100%;
+  padding:8px 10px;
+  margin-bottom:9px;
+  background:#092b68;
+  color:#fff;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:900;
+}
+
+.palette-section-numbers{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+}
+
+.palette-section-numbers button{
+  min-width:0;
+  min-height:42px;
+  margin:0;
+  padding:8px 3px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:900;
+}
+
+#palette .answered{
+  background:#16a34a!important;
+  color:#fff!important;
+}
+
+#palette .wrong{
+  background:#dc2626!important;
+  color:#fff!important;
+}
+
+#palette .review{
+  background:#9333ea!important;
+  color:#fff!important;
+}
+
+#palette .current{
+  outline:3px solid #ff9800!important;
+  outline-offset:2px;
+}
+
+@media(max-width:650px){
+  #palette{
+    max-height:none;
+    overflow:visible;
+  }
+
+  .palette-section-numbers{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+}
 </style>
 </head>
 
@@ -1056,10 +1137,12 @@ Next →
 </div>
 
 <!-- INSTRUCTIONS MODAL -->
-<div id="instructionModal" class="modal hidden">
+<div id="instructionModal"
+     class="modal hidden"
+     onclick="closeInstructions()">
 
- <div class="modal-content">
-
+ <div class="modal-content"
+      onclick="event.stopPropagation()">
   <h2>ⓘ Exam Instructions</h2>
 
   <div id="instructionText"></div>
@@ -1674,104 +1757,78 @@ function renderQuestion(){
       
 // QUESTION PALETTE
 
+
 function renderPalette(){
 
- let box = document.getElementById("palette");
-
+ const box = document.getElementById("palette");
  box.innerHTML = "";
 
- let list = sectionQuestions();
+ sections.forEach(sectionName=>{
 
- list.forEach((q,i)=>{
+  const sectionBox = document.createElement("div");
+  sectionBox.className = "palette-section";
 
-  let id = q.originalIndex;
+  const title = document.createElement("div");
+  title.className = "palette-section-title";
 
-  let btn = document.createElement("button");
+  const sectionList = questions
+   .map((q,index)=>({
+    ...q,
+    originalIndex:index
+   }))
+   .filter(q=>q.section===sectionName);
 
-  btn.textContent = i+1;
+  title.textContent =
+   sectionName + " (" + sectionList.length + " Questions)";
 
-  if(reviews[id]){
+  sectionBox.appendChild(title);
 
-   btn.classList.add("review");
+  const numbers = document.createElement("div");
+  numbers.className = "palette-section-numbers";
 
-}else if(answers[id] !== undefined){
+  sectionList.forEach((q,index)=>{
 
-   btn.classList.add("answered");
+   const originalIndex = q.originalIndex;
+   const btn = document.createElement("button");
 
-}else if(visited[id]){
+   btn.type = "button";
+   btn.textContent = index + 1;
 
-   btn.classList.add("wrong");
+   if(reviews[originalIndex]){
+    btn.classList.add("review");
+   }else if(answers[originalIndex] !== undefined){
+    btn.classList.add("answered");
+   }else if(visited[originalIndex]){
+    btn.classList.add("wrong");
+   }
 
-}
+   if(
+    currentSection===sectionName &&
+    currentIndex===index
+   ){
+    btn.classList.add("current");
+   }
 
-  if(i === currentIndex){
+   btn.onclick = ()=>{
 
-   btn.classList.add("current");
+    currentSection = sectionName;
+    currentIndex = index;
 
-  }
+    renderTabs();
+    renderQuestion();
 
-  btn.onclick = ()=>{
+   };
 
-   currentIndex = i;
+   numbers.appendChild(btn);
 
-   renderQuestion();
+  });
 
-  };
-
-  box.appendChild(btn);
+  sectionBox.appendChild(numbers);
+  box.appendChild(sectionBox);
 
  });
 
 }
-
-
-// SAVE AND NEXT
-
-function saveNext(){
-
- let list = sectionQuestions();
-
- if(currentIndex < list.length-1){
-
-  currentIndex++;
-
-  renderQuestion();
-
- }else{
-
-  let currentPos = sections.indexOf(currentSection);
-
-  if(!completedSections.includes(currentSection)){
-
-   completedSections.push(currentSection);
-
-  }
-
-  if(currentPos < sections.length-1){
-
-   currentSection = sections[currentPos+1];
-
-   currentIndex = 0;
-
-   sectionRemaining =
-   Number(test.sectionTimes?.[currentSection] || 0) * 60;
-
-   renderTabs();
-
-   renderQuestion();
-
-   startSectionTimer();
-
-  }else{
-
-   alert("બધા વિભાગ પૂર્ણ થયા છે. હવે ટેસ્ટ Submit કરો.");
-
-  }
-
- }
-
-}
-
 
 // PREVIOUS QUESTION
 
@@ -1964,50 +2021,47 @@ function updateTimer(){
 
 function showInstructions(){
 
- let txt = document.getElementById("instructionText");
-
+ const txt = document.getElementById("instructionText");
  txt.innerHTML = "";
 
- sections.forEach(s=>{
+ sections.forEach(sectionName=>{
 
-  let count = questions.filter(q=>q.section===s).length;
+  const sectionList = questions.filter(
+   q=>q.section===sectionName
+  );
 
-  let p = document.createElement("p");
+  const p = document.createElement("p");
 
-  p.textContent = s + ": " + count + " Questions";
+  const numbers = sectionList.map(
+   (q,index)=>index+1
+  );
+
+  p.style.padding = "10px";
+  p.style.borderBottom = "1px solid #ddd";
+
+  p.textContent =
+   sectionName + ": " + numbers.join(", ");
 
   txt.appendChild(p);
 
  });
 
- let p = document.createElement("p");
+ const attempted = Object.keys(answers).length;
 
- p.textContent =
+ const summary = document.createElement("p");
 
+ summary.textContent =
   "Total Questions: " + questions.length +
-
-  " | Attempted: " + Object.keys(answers).length +
-
+  " | Attempted: " + attempted +
   " | Not Attempted: " +
-  (questions.length-Object.keys(answers).length);
+  (questions.length-attempted);
 
- txt.appendChild(p);
-
- document.getElementById("instructionModal")
- .classList.remove("hidden");
-
-}
-
-
-// CLOSE INSTRUCTIONS
-
-function closeInstructions(){
+ txt.appendChild(summary);
 
  document.getElementById("instructionModal")
- .classList.add("hidden");
+  .classList.remove("hidden");
 
 }
-
 
 // SUBMIT TEST
 
