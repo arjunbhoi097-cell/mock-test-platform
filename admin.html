@@ -1102,29 +1102,37 @@ function renderSections(){
        <div class="question">
 
         ${inlineEditingQuestionIndex===q.originalIndex ? `
-         <label>પ્રશ્ન સુધારો</label>
-         <textarea id="inlineQ${q.originalIndex}" rows="4">${escapeHTML(q.question)}</textarea>
+         
 
-         ${[0,1,2,3].map(n=>`
-          <label>વિકલ્પ ${"ABCD"[n]}</label>
-          <textarea id="inlineOpt${q.originalIndex}_${n}" rows="2">${escapeHTML(q.options[n]||"")}</textarea>
-         `).join("")}
 
-         <label>સાચો જવાબ પસંદ કરો</label>
-         <select id="inlineAns${q.originalIndex}">
-          ${[0,1,2,3].map(n=>`
-           <option value="${n}" ${q.answer===n?"selected":""}>
-            ${"ABCD"[n]}
-           </option>
-          `).join("")}
-         </select>
 
-         <button class="action green" data-save-inline="${q.originalIndex}">Save</button>
-         <button class="action danger" data-delete="${q.originalIndex}">Delete</button>
+<label>Question Number</label>
+<input type="number" min="1"
+ id="inlineNum${q.originalIndex}"
+ value="${q.questionNumber || i+1}">
+
+<label>પ્રશ્ન સુધારો</label>
+<textarea id="inlineQ${q.originalIndex}" rows="4">${escapeHTML(q.question)}</textarea>
+
+${[0,1,2,3].map(n=>`
+ <label>Option ${"ABCD"[n]}</label>
+ <textarea id="inlineOpt${q.originalIndex}_${n}" rows="2">${escapeHTML(q.options[n]||"")}</textarea>
+`).join("")}
+
+<label>સાચો જવાબ</label>
+<select id="inlineAns${q.originalIndex}">
+ ${[0,1,2,3].map(n=>`
+  <option value="${n}" ${q.answer===n?"selected":""}>${"ABCD"[n]}</option>
+ `).join("")}
+</select>
+
+<button class="action green" data-save-inline="${q.originalIndex}">Save Changes</button>
+<button class="action secondary" data-cancel-inline="${q.originalIndex}">Cancel</button>
+<button class="action danger" data-delete="${q.originalIndex}">Delete</button>
 
         ` : `
 
-         <b>${i+1}. ${escapeHTML(q.question)}</b>
+         <b>${q.questionNumber || i+1}. ${escapeHTML(q.question)}</b>
          <div>A. ${escapeHTML(q.options[0])}</div>
          <div>B. ${escapeHTML(q.options[1])}</div>
          <div>C. ${escapeHTML(q.options[2])}</div>
@@ -1173,6 +1181,47 @@ function renderSections(){
  list.querySelectorAll("[data-edit-question]").forEach(btn=>{
  btn.onclick=()=>startEditQuestion(Number(btn.dataset.editQuestion));
 });
+ 
+list.querySelectorAll("[data-save-inline]").forEach(btn=>{
+ btn.onclick=()=>{
+  const index=Number(btn.dataset.saveInline);
+  const q=questions[index];
+  if(!q) return;
+
+  const number=Number(document.getElementById("inlineNum"+index).value);
+  const question=document.getElementById("inlineQ"+index).value.trim();
+
+  const options=[0,1,2,3].map(n=>
+   document.getElementById("inlineOpt"+index+"_"+n).value.trim()
+  );
+
+  const answer=Number(document.getElementById("inlineAns"+index).value);
+
+  if(number<1 || !Number.isInteger(number) || !question || options.some(x=>!x)){
+   alert("બધી વિગતો યોગ્ય રીતે ભરો.");
+   return;
+  }
+
+  q.questionNumber=number;
+  q.question=question;
+  q.options=options;
+  q.answer=answer;
+
+  inlineEditingQuestionIndex=null;
+  renderSections();
+  renderQuestionPreview();
+
+  alert("Question Updated Successfully!");
+ };
+});
+
+list.querySelectorAll("[data-cancel-inline]").forEach(btn=>{
+ btn.onclick=()=>{
+  inlineEditingQuestionIndex=null;
+  renderSections();
+ };
+});
+
 
  list.querySelectorAll("[data-add]").forEach(btn=>{
   btn.onclick=()=>{
@@ -1335,26 +1384,15 @@ function addQuestion(){
 
  
 
+
 function startEditQuestion(index){
  const q=questions[index];
  if(!q) return;
 
- editingQuestionIndex=index;
-
- document.getElementById("qSection").value=q.section;
- document.getElementById("qText").value=q.question;
-
- ["optA","optB","optC","optD"].forEach((id,i)=>{
-  document.getElementById(id).value=q.options[i]||"";
- });
-
- document.getElementById("correct").value=q.answer;
-
+ inlineEditingQuestionIndex=index;
  openSection=q.section;
- renderSections();
- renderQuestionPreview();
 
- document.getElementById("qText").focus();
+ renderSections();
 }
 
 
