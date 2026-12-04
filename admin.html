@@ -1331,30 +1331,18 @@ function removeQuestion(index){
  renderQuestionPreview();
 }
 
+
 function renderQuestionPreview(){
  const selected=document.getElementById("qSection").value;
 
- const filtered=questions
-  .map((q,index)=>({...q,originalIndex:index}))
-  .filter(q=>q.section===selected);
+ const filtered=questions.filter(q=>q.section===selected);
 
  document.getElementById("questionCount").textContent=
   "Questions added: "+filtered.length;
 
- document.getElementById("questionPreview").innerHTML=
-  filtered.map((q,i)=>`
-   <div class="question">
-    <b>${i+1}. ${escapeHTML(q.question)}</b>
-    <button class="action danger"
-     data-preview-delete="${q.originalIndex}">Delete</button>
-   </div>
-  `).join("");
-
- document.querySelectorAll("[data-preview-delete]").forEach(btn=>{
-  btn.onclick=()=>removeQuestion(Number(btn.dataset.previewDelete));
- });
+ // વધારાની Delete-only યાદી દૂર
+ document.getElementById("questionPreview").innerHTML="";
 }
-
 /* =========================
    SAVE TEST
 ========================= */
