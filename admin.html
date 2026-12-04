@@ -1304,26 +1304,45 @@ function addQuestion(){
 
  
 
- function startEditQuestion(index){
+function startEditQuestion(index){
  const q=questions[index];
  if(!q) return;
 
- editingQuestionIndex=index;
+ const question=prompt("પ્રશ્ન સુધારો:",q.question);
+ if(question===null || !question.trim()) return;
 
- document.getElementById("qSection").value=q.section;
- document.getElementById("qText").value=q.question;
+ const options=[...(q.options||[])];
 
- ["optA","optB","optC","optD"].forEach((id,i)=>{
-  document.getElementById(id).value=q.options[i]||"";
- });
+ for(let i=0;i<4;i++){
+  const value=prompt("વિકલ્પ "+("ABCD"[i])+" સુધારો:",options[i]||"");
+  if(value===null || !value.trim()) return;
+  options[i]=value.trim();
+ }
 
- document.getElementById("correct").value=q.answer;
+ const answer=prompt(
+  "સાચા જવાબનો નંબર લખો (1 થી 4):",
+  String(Number(q.answer)+1)
+ );
 
- openSection=q.section;
+ if(answer===null) return;
+
+ const answerIndex=Number(answer)-1;
+ if(!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>3){
+  alert("જવાબ માટે 1 થી 4 નંબર લખો.");
+  return;
+ }
+
+ questions[index]={
+  ...q,
+  question:question.trim(),
+  options,
+  answer:answerIndex
+ };
+
  renderSections();
  renderQuestionPreview();
 
- document.getElementById("qText").focus();
+ alert("પ્રશ્ન સફળતાપૂર્વક સુધારાયો!");
 }
 function removeQuestion(index){
  questions.splice(index,1);
