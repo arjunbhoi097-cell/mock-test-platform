@@ -1926,7 +1926,44 @@ function renderPalette(){
  });
 
 }
+  
+// SAVE AND NEXT QUESTION
 
+function saveNext(){
+
+    let list = sectionQuestions();
+
+    // Move to next question in same section
+    if(currentIndex < list.length - 1){
+
+        currentIndex++;
+
+        renderQuestion();
+        return;
+    }
+
+    // Move to next section
+    let currentPos = sections.indexOf(currentSection);
+
+    if(currentPos < sections.length - 1){
+
+        currentSection = sections[currentPos + 1];
+
+        currentIndex = 0;
+
+        sectionRemaining =
+            (Number(test.sectionTimes?.[currentSection]) || 10) * 60;
+
+        renderTabs();
+        renderQuestion();
+        startSectionTimer();
+
+        return;
+    }
+
+    // Last question
+    alert("આ ટેસ્ટનો છેલ્લો પ્રશ્ન છે.");
+}
 // PREVIOUS QUESTION
 
 function previousQuestion(){
