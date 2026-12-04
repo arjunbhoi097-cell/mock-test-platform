@@ -635,6 +635,103 @@ body{
     grid-template-columns:repeat(5,minmax(0,1fr));
   }
 }
+  /* MOBILE EXAM LAYOUT FIX */
+
+@media(max-width:650px){
+
+    .exam-layout{
+        display:flex !important;
+        flex-direction:column !important;
+        gap:12px;
+    }
+
+    .question-box{
+        width:100%;
+        padding:12px;
+    }
+
+    .exam-layout > .card{
+        width:100%;
+        margin:0;
+    }
+
+    #palette{
+        display:flex;
+        flex-direction:column;
+        width:100%;
+        max-height:none;
+        overflow:visible;
+    }
+
+    .palette-section-numbers{
+        display:grid;
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        gap:7px;
+    }
+
+}
+  /* MOBILE EXAM LARGE READING FONT */
+
+@media(max-width:650px){
+
+    body{
+        font-size:18px;
+    }
+
+    #questionNumber{
+        font-size:18px;
+    }
+
+    #questionMarks{
+        font-size:17px;
+    }
+
+    #questionText{
+        font-size:22px;
+        line-height:1.7;
+        font-weight:700;
+    }
+
+    .option{
+        font-size:20px;
+        line-height:1.7;
+        padding:14px 8px;
+    }
+
+    .option input{
+        transform:scale(1.25);
+        margin-right:12px;
+    }
+
+    .question-box button{
+        font-size:16px;
+        padding:12px 14px;
+    }
+
+    .exam-layout .card h3{
+        font-size:21px;
+    }
+
+    .palette-section-title{
+        font-size:16px;
+    }
+
+    .palette-section-numbers button{
+        font-size:16px;
+        min-height:45px;
+    }
+
+    .legend{
+        font-size:15px;
+        line-height:2;
+    }
+
+    #examSummary{
+        font-size:15px;
+        line-height:1.8;
+    }
+
+}
 </style>
 </head>
 
@@ -2062,7 +2159,13 @@ function showInstructions(){
   .classList.remove("hidden");
 
 }
-
+// CLOSE INSTRUCTIONS MODAL
+function closeInstructions(){
+    const modal = document.getElementById("instructionModal");
+    if(modal){
+        modal.classList.add("hidden");
+    }
+}
 // SUBMIT TEST
 
 function submitExam(auto){
