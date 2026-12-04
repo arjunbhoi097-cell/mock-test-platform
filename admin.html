@@ -1211,7 +1211,7 @@ function deleteSection(name){
     lines.forEach(line => {
         let s = line.trim();
 
-        let ans = s.match(/(?:સાચો જવાબ|જવાબ છે|જવાબ|Correct Answer|Answer|Ans)\s*[:\-]?\s*\(?([ABCD1-4]|પહેલો|બીજો|ત્રીજો|ચોથો)\)?/i);
+        let ans = s.match(/(?:સાચો જવાબ|જવાબ છે|જવાબ|Correct Answer|Answer|Ans)\s*[:\-–—]?\s*\(?([ABCD1-4]|પહેલો|બીજો|ત્રીજો|ચોથો)/i);
 
         if (ans) {
             let a = ans[1].toLowerCase();
