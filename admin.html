@@ -1375,25 +1375,108 @@ document.getElementById("qText").addEventListener("paste", function(e) {
         );
 
         if (answerMatch) {
+
+document.getElementById("qText").addEventListener("paste", function(e) {
+
+    const text = e.clipboardData.getData("text");
+    if (!text.trim()) return;
+
+    const section = document.getElementById("qSection").value.trim();
+
+    if (!section) {
+        alert("પહેલા Section પસંદ કરો.");
+        e.preventDefault();
+        return;
+    }
+
+    const lines = text.split(/\r?\n/);
+    const parsed = [];
+    let current = null;
+    let optionIndex = -1;
+
+    function startQuestion(line) {
+        return /^(?:પ્રશ્ન\s*)?\d+\s*[.)।:-]\s*/i.test(line.trim());
+    }
+
+    function cleanQuestion(line) {
+        return line.trim().replace(
+            /^(?:પ્રશ્ન\s*)?\d+\s*[.)।:-]\s*/i,
+            ""
+        );
+    }
+
+    function finishQuestion() {
+        if (!current) return;
+
+        current.question = current.question.trim();
+        current.options = current.options.map(x => x.trim());
+
+        if (
+            current.question &&
+            current.options.every(x => x !== "") &&
+            current.answer !== null
+        ) {
+            parsed.push(current);
+        }
+
+        current = null;
+        optionIndex = -1;
+    }
+
+    lines.forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        // Question
+        if (startQuestion(line)) {
+            finishQuestion();
+
+            current = {
+                question: cleanQuestion(line),
+                options: ["", "", "", ""],
+                answer: null
+            };
+
+            return;
+        }
+
+        if (!current) {
+            current = {
+                question: "",
+                options: ["", "", "", ""],
+                answer: null
+            };
+        }
+
+        // Correct Answer
+        const answerMatch = line.match(
+            /^(?:સાચો\s*જવાબ|જવાબ|correct\s*answer|answer|ans)\s*[:：=\-]\s*[\(\[]?([ABCD1-4])[\)\]]?/i
+        );
+
+        if (answerMatch) {
             const a = answerMatch[1].toUpperCase();
+
             current.answer = /^[1-4]$/.test(a)
                 ? Number(a) - 1
                 : "ABCD".indexOf(a);
+
             optionIndex = -1;
             return;
         }
 
-        const optionMatch =
-            line.match(/^(?:વિકલ્પ\s*)?[\(\[]?([ABCD])[\)\].:\-]\s*(.*)$/i) ||
-            line.match(/^Option\s*([ABCD])\s*[:\-]\s*(.*)$/i) ||
-            line.match(/^વિકલ્પ\s*\(([ABCD])\)\s*(.*)$/i);
+        // Options A, B, C, D
+        const optionMatch = line.match(
+            /^(?:\(?([ABCD])\)?\s*[.)।:\-]|\[([ABCD])\])\s*(.*)$/i
+        );
 
         if (optionMatch) {
-            optionIndex = "ABCD".indexOf(optionMatch[1].toUpperCase());
-            current.options[optionIndex] = optionMatch[2].trim();
+            const letter = (optionMatch[1] || optionMatch[2]).toUpperCase();
+            optionIndex = "ABCD".indexOf(letter);
+            current.options[optionIndex] = optionMatch[3].trim();
             return;
         }
 
+        // Continue option or question text
         if (optionIndex >= 0) {
             current.options[optionIndex] +=
                 (current.options[optionIndex] ? "\n" : "") + line;
@@ -1408,11 +1491,13 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     e.preventDefault();
 
     if (!parsed.length) {
-        alert("પ્રશ્નો ઓળખી શકાયા નથી. પ્રશ્ન, ચાર વિકલ્પ અને સાચો જવાબ તપાસો.");
+        alert("પ્રશ્ન, ચાર વિકલ્પ અને સાચો જવાબ તપાસો.");
         return;
     }
 
-    const nextNumber = questions.filter(q => q.section === section).length + 1;
+    const nextNumber = questions.filter(
+        q => q.section === section
+    ).length + 1;
 
     parsed.forEach((q, i) => {
         questions.push({
@@ -1425,19 +1510,26 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     });
 
     document.getElementById("qText").value = "";
+
     ["optA", "optB", "optC", "optD"].forEach(id => {
         document.getElementById(id).value = "";
     });
 
+    document.getElementById("correct").value = "";
+
     openSection = section;
+
     renderSections();
     renderQuestionPreview();
 
     document.getElementById("questionCount").textContent =
-        "Questions added: " +
-        questions.filter(q => q.section === section).length +
-        " | હમણાં ઉમેરાયા: " + parsed.length;
+        "Questions added: " + parsed.length +
+        " | Total: " +
+        questions.filter(q => q.section === section).length;
+
+    alert(parsed.length + " પ્રશ્નો સફળતાપૂર્વક ઉમેરાયા!");
 });
+
 
 
 
