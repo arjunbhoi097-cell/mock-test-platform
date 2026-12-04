@@ -1309,7 +1309,6 @@ function deleteSection(name){
 ========================= */
 
  
-
 document.getElementById("qText").addEventListener("paste", function(e) {
 
     const text = e.clipboardData.getData("text");
@@ -1323,20 +1322,19 @@ document.getElementById("qText").addEventListener("paste", function(e) {
         return;
     }
 
-    const lines = text.split(/\r?\n/);
+    e.preventDefault();
+
+    const lines = text.replace(/\r/g, "").split("\n");
     const parsed = [];
     let current = null;
     let optionIndex = -1;
 
-    function startQuestion(line) {
-        return /^(?:પ્રશ્ન\s*)?\d+\s*[.)।:-]\s*/i.test(line.trim());
-    }
-
-    function cleanQuestion(line) {
-        return line.trim().replace(
-            /^(?:પ્રશ્ન\s*)?\d+\s*[.)।:-]\s*/i,
-            ""
-        );
+    function newQuestion() {
+        return {
+            question: "",
+            options: ["", "", "", ""],
+            answer: null
+        };
     }
 
     function finishQuestion() {
@@ -1347,7 +1345,7 @@ document.getElementById("qText").addEventListener("paste", function(e) {
 
         if (
             current.question &&
-            current.options.every(x => x !== "") &&
+            current.options.every(x => x) &&
             current.answer !== null
         ) {
             parsed.push(current);
@@ -1357,42 +1355,41 @@ document.getElementById("qText").addEventListener("paste", function(e) {
         optionIndex = -1;
     }
 
-    lines.forEach(rawLine => {
-        const line = rawLine.trim();
+    function isQuestionStart(line) {
+        return /^(?:(?:પ્રશ્ન(?:\s*નંબર)?|Q)\s*\.?\s*)?\d+\s*[.):।-]\s*/i.test(line);
+    }
+
+    function cleanQuestion(line) {
+        return line.replace(
+            /^(?:(?:પ્રશ્ન(?:\s*નંબર)?|Q)\s*\.?\s*)?\d+\s*[.):।-]\s*/i,
+            ""
+        ).trim();
+    }
+
+    lines.forEach(raw => {
+        let line = raw.trim();
         if (!line) return;
 
-        // Question
-        if (startQuestion(line)) {
+        // New question
+        if (isQuestionStart(line)) {
             finishQuestion();
-
-            current = {
-                question: cleanQuestion(line),
-                options: ["", "", "", ""],
-                answer: null
-            };
-
+            current = newQuestion();
+            current.question = cleanQuestion(line);
             return;
         }
 
-        if (!current) {
-            current = {
-                question: "",
-                options: ["", "", "", ""],
-                answer: null
-            };
-        }
+        if (!current) current = newQuestion();
 
-        // Correct Answer
+        // Correct answer in Gujarati or English
         const answerMatch = line.match(
-            /^(?:સાચો\s*જવાબ|જવાબ|correct\s*answer|answer|ans)\s*[:：=\-]\s*[\(\[]?([ABCD1-4])[\)\]]?/i
+            /^(?:સાચો\s*જવાબ|યોગ્ય\s*જવાબ|જવાબ|correct\s*answer|correct\s*option|answer|ans)\s*[:：=.\-]?\s*[\(\[]?\s*([ABCD1-4])\s*[\)\]]?/i
         );
 
         if (answerMatch) {
-            const a = answerMatch[1].toUpperCase();
-
-            current.answer = /^[1-4]$/.test(a)
-                ? Number(a) - 1
-                : "ABCD".indexOf(a);
+            const value = answerMatch[1].toUpperCase();
+            current.answer = /^[1-4]$/.test(value)
+                ? Number(value) - 1
+                : "ABCD".indexOf(value);
 
             optionIndex = -1;
             return;
@@ -1400,17 +1397,19 @@ document.getElementById("qText").addEventListener("paste", function(e) {
 
         // Options A, B, C, D
         const optionMatch = line.match(
-            /^(?:\(?([ABCD])\)?\s*[.)।:\-]|\[([ABCD])\])\s*(.*)$/i
+            /^(?:વિકલ્પ\s*)?[\(\[]?([ABCD])[\)\]]?\s*[.):।-]\s*(.*)$/i
         );
 
         if (optionMatch) {
-            const letter = (optionMatch[1] || optionMatch[2]).toUpperCase();
-            optionIndex = "ABCD".indexOf(letter);
-            current.options[optionIndex] = optionMatch[3].trim();
+            optionIndex = "ABCD".indexOf(
+                optionMatch[1].toUpperCase()
+            );
+
+            current.options[optionIndex] = optionMatch[2].trim();
             return;
         }
 
-        // Continue option or question text
+        // Continue question or option text
         if (optionIndex >= 0) {
             current.options[optionIndex] +=
                 (current.options[optionIndex] ? "\n" : "") + line;
@@ -1422,10 +1421,8 @@ document.getElementById("qText").addEventListener("paste", function(e) {
 
     finishQuestion();
 
-    e.preventDefault();
-
     if (!parsed.length) {
-        alert("પ્રશ્ન, ચાર વિકલ્પ અને સાચો જવાબ તપાસો.");
+        alert("પ્રશ્નો ઓળખાયા નથી. ચાર વિકલ્પ અને સાચા જવાબની વિગતો તપાસો.");
         return;
     }
 
@@ -1452,7 +1449,6 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     document.getElementById("correct").value = "";
 
     openSection = section;
-
     renderSections();
     renderQuestionPreview();
 
@@ -1464,6 +1460,10 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     alert(parsed.length + " પ્રશ્નો સફળતાપૂર્વક ઉમેરાયા!");
 });
 
+
+
+                
+    
 
 
 
