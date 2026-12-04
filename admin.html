@@ -1199,6 +1199,64 @@ function deleteSection(name){
    QUESTION MANAGEMENT
 ========================= */
 
+ document.getElementById("qText").addEventListener("paste", function(e) {
+    const text = e.clipboardData.getData("text");
+    const lines = text.split(/\r?\n/);
+
+    let question = [];
+    let options = ["", "", "", ""];
+    let current = -1;
+    let answer = null;
+
+    lines.forEach(line => {
+        let s = line.trim();
+
+        let ans = s.match(/(?:સાચો જવાબ|જવાબ છે|જવાબ|Correct Answer|Answer|Ans)\s*[:\-]?\s*\(?([ABCD1-4]|પહેલો|બીજો|ત્રીજો|ચોથો)\)?/i);
+
+        if (ans) {
+            let a = ans[1].toLowerCase();
+            answer = ({
+                a: 0, b: 1, c: 2, d: 3,
+                "1": 0, "2": 1, "3": 2, "4": 3,
+                "પહેલો": 0, "બીજો": 1, "ત્રીજો": 2, "ચોથો": 3
+            })[a];
+            return;
+        }
+
+        let opt = s.match(/^(?:વિકલ્પ\s*)?[\(\[]?([ABCD])[\)\].:\-]\s*(.*)$/i)
+            || s.match(/^Option\s*([ABCD])\s*[:\-]\s*(.*)$/i);
+
+        if (opt) {
+            current = "ABCD".indexOf(opt[1].toUpperCase());
+            options[current] = opt[2].trim();
+        } else if (/^વિકલ્પ\s*\([ABCD]\)/i.test(s)) {
+            let m = s.match(/^વિકલ્પ\s*\(([ABCD])\)\s*(.*)$/i);
+            current = "ABCD".indexOf(m[1].toUpperCase());
+            options[current] = m[2].trim();
+        } else if (current >= 0 && s) {
+            options[current] += "\n" + s;
+        } else if (s) {
+            question.push(s);
+        }
+    });
+
+    if (options.some(x => x.trim())) {
+        e.preventDefault();
+
+        document.getElementById("qText").value =
+            question.join("\n").replace(/^પ્રશ્ન\s*\d*[:.)\-]?\s*/i, "").trim();
+
+        ["optA", "optB", "optC", "optD"].forEach((id, i) => {
+            document.getElementById(id).value = options[i].trim();
+        });
+
+        if (answer !== null) {
+            document.getElementById("correct").value = answer;
+        }
+
+        renderQuestionPreview();
+    }
+});
 function addQuestion(){
  if(!requireAdmin()) return;
 
