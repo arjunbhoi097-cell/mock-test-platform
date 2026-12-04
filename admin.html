@@ -1114,10 +1114,20 @@ function renderSections(){
 <label>પ્રશ્ન સુધારો</label>
 <textarea id="inlineQ${q.originalIndex}" rows="4">${escapeHTML(q.question)}</textarea>
 
-${[0,1,2,3].map(n=>`
- <label>Option ${"ABCD"[n]}</label>
- <textarea id="inlineOpt${q.originalIndex}_${n}" rows="2">${escapeHTML(q.options[n]||"")}</textarea>
-`).join("")}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+ ${[0,1,2,3].map(n=>`
+  <div>
+   <label>Option ${"ABCD"[n]}</label>
+   <textarea
+    id="inlineOpt${q.originalIndex}_${n}"
+    rows="2"
+    style="width:100%;box-sizing:border-box;"
+   >${escapeHTML(q.options[n]||"")}</textarea>
+  </div>
+ `).join("")}
+</div>
+
 
 <label>સાચો જવાબ</label>
 <select id="inlineAns${q.originalIndex}">
