@@ -1499,10 +1499,17 @@ function deleteTest(id){
 ========================= */
 
 
+
 function renderBank(){
- const all=getTests().flatMap(t=>
-  (t.questions||[]).map(q=>({...q,testName:t.name}))
- );
+ const tests=getTests();
+ let all=[];
+
+ tests.forEach((t,ti)=>{
+  (t.questions||[]).forEach((q,qi)=>{
+   all.push({...q,testId:t.id,questionIndex:qi,
+    testName:t.name});
+  });
+ });
 
  document.getElementById("bankList").innerHTML=all.length
   ?all.map((q,i)=>`
@@ -1514,12 +1521,108 @@ function renderBank(){
     </div>
 
     <p style="color:green;font-weight:bold">
-     સાચો જવાબ: ${"ABCD"[Number(q.answer)]||"જવાબ ઉપલબ્ધ નથી"}
+     સાચો જવાબ: ${escapeHTML(
+      (q.options||[])[Number(q.answer)] || "જવાબ ઉપલબ્ધ નથી"
+     )}
     </p>
+
+    <button class="action"
+     data-bank-edit="${escapeHTML(q.testId)}"
+     data-qindex="${q.questionIndex}">Edit</button>
+
+    <button class="action danger"
+     data-bank-delete="${escapeHTML(q.testId)}"
+     data-qindex="${q.questionIndex}">Delete</button>
    </div>
   `).join("")
   :'<div class="card">હજુ કોઈ પ્રશ્ન નથી.</div>';
+
+ document.querySelectorAll("[data-bank-edit]").forEach(btn=>{
+  btn.onclick=()=>editBankQuestion(
+   btn.dataset.bankEdit,Number(btn.dataset.qindex)
+  );
+ });
+
+ document.querySelectorAll("[data-bank-delete]").forEach(btn=>{
+  btn.onclick=()=>deleteBankQuestion(
+   btn.dataset.bankDelete,Number(btn.dataset.qindex)
+  );
+ });
 }
+
+function editBankQuestion(testId,index){
+ if(!requireAdmin()) return;
+
+ const tests=getTests();
+ const ti=tests.findIndex(t=>String(t.id)===String(testId));
+ if(ti<0) return;
+
+ const q=tests[ti].questions[index];
+ if(!q) return;
+
+ const question=prompt("પ્રશ્ન સુધારો:",q.question);
+ if(question===null || !question.trim()) return;
+
+ const options=[...(q.options||[])];
+
+ for(let i=0;i<4;i++){
+  const value=prompt("વિકલ્પ "+(i+1)+" સુધારો:",options[i]||"");
+  if(value===null) return;
+  if(!value.trim()){
+   alert("ચારેય વિકલ્પ જરૂરી છે.");
+   return;
+  }
+  options[i]=value.trim();
+ }
+
+ const answer=prompt(
+  "સાચા જવાબનો નંબર લખો (1 થી 4):",
+  String(Number(q.answer)+1)
+ );
+
+ if(answer===null) return;
+
+ const answerIndex=Number(answer)-1;
+ if(!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>3){
+  alert("જવાબ માટે 1 થી 4 નંબર લખો.");
+  return;
+ }
+
+ tests[ti].questions[index]={
+  ...q,
+  question:question.trim(),
+  options,
+  answer:answerIndex
+ };
+
+ putTests(tests);
+ renderBank();
+ renderTests();
+ updateDashboard();
+ alert("પ્રશ્ન સુધારાઈ ગયો!");
+}
+
+function deleteBankQuestion(testId,index){
+ if(!requireAdmin()) return;
+
+ if(!confirm("શું આ પ્રશ્ન Delete કરવો છે?")) return;
+
+ const tests=getTests();
+ const ti=tests.findIndex(t=>String(t.id)===String(testId));
+ if(ti<0 || !tests[ti].questions[index]) return;
+
+ tests[ti].questions.splice(index,1);
+ tests[ti].totalQuestions=tests[ti].questions.length;
+ tests[ti].totalMarks=tests[ti].questions.length*(Number(tests[ti].marks)||1);
+
+ putTests(tests);
+ renderBank();
+ renderTests();
+ updateDashboard();
+
+ alert("પ્રશ્ન Delete થઈ ગયો!");
+}
+
 
 
 /* =========================
