@@ -883,6 +883,7 @@ const db = firebase.firestore();
 let currentAdmin = null;
 let questions = [];
 let editingId = null;
+ let editingQuestionIndex = null;
 let openSection = null;
 let sections = [];
 
@@ -1102,7 +1103,12 @@ function renderSections(){
        <div>B. ${escapeHTML(q.options[1])}</div>
        <div>C. ${escapeHTML(q.options[2])}</div>
        <div>D. ${escapeHTML(q.options[3])}</div>
-       <button class="action danger" data-delete="${q.originalIndex}">Delete</button>
+       <p style="color:green;font-weight:bold">
+ સાચો જવાબ: ${escapeHTML(q.options[q.answer]||"")}
+</p>
+
+<button class="action" data-edit-question="${q.originalIndex}">Edit</button>
+<button class="action danger" data-delete="${q.originalIndex}">Delete</button>
       </div>
      `).join("")}
 
@@ -1133,6 +1139,9 @@ function renderSections(){
  list.querySelectorAll("[data-delete]").forEach(btn=>{
   btn.onclick=()=>removeQuestion(Number(btn.dataset.delete));
  });
+ list.querySelectorAll("[data-edit-question]").forEach(btn=>{
+ btn.onclick=()=>startEditQuestion(Number(btn.dataset.editQuestion));
+});
 
  list.querySelectorAll("[data-add]").forEach(btn=>{
   btn.onclick=()=>{
@@ -1257,15 +1266,15 @@ function deleteSection(name){
         renderQuestionPreview();
     }
 });
+
+
 function addQuestion(){
  if(!requireAdmin()) return;
 
  const section=document.getElementById("qSection").value.trim();
  const question=document.getElementById("qText").value.trim();
-
  const options=["optA","optB","optC","optD"]
   .map(id=>document.getElementById(id).value.trim());
-
  const answer=Number(document.getElementById("correct").value);
 
  if(!section || !question || options.some(x=>!x)){
@@ -1273,20 +1282,49 @@ function addQuestion(){
   return;
  }
 
- questions.push({section,question,options,answer});
+ const q={section,question,options,answer};
+
+ if(editingQuestionIndex!==null){
+  questions[editingQuestionIndex]=q;
+  editingQuestionIndex=null;
+  alert("Question Updated Successfully!");
+ }else{
+  questions.push(q);
+ }
 
  document.getElementById("qText").value="";
-
  ["optA","optB","optC","optD"].forEach(id=>{
   document.getElementById(id).value="";
  });
 
  openSection=section;
-
  renderSections();
  renderQuestionPreview();
 }
 
+ 
+
+ function startEditQuestion(index){
+ const q=questions[index];
+ if(!q) return;
+
+ editingQuestionIndex=index;
+
+ document.getElementById("qSection").value=q.section;
+ document.getElementById("qText").value=q.question;
+
+ ["optA","optB","optC","optD"].forEach((id,i)=>{
+  document.getElementById(id).value=q.options[i]||"";
+ });
+
+ document.getElementById("correct").value=q.answer;
+
+ openSection=q.section;
+ renderSections();
+ renderQuestionPreview();
+
+ document.getElementById("qText").focus();
+}
 function removeQuestion(index){
  questions.splice(index,1);
  renderSections();
