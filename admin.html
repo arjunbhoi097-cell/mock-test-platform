@@ -879,7 +879,13 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
-
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+.then(() => {
+  console.log("Admin Login Session Saved");
+})
+.catch(error => {
+  console.error("Session Error:", error);
+});
 let currentAdmin = null;
 let questions = [];
 let editingId = null;
