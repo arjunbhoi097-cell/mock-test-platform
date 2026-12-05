@@ -1312,7 +1312,205 @@ function deleteSection(name){
 
 
     
+/* ===== AUTO MCQ PASTE SYSTEM ===== */
 
+function cleanMCQText(text){
+ return text
+  .replace(/\r/g,"\n")
+  .replace(/\*\*/g,"")
+  .replace(/__/g,"")
+  .replace(/[ \t]+/g," ")
+  .trim();
+}
+
+function parseBulkMCQ(rawText){
+
+ const text=cleanMCQText(rawText);
+ if(!text) return [];
+
+ const lines=text.split("\n")
+  .map(line=>line.trim())
+  .filter(line=>line.length>0);
+
+ const questionStart=/^(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*\d+\s*[.:)\-]?\s*|^\d+\s*[.)]\s*/i;
+
+ const blocks=[];
+ let current=[];
+
+ lines.forEach(line=>{
+  if(questionStart.test(line) && current.length){
+   blocks.push(current);
+   current=[];
+  }
+  current.push(line);
+ });
+
+ if(current.length) blocks.push(current);
+
+ const parsed=[];
+
+ blocks.forEach(block=>{
+
+  let question=[];
+  let options=["","","",""];
+  let answerText="";
+  let currentOption=-1;
+
+  block.forEach(line=>{
+
+   line=line.replace(/^[-•]\s*/,"").trim();
+
+   const answerMatch=line.match(
+    /^(?:સાચો\s*જવાબ|જવાબ|correct\s*answer|answer|ans)\s*[:：\-]\s*(.*)$/i
+   );
+
+   if(answerMatch){
+    answerText=answerMatch[1].trim();
+    currentOption=-1;
+    return;
+   }
+
+   const optionMatch=line.match(
+    /^\s*(?:\(([A-Dઅબકડ])\)|([A-Dઅબકડ])[.)\-:]?)\s*(.*)$/i
+   );
+
+   if(optionMatch){
+    const label=(optionMatch[1]||optionMatch[2]).toUpperCase();
+    const optionText=optionMatch[3].trim();
+
+    const index={
+     "A":0,"B":1,"C":2,"D":3,
+     "અ":0,"બ":1,"ક":2,"ડ":3
+    }[label];
+
+    if(index!==undefined){
+     options[index]=optionText;
+     currentOption=index;
+    }
+    return;
+   }
+
+   if(currentOption!==-1){
+    options[currentOption]+=" "+line;
+   }else{
+    question.push(line);
+   }
+  });
+
+  let questionText=question.join(" ").trim();
+
+  questionText=questionText.replace(
+   /^(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*\d+\s*[.:)\-]?\s*/i,
+   ""
+  );
+
+  questionText=questionText.replace(/^\d+\s*[.)]\s*/,"");
+
+  if(!questionText || options.some(x=>!x.trim()) || !answerText){
+   return;
+  }
+
+  let answer=answerText.trim();
+
+  const answerLetter=answer.match(/^\(?\s*([A-Dઅબકડ1-4])\s*\)?(?:[.)\-:]|\s|$)/i);
+
+  let answerIndex=-1;
+
+  if(answerLetter){
+   const label=answerLetter[1].toUpperCase();
+
+   answerIndex={
+    "A":0,"B":1,"C":2,"D":3,
+    "અ":0,"બ":1,"ક":2,"ડ":3,
+    "1":0,"2":1,"3":2,"4":3
+   }[label];
+  }
+
+  if(answerIndex===-1){
+   const answerClean=answer
+    .replace(/^(?:A|B|C|D|અ|બ|ક|ડ)\s*[.)\-:]?\s*/i,"")
+    .trim();
+
+   answerIndex=options.findIndex(option=>
+    option.trim()===answerClean
+   );
+  }
+
+  if(answerIndex===undefined || answerIndex<0 || answerIndex>3){
+   return;
+  }
+
+  parsed.push({
+   question:questionText,
+   options:options.map(x=>x.trim()),
+   answer:answerIndex
+  });
+
+ });
+
+ return parsed;
+}
+
+/* સાદા Text અને Copy Icon બંને માટે */
+document.getElementById("qText").addEventListener("paste",function(event){
+
+ const clipboard=event.clipboardData;
+ if(!clipboard) return;
+
+ let pastedText=clipboard.getData("text/plain");
+
+ if(!pastedText){
+  const html=clipboard.getData("text/html");
+
+  if(html){
+   const temp=document.createElement("div");
+   temp.innerHTML=html;
+   pastedText=temp.innerText || temp.textContent || "";
+  }
+ }
+
+ const parsed=parseBulkMCQ(pastedText);
+
+ if(!parsed.length){
+  return;
+ }
+
+ const section=document.getElementById("qSection").value.trim();
+
+ if(!section){
+  alert("પહેલાં Section / Subject પસંદ કરો.");
+  return;
+ }
+
+ if(!requireAdmin()){
+  return;
+ }
+
+ event.preventDefault();
+
+ parsed.forEach(item=>{
+  questions.push({
+   section:section,
+   question:item.question,
+   options:item.options,
+   answer:item.answer
+  });
+ });
+
+ openSection=section;
+
+ document.getElementById("qText").value="";
+ ["optA","optB","optC","optD"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ renderSections();
+ renderQuestionPreview();
+
+ alert(parsed.length+" પ્રશ્નો સફળતાપૂર્વક અલગ MCQ તરીકે ઉમેરાયા!");
+});
+
+/* ===== END AUTO MCQ PASTE SYSTEM ===== */
 function addQuestion(){
  if(!requireAdmin()) return;
 
