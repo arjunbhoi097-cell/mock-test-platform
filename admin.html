@@ -1759,10 +1759,10 @@ function editTest(id){
 
  openSection=sections[0]||null;
 
- renderSections();
- document.getElementById("qSection").value=sections[0]||"";
- renderQuestionPreview();
- showPage("create");
+document.getElementById("qSection").value=sections[0]||"";
+renderSections();
+renderQuestionPreview();
+showPage("create");
 }
 
 function deleteTest(id){
