@@ -1430,10 +1430,7 @@ if (!line || /^[-*_]{3,}$/.test(line)) return;
         }
 
         // વિકલ્પ ઓળખો
-        const optionMatch = line.match(
-            /^(?:વિકલ્પ\s*)?[\(\[]?\s*([ABCDઅબકડ])\s*[\)\]]?\s*[.):।-]\s*(.*)$/i
-        );
-
+        const optionMatch = line.match(/^(?:વિકલ્પ\s*)?[\(\[]?\s*([ABCDઅબકડ])\s*[\)\]]?\s*(?:[.):।-]\s*)?(.*)$/i);
         if (optionMatch) {
             const index = getOptionIndex(optionMatch[1]);
 
