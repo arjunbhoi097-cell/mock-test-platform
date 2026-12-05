@@ -1481,9 +1481,208 @@ document.getElementById("qText").addEventListener("paste", function(e) {
 
         // બાકીનું લખાણ
         if (optionIndex >= 0) {
+
+document.getElementById("qText").addEventListener("paste", function(e) {
+
+    const clipboard = e.clipboardData;
+    let text = clipboard.getData("text/plain");
+
+    if (!text && clipboard.getData("text/html")) {
+        const temp = document.createElement("div");
+        temp.innerHTML = clipboard.getData("text/html");
+        text = temp.innerText || temp.textContent;
+    }
+
+    if (!text.trim()) return;
+
+    e.preventDefault();
+
+    const section = document.getElementById("qSection").value.trim();
+
+    if (!section) {
+        alert("પહેલા Section પસંદ કરો.");
+        return;
+    }
+
+    // Gujarati numbers ને English numbers માં ફેરવો
+    const gujaratiDigits = "૦૧૨૩૪૫૬૭૮૯";
+
+    text = text.replace(/[૦-૯]/g, d =>
+        gujaratiDigits.indexOf(d)
+    );
+
+    // Markdown અને Copy Icon ના formatting દૂર કરો
+    function cleanLine(line) {
+        return line
+            .replace(/```[\w-]*/g, "")
+            .replace(/[\u200B-\u200D\uFEFF]/g, "")
+            .replace(/\u00A0/g, " ")
+            .replace(/^\s*>\s?/g, "")
+            .replace(/\*\*/g, "")
+            .replace(/__/g, "")
+            .replace(/`/g, "")
+            .trim();
+    }
+
+    const lines = text
+        .replace(/\r/g, "")
+        .split("\n")
+        .map(cleanLine);
+
+    const parsed = [];
+    let current = null;
+    let optionIndex = -1;
+    let skipped = 0;
+
+    function newQuestion() {
+        return {
+            question: "",
+            options: ["", "", "", ""],
+            answer: null
+        };
+    }
+
+    function getOptionIndex(label) {
+        const value = label.toUpperCase();
+
+        const english = ["A", "B", "C", "D"].indexOf(value);
+
+        if (english !== -1) return english;
+
+        return ["અ", "બ", "ક", "ડ"].indexOf(value);
+    }
+
+    function questionStart(line) {
+
+        let match = line.match(
+            /^(?:(?:પ્રશ્ન(?:\s*નં(?:બર)?)?|Q(?:uestion)?)\s*)?(\d{1,4})\s*[.):।-]\s*(.*)$/i
+        );
+
+        if (match) return match[2].trim();
+
+        match = line.match(/^પ્રશ્ન\s*[:：-]\s*(.+)$/i);
+
+        if (match) return match[1].trim();
+
+        return null;
+    }
+
+    function normalizeAnswer(value) {
+        return value.toLowerCase()
+            .replace(/[().:।-]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function finishQuestion() {
+
+        if (!current) return;
+
+        current.question = current.question.trim();
+
+        current.options = current.options.map(x => x.trim());
+
+        if (
+            current.question &&
+            current.options.every(x => x.length > 0) &&
+            current.answer !== null &&
+            current.answer >= 0 &&
+            current.answer <= 3
+        ) {
+            parsed.push(current);
+        } else {
+            skipped++;
+        }
+
+        current = null;
+        optionIndex = -1;
+    }
+
+    lines.forEach(line => {
+
+        if (!line || /^[-*_]{3,}$/.test(line)) return;
+
+        const question = questionStart(line);
+
+        if (question !== null) {
+
+            finishQuestion();
+
+            current = newQuestion();
+            current.question = question;
+
+            return;
+        }
+
+        if (!current) return;
+
+        // સાચો જવાબ ઓળખવો
+        const answerMatch = line.match(
+            /^(?:સાચો\s*જવાબ|યોગ્ય\s*જવાબ|જવાબ|correct\s*answer|correct\s*option|answer|ans)\s*[:：=. -]?\s*(.*)$/i
+        );
+
+        if (answerMatch) {
+
+            const answerText = answerMatch[1].trim();
+
+            const letterMatch = answerText.match(
+                /^(?:(?:વિકલ્પ|option)\s*)?\(?([ABCDઅબકડ])\)?(?:\s|[.):,-]|$)/i
+            );
+
+            const numberMatch = answerText.match(/^([1-4])(?:\s|$)/);
+
+            if (letterMatch) {
+
+                current.answer = getOptionIndex(letterMatch[1]);
+
+            } else if (numberMatch) {
+
+                current.answer = Number(numberMatch[1]) - 1;
+
+            } else {
+
+                const answerValue = normalizeAnswer(answerText);
+
+                current.answer = current.options.findIndex(option =>
+                    normalizeAnswer(option) === answerValue
+                );
+            }
+
+            optionIndex = -1;
+            return;
+        }
+
+        // English અને Gujarati વિકલ્પ ઓળખવા
+        const optionMatch = line.match(
+            /^(?:(?:વિકલ્પ|option)\s*)?(?:\(\s*([ABCDઅબકડ])\s*\)|\[\s*([ABCDઅબકડ])\s*\]|([ABCDઅબકડ])\s*[).:।-])\s*(.*)$/i
+        );
+
+        if (optionMatch) {
+
+            const label =
+                optionMatch[1] ||
+                optionMatch[2] ||
+                optionMatch[3];
+
+            const index = getOptionIndex(label);
+
+            if (index !== -1) {
+
+                optionIndex = index;
+                current.options[index] = optionMatch[4].trim();
+
+                return;
+            }
+        }
+
+        // બાકીનું લખાણ પ્રશ્ન અથવા વિકલ્પમાં ઉમેરવું
+        if (optionIndex >= 0) {
+
             current.options[optionIndex] +=
                 (current.options[optionIndex] ? "\n" : "") + line;
+
         } else {
+
             current.question +=
                 (current.question ? "\n" : "") + line;
         }
@@ -1492,15 +1691,17 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     finishQuestion();
 
     if (!parsed.length) {
-        alert("કોઈ સંપૂર્ણ પ્રશ્ન મળ્યો નથી. પ્રશ્ન અને ચાર વિકલ્પ તપાસો.");
+        alert("પ્રશ્નો ઓળખાયા નથી. પ્રશ્ન નંબર, ચાર વિકલ્પ અને સાચો જવાબ તપાસો.");
         return;
     }
 
+    // બધા પ્રશ્નો એકસાથે ઉમેરવા
     const nextNumber = questions.filter(
         q => q.section === section
     ).length + 1;
 
     parsed.forEach((q, i) => {
+
         questions.push({
             section: section,
             question: q.question,
@@ -1508,6 +1709,7 @@ document.getElementById("qText").addEventListener("paste", function(e) {
             answer: q.answer,
             questionNumber: nextNumber + i
         });
+
     });
 
     document.getElementById("qText").value = "";
@@ -1517,6 +1719,7 @@ document.getElementById("qText").addEventListener("paste", function(e) {
     });
 
     openSection = section;
+
     renderSections();
     renderQuestionPreview();
 
@@ -1526,9 +1729,10 @@ document.getElementById("qText").addEventListener("paste", function(e) {
         questions.filter(q => q.section === section).length;
 
     alert(
-        parsed.length + " પ્રશ્નો ઉમેરાયા!" +
+        parsed.length + " પ્રશ્નો સફળતાપૂર્વક ઉમેરાયા!" +
         (skipped ? "\n" + skipped + " અધૂરા પ્રશ્નો ઉમેરાયા નથી." : "")
     );
+
 });
 
 function addQuestion(){
