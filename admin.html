@@ -1086,11 +1086,16 @@ function renderSections(){
   option.textContent = s;
   select.appendChild(option);
  });
-
- if(sections.includes(previousValue)){
-  select.value = previousValue;
- }
-
+if(sections.includes(previousValue)){
+ select.value = previousValue;
+}
+else if(sections.includes(openSection)){
+ select.value = openSection;
+}
+else if(sections.length){
+ select.value = sections[0];
+}
+ 
  list.innerHTML = sections.filter(s=>s===select.value).map(s=>{
   const items = questions
    .map((q,i)=>({...q,originalIndex:i}))
