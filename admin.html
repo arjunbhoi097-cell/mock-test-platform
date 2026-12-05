@@ -1469,6 +1469,7 @@ document.getElementById("qText").addEventListener("paste",function(event){
   }
  }
 
+ alert("Paste થયેલા કુલ અક્ષરો: "+pastedText.length+"\n\n"+pastedText.substring(0,300));
  const parsed=parseBulkMCQ(pastedText);
 
  if(!parsed.length){
