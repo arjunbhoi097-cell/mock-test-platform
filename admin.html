@@ -1332,7 +1332,7 @@ function parseBulkMCQ(rawText){
   .map(line=>line.trim())
   .filter(line=>line.length>0);
 
- const questionStart=/^(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*\d+\s*[.:)\-]?\s*|^\d+\s*[.)]\s*/i;
+ const questionStart=/^(?:(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*[0-9૦-૯]+|[0-9૦-૯]+(?:[.)।:]|️⃣|⃣))\s*/i;
 
  const blocks=[];
  let current=[];
@@ -1400,11 +1400,11 @@ function parseBulkMCQ(rawText){
   let questionText=question.join(" ").trim();
 
   questionText=questionText.replace(
-   /^(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*\d+\s*[.:)\-]?\s*/i,
+   /^(?:પ્રશ્ન(?:\s*ક્રમાંક)?|question|q)\s*[0-9૦-૯]+\s*[.:)\-]?\s*/i,
    ""
   );
 
-  questionText=questionText.replace(/^\d+\s*[.)]\s*/,"");
+  questionText=questionText.replace(/^[0-9૦-૯]+\s*[.)।:️⃣⃣-]\s*/,"");
 
   if(!questionText || options.some(x=>!x.trim()) || !answerText){
    return;
