@@ -932,25 +932,35 @@ body{
   top:75%;
   width:67%;
   aspect-ratio:1206/262;
-  transform:translate(-50%,-50%);
-  border:0;
+  transform:translate(-50%,-50%) scale(.85);
+  opacity:0;
+  pointer-events:none;
+  border:calc(var(--u) * 1.1) solid transparent;
   border-radius:999px;
   padding:0;
   margin:0;
-  background:transparent;
-  color:transparent;
+  background:
+    linear-gradient(#ff3b30 0%, #d40f0f 50%, #9e0000 100%) padding-box,
+    linear-gradient(#fff2a0 0%, #ffc400 50%, #c98400 100%) border-box;
+  color:#ffe27a;
   font-family:Georgia,"Times New Roman",serif;
   font-weight:900;
-  font-size:calc(var(--u) * 7);
+  font-size:calc(var(--u) * 7.2);
   letter-spacing:.02em;
+  text-shadow:0 calc(var(--u) * .4) calc(var(--u) * .3) rgba(90,0,0,.9);
   cursor:pointer;
   overflow:hidden;
   -webkit-tap-highlight-color:transparent;
   outline:none;
-  box-shadow:none;
-  transition:transform .15s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
+  box-shadow:0 0 calc(var(--u) * 3) rgba(255,190,40,.85), inset 0 calc(var(--u) * .6) calc(var(--u) * 1) rgba(255,255,255,.4);
+  transition:transform .5s ease, opacity .5s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
 }
-.rw-start:hover{ background:transparent; }
+.rw-start.rw-visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,-50%) scale(1);
+}
+.rw-start:hover{ opacity:1; }
 .rw-start::after{
   content:"";
   position:absolute;
@@ -963,12 +973,14 @@ body{
   opacity:0;
 }
 .rw-start.rw-pressed,
-.rw-start.rw-pressed:hover{
+.rw-start.rw-visible.rw-pressed{
   transform:translate(-50%,-50%) scale(.96);
+  transition:transform .15s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
   color:#7a1500;
   text-shadow:0 1px 2px rgba(255,255,255,.7);
-  border:calc(var(--u) * .8) solid #fff0a0;
-  background:linear-gradient(#fff3a8 0%, #ffd23f 45%, #e8a400 100%);
+  background:
+    linear-gradient(#fff3a8 0%, #ffd23f 45%, #e8a400 100%) padding-box,
+    linear-gradient(#fff8c4, #ffd23f) border-box;
   box-shadow:0 0 calc(var(--u) * 4) rgba(255,215,80,1), 0 0 calc(var(--u) * 9) rgba(255,170,0,.9), inset 0 calc(var(--u) * .6) calc(var(--u) * 1) rgba(255,255,255,.85);
 }
 .rw-start.rw-pressed::after{
@@ -976,6 +988,7 @@ body{
   animation:rwSweep .55s ease-out forwards;
 }
 @keyframes rwSweep{ to{ left:130%; } }
+
 </style>
 </head>
 
@@ -992,7 +1005,7 @@ body{
   <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <div class="banner-image">
     <img
-      src="rw-final-banner.png"
+      <img class="rw-main" src="real_world_opening_nobutton_1080x2400.png" alt="Opening">
       alt="REAL WORLD Govt Exam Preparation Student Portal"
     >
   </div>
@@ -1018,7 +1031,101 @@ body{
   <button class="green" onclick="loginStudent()">Login</button>
 
   <p id="loginMsg" class="small"></p>
+ </div>
+</section>
 
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+<div class="card">
+
+<div class="rw-profile-strip">
+
+ <div class="rw-avatar">👤</div>
+
+ <div class="rw-profile-info">
+  <strong>Welcome, Student 🎓</strong>
+  <span id="studentPhone"></span>
+ </div>
+
+ <div class="rw-profile-actions">
+  <button type="button"
+  class="rw-icon-button rw-notice"
+  aria-label="Announcements"
+  onclick="showStudentSection('news')">🔔</button>
+
+  <button type="button"
+  class="rw-icon-button"
+  aria-label="My Profile"
+  onclick="showStudentSection('performance')">👤</button>
+ </div>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="studentHome">
+
+<h3 class="rw-dashboard-title">
+<span class="rw-books">📚</span>
+REAL WORLD Learning Dashboard
+</h3>
+
+<div class="rw-feature-grid">
+
+<button class="rw-tile" onclick="showStudentSection('study')">
+<span class="rw-tile-icon">📚</span>
+<span>Study<br>Material</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('video')">
+<span class="rw-tile-icon">▶️</span>
+<span>Video<br>Lectures</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('tests')">
+<span class="rw-tile-icon">📝</span>
+<span>Mock<br>Tests</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('current')">
+<span class="rw-tile-icon">📰</span>
+<span>Current<br>Affairs</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('books')">
+<span class="rw-tile-icon">📖</span>
+<span>E-Books</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('performance')">
+<span class="rw-tile-icon">📊</span>
+<span>My<br>Performance</span>
+</button>
+
+<button class="rw-tile" onclick="showStudentSection('news')">
+<span class="rw-tile-icon">📢</span>
+<span>Announcements</span>
+</button>
+
+<button class="rw-tile" onclick="showSupportHelp()">
+<span class="rw-tile-icon">🎧</span>
+<span>Support /<br>Help</span>
+</button>
+
+</div>
+
+<button class="rw-logout" onclick="logout()">⇥ Logout</button>
+
+
+<div class="rw-footer">
+  <img
+src="a_vibrant_detailed_educational_banner_central_la.png"
+alt="REAL WORLD - Govt. Exam Preparation - Std. 10-12 GSEB"
+  >
+</div>
+
+</div>
+</div>
 
 
 <!-- STUDY MATERIAL -->
@@ -1086,9 +1193,7 @@ Your Results Will Appear Here
 <div id="studentAnnouncements">No Announcements</div>
 </div>
 
-</div>
 </section>
-
 <!-- NAVIGATION SCRIPT -->
 <script>
 
@@ -1639,7 +1744,17 @@ async function loginStudent(){
  }
 }
 
+function show(id){
 
+ ["login","dashboard","exam","result"].forEach(x=>{
+
+  document.getElementById(x).classList.add("hidden");
+
+ });
+
+ document.getElementById(id).classList.remove("hidden");
+
+}
 
 
 // LOGOUT
@@ -2622,7 +2737,15 @@ function renderMyPerformance(){
   let date = document.createElement("small");
 
   date.textContent = item.date;
+  card.append(
+   title,
+   score,
+   details,
+   negative,
+   date
+  );
 
+  box.appendChild(card);
 
  });
 
@@ -2722,10 +2845,23 @@ document.addEventListener("DOMContentLoaded", function(){
   if(!opening || !btn) return;
   let clicked = false;
 
+  function isLoggedIn(){
+    try{ return !!localStorage.getItem("rwStudent"); }
+    catch(e){ return false; }
+  }
+
   function closeOpening(){
     opening.classList.add("rw-opening-hide");
     setTimeout(function(){ opening.remove(); }, 750);
   }
+
+  setTimeout(function(){
+    if(isLoggedIn()){
+      closeOpening();
+    }else{
+      btn.classList.add("rw-visible");
+    }
+  }, 2000);
 
   btn.addEventListener("pointerdown", function(){
     btn.classList.add("rw-pressed");
