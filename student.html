@@ -864,71 +864,129 @@ body{
 
 #rwWelcomeScreen .rw-welcome-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
 }
 
-/* Transparent clickable area over the printed button */
-#rwGetStarted {
-  position: absolute;
-  left: 14%;
-  bottom: 4%;
-  width: 72%;
-  height: 8%;
-  border: 0;
-  border-radius: 60px;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform .2s ease, box-shadow .2s ease;
+#rwOpeningScreen{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  z-index:999999;
+  background:#0a2a6e;
+  overflow:hidden;
 }
-
-#rwGetStarted:active,
-#rwGetStarted.rw-golden-press {
-  transform: scale(.94);
-  background: rgba(255, 190, 0, .30);
-  box-shadow:
-    0 0 18px #ffd700,
-    0 0 38px #ffae00,
-    inset 0 0 20px #fff2a0;
+#rwOpeningScreen.rw-opening-hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .7s ease, visibility .7s ease;
 }
-
-#rwGetStarted:focus-visible {
-  outline: 3px solid gold;
-  outline-offset: 4px;
+.rw-stage{
+  --u:calc(max(100vw, 45dvh) / 100);
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:max(100vw, 45dvh);
+  aspect-ratio:1080/2400;
+  transform:translate(-50%,-50%);
 }
+.rw-stage .rw-main{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.rw-orbit{
+  position:absolute;
+  left:50.2%;
+  top:49.7%;
+  width:34%;
+  aspect-ratio:1;
+  pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-18deg) scaleY(.42);
+}
+.rw-orbit.rw-orbit2{
+  width:28%;
+  transform:translate(-50%,-50%) rotate(22deg) scaleY(.38);
+}
+.rw-orbit i{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0deg, #ffb300 110deg, #ffd23f 165deg, #ffc400 200deg, transparent 240deg, transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  filter:drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 18px #ff9d00) brightness(1.25);
+  animation:rwSpin 2s linear infinite;
+}
+.rw-orbit2 i{
+  animation:rwSpinRev 2.8s linear infinite;
+}
+@keyframes rwSpin{ to{ transform:rotate(360deg); } }
+@keyframes rwSpinRev{ to{ transform:rotate(-360deg); } }
 
+.rw-start{
+  position:absolute;
+  left:49.9%;
+  top:75%;
+  width:67%;
+  aspect-ratio:1206/262;
+  transform:translate(-50%,-50%);
+  border:0;
+  border-radius:999px;
+  padding:0;
+  margin:0;
+  background:transparent;
+  color:transparent;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:900;
+  font-size:calc(var(--u) * 7);
+  letter-spacing:.02em;
+  cursor:pointer;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+  box-shadow:none;
+  transition:transform .15s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
+}
+.rw-start:hover{ background:transparent; }
+.rw-start::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:40%;
+  height:100%;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
+  transform:skewX(-20deg);
+  opacity:0;
+}
+.rw-start.rw-pressed,
+.rw-start.rw-pressed:hover{
+  transform:translate(-50%,-50%) scale(.96);
+  color:#7a1500;
+  text-shadow:0 1px 2px rgba(255,255,255,.7);
+  border:calc(var(--u) * .8) solid #fff0a0;
+  background:linear-gradient(#fff3a8 0%, #ffd23f 45%, #e8a400 100%);
+  box-shadow:0 0 calc(var(--u) * 4) rgba(255,215,80,1), 0 0 calc(var(--u) * 9) rgba(255,170,0,.9), inset 0 calc(var(--u) * .6) calc(var(--u) * 1) rgba(255,255,255,.85);
+}
+.rw-start.rw-pressed::after{
+  opacity:1;
+  animation:rwSweep .55s ease-out forwards;
+}
+@keyframes rwSweep{ to{ left:130%; } }
 </style>
 </head>
 
 <body>
 <div id="rwOpeningScreen">
   <div class="rw-stage">
-    <img src="real_world_1080x2400_fullscreen%20(1).png" alt="Opening">
+    <img class="rw-main" src="real_world_get_started_fullscreen_1080x2400.png" alt="Opening">
     <div class="rw-orbit"><i></i></div>
     <div class="rw-orbit rw-orbit2"><i></i></div>
+    <button type="button" id="rwGetStarted" class="rw-start">GET STARTED &rarr;</button>
   </div>
-</div>
-  
-<!-- REAL WORLD WELCOME SCREEN -->
-<div id="rwWelcomeScreen">
-
-  <img
-    class="rw-welcome-image"
-    src="https://raw.githubusercontent.com/arjunbhoi097-cell/mock-test-platform/main/file_00000000c3f8821186a90c776d7c0649.png"
-    alt="REAL WORLD Welcome Screen"
-  >
-
-  <button
-    id="rwGetStarted"
-    type="button"
-    aria-label="Get Started"
-    onclick="rwGetStartedClick()">
-  </button>
-
 </div>
 
   <header class="site-banner" aria-label="REAL WORLD Student Portal">
@@ -1609,31 +1667,6 @@ function showSupportHelp(){
 
 function show(id){
 
-function showWelcomePage() {
-  const welcome = document.getElementById("rwWelcomeScreen");
-
-  if (welcome) {
-    welcome.classList.add("rw-welcome-active");
-  }
-}
-
-function rwGetStartedClick() {
-
-  const welcome = document.getElementById("rwWelcomeScreen");
-  const button = document.getElementById("rwGetStarted");
-
-  if (!welcome || !button) return;
-
-  button.classList.add("rw-golden-press");
-  button.disabled = true;
-
-  setTimeout(() => {
-    welcome.classList.remove("rw-welcome-active");
-    button.classList.remove("rw-golden-press");
-    button.disabled = false;
-  }, 650);
-}
-
  ["login","dashboard","exam","result"].forEach(x=>{
 
   document.getElementById(x).classList.add("hidden");
@@ -1643,7 +1676,6 @@ function rwGetStartedClick() {
  document.getElementById(id).classList.remove("hidden");
 
 }
-
 
 function openDashboard(push=true){
 
@@ -2591,34 +2623,7 @@ function renderMyPerformance(){
 
   date.textContent = item.date;
 
-  <script>
-document.addEventListener("DOMContentLoaded", function(){
-  const opening = document.getElementById("rwOpeningScreen");
-  const btn = document.getElementById("rwGetStarted");
-  if(!opening || !btn) return;
-  let clicked = false;
 
-  function closeOpening(){
-    opening.classList.add("rw-opening-hide");
-    setTimeout(function(){ opening.remove(); }, 750);
-  }
-
-  btn.addEventListener("pointerdown", function(){
-    btn.classList.add("rw-pressed");
-  });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-    btn.addEventListener(ev, function(){
-      if(!clicked) btn.classList.remove("rw-pressed");
-    });
-  });
-  btn.addEventListener("click", function(){
-    if(clicked) return;
-    clicked = true;
-    btn.classList.add("rw-pressed");
-    setTimeout(closeOpening, 600);
-  });
-});
-</script>
  });
 
 }
@@ -2713,11 +2718,29 @@ window.onload = ()=>{
 <script>
 document.addEventListener("DOMContentLoaded", function(){
   const opening = document.getElementById("rwOpeningScreen");
-  if(!opening) return;
-  setTimeout(function(){
+  const btn = document.getElementById("rwGetStarted");
+  if(!opening || !btn) return;
+  let clicked = false;
+
+  function closeOpening(){
     opening.classList.add("rw-opening-hide");
     setTimeout(function(){ opening.remove(); }, 750);
-  }, 2000);
+  }
+
+  btn.addEventListener("pointerdown", function(){
+    btn.classList.add("rw-pressed");
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    btn.addEventListener(ev, function(){
+      if(!clicked) btn.classList.remove("rw-pressed");
+    });
+  });
+  btn.addEventListener("click", function(){
+    if(clicked) return;
+    clicked = true;
+    btn.classList.add("rw-pressed");
+    setTimeout(closeOpening, 600);
+  });
 });
 </script>
 </body>
