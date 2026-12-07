@@ -868,6 +868,63 @@ body{
 @keyframes rwSpinRev{
   to{ transform:rotate(-360deg); }
 }
+  
+/* REAL WORLD WELCOME SCREEN */
+#rwWelcomeScreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999998;
+  display: none;
+  overflow: hidden;
+  background: #000;
+}
+
+#rwWelcomeScreen.rw-welcome-active {
+  display: block;
+}
+
+#rwWelcomeScreen .rw-welcome-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* Transparent clickable area over the printed button */
+#rwGetStarted {
+  position: absolute;
+  left: 14%;
+  bottom: 4%;
+  width: 72%;
+  height: 8%;
+  border: 0;
+  border-radius: 60px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#rwGetStarted:active,
+#rwGetStarted.rw-golden-press {
+  transform: scale(.94);
+  background: rgba(255, 190, 0, .30);
+  box-shadow:
+    0 0 18px #ffd700,
+    0 0 38px #ffae00,
+    inset 0 0 20px #fff2a0;
+}
+
+#rwGetStarted:focus-visible {
+  outline: 3px solid gold;
+  outline-offset: 4px;
+}
+
 </style>
 </head>
 
@@ -879,6 +936,25 @@ body{
     <div class="rw-orbit rw-orbit2"><i></i></div>
   </div>
 </div>
+  
+<!-- REAL WORLD WELCOME SCREEN -->
+<div id="rwWelcomeScreen">
+
+  <img
+    class="rw-welcome-image"
+    src="https://raw.githubusercontent.com/arjunbhoi097-cell/mock-test-platform/main/file_00000000c3f8821186a90c776d7c0649.png"
+    alt="REAL WORLD Welcome Screen"
+  >
+
+  <button
+    id="rwGetStarted"
+    type="button"
+    aria-label="Get Started"
+    onclick="rwGetStartedClick()">
+  </button>
+
+</div>
+
   <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <div class="banner-image">
     <img
@@ -1556,6 +1632,31 @@ function showSupportHelp(){
 
 
 function show(id){
+
+function showWelcomePage() {
+  const welcome = document.getElementById("rwWelcomeScreen");
+
+  if (welcome) {
+    welcome.classList.add("rw-welcome-active");
+  }
+}
+
+function rwGetStartedClick() {
+
+  const welcome = document.getElementById("rwWelcomeScreen");
+  const button = document.getElementById("rwGetStarted");
+
+  if (!welcome || !button) return;
+
+  button.classList.add("rw-golden-press");
+  button.disabled = true;
+
+  setTimeout(() => {
+    welcome.classList.remove("rw-welcome-active");
+    button.classList.remove("rw-golden-press");
+    button.disabled = false;
+  }, 650);
+}
 
  ["login","dashboard","exam","result"].forEach(x=>{
 
