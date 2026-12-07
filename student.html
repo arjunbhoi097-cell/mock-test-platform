@@ -732,9 +732,559 @@ body{
     }
 
 }
+/* ===== REAL WORLD 3 SECOND OPENING SCREEN ===== */
+
+#rwOpeningScreen{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  z-index:999999;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 50% 35%,
+      #ffdf72 0%,
+      #ff9c19 35%,
+      #082d69 75%,
+      #03132f 100%);
+  opacity:1;
+  visibility:visible;
+}
+
+#rwOpeningScreen.rw-opening-hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .7s ease,
+             visibility .7s ease;
+}
+
+.rw-open-scene{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.rw-open-light{
+  position:absolute;
+  width:90vmin;
+  height:90vmin;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(255,255,210,.95),
+    rgba(255,177,0,.35) 35%,
+    transparent 70%
+  );
+  animation:rwLightPulse 2.5s ease-in-out infinite;
+}
+
+.rw-open-art{
+  position:relative;
+  width:min(100%,100vh);
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.rw-open-art svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+}
+
+.rw-open-glow{
+  filter:drop-shadow(0 0 15px #ffbd20);
+}
+
+.rw-open-wings{
+  transform-origin:center;
+  animation:rwWingsOpen 1.5s ease-out both;
+}
+
+.rw-open-eagle{
+  animation:rwEagleAppear 1.2s ease-out both;
+}
+
+.rw-open-medal{
+  animation:rwMedalGlow 2s ease-in-out infinite;
+}
+
+.rw-open-ribbon{
+  animation:rwRibbonAppear 1.4s ease-out both;
+}
+
+@keyframes rwLightPulse{
+  0%,100%{transform:scale(.92);opacity:.65}
+  50%{transform:scale(1.08);opacity:1}
+}
+
+@keyframes rwWingsOpen{
+  from{
+    transform:scaleX(.55);
+    opacity:.3;
+  }
+  to{
+    transform:scaleX(1);
+    opacity:1;
+  }
+}
+
+@keyframes rwEagleAppear{
+  from{
+    opacity:0;
+    transform:translateY(25px) scale(.85);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes rwMedalGlow{
+  0%,100%{
+    filter:drop-shadow(0 0 5px #ffae00);
+  }
+  50%{
+    filter:drop-shadow(0 0 22px #fff000);
+  }
+}
+
+@keyframes rwRibbonAppear{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:650px){
+  .rw-open-art{
+    width:100%;
+  }
+}
+
+/* ===== END OPENING SCREEN CSS ===== */
 </style>
 </head>
+<!-- REAL WORLD ORIGINAL EAGLE SVG -->
+<div id="rwOpeningScreen">
+  <div class="rw-open-scene">
 
+    <div class="rw-open-light"></div>
+
+    <div class="rw-open-art">
+
+      <svg viewBox="0 0 1000 1600"
+           xmlns="http://www.w3.org/2000/svg"
+           preserveAspectRatio="xMidYMid meet">
+
+        <defs>
+
+          <linearGradient id="rwGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffbd0"/>
+            <stop offset="25%" stop-color="#ffdb42"/>
+            <stop offset="55%" stop-color="#ff9900"/>
+            <stop offset="80%" stop-color="#fff1a0"/>
+            <stop offset="100%" stop-color="#b85a00"/>
+          </linearGradient>
+
+          <linearGradient id="rwFeather" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#fff9e9"/>
+            <stop offset="75%" stop-color="#ffd77a"/>
+            <stop offset="100%" stop-color="#e88b00"/>
+          </linearGradient>
+
+          <linearGradient id="rwRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffed9b"/>
+            <stop offset="30%" stop-color="#f20d13"/>
+            <stop offset="70%" stop-color="#8b0000"/>
+            <stop offset="100%" stop-color="#ffbd25"/>
+          </linearGradient>
+
+          <linearGradient id="rwNavy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#123c91"/>
+            <stop offset="50%" stop-color="#031b50"/>
+            <stop offset="100%" stop-color="#00102e"/>
+          </linearGradient>
+
+          <radialGradient id="rwGlobe">
+            <stop offset="0%" stop-color="#63eaff"/>
+            <stop offset="55%" stop-color="#087bdc"/>
+            <stop offset="100%" stop-color="#003080"/>
+          </radialGradient>
+
+          <filter id="rwGlow">
+            <feGaussianBlur stdDeviation="12"/>
+          </filter>
+
+          <filter id="rwShadow">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+
+          <!-- Feather shape -->
+          <g id="rwFeatherShape">
+            <path d="M0 0
+                     Q-22 38 -8 105
+                     Q0 130 15 105
+                     Q30 55 0 0Z"
+                  fill="url(#rwFeather)"
+                  stroke="#d88a13"
+                  stroke-width="3"/>
+            <path d="M0 12 Q5 65 8 105"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="3"
+                  opacity=".9"/>
+          </g>
+
+        </defs>
+
+        <!-- GOLDEN BACKLIGHT -->
+        <ellipse cx="500" cy="700" rx="440" ry="590"
+                 fill="#ffb900" opacity=".28"
+                 filter="url(#rwGlow)"/>
+
+        <circle cx="500" cy="340" r="245"
+                fill="none" stroke="#fff4a0"
+                stroke-width="12" opacity=".9"/>
+
+        <circle cx="500" cy="340" r="260"
+                fill="none" stroke="#ff9c00"
+                stroke-width="8" opacity=".7"/>
+
+        <!-- GLOBE -->
+        <g class="rw-open-eagle">
+
+          <circle cx="500" cy="335" r="205"
+                  fill="url(#rwGlobe)"
+                  stroke="url(#rwGold)"
+                  stroke-width="12"/>
+
+          <path d="M340 230 Q380 180 425 220
+                   L445 260 410 290 375 275Z"
+                fill="#50c85c"/>
+
+          <path d="M500 145 Q570 175 590 230
+                   L565 260 535 250 510 290
+                   480 250 460 210Z"
+                fill="#65d34d"/>
+
+          <path d="M640 270 L700 290 670 355
+                   635 370 610 335Z"
+                fill="#64d84b"/>
+
+          <path d="M375 375 L420 355 455 390
+                   440 450 395 470 365 420Z"
+                fill="#60c84e"/>
+
+          <path d="M550 385 L610 370 640 410
+                   605 465 560 450Z"
+                fill="#65d34d"/>
+
+          <path d="M460 160 Q390 300 470 520
+                   M540 155 Q620 300 530 520"
+                fill="none" stroke="#c3f7ff"
+                stroke-width="5" opacity=".6"/>
+
+          <path d="M305 335 H695 M330 265 H670 M330 410 H670"
+                fill="none" stroke="#b6eaff"
+                stroke-width="4" opacity=".45"/>
+
+        </g>
+
+        <!-- GRADUATION CAP -->
+        <g class="rw-open-eagle">
+
+          <path d="M300 205 L500 105 700 205
+                   500 305Z"
+                fill="url(#rwNavy)"
+                stroke="url(#rwGold)"
+                stroke-width="13"/>
+
+          <path d="M390 235 L390 285
+                   Q500 345 610 285
+                   L610 235"
+                fill="#061b45"
+                stroke="#e8a52b"
+                stroke-width="7"/>
+
+          <path d="M690 205 L710 330"
+                stroke="#ffc400"
+                stroke-width="9"
+                fill="none"/>
+
+          <circle cx="710" cy="340" r="13"
+                  fill="#ffcf36"/>
+
+          <path d="M710 340 L730 410 L695 410Z"
+                fill="url(#rwGold)"/>
+
+        </g>
+
+        <!-- WINGS LEFT -->
+        <g class="rw-open-wings rw-open-glow">
+
+          <path d="M470 640
+                   C350 490 240 320 95 180
+                   C125 400 80 580 190 770
+                   C270 850 370 810 470 700Z"
+                fill="url(#rwGold)"
+                stroke="#fff0a0"
+                stroke-width="8"/>
+
+          <g>
+            <use href="#rwFeatherShape" transform="translate(105 190) rotate(-45) scale(1.5)"/>
+            <use href="#rwFeatherShape" transform="translate(160 250) rotate(-42) scale(1.6)"/>
+            <use href="#rwFeatherShape" transform="translate(210 310) rotate(-38) scale(1.55)"/>
+            <use href="#rwFeatherShape" transform="translate(260 365) rotate(-32) scale(1.5)"/>
+            <use href="#rwFeatherShape" transform="translate(300 430) rotate(-28) scale(1.45)"/>
+            <use href="#rwFeatherShape" transform="translate(340 490) rotate(-22) scale(1.4)"/>
+            <use href="#rwFeatherShape" transform="translate(380 545) rotate(-15) scale(1.35)"/>
+            <use href="#rwFeatherShape" transform="translate(410 600) rotate(-10) scale(1.3)"/>
+            <use href="#rwFeatherShape" transform="translate(430 650) rotate(-5) scale(1.2)"/>
+          </g>
+
+        </g>
+
+        <!-- WINGS RIGHT -->
+        <g class="rw-open-wings rw-open-glow"
+           transform="translate(1000 0) scale(-1 1)">
+
+          <path d="M470 640
+                   C350 490 240 320 95 180
+                   C125 400 80 580 190 770
+                   C270 850 370 810 470 700Z"
+                fill="url(#rwGold)"
+                stroke="#fff0a0"
+                stroke-width="8"/>
+
+          <use href="#rwFeatherShape" transform="translate(105 190) rotate(-45) scale(1.5)"/>
+          <use href="#rwFeatherShape" transform="translate(160 250) rotate(-42) scale(1.6)"/>
+          <use href="#rwFeatherShape" transform="translate(210 310) rotate(-38) scale(1.55)"/>
+          <use href="#rwFeatherShape" transform="translate(260 365) rotate(-32) scale(1.5)"/>
+          <use href="#rwFeatherShape" transform="translate(300 430) rotate(-28) scale(1.45)"/>
+          <use href="#rwFeatherShape" transform="translate(340 490) rotate(-22) scale(1.4)"/>
+          <use href="#rwFeatherShape" transform="translate(380 545) rotate(-15) scale(1.35)"/>
+          <use href="#rwFeatherShape" transform="translate(410 600) rotate(-10) scale(1.3)"/>
+          <use href="#rwFeatherShape" transform="translate(430 650) rotate(-5) scale(1.2)"/>
+
+        </g>
+
+        <!-- EAGLE BODY -->
+        <g class="rw-open-eagle rw-open-glow">
+
+          <path d="M360 500
+                   Q380 410 500 390
+                   Q620 410 640 500
+                   L680 770
+                   Q620 920 500 950
+                   Q380 920 320 770Z"
+                fill="url(#rwFeather)"
+                stroke="#c98623"
+                stroke-width="9"/>
+
+          <!-- Head -->
+          <path d="M370 460
+                   Q390 325 500 320
+                   Q610 325 630 460
+                   L600 560
+                   Q550 630 500 625
+                   Q450 630 400 560Z"
+                fill="#fffaf0"
+                stroke="#d6a044"
+                stroke-width="8"/>
+
+          <!-- Head feathers -->
+          <path d="M390 420 Q440 365 470 410
+                   M610 420 Q560 365 530 410"
+                fill="none" stroke="#d5b47a"
+                stroke-width="12" stroke-linecap="round"/>
+
+          <!-- Eyes -->
+          <path d="M395 455 Q440 420 480 460
+                   Q445 495 405 480Z"
+                fill="#ffffff" stroke="#9a661e" stroke-width="7"/>
+
+          <path d="M605 455 Q560 420 520 460
+                   Q555 495 595 480Z"
+                fill="#ffffff" stroke="#9a661e" stroke-width="7"/>
+
+          <circle cx="445" cy="460" r="19" fill="#f0b323"/>
+          <circle cx="555" cy="460" r="19" fill="#f0b323"/>
+          <circle cx="445" cy="460" r="9" fill="#111"/>
+          <circle cx="555" cy="460" r="9" fill="#111"/>
+
+          <!-- Beak -->
+          <path d="M460 485
+                   L500 470
+                   L540 485
+                   L500 560Z"
+                fill="url(#rwGold)"
+                stroke="#9b5200"
+                stroke-width="7"/>
+
+          <path d="M500 555 L500 575"
+                stroke="#b05a00" stroke-width="5"/>
+
+          <!-- Chest feathers -->
+          <path d="M390 570 Q450 640 470 730
+                   M610 570 Q550 640 530 730
+                   M420 650 Q470 720 480 800
+                   M580 650 Q530 720 520 800"
+                fill="none" stroke="#d8b77d"
+                stroke-width="9" opacity=".8"/>
+
+        </g>
+
+        <!-- MEDAL STRAP -->
+        <path d="M425 870 L500 1020 L575 870"
+              fill="none" stroke="url(#rwRed)"
+              stroke-width="35" stroke-linecap="round"/>
+
+        <path d="M425 870 L500 1020 L575 870"
+              fill="none" stroke="#ffcf4b"
+              stroke-width="6"/>
+
+        <!-- MEDAL -->
+        <g class="rw-open-medal rw-open-glow">
+
+          <circle cx="500" cy="1110" r="155"
+                  fill="#7a0808"
+                  stroke="url(#rwGold)"
+                  stroke-width="22"/>
+
+          <circle cx="500" cy="1110" r="130"
+                  fill="url(#rwRed)"
+                  stroke="#ffdf65"
+                  stroke-width="7"/>
+
+          <circle cx="500" cy="1110" r="112"
+                  fill="#850d0d"
+                  stroke="#f8bd35"
+                  stroke-width="4"/>
+
+          <text x="500" y="1040"
+                fill="#ffdf68"
+                font-size="39"
+                font-weight="bold"
+                text-anchor="middle">
+            REAL WORLD
+          </text>
+
+          <circle cx="500" cy="1090" r="39"
+                  fill="url(#rwGlobe)"
+                  stroke="#ffcf32"
+                  stroke-width="6"/>
+
+          <path d="M470 1080 Q490 1050 510 1080
+                   L530 1090 510 1115 480 1110Z"
+                fill="#4cd05d"/>
+
+          <!-- Trophy -->
+          <path d="M480 1135 H520 L512 1180 H488Z"
+                fill="url(#rwGold)"/>
+
+          <path d="M480 1140 Q440 1100 455 1080
+                   Q475 1070 480 1100
+                   M520 1140 Q560 1100 545 1080
+                   Q525 1070 520 1100"
+                fill="none" stroke="#ffdc55"
+                stroke-width="12"/>
+
+          <path d="M460 1180 H540 L550 1195 H450Z"
+                fill="url(#rwGold)"/>
+
+          <!-- Book -->
+          <path d="M425 1200 Q465 1180 500 1210
+                   Q535 1180 575 1200
+                   L575 1240 Q535 1220 500 1250
+                   Q465 1220 425 1240Z"
+                fill="#fff7dc"
+                stroke="#e8a323"
+                stroke-width="6"/>
+
+        </g>
+
+        <!-- GOLDEN RIBBON -->
+        <g class="rw-open-ribbon rw-open-glow">
+
+          <path d="M115 1350
+                   L205 1280
+                   L795 1280
+                   L885 1350
+                   L825 1465
+                   L175 1465Z"
+                fill="url(#rwRed)"
+                stroke="url(#rwGold)"
+                stroke-width="17"/>
+
+          <path d="M165 1340
+                   Q500 1290 835 1340
+                   L805 1435
+                   Q500 1400 195 1435Z"
+                fill="url(#rwNavy)"
+                stroke="#ffca28"
+                stroke-width="8"/>
+
+          <text x="500" y="1390"
+                text-anchor="middle"
+                font-size="91"
+                font-weight="1000"
+                font-family="Georgia,serif"
+                fill="url(#rwGold)"
+                stroke="#651900"
+                stroke-width="3"
+                paint-order="stroke">
+            REAL WORLD
+          </text>
+
+          <!-- Open book -->
+          <path d="M365 1450 Q435 1410 500 1455
+                   Q565 1410 635 1450
+                   L620 1510 Q555 1470 500 1515
+                   Q445 1470 380 1510Z"
+                fill="#fff8dd"
+                stroke="url(#rwGold)"
+                stroke-width="9"/>
+
+          <path d="M500 1455 V1515"
+                stroke="#d99a24" stroke-width="5"/>
+
+        </g>
+
+        <!-- GOLDEN SPARKS -->
+        <g fill="#fff5a6">
+          <circle cx="120" cy="650" r="8"/>
+          <circle cx="880" cy="650" r="8"/>
+          <circle cx="260" cy="900" r="6"/>
+          <circle cx="740" cy="900" r="6"/>
+          <circle cx="500" cy="980" r="10"/>
+          <circle cx="500" cy="1550" r="8"/>
+        </g>
+
+      </svg>
+
+    </div>
+  </div>
+</div>
+<!-- END REAL WORLD EAGLE SVG -->
 <body>
 
 
@@ -2574,6 +3124,30 @@ window.onload = ()=>{
 
 
 </script>
+<script>
+/* ===== REAL WORLD OPENING TIMER ===== */
 
+document.addEventListener("DOMContentLoaded", function(){
+
+  const opening = document.getElementById("rwOpeningScreen");
+
+  if(!opening) return;
+
+  // Opening screen duration: 3 seconds
+  setTimeout(function(){
+
+    opening.classList.add("rw-opening-hide");
+
+    // Remove opening screen after fade
+    setTimeout(function(){
+      opening.remove();
+    }, 750);
+
+  }, 3000);
+
+});
+
+/* ===== END OPENING TIMER ===== */
+</script>
 </body>
 </html>
