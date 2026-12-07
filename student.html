@@ -732,12 +732,36 @@ body{
     }
 
 }
-
+#rwOpeningScreen{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  z-index:999999;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#rwOpeningScreen.rw-opening-hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#rwOpeningScreen img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
 </style>
 </head>
 
 <body>
-
+<div id="rwOpeningScreen">
+  <img src="real_world_1080x1920_final.png" alt="Opening">
+</div>
   <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <div class="banner-image">
     <img
@@ -2474,6 +2498,15 @@ window.onload = ()=>{
 
 
 </script>
-
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const opening = document.getElementById("rwOpeningScreen");
+  if(!opening) return;
+  setTimeout(function(){
+    opening.classList.add("rw-opening-hide");
+    setTimeout(function(){ opening.remove(); }, 750);
+  }, 4000);
+});
+</script>
 </body>
 </html>
