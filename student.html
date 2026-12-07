@@ -855,7 +855,333 @@ body{
   animation:rwSweep .55s ease-out forwards;
 }
 @keyframes rwSweep{ to{ left:130%; } }
+/* ===== REGISTRATION / CHOICE / SUCCESS SCREENS ===== */
+.rg-screen{
+  --w:min(100vw,480px);
+  --u:calc(var(--w) / 100);
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#0a2a6e,#06226a 45%,#041a55);
+  color:#08245f;
+}
+.rg-hidden{display:none!important}
+.rg-hero{
+  position:relative;
+  width:var(--w);
+  height:calc(var(--u) * 100);
+  margin:0 auto;
+  overflow:hidden;
+}
+.rg-art{
+  position:absolute;
+  left:0;
+  top:calc(var(--u) * -56);
+  width:100%;
+  aspect-ratio:1080/2400;
+}
+.rg-art > img{width:100%;height:100%;display:block}
+.rg-orbit{
+  position:absolute;
+  left:50.2%;
+  top:49.7%;
+  aspect-ratio:1;
+  pointer-events:none;
+}
+.rg-o1{width:34%;transform:translate(-50%,-50%) rotate(-18deg) scaleY(.42)}
+.rg-o2{width:28%;transform:translate(-50%,-50%) rotate(22deg) scaleY(.38)}
+.rg-o3{width:41%;transform:translate(-50%,-50%) rotate(-4deg) scaleY(.34)}
+.rg-orbit::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1px solid rgba(255,205,70,.28);
+  transition:border-color .6s, box-shadow .6s;
+}
+.rg-orbit.on::before{
+  border-color:rgba(255,225,110,.6);
+  box-shadow:0 0 calc(var(--u) * 2.5) rgba(255,190,40,.9);
+}
+.rg-orbit i{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  opacity:0;
+  transition:opacity .7s ease;
+  background:conic-gradient(from 0deg, transparent 0deg, #ffb300 110deg, #ffd23f 165deg, #ffc400 200deg, transparent 240deg, transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  filter:drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 18px #ff9d00) brightness(1.25);
+  animation:rwSpin 2s linear infinite;
+}
+.rg-o2 i{animation:rwSpinRev 2.8s linear infinite}
+.rg-o3 i{animation-duration:3.4s}
+.rg-orbit.on i{opacity:1}
 
+.rg-fly{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:78%;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 0 10px #ffb300) drop-shadow(0 0 22px #ff9d00);
+}
+.rg-fly svg{display:block;width:100%;height:auto;overflow:visible}
+.rg-fly.go{animation:rgFly 2.1s ease-in forwards}
+@keyframes rgFly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(.8)}
+  100%{opacity:0;transform:translate(-50%,calc(-50% - var(--u) * 150)) scale(1.7)}
+}
+.rg-wr,.rg-wl{transform-box:view-box;transform-origin:120px 100px}
+.rg-fly.go .rg-wr{animation:rgFlapR .3s ease-in-out infinite alternate}
+.rg-fly.go .rg-wl{animation:rgFlapL .3s ease-in-out infinite alternate}
+@keyframes rgFlapR{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
+@keyframes rgFlapL{from{transform:rotate(24deg)}to{transform:rotate(-14deg)}}
+.rg-flash{animation:rgFlash 2.1s ease-in-out}
+@keyframes rgFlash{0%,100%{filter:brightness(1)}40%{filter:brightness(1.35) saturate(1.2)}}
+
+.rg-body{
+  position:relative;
+  width:var(--w);
+  margin:calc(var(--u) * -3) auto 0;
+  padding:0 calc(var(--u) * 4) calc(var(--u) * 8);
+}
+.rg-title{
+  margin:0 auto;
+  width:92%;
+  padding:calc(var(--u) * 2) 0;
+  text-align:center;
+  font-size:calc(var(--u) * 6.4);
+  font-weight:900;
+  line-height:1.15;
+  color:#fff;
+  background:linear-gradient(180deg,#1a4fc4,#082a78);
+  border:calc(var(--u) * .7) solid #ffc400;
+  border-radius:999px;
+  box-shadow:0 0 calc(var(--u) * 2.5) rgba(255,190,40,.8);
+}
+.rg-sub{
+  margin:calc(var(--u) * -.6) auto 0;
+  width:68%;
+  padding:calc(var(--u) * 1) 0;
+  text-align:center;
+  font-size:calc(var(--u) * 5);
+  font-weight:900;
+  color:#0a2a6e;
+  background:linear-gradient(180deg,#ffe86a,#ffc400);
+  border-radius:0 0 999px 999px;
+  position:relative;
+}
+.rg-card{
+  margin-top:calc(var(--u) * 2.5);
+  padding:calc(var(--u) * 3.5);
+  background:linear-gradient(180deg,#ffffff,#eef4ff);
+  border:calc(var(--u) * .9) solid #ffc400;
+  border-radius:calc(var(--u) * 6);
+  box-shadow:0 0 calc(var(--u) * 3) rgba(255,190,40,.75);
+}
+.rg-row{
+  display:flex;
+  align-items:center;
+  gap:calc(var(--u) * 2.5);
+  margin-bottom:calc(var(--u) * 2.5);
+}
+.rg-ico{
+  flex:0 0 calc(var(--u) * 12);
+  height:calc(var(--u) * 12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:calc(var(--u) * 6);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc400 60%,#d89000);
+  box-shadow:0 2px 6px rgba(120,70,0,.35);
+}
+.rg-field{flex:1;min-width:0;position:relative}
+.rg-field label{
+  display:block;
+  font-size:calc(var(--u) * 3.6);
+  font-weight:800;
+  color:#06143a;
+  line-height:1.2;
+}
+.rg-field input{
+  width:100%;
+  margin:calc(var(--u) * .8) 0 0;
+  padding:calc(var(--u) * 2.4) calc(var(--u) * 11) calc(var(--u) * 2.4) calc(var(--u) * 3);
+  font-size:calc(var(--u) * 4.4);
+  color:#0a1c46;
+  background:#fff;
+  border:calc(var(--u) * .5) solid #d5e0f2;
+  border-radius:999px;
+  outline:none;
+  box-shadow:inset 0 1px 3px rgba(0,30,90,.12);
+  transition:border-color .3s, box-shadow .3s;
+}
+.rg-row.ok input{
+  border-color:#1cb94a;
+  box-shadow:0 0 calc(var(--u) * 2) rgba(40,200,80,.7);
+}
+.rg-tick,.rg-eye{
+  position:absolute;
+  right:calc(var(--u) * 1.4);
+  bottom:calc(var(--u) * .9);
+  width:calc(var(--u) * 8.6);
+  height:calc(var(--u) * 8.6);
+  margin:0;
+  padding:0;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rg-tick{
+  background:radial-gradient(circle at 35% 30%,#7dff9b,#13a83c);
+  color:#fff;
+  font-size:calc(var(--u) * 5.6);
+  font-weight:900;
+  box-shadow:0 0 calc(var(--u) * 2.5) rgba(60,230,100,.9);
+  transform:scale(0);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1);
+  pointer-events:none;
+}
+.rg-row.ok .rg-tick{transform:scale(1)}
+.rg-eye{
+  right:calc(var(--u) * 11);
+  width:calc(var(--u) * 8);
+  height:calc(var(--u) * 8);
+  background:transparent;
+  box-shadow:none;
+  font-size:calc(var(--u) * 5);
+  color:#0a1c46;
+}
+.rg-btn{
+  display:block;
+  width:100%;
+  margin:calc(var(--u) * 3) 0 calc(var(--u) * 2);
+  padding:calc(var(--u) * 3.2) 0;
+  font-size:calc(var(--u) * 6);
+  font-weight:900;
+  color:#fff;
+  background:linear-gradient(180deg,#ff3b30,#c80f0f 55%,#8f0000);
+  border:calc(var(--u) * .9) solid #ffc400;
+  border-radius:999px;
+  box-shadow:0 0 calc(var(--u) * 3) rgba(255,190,40,.85), inset 0 2px 4px rgba(255,255,255,.4);
+  text-shadow:0 2px 2px rgba(80,0,0,.7);
+  cursor:pointer;
+}
+.rg-btn:disabled{opacity:.75;cursor:wait}
+.rg-btn.blue{
+  background:linear-gradient(180deg,#2b6ee0,#0a3a9a 60%,#062a78)!important;
+}
+.rg-btn.green2{
+  background:linear-gradient(180deg,#27c24c,#12872f 60%,#0b6a22)!important;
+}
+.rg-msg{
+  min-height:calc(var(--u) * 5);
+  margin:0;
+  text-align:center;
+  font-size:calc(var(--u) * 3.6);
+  font-weight:800;
+  color:#c40d0d;
+}
+.rg-foot{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:calc(var(--u) * 2);
+  margin-top:calc(var(--u) * 1);
+  font-size:calc(var(--u) * 3.9);
+  font-weight:800;
+  color:#06143a;
+}
+.rg-link{
+  margin:0;
+  padding:calc(var(--u) * 1) calc(var(--u) * 2);
+  font-size:calc(var(--u) * 4.2);
+  font-weight:900;
+  color:#0b4fd0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.rg-uidbox{
+  margin-top:calc(var(--u) * 2.5);
+  text-align:center;
+  font-size:calc(var(--u) * 4.4);
+  font-weight:900;
+  color:#fff;
+}
+.rg-uid{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:calc(var(--u) * 3);
+  margin-top:calc(var(--u) * 2);
+  padding:calc(var(--u) * 3) calc(var(--u) * 3);
+  font-size:calc(var(--u) * 10);
+  font-weight:900;
+  letter-spacing:.06em;
+  color:#06143a;
+  background:linear-gradient(180deg,#fff2a0,#ffc400 60%,#e09a00);
+  border:calc(var(--u) * .9) solid #fff3b8;
+  border-radius:calc(var(--u) * 5);
+  box-shadow:0 0 calc(var(--u) * 4) rgba(255,200,60,.95);
+}
+.rg-copy{
+  margin:0;
+  padding:calc(var(--u) * 2) calc(var(--u) * 3);
+  font-size:calc(var(--u) * 4);
+  color:#fff;
+  background:#0b4fd0;
+  border-radius:calc(var(--u) * 3);
+  box-shadow:none;
+}
+.rg-info{
+  margin-top:calc(var(--u) * 3);
+  padding:calc(var(--u) * 3.5);
+  font-size:calc(var(--u) * 3.9);
+  font-weight:700;
+  line-height:1.5;
+  color:#06143a;
+  background:linear-gradient(180deg,#ffffff,#eef4ff);
+  border:calc(var(--u) * .8) solid #ffc400;
+  border-radius:calc(var(--u) * 4);
+}
+.rg-info b{color:#c40d0d}
+.rg-big{
+  margin:calc(var(--u) * 5) 0 0;
+  text-align:center;
+  font-size:calc(var(--u) * 8.5);
+  font-weight:900;
+  line-height:1.15;
+  color:#ffe27a;
+  text-shadow:0 0 calc(var(--u) * 3) rgba(255,190,40,.9);
+}
+.rg-or{
+  text-align:center;
+  margin:calc(var(--u) * 1) 0;
+  font-size:calc(var(--u) * 4);
+  font-weight:900;
+  color:#7a5200;
+}
+.rw-newstudent{
+  display:block;
+  width:100%;
+  margin:12px 0 0;
+  background:#0b4fd0;
+}
 </style>
 </head>
 
@@ -883,24 +1209,124 @@ body{
 <!-- LOGIN -->
 <section id="login">
  <div class="card">
-  <h2>Student Registration / Login</h2>
+  <h2>Student Login</h2>
 
-  <p class="small">Student Registration / Login</p>
+  <p class="small">Student ID (RW123456) અથવા નામ અને પાસવર્ડ લખો</p>
 
-  <input id="studentName" type="text" placeholder="Enter Your Name">
+  <input id="studentName" type="text" placeholder="Student ID (RW123456) / નામ" autocomplete="username">
 
-  <input id="studentPassword" type="password" placeholder="Create Password">
-
-  <input id="confirmPassword" type="password" placeholder="Confirm Password">
-
-  <button onclick="registerStudent()">Register</button>
+  <input id="studentPassword" type="password" placeholder="Password" autocomplete="current-password">
 
   <button class="green" onclick="loginStudent()">Login</button>
+
+  <button type="button" class="rw-newstudent" onclick="rwOpenRegister()">➕ New Student? Register Now</button>
 
   <p id="loginMsg" class="small"></p>
  </div>
 </section>
 
+<!-- CHOICE SCREEN (after Get Started) -->
+<div id="rwChoice" class="rg-screen rg-hidden">
+ <div class="rg-hero">
+  <div class="rg-art">
+   <img src="real_world_opening_nobutton_1080x2400.png" alt="REAL WORLD">
+   <div class="rg-orbit rg-o1 on"><i></i></div>
+   <div class="rg-orbit rg-o2 on"><i></i></div>
+  </div>
+ </div>
+ <div class="rg-body">
+  <div class="rg-title">Welcome to REAL WORLD</div>
+  <div class="rg-sub">સ્વાગત છે</div>
+  <div class="rg-card">
+   <button type="button" class="rg-btn" onclick="rwChoiceRegister()">➕ New Registration<br><small style="font-size:.6em">નવી નોંધણી</small></button>
+   <div class="rg-or">— OR —</div>
+   <button type="button" class="rg-btn blue" onclick="rwChoiceLogin()">🔑 Already Registered? Login<br><small style="font-size:.6em">પહેલેથી નોંધાયેલ છો? લૉગિન</small></button>
+  </div>
+ </div>
+</div>
+
+<!-- REGISTRATION SCREEN -->
+<div id="rwReg" class="rg-screen rg-hidden">
+ <div class="rg-hero">
+  <div class="rg-art" id="rgArt">
+   <img src="real_world_opening_nobutton_1080x2400.png" alt="REAL WORLD">
+   <div class="rg-orbit rg-o1" id="rgRing1"><i></i></div>
+   <div class="rg-orbit rg-o2" id="rgRing2"><i></i></div>
+   <div class="rg-orbit rg-o3" id="rgRing3"><i></i></div>
+   <div class="rg-fly" id="rgFly"></div>
+  </div>
+ </div>
+ <div class="rg-body">
+  <div class="rg-title">New Student Registration</div>
+  <div class="rg-sub">નવા વિદ્યાર્થી માટે નોંધણી</div>
+  <div class="rg-card">
+
+   <div class="rg-row" id="rgRowName">
+    <div class="rg-ico">👤</div>
+    <div class="rg-field">
+     <label for="rgName">Student Name (વિદ્યાર્થીનું નામ)</label>
+     <input id="rgName" type="text" maxlength="40" placeholder="Enter your name" autocomplete="off" oninput="rgUpdate()">
+     <span class="rg-tick">✓</span>
+    </div>
+   </div>
+
+   <div class="rg-row" id="rgRowPass">
+    <div class="rg-ico">🔒</div>
+    <div class="rg-field">
+     <label for="rgPass">Password (પાસવર્ડ)</label>
+     <input id="rgPass" type="password" placeholder="Enter password (min 6)" autocomplete="new-password" oninput="rgUpdate()">
+     <button type="button" class="rg-eye" onclick="rgEye('rgPass',this)">👁</button>
+     <span class="rg-tick">✓</span>
+    </div>
+   </div>
+
+   <div class="rg-row" id="rgRowConf">
+    <div class="rg-ico">🔒</div>
+    <div class="rg-field">
+     <label for="rgConf">Confirm Password (પાસવર્ડ ફરીથી લખો)</label>
+     <input id="rgConf" type="password" placeholder="Enter confirm password" autocomplete="new-password" oninput="rgUpdate()">
+     <button type="button" class="rg-eye" onclick="rgEye('rgConf',this)">👁</button>
+     <span class="rg-tick">✓</span>
+    </div>
+   </div>
+
+   <button type="button" id="rgBtn" class="rg-btn" onclick="rwRegisterNow()">👤+ Register Now →</button>
+   <p id="rgMsg" class="rg-msg"></p>
+
+   <div class="rg-foot">
+    <span>Already Registered?</span>
+    <button type="button" class="rg-link" onclick="rwRegToLogin()">👤 Login Here</button>
+   </div>
+
+  </div>
+ </div>
+</div>
+
+<!-- REGISTRATION SUCCESS (UID) -->
+<div id="rwRegDone" class="rg-screen rg-hidden">
+ <div class="rg-hero">
+  <div class="rg-art">
+   <img src="real_world_opening_nobutton_1080x2400.png" alt="REAL WORLD">
+   <div class="rg-orbit rg-o1 on"><i></i></div>
+   <div class="rg-orbit rg-o2 on"><i></i></div>
+   <div class="rg-orbit rg-o3 on"><i></i></div>
+  </div>
+ </div>
+ <div class="rg-body">
+  <div class="rg-big">Registration Successful ✔<br><span style="font-size:.6em">નોંધણી સફળ થઈ</span></div>
+  <div class="rg-uidbox">Your Student UID (તમારો વિદ્યાર્થી ID)</div>
+  <div class="rg-uid">
+   <span id="rgUid">RW000000</span>
+   <button type="button" class="rg-copy" id="rgCopy" onclick="rgCopyUid()">Copy</button>
+  </div>
+  <div class="rg-info">
+   <b>ℹ Please save your UID.</b> It will be used for Login, Support and Account Verification.<br>
+   <b>આ ID સાચવી રાખો</b> (સ્ક્રીનશોટ લો કે લખી લો). ફરીથી લૉગિન કરવા માટે આ ID અને તમારો પાસવર્ડ જોઈશે.
+  </div>
+  <button type="button" class="rg-btn green2" onclick="rwGoDashboard()">Go to Dashboard →</button>
+ </div>
+</div>
+ 
 <!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
@@ -2742,9 +3168,237 @@ document.addEventListener("DOMContentLoaded", function(){
     if(clicked) return;
     clicked = true;
     btn.classList.add("rw-pressed");
+        if(window.rwOpenChoice) window.rwOpenChoice();
     setTimeout(closeOpening, 600);
   });
 });
+</script>
+  <script>
+// ===== REGISTRATION / CHOICE / UID / LOGIN BY ID =====
+(function(){
+
+  var DOMAIN = "@students.real-world-ef395.firebaseapp.com";
+  window.rwRegistering = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  async function nameEmail(name){
+    var normalized = name.trim().replace(/\s+/g," ").toLowerCase();
+    var bytes = new TextEncoder().encode(normalized);
+    var hash = await crypto.subtle.digest("SHA-256", bytes);
+    var hex = Array.from(new Uint8Array(hash))
+      .map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+    return hex + DOMAIN;
+  }
+
+  async function loginEmail(value){
+    var v = value.trim();
+    if(/^rw\d{6}$/i.test(v)) return v.toLowerCase() + DOMAIN;
+    return nameEmail(v);
+  }
+
+  function makeUid(){
+    var a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return "RW" + (100000 + (a[0] % 900000));
+  }
+
+  // ---- screens ----
+  window.rwOpenChoice = function(){ $("rwChoice").classList.remove("rg-hidden"); };
+  window.rwChoiceRegister = function(){
+    $("rwChoice").classList.add("rg-hidden");
+    rwOpenRegister();
+  };
+  window.rwChoiceLogin = function(){
+    $("rwChoice").classList.add("rg-hidden");
+  };
+  window.rwOpenRegister = function(){
+    $("rwReg").classList.remove("rg-hidden");
+    rgUpdate();
+  };
+  window.rwRegToLogin = function(){
+    $("rwReg").classList.add("rg-hidden");
+  };
+  window.registerStudent = function(){ rwOpenRegister(); };
+
+  // ---- live validation: rings + green ticks ----
+  function setOn(rowId, ringId, ok){
+    $(rowId).classList.toggle("ok", ok);
+    $(ringId).classList.toggle("on", ok);
+  }
+
+  window.rgUpdate = function(){
+    var n = $("rgName").value.trim();
+    var p = $("rgPass").value;
+    var c = $("rgConf").value;
+    var okN = n.length >= 2 && n.length <= 40;
+    var okP = p.length >= 6;
+    var okC = okP && c.length > 0 && c === p;
+    setOn("rgRowName","rgRing1",okN);
+    setOn("rgRowPass","rgRing2",okP);
+    setOn("rgRowConf","rgRing3",okC);
+  };
+
+  window.rgEye = function(id, btn){
+    var el = $(id);
+    el.type = el.type === "password" ? "text" : "password";
+    btn.style.opacity = el.type === "password" ? "1" : ".5";
+  };
+
+  // ---- golden wings ----
+  function buildWings(){
+    var box = $("rgFly");
+    if(box.firstChild) return;
+    var angles  = [-64,-51,-39,-28,-18,-9,0,9,18];
+    var lengths = [58,72,84,92,98,100,94,84,70];
+    var feathers = "";
+    for(var i=0;i<angles.length;i++){
+      var L = lengths[i], w = 11 + (i%3);
+      feathers += '<path d="M0,0 C'+(L*.25)+','+(-w)+' '+(L*.7)+','+(-w*1.1)+' '+L+','+(-w*.15)+
+        ' C'+(L*.72)+','+(w*.55)+' '+(L*.3)+','+(w*.6)+' 0,0Z" '+
+        'transform="rotate('+angles[i]+')" fill="url(#rgGold)" stroke="#fff6c0" stroke-width="1"/>';
+    }
+    var g = '<g transform="translate(120,100)">' + feathers + '</g>';
+    var gm = '<g transform="translate(120,100) scale(-1,1)">' + feathers + '</g>';
+    box.innerHTML =
+      '<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#ffd23f"/>' +
+      '<stop offset="1" stop-color="#e29400"/></linearGradient></defs>' +
+      '<g class="rg-wl">' + gm + '</g><g class="rg-wr">' + g + '</g></svg>';
+  }
+
+  // ---- register ----
+  window.rwRegisterNow = async function(){
+    var n = $("rgName").value.trim();
+    var p = $("rgPass").value;
+    var c = $("rgConf").value;
+    var msg = $("rgMsg");
+    var btn = $("rgBtn");
+
+    if(!auth){ msg.textContent = "Firebase connection not available."; return; }
+    if(n.length < 2 || n.length > 40){ msg.textContent = "નામ 2 થી 40 અક્ષરનું લખો."; return; }
+    if(p.length < 6){ msg.textContent = "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો રાખો."; return; }
+    if(p !== c){ msg.textContent = "પાસવર્ડ અને કન્ફર્મ પાસવર્ડ સરખા નથી."; return; }
+
+    window.rwRegistering = true;
+    btn.disabled = true;
+    msg.style.color = "#0a4fb0";
+    msg.textContent = "Creating your account...";
+
+    buildWings();
+    var fly = $("rgFly");
+    fly.classList.remove("go");
+    void fly.offsetWidth;
+    fly.classList.add("go");
+    var art = $("rgArt");
+    art.classList.remove("rg-flash");
+    void art.offsetWidth;
+    art.classList.add("rg-flash");
+
+    var started = Date.now();
+    var uid = null, result = null;
+
+    try{
+      for(var i=0; i<8 && !result; i++){
+        var candidate = makeUid();
+        try{
+          result = await auth.createUserWithEmailAndPassword(candidate.toLowerCase() + DOMAIN, p);
+          uid = candidate;
+        }catch(e){
+          if(e.code !== "auth/email-already-in-use") throw e;
+        }
+      }
+      if(!result) throw new Error("ID બની શકી નથી. ફરી પ્રયત્ન કરો.");
+
+      await result.user.updateProfile({displayName:n});
+      localStorage.setItem("rwStudent", n);
+
+      var wait = 2100 - (Date.now() - started);
+      if(wait > 0) await new Promise(function(r){ setTimeout(r, wait); });
+
+      $("rgUid").textContent = uid;
+      $("rwRegDone").classList.remove("rg-hidden");
+      $("rwReg").classList.add("rg-hidden");
+      fly.classList.remove("go");
+      btn.disabled = false;
+      msg.textContent = "";
+      $("rgName").value = ""; $("rgPass").value = ""; $("rgConf").value = "";
+      rgUpdate();
+
+    }catch(e){
+      fly.classList.remove("go");
+      window.rwRegistering = false;
+      btn.disabled = false;
+      msg.style.color = "#c40d0d";
+      msg.textContent = e.code === "auth/network-request-failed"
+        ? "ઇન્ટરનેટ કનેક્શન ચેક કરો."
+        : (e.message || "Registration failed.");
+    }
+  };
+
+  window.rgCopyUid = function(){
+    var t = $("rgUid").textContent;
+    var b = $("rgCopy");
+    function done(){ b.textContent = "Copied ✓"; setTimeout(function(){ b.textContent = "Copy"; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, done);
+    }else{
+      var ta = document.createElement("textarea");
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      ta.remove(); done();
+    }
+  };
+
+  window.rwGoDashboard = function(){
+    window.rwRegistering = false;
+    $("rwRegDone").classList.add("rg-hidden");
+    openDashboard();
+  };
+
+  // ---- login (Student ID or name) ----
+  window.loginStudent = async function(){
+    var name = $("studentName").value.trim();
+    var password = $("studentPassword").value;
+    var msg = $("loginMsg");
+
+    if(!auth){ msg.textContent = "Firebase connection not available."; return; }
+    if(!name || !password){ msg.textContent = "Student ID / નામ અને પાસવર્ડ લખો."; return; }
+
+    msg.textContent = "Logging in...";
+
+    try{
+      var email = await loginEmail(name);
+      var result = await auth.signInWithEmailAndPassword(email, password);
+      localStorage.setItem("rwStudent", result.user.displayName || name);
+      openDashboard();
+    }catch(error){
+      msg.textContent = "Student ID / નામ અથવા પાસવર્ડ ખોટો છે.";
+    }
+  };
+
+  // ---- dashboard: show UID next to name ----
+  window.openDashboard = function(push){
+    if(push === undefined) push = true;
+    if(window.rwRegistering) return;
+
+    var name = localStorage.getItem("rwStudent");
+    if(!name) return;
+
+    var id = "";
+    try{
+      var u = auth && auth.currentUser;
+      var m = u && u.email && u.email.match(/^(rw\d{6})@/i);
+      if(m) id = m[1].toUpperCase();
+    }catch(e){}
+
+    $("studentPhone").textContent = name + (id ? "  |  ID: " + id : "");
+
+    navigateApp({page:"dashboard",section:"home"}, push);
+  };
+
+})();
 </script>
 </body>
 </html>
