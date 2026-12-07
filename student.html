@@ -1336,29 +1336,47 @@ body{
   75%{opacity:1}
   100%{opacity:0;transform:scale(1.5)}
 }
-
-/* ===== UID PAGE: NO RINGS, GOLDEN SHINING WINGS ===== */
+/* ===== UID PAGE: NO RINGS, BRIGHT GOLDEN SHINING WINGS ===== */
 #rwRegDone .rg-orbit{display:none}
-#rwRegDone .rg-art > img{animation:rgWingGlow 1.6s ease-in-out infinite alternate}
-@keyframes rgWingGlow{
-  from{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255,190,40,0))}
-  to{filter:brightness(1.22) saturate(1.25) drop-shadow(0 0 calc(var(--u) * 3) rgba(255,200,60,.95))}
+#rwRegDone .rg-art > img{
+  animation:rgWingEntry 1.5s ease-out 1, rgWingGlow 1.5s ease-in-out 1.5s infinite alternate;
 }
+@keyframes rgWingEntry{
+  0%{filter:brightness(2.6) saturate(1.6) drop-shadow(0 0 calc(var(--u) * 5) #fff) drop-shadow(0 0 calc(var(--u) * 12) #ffc21a)}
+  100%{filter:brightness(1.15) saturate(1.2) drop-shadow(0 0 calc(var(--u) * 3) rgba(255,200,60,.9))}
+}
+@keyframes rgWingGlow{
+  from{filter:brightness(1.1) saturate(1.2) drop-shadow(0 0 calc(var(--u) * 2) rgba(255,200,60,.7))}
+  to{filter:brightness(1.45) saturate(1.4) drop-shadow(0 0 calc(var(--u) * 4.5) rgba(255,215,80,1)) drop-shadow(0 0 calc(var(--u) * 11) rgba(255,160,0,.85))}
+}
+#rwRegDone .rg-art::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:14%;
+  width:100%;
+  height:34%;
+  pointer-events:none;
+  background:radial-gradient(ellipse 52% 50% at 50% 50%, rgba(255,225,110,.7), rgba(255,170,30,.35) 55%, transparent 75%);
+  mix-blend-mode:screen;
+  animation:rgHalo 1.5s ease-in-out infinite alternate;
+}
+@keyframes rgHalo{from{opacity:.25}to{opacity:.9}}
 #rwRegDone .rg-art::after{
   content:"";
   position:absolute;
   left:0;
-  top:22%;
+  top:18%;
   width:100%;
-  height:26%;
+  height:32%;
   pointer-events:none;
-  background:linear-gradient(100deg,transparent 38%,rgba(255,236,150,.95) 50%,transparent 62%);
+  background:linear-gradient(100deg,transparent 36%,rgba(255,244,190,1) 50%,transparent 64%);
   background-size:260% 100%;
   background-position:130% 0;
   mix-blend-mode:screen;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
   mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
-  animation:rgWingSweep 2.2s linear infinite;
+  animation:rgWingSweep 1.8s linear infinite;
 }
 @keyframes rgWingSweep{
   from{background-position:130% 0}
