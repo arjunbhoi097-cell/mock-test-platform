@@ -775,6 +775,7 @@ body{
   transform:translate(-50%,-50%) rotate(22deg) scaleY(.38);
 }
 
+
 .rw-orbit i{
   display:block;
   width:100%;
@@ -784,13 +785,15 @@ body{
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    #8c5a00 80deg,
-    #d4a017 110deg,
-    #fff1a6 135deg,
-    #ffd700 165deg,
-    #b8860b 190deg,
-    #f5c542 215deg,
-    transparent 250deg,
+    #6b3d00 75deg,
+    #a66b08 95deg,
+    #d69b24 115deg,
+    #fff4d0 130deg,
+    #dba83a 145deg,
+    #9b650d 165deg,
+    #f8e1a0 180deg,
+    #b77a16 205deg,
+    transparent 245deg,
     transparent 360deg
   );
 
@@ -807,13 +810,17 @@ body{
   );
 
   filter:
-    drop-shadow(0 0 8px #d4a017)
-    drop-shadow(0 0 20px #ffd700)
-    drop-shadow(0 0 32px #b8860b)
-    brightness(1.35);
+    drop-shadow(0 0 6px #d69b24)
+    drop-shadow(0 0 16px #f5d58a)
+    drop-shadow(0 0 30px #b77a16)
+    brightness(1.8) saturate(1.5);
 
   animation:rwSpin 2s linear infinite;
 }
+.rw-orbit2 i{
+  animation:rwSpinRev 2.8s linear infinite;
+}
+
 .rw-orbit2 i{
   animation:rwSpinRev 2.8s linear infinite;
 }
