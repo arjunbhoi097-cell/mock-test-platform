@@ -1834,7 +1834,7 @@ function goBackPage() {
 }
 
 window.addEventListener("popstate",event=>{
-
+ if(event.state && event.state.rwAuth) return;
  const route = event.state && event.state.rwApp
  ? event.state.route
  : {page:"dashboard",section:"home"};
@@ -3412,24 +3412,32 @@ document.addEventListener("DOMContentLoaded", function(){
     return "RW" + (100000 + (a[0] % 900000));
   }
 
-  // ---- screens ----
-  window.rwOpenChoice = function(){ $("rwChoice").classList.remove("rg-hidden"); };
-  window.rwChoiceRegister = function(){
-    $("rwChoice").classList.add("rg-hidden");
-    rwOpenRegister();
-  };
-  window.rwChoiceLogin = function(){
-    $("rwChoice").classList.add("rg-hidden");
-  };
-  window.rwOpenRegister = function(){
-    $("rwReg").classList.remove("rg-hidden");
-    rgUpdate();
-  };
-  window.rwRegToLogin = function(){
-    $("rwReg").classList.add("rg-hidden");
-  };
-  window.registerStudent = function(){ rwOpenRegister(); };
 
+  // ---- screens + mobile back button ----
+  var authDepth = 0;
+  function showAuth(name){
+    $("rwChoice").classList.toggle("rg-hidden", name !== "choice");
+    $("rwReg").classList.toggle("rg-hidden", name !== "register");
+    $("rwRegDone").classList.toggle("rg-hidden", name !== "done");
+    if(name === "register") rgUpdate();
+  }
+  function goAuth(name, replace){
+    showAuth(name);
+    try{
+      if(replace){
+        history.replaceState({rwAuth:name, d:authDepth}, "", location.href);
+      }else{
+        authDepth++;
+        history.pushState({rwAuth:name, d:authDepth}, "", location.href);
+      }
+    }catch(e){}
+  }
+  window.rwOpenChoice = function(){ authDepth = 0; goAuth("choice", true); };
+  window.rwChoiceRegister = function(){ goAuth("register"); };
+  window.rwChoiceLogin = function(){ goAuth("login"); };
+  window.rwOpenRegister = function(){ goAuth("register"); };
+  window.rwRegToLogin = function(){ goAuth("login"); };
+  window.registerStudent = function(){ rwOpenRegister(); };
   // ---- live validation: rings + green ticks ----
   function setOn(rowId, ringId, ok){
     $(rowId).classList.toggle("ok", ok);
@@ -3528,9 +3536,8 @@ document.addEventListener("DOMContentLoaded", function(){
       var wait = 2100 - (Date.now() - started);
       if(wait > 0) await new Promise(function(r){ setTimeout(r, wait); });
 
-      $("rgUid").textContent = uid;
-      $("rwRegDone").classList.remove("rg-hidden");
-      $("rwReg").classList.add("rg-hidden");
+            $("rgUid").textContent = uid;
+      goAuth("done", true);
       fly.classList.remove("go");
       btn.disabled = false;
       msg.textContent = "";
@@ -3647,7 +3654,24 @@ document.addEventListener("DOMContentLoaded", function(){
 
     navigateApp({page:"dashboard",section:"home"}, push);
   };
+  // ---- back button: go to the previous screen ----
+  window.addEventListener("popstate", function(ev){
+    var st = ev.state;
+    if(!st || !st.rwAuth) return;
+    authDepth = st.d || 0;
 
+    // UID page: stay here until the student presses Go to Dashboard
+    if(window.rwRegistering){
+      goAuth("done");
+      return;
+    }
+    // already logged in: leave the login screens behind (exit the site)
+    if(localStorage.getItem("rwStudent")){
+      history.go(-((st.d || 0) + 1));
+      return;
+    }
+    showAuth(st.rwAuth);
+  });
 })();
 </script>
 </body>
