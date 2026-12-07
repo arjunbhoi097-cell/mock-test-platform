@@ -776,6 +776,8 @@ body{
 }
 
 
+
+
 .rw-orbit i{
   display:block;
   width:100%;
@@ -785,15 +787,15 @@ body{
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    #6b3d00 → #704000
-#a66b08 → #95600b
-#d69b24 → #c28a32
-#fff4d0 → #fff0c2
-#dba83a → #c99535
-#9b650d → #704609
-#f8e1a0 → #e5bd70
-#b77a16 → #a36b16
-    transparent 245deg,
+    #6e4308 65deg,
+    #b47b19 90deg,
+    #e5bd68 110deg,
+    #fff4d6 125deg,
+    #d6a342 140deg,
+    #9b650e 165deg,
+    #f7dfaa 185deg,
+    #c18a2c 210deg,
+    transparent 250deg,
     transparent 360deg
   );
 
@@ -810,24 +812,19 @@ body{
   );
 
   filter:
-    drop-shadow(0 0 6px #d69b24)
-    drop-shadow(0 0 16px #f5d58a)
-    drop-shadow(0 0 30px #b77a16)
-    brightness(1.8) saturate(1.5);
+    drop-shadow(0 0 8px #e5bd68)
+    drop-shadow(0 0 18px #ffd98a)
+    drop-shadow(0 0 35px #c18a2c)
+    brightness(2.2) saturate(1.4);
 
   animation:rwSpin 2s linear infinite;
 }
-.rw-orbit2 i{
-  animation:rwSpinRev 2.8s linear infinite;
-}
 
 .rw-orbit2 i{
   animation:rwSpinRev 2.8s linear infinite;
 }
 
-.rw-orbit2 i{
-  animation:rwSpinRev 2.8s linear infinite;
-}
+
 @keyframes rwSpin{
   to{ transform:rotate(360deg); }
 }
