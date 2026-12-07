@@ -731,154 +731,130 @@ body{
         line-height:1.8;
     }
 
-}
-#rwOpeningScreen{
+
+
+  #rwOpeningScreen{
   position:fixed;
   inset:0;
   width:100%;
   height:100vh;
   height:100dvh;
   z-index:999999;
-  background:#000;
+  background:#0a2a6e;
   overflow:hidden;
 }
 #rwOpeningScreen.rw-opening-hide{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transition:none;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+.
+  background:linear-gradient(to right, #00289d 7%, #06235c 21%, #172454 36%, #0a2259 64%, #012667 79%, #002999 93%);
 }
 .rw-stage{
+    --u:calc(max(100vw, 45dvh) / 100);
   position:absolute;
   top:50%;
   left:50%;
-  width:max(100vw, calc(100dvh * 0.45));
-  aspect-ratio:1080/2400;
+    width:max(100vw, 45dvh);
+    aspect-ratio:1080/2400;
   transform:translate(-50%,-50%);
 }
-.rw-stage img{
+.rw-stage .rw-main{
   width:100%;
   height:100%;
   display:block;
+  
 }
 .rw-orbit{
   position:absolute;
-  left:50%;
-  top:51%;
-  width:56%;
+  left:50.2%;
+  top:49.7%;
+  width:34%;
   aspect-ratio:1;
   pointer-events:none;
   transform:translate(-50%,-50%) rotate(-18deg) scaleY(.42);
 }
 .rw-orbit.rw-orbit2{
-  width:38%;
+  width:28%;
   transform:translate(-50%,-50%) rotate(22deg) scaleY(.38);
 }
-
-
-
-
 .rw-orbit i{
   display:block;
   width:100%;
   height:100%;
   border-radius:50%;
-
-  background:conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #6e4308 65deg,
-    #b47b19 90deg,
-    #e5bd68 110deg,
-    #fff4d6 125deg,
-    #d6a342 140deg,
-    #9b650e 165deg,
-    #f7dfaa 185deg,
-    #c18a2c 210deg,
-    transparent 250deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:radial-gradient(
-    farthest-side,
-    transparent calc(100% - 22px),
-    #000 calc(100% - 21px)
-  );
-
-  mask:radial-gradient(
-    farthest-side,
-    transparent calc(100% - 22px),
-    #000 calc(100% - 21px)
-  );
-
-  filter:
-    drop-shadow(0 0 8px #e5bd68)
-    drop-shadow(0 0 18px #ffd98a)
-    drop-shadow(0 0 35px #c18a2c)
-    brightness(2.2) saturate(1.4);
-
+  background:conic-gradient(from 0deg, transparent 0deg, #ffb300 110deg, #ffd23f 165deg, #ffc400 200deg, transparent 240deg, transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - var(--u) * 3.2), #000 calc(100% - var(--u) * 3.2 + 1px));
+  filter:drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 18px #ff9d00) brightness(1.25);
   animation:rwSpin 2s linear infinite;
 }
-
-
 .rw-orbit2 i{
-  display:block;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-
-  background:conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #805b28 65deg,
-    #d8c18c 100deg,
-    #ffffff 125deg,
-    #f5e6c5 145deg,
-    #b58a45 175deg,
-    #fffaf0 195deg,
-    transparent 250deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:radial-gradient(
-    farthest-side,
-    transparent calc(100% - 22px),
-    #000 calc(100% - 21px)
-  );
-
-  mask:radial-gradient(
-    farthest-side,
-    transparent calc(100% - 22px),
-    #000 calc(100% - 21px)
-  );
-
-  filter:
-    drop-shadow(0 0 8px #fff4d6)
-    drop-shadow(0 0 18px #d8c18c)
-    brightness(1.8);
-
   animation:rwSpinRev 2.8s linear infinite;
 }
+@keyframes rwSpin{ to{ transform:rotate(360deg); } }
+@keyframes rwSpinRev{ to{ transform:rotate(-360deg); } }
 
-
-
-@keyframes rwSpin{
-  to{ transform:rotate(360deg); }
+.rw-start{
+  position:absolute;
+  left:49.9%;
+  top:75%;
+  width:67%;
+  aspect-ratio:1206/262;
+  transform:translate(-50%,-50%);
+  border:0;
+  border-radius:999px;
+  padding:0;
+  background:transparent;
+  color:transparent;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:900;
+  font-size:calc(var(--u) * 7);
+  letter-spacing:.02em;
+  cursor:pointer;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+  transition:transform .15s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
 }
-@keyframes rwSpinRev{
-  to{ transform:rotate(-360deg); }
+.rw-start::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:40%;
+  height:100%;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,.85), transparent);
+  transform:skewX(-20deg);
+  opacity:0;
 }
-  
+.rw-start.rw-pressed{
+  transform:translate(-50%,-50%) scale(.96);
+  color:#7a1500;
+  text-shadow:0 1px 2px rgba(255,255,255,.7);
+  border:calc(var(--u) * .8) solid #fff0a0;
+  background:linear-gradient(#fff3a8 0%, #ffd23f 45%, #e8a400 100%);
+  box-shadow:0 0 calc(var(--u) * 4) rgba(255,215,80,1), 0 0 calc(var(--u) * 9) rgba(255,170,0,.9), inset 0 calc(var(--u) * .6) calc(var(--u) * 1) rgba(255,255,255,.85);
+}
+.rw-start.rw-pressed::after{
+  opacity:1;
+  animation:rwSweep .55s ease-out forwards;
+}
+@keyframes rwSweep{ to{ left:130%; } }
 /* REAL WORLD WELCOME SCREEN */
 #rwWelcomeScreen {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 999998;
-  display: none;
-  overflow: hidden;
+  <div id="rwOpeningScreen">
+  
+  <div class="rw-stage">
+        <img class="rw-main" src="real_world_get_started_fullscreen_1080x2400.png" alt="Opening">
+    <div class="rw-orbit"><i></i></div>
+    <div class="rw-orbit rw-orbit2"><i></i></div>
+    <button type="button" id="rwGetStarted" class="rw-start">GET STARTED &rarr;</button>
+  </div>
+</div>
   background: #000;
 }
 
@@ -2615,16 +2591,34 @@ function renderMyPerformance(){
 
   date.textContent = item.date;
 
-  card.append(
-   title,
-   score,
-   details,
-   negative,
-   date
-  );
+  <script>
+document.addEventListener("DOMContentLoaded", function(){
+  const opening = document.getElementById("rwOpeningScreen");
+  const btn = document.getElementById("rwGetStarted");
+  if(!opening || !btn) return;
+  let clicked = false;
 
-  box.appendChild(card);
+  function closeOpening(){
+    opening.classList.add("rw-opening-hide");
+    setTimeout(function(){ opening.remove(); }, 750);
+  }
 
+  btn.addEventListener("pointerdown", function(){
+    btn.classList.add("rw-pressed");
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    btn.addEventListener(ev, function(){
+      if(!clicked) btn.classList.remove("rw-pressed");
+    });
+  });
+  btn.addEventListener("click", function(){
+    if(clicked) return;
+    clicked = true;
+    btn.classList.add("rw-pressed");
+    setTimeout(closeOpening, 600);
+  });
+});
+</script>
  });
 
 }
