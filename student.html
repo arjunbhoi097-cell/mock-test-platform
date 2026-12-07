@@ -740,9 +740,7 @@ body{
   height:100dvh;
   z-index:999999;
   background:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  overflow:hidden;
 }
 #rwOpeningScreen.rw-opening-hide{
   opacity:0;
@@ -750,17 +748,62 @@ body{
   pointer-events:none;
   transition:opacity .7s ease, visibility .7s ease;
 }
-#rwOpeningScreen img{
+.rw-stage{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:max(100vw, calc(100dvh * 0.45));
+  aspect-ratio:1080/2400;
+  transform:translate(-50%,-50%);
+}
+.rw-stage img{
   width:100%;
   height:100%;
-    object-fit:cover;
+  display:block;
+}
+.rw-orbit{
+  position:absolute;
+  left:50%;
+  top:51%;
+  width:46%;
+  aspect-ratio:1;
+  pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-18deg) scaleY(.42);
+}
+.rw-orbit.rw-orbit2{
+  width:38%;
+  transform:translate(-50%,-50%) rotate(22deg) scaleY(.38);
+}
+.rw-orbit i{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0deg, #ffb300 120deg, #fffbd0 170deg, transparent 230deg, transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+  filter:drop-shadow(0 0 10px #ffbd20);
+  animation:rwSpin 2s linear infinite;
+}
+.rw-orbit2 i{
+  animation:rwSpinRev 2.8s linear infinite;
+}
+@keyframes rwSpin{
+  to{ transform:rotate(360deg); }
+}
+@keyframes rwSpinRev{
+  to{ transform:rotate(-360deg); }
 }
 </style>
 </head>
 
 <body>
 <div id="rwOpeningScreen">
+  <div class="rw-stage">
     <img src="real_world_1080x2400_fullscreen%20(1).png" alt="Opening">
+    <div class="rw-orbit"><i></i></div>
+    <div class="rw-orbit rw-orbit2"><i></i></div>
+  </div>
 </div>
   <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <div class="banner-image">
