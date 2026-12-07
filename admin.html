@@ -549,6 +549,7 @@ font-weight:700 !important;
 
  <div class="nav-label">Students & Reports</div>
  <button onclick="showPage('students',this)">👨‍🎓 Students</button>
+  <button onclick="showPage('requests',this)">🆘 ID વિનંતીઓ</button>
  <button onclick="showPage('results',this)">📊 Results & Reports</button>
 
  <div class="nav-label">Content Management</div>
@@ -844,7 +845,12 @@ font-weight:700 !important;
  </div>
 
 </section>
-
+<section id="requests" class="page">
+ <h1>🆘 ID વિનંતીઓ</h1>
+ <p class="small">જે વિદ્યાર્થીનો ID ખોવાયો હોય કે મોબાઇલ બદલાયો હોય તેની વિનંતી અહીં આવશે. સાચો વિદ્યાર્થી ઓળખીને જ મંજૂર કરો.</p>
+ <button class="action secondary" onclick="renderRequests()">🔄 Refresh</button>
+ <div id="requestList"></div>
+</section>
 <section id="settings" class="page">
  <h1>Settings</h1>
  <div class="card">
@@ -1050,7 +1056,7 @@ function showPage(id,button){
  if(id==="manage") renderTests();
  if(id==="bank") renderBank();
  if(id==="materials") renderMaterials();
-
+ if(id==="requests") renderRequests();
  if(["videos","books","current","announcements"].includes(id)){
   renderContent(id);
  }
@@ -2086,7 +2092,159 @@ function renderContent(type){
   };
  });
 }
+/* =========================
+   ID REQUESTS (new phone / ID lost)
+========================= */
 
+function rwNorm(x){
+ return String(x||"").trim().replace(/\s+/g," ").toLowerCase();
+}
+
+async function renderRequests(){
+ const box=document.getElementById("requestList");
+ if(!box || !currentAdmin) return;
+
+ box.textContent="Loading...";
+
+ try{
+  const rs=await db.collection("requests")
+   .where("status","==","pending").get();
+  const ss=await db.collection("students").get();
+
+  const students=[];
+  ss.forEach(d=>students.push({uid:d.id,...d.data()}));
+
+  const reqs=[];
+  rs.forEach(d=>reqs.push({id:d.id,...d.data()}));
+  reqs.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+
+  if(!reqs.length){
+   box.innerHTML='<div class="card">કોઈ નવી વિનંતી નથી.</div>';
+   return;
+  }
+
+  box.innerHTML="";
+
+  reqs.forEach(r=>{
+   const card=document.createElement("div");
+   card.className="question";
+
+   const head=document.createElement("b");
+   head.textContent="👤 "+(r.name||"-");
+   card.appendChild(head);
+
+   const when=document.createElement("div");
+   when.className="small";
+   when.textContent=new Date(r.createdAt||0).toLocaleString()
+    +" | Phone: "+String(r.deviceId||"").slice(0,8);
+   card.appendChild(when);
+
+   const nm=rwNorm(r.name);
+   const matches=students.filter(s=>{
+    const sn=rwNorm(s.name);
+    return sn && nm && (sn===nm || sn.includes(nm) || nm.includes(sn));
+   });
+
+   const info=document.createElement("p");
+   info.textContent=matches.length
+    ? "મળતા વિદ્યાર્થી:"
+    : "આ નામથી કોઈ વિદ્યાર્થી મળ્યો નથી. નીચે UID જાતે લખો.";
+   card.appendChild(info);
+
+   matches.forEach(s=>{
+    const row=document.createElement("div");
+    row.style.margin="6px 0";
+
+    const t=document.createElement("span");
+    t.textContent=(s.name||"-")+" — "+s.uid
+     +(s.deleted?" ❌ Deleted":(s.holder?" 📱":""))+" ";
+    row.appendChild(t);
+
+    if(!s.deleted){
+     const ok=document.createElement("button");
+     ok.className="action green";
+     ok.textContent="✔ આ જ છે, મંજૂર";
+     ok.onclick=()=>approveRequest(r,s.uid);
+     row.appendChild(ok);
+    }
+
+    card.appendChild(row);
+   });
+
+   const man=document.createElement("input");
+   man.placeholder="UID જાતે લખો (RW123456)";
+   card.appendChild(man);
+
+   const manBtn=document.createElement("button");
+   manBtn.className="action green";
+   manBtn.textContent="✔ આ UID ને મંજૂર";
+   manBtn.onclick=()=>approveRequest(r,man.value);
+   card.appendChild(manBtn);
+
+   const rej=document.createElement("button");
+   rej.className="action danger";
+   rej.textContent="✖ નામંજૂર";
+   rej.onclick=()=>rejectRequest(r);
+   card.appendChild(rej);
+
+   box.appendChild(card);
+  });
+
+ }catch(error){
+  box.textContent="Error: "+error.message;
+ }
+}
+
+async function approveRequest(req,uid){
+ if(!requireAdmin()) return;
+
+ uid=String(uid||"").trim().toUpperCase();
+
+ if(!/^RW\d{6}$/.test(uid)){
+  alert("સાચો UID લખો (જેમ કે RW123456).");
+  return;
+ }
+
+ if(!confirm(uid+" ને આ નવા મોબાઇલ પર ખસેડવો છે?\nજૂના મોબાઇલમાંથી આ ID બંધ થઈ જશે.")) return;
+
+ try{
+  const ref=db.collection("students").doc(uid);
+  const snap=await ref.get();
+
+  if(snap.exists && snap.data().deleted){
+   alert("આ ID Delete થઈ ગયો છે, મંજૂર થઈ શકે નહીં.");
+   return;
+  }
+
+  await ref.set({holder:req.deviceId,updatedAt:Date.now()},{merge:true});
+
+  await db.collection("requests").doc(req.id).update({
+   status:"approved",
+   uid:uid,
+   approvedAt:Date.now()
+  });
+
+  alert("મંજૂર થયું ✔ વિદ્યાર્થી હવે નામ + પાસવર્ડથી લૉગિન કરી શકશે.");
+  renderRequests();
+
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+}
+
+async function rejectRequest(req){
+ if(!requireAdmin()) return;
+ if(!confirm("આ વિનંતી નામંજૂર કરવી છે?")) return;
+
+ try{
+  await db.collection("requests").doc(req.id).update({
+   status:"rejected"
+  });
+  renderRequests();
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+}
 /* =========================
    INITIAL LOAD
 ========================= */
