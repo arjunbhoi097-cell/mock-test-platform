@@ -995,17 +995,16 @@ body{
 <body>
 <div id="rwOpeningScreen">
   <div class="rw-stage">
-    <img class="rw-main" src="real_world_get_started_fullscreen_1080x2400.png" alt="Opening">
+    <img class="rw-main" src="real_world_opening_nobutton_1080x2400.png" alt="Opening">
     <div class="rw-orbit"><i></i></div>
     <div class="rw-orbit rw-orbit2"><i></i></div>
-    <button type="button" id="rwGetStarted" class="rw-start">GET STARTED &rarr;</button>
   </div>
 </div>
 
-  <header class="site-banner" aria-label="REAL WORLD Student Portal">
+<header class="site-banner" aria-label="REAL WORLD Student Portal">
   <div class="banner-image">
     <img
-      <img class="rw-main" src="real_world_opening_nobutton_1080x2400.png" alt="Opening">
+      src="rw-final-banner.png"
       alt="REAL WORLD Govt Exam Preparation Student Portal"
     >
   </div>
@@ -2841,42 +2840,11 @@ window.onload = ()=>{
 <script>
 document.addEventListener("DOMContentLoaded", function(){
   const opening = document.getElementById("rwOpeningScreen");
-  const btn = document.getElementById("rwGetStarted");
-  if(!opening || !btn) return;
-  let clicked = false;
-
-  function isLoggedIn(){
-    try{ return !!localStorage.getItem("rwStudent"); }
-    catch(e){ return false; }
-  }
-
-  function closeOpening(){
+  if(!opening) return;
+  setTimeout(function(){
     opening.classList.add("rw-opening-hide");
     setTimeout(function(){ opening.remove(); }, 750);
-  }
-
-  setTimeout(function(){
-    if(isLoggedIn()){
-      closeOpening();
-    }else{
-      btn.classList.add("rw-visible");
-    }
   }, 2000);
-
-  btn.addEventListener("pointerdown", function(){
-    btn.classList.add("rw-pressed");
-  });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-    btn.addEventListener(ev, function(){
-      if(!clicked) btn.classList.remove("rw-pressed");
-    });
-  });
-  btn.addEventListener("click", function(){
-    if(clicked) return;
-    clicked = true;
-    btn.classList.add("rw-pressed");
-    setTimeout(closeOpening, 600);
-  });
 });
 </script>
 </body>
