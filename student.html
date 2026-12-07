@@ -1416,16 +1416,19 @@ body{
    <div class="rg-orbit rg-o3 on"><i></i></div>
   </div>
  </div>
- <div class="rg-body">
+  <div class="rg-body">
   <div class="rg-title">👤 Student Login</div>
   <div class="rg-sub">Already Registered? Login Here</div>
   <div class="rg-card">
 
-   <div class="rg-row">
-    <div class="rg-ico">🆔</div>
+   <p id="rgHello" class="rg-hidden" style="margin:0 0 calc(var(--u) * 2);text-align:center;font-size:calc(var(--u) * 5.2);font-weight:900;color:#ffe9a0;line-height:1.4"></p>
+   <p id="rgNote" class="rg-hidden" style="margin:0 0 calc(var(--u) * 2);text-align:center;font-size:calc(var(--u) * 4.2);font-weight:800;color:#ffe9a0;line-height:1.5"></p>
+
+   <div class="rg-row rg-hidden" id="rgRowNm">
+    <div class="rg-ico">👤</div>
     <div class="rg-field">
-     <label id="rgLoginLabel" for="studentName">Student ID (RW123456)</label>
-     <input id="studentName" type="text" placeholder="RW123456" autocomplete="off" autocapitalize="characters">
+     <label id="rgLoginLabel" for="studentName">Student Name (નામ)</label>
+     <input id="studentName" type="text" maxlength="40" placeholder="Enter your name" autocomplete="off">
     </div>
    </div>
 
@@ -1438,11 +1441,14 @@ body{
     </div>
    </div>
 
-   <button type="button" class="rg-btn" onclick="loginStudent()">Login Now →</button>
+   <button type="button" id="rgHelpBtn" class="rg-btn blue rg-hidden" style="font-size:calc(var(--u) * 4.4)" onclick="rgHelp()">🆘 ID મળતો નથી? Admin ને વિનંતી મોકલો</button>
+   <button type="button" id="rgMainBtn" class="rg-btn rg-hidden" onclick="loginStudent()">Login Now →</button>
    <p id="loginMsg" class="rg-msg"></p>
 
-   <div class="rg-or">— OR —</div>
-   <button type="button" class="rg-btn blue" onclick="rwOpenRegister()">➕ New Student? Register Here</button>
+   <div id="rgRegWrap">
+    <div class="rg-or">— OR —</div>
+    <button type="button" class="rg-btn blue" onclick="rwOpenRegister()">➕ New Student? Register Here</button>
+   </div>
 
    <div class="rg-foot">
     <button type="button" class="rg-link" id="rgLegacyLink" onclick="rwLegacyToggle()">જૂના વિદ્યાર્થી? નામ + પાસવર્ડથી લૉગિન</button>
@@ -1546,9 +1552,9 @@ body{
    <span id="rgUid">RW000000</span>
    <button type="button" class="rg-copy" id="rgCopy" onclick="rgCopyUid()">Copy</button>
   </div>
-  <div class="rg-info">
-   <b>ℹ Please save your UID.</b> It will be used for Login, Support and Account Verification.<br>
-      <b>આ ID સાચવી રાખો</b> (સ્ક્રીનશોટ લો કે લખી લો). ફરીથી લૉગિન કરવા માટે ફક્ત આ ID જોઈશે (આ જ મોબાઇલમાં).
+    <div class="rg-info">
+   <b>ℹ આ ID ફક્ત એક જ વાર દેખાય છે.</b> તે આ મોબાઇલમાં કાયમ સેવ થઈ ગયો છે, એટલે સ્ક્રીનશોટ લેવાની જરૂર નથી.<br>
+   <b>⚠ ID સાચવીને સુરક્ષિત રાખો.</b> ફરીથી લૉગિન કરવા માટે તે જરૂરી છે. આ ID ફક્ત આ જ મોબાઇલમાં ચાલશે. પાસવર્ડ પણ ભૂલશો નહીં.
   </div>
   <button type="button" class="rg-btn green2" onclick="rwGoDashboard()">Go to Dashboard →</button>
  </div>
@@ -1635,7 +1641,7 @@ REAL WORLD Learning Dashboard
 </div>
 
 <button class="rw-logout" onclick="logout()">⇥ Logout</button>
-
+<button type="button" onclick="rwDeleteAccount()" style="display:block;margin:0 auto 12px;background:transparent;color:#c40d0d;border:2px solid #c40d0d;border-radius:40px;padding:10px 24px;font-size:16px;font-weight:800;box-shadow:none">🗑 Delete Account</button>
 
 <div class="rw-footer">
   <img
@@ -2279,9 +2285,9 @@ function show(id){
 
 // LOGOUT
 
-function logout(){
+async function logout(){
 
- if(auth) auth.signOut();
+ try{ if(auth) await auth.signOut(); }catch(e){}
 
  localStorage.removeItem("rwStudent");
 
@@ -3433,11 +3439,12 @@ document.addEventListener("DOMContentLoaded", function(){
 
   // ---- screens + mobile back button ----
   var authDepth = 0;
-  function showAuth(name){
+    function showAuth(name){
     $("rwChoice").classList.toggle("rg-hidden", name !== "choice");
     $("rwReg").classList.toggle("rg-hidden", name !== "register");
     $("rwRegDone").classList.toggle("rg-hidden", name !== "done");
     if(name === "register") rgUpdate();
+    if(name === "login") rgInit();
   }
   function goAuth(name, replace){
     showAuth(name);
@@ -3516,6 +3523,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(n.length < 2 || n.length > 40){ msg.textContent = "નામ 2 થી 40 અક્ષરનું લખો."; return; }
     if(p.length < 6){ msg.textContent = "પાસવર્ડ ઓછામાં ઓછો 6 અક્ષરનો રાખો."; return; }
     if(p !== c){ msg.textContent = "પાસવર્ડ અને કન્ફર્મ પાસવર્ડ સરખા નથી."; return; }
+        if(savedAcct()){ msg.style.color = "#c40d0d"; msg.textContent = "આ મોબાઇલમાં ID પહેલેથી સેવ છે. લૉગિન કરો."; return; }
 
     window.rwRegistering = true;
     btn.disabled = true;
@@ -3549,7 +3557,8 @@ document.addEventListener("DOMContentLoaded", function(){
 
       await result.user.updateProfile({displayName:n});
       localStorage.setItem("rwStudent", n);
-            saveAccount(uid, p);
+                        saveAccount(uid, p, n);
+            try{ if(db) await setHolder(uid, n, deviceId()); }catch(e){ console.error(e); }
 
       var wait = 2100 - (Date.now() - started);
       if(wait > 0) await new Promise(function(r){ setTimeout(r, wait); });
@@ -3593,85 +3602,325 @@ document.addEventListener("DOMContentLoaded", function(){
     openDashboard();
   };
 
-  // ---- accounts saved on this phone ----
+  // ---- accounts saved on this phone (only ONE ID per phone) ----
   function getAccounts(){
     try{ return JSON.parse(localStorage.getItem("rwAccounts") || "{}") || {}; }
     catch(e){ return {}; }
   }
-  function saveAccount(uid, pw){
-    var a = getAccounts();
-    a[uid.toUpperCase()] = pw;
+  function saveAccount(uid, pw, name){
+    var a = {};
+    a[uid.toUpperCase()] = {pw:pw, name:name || ""};
     localStorage.setItem("rwAccounts", JSON.stringify(a));
   }
+  function pwOf(entry){
+    return (entry && typeof entry === "object") ? entry.pw : entry;
+  }
+  function savedAcct(){
+    var a = getAccounts(), k = Object.keys(a);
+    if(!k.length) return null;
+    var e = a[k[0]];
+    return {uid:k[0], pw:pwOf(e), name:(e && typeof e === "object") ? (e.name || "") : ""};
+  }
+  function normName(x){
+    return String(x || "").trim().replace(/\s+/g," ").toLowerCase();
+  }
 
-  // ---- old students: name + password ----
-  window.rwLegacyToggle = function(){
-    var row = $("rgLegacyRow");
-    var on = row.classList.contains("rg-hidden");
-    row.classList.toggle("rg-hidden", !on);
-    $("rgLoginLabel").textContent = on ? "Student Name (નામ)" : "Student ID (RW123456)";
-    $("studentName").placeholder = on ? "Enter your name" : "RW123456";
-    $("rgLegacyLink").textContent = on ? "← Student ID થી લૉગિન" : "જૂના વિદ્યાર્થી? નામ + પાસવર્ડથી લૉગિન";
+  // ---- one ID = one phone (device lock) ----
+  function deviceId(){
+    var d = localStorage.getItem("rwDeviceId");
+    if(!d){
+      var a = new Uint32Array(4);
+      crypto.getRandomValues(a);
+      d = Array.prototype.map.call(a, function(x){ return x.toString(16); }).join("");
+      localStorage.setItem("rwDeviceId", d);
+    }
+    return d;
+  }
+  function uidOfUser(u){
+    var m = u && u.email && u.email.match(/^(rw\d{6})@/i);
+    return m ? m[1].toUpperCase() : null;
+  }
+  async function setHolder(uid, name, holder){
+    await db.collection("students").doc(uid).set(
+      {name:name || "", holder:holder, updatedAt:Date.now()}, {merge:true});
+  }
+  // returns "ok" | "other" | "deleted"
+  async function claimDevice(user, strict){
+    var uid = uidOfUser(user);
+    if(!uid || !db) return "ok";
+    try{
+      var snap = await db.collection("students").doc(uid).get();
+      var d = snap.exists ? snap.data() : null;
+      if(d && d.deleted) return "deleted";
+      if(d && d.holder && d.holder !== deviceId()) return "other";
+      if(strict && !(d && d.holder === deviceId())) return "other";
+      if(!d || d.holder !== deviceId()) await setHolder(uid, user.displayName, deviceId());
+      return "ok";
+    }catch(e){
+      console.error(e);
+      return strict ? "other" : "ok";
+    }
+  }
+  async function forceOut(why){
+    try{ await auth.signOut(); }catch(e){}
+    localStorage.removeItem("rwAccounts");
+    localStorage.removeItem("rwStudent");
+    alert(why === "deleted"
+      ? "આ ID બંધ થઈ ગયો છે."
+      : "આ ID બીજા મોબાઇલમાં ચાલુ છે, એટલે અહીંથી લૉગઆઉટ થયો.");
+    location.reload();
+  }
+
+  // ---- login screen views ----
+  var rgView = "none";
+  function hid(id, h){ $(id).classList.toggle("rg-hidden", h); }
+
+  function rgRender(v){
+    if(v) rgView = v;
+    var s = rgView;
+    hid("rgHello", s !== "saved");
+    hid("rgNote", !(s === "none" || s === "waiting"));
+    hid("rgRowNm", !(s === "request" || s === "approved" || s === "legacy"));
+    hid("rgLegacyRow", !(s === "approved" || s === "legacy"));
+    hid("rgHelpBtn", s !== "none");
+    hid("rgMainBtn", s === "none");
+    hid("rgRegWrap", s === "saved");
+
+    $("rgLoginLabel").textContent = s === "request"
+      ? "Student Name (નોંધાયેલું નામ)" : "Student Name (નામ)";
+    $("rgMainBtn").textContent =
+      s === "request" ? "વિનંતી મોકલો →" :
+      s === "waiting" ? "🔄 સ્થિતિ તપાસો" : "Login Now →";
+    $("rgNote").textContent = s === "waiting"
+      ? "તમારી વિનંતી Admin ને મોકલાઈ ગઈ છે. મંજૂરી મળે પછી નીચે “સ્થિતિ તપાસો” દબાવો."
+      : "આ મોબાઇલમાં કોઈ ID સેવ નથી.";
+    $("rgLegacyLink").textContent = (s === "legacy" || s === "request")
+      ? "← પાછા" : "જૂના વિદ્યાર્થી? નામ + પાસવર્ડથી લૉગિન";
+  }
+
+  function rgInit(){
     $("loginMsg").textContent = "";
+    $("studentName").value = "";
+    $("studentPassword").value = "";
+    var a = savedAcct();
+    if(a){
+      $("rgHello").textContent = a.name ? "👋 સ્વાગત છે, " + a.name : "👋 સ્વાગત છે";
+      rgRender("saved");
+    }else if(localStorage.getItem("rwReqId")){
+      rgRender("waiting");
+      rgCheckRequest(true);
+    }else{
+      rgRender("none");
+    }
+  }
+
+  window.rgHelp = function(){
+    $("loginMsg").textContent = "";
+    rgRender("request");
+  };
+  window.rwLegacyToggle = function(){
+    if(rgView === "legacy" || rgView === "request"){ rgInit(); }
+    else{ $("loginMsg").textContent = ""; rgRender("legacy"); }
   };
 
-  // ---- login: only Student ID (saved on this phone) ----
-  window.loginStudent = async function(){
-    var val = $("studentName").value.trim();
+  // ---- ID not found: request to admin ----
+  async function rgSendRequest(){
     var msg = $("loginMsg");
-    var legacy = !$("rgLegacyRow").classList.contains("rg-hidden");
+    var name = $("studentName").value.trim();
+    if(!db){ msg.textContent = "Firebase connection not available."; return; }
+    if(name.length < 2 || name.length > 40){ msg.textContent = "તમારું નોંધાયેલું નામ લખો."; return; }
+    msg.textContent = "વિનંતી મોકલી રહ્યા છીએ...";
+    try{
+      var ref = await db.collection("requests").add({
+        name:name, deviceId:deviceId(), status:"pending", createdAt:Date.now()
+      });
+      localStorage.setItem("rwReqId", ref.id);
+      rgRender("waiting");
+      msg.textContent = "વિનંતી મોકલાઈ ગઈ ✔";
+    }catch(e){
+      console.error(e);
+      msg.textContent = "વિનંતી મોકલાઈ નહીં. ઇન્ટરનેટ ચેક કરો.";
+    }
+  }
+  async function rgCheckRequest(silent){
+    var id = localStorage.getItem("rwReqId"), msg = $("loginMsg");
+    if(!id || !db){ rgRender("none"); return; }
+    if(!silent) msg.textContent = "તપાસી રહ્યા છીએ...";
+    try{
+      var snap = await db.collection("requests").doc(id).get();
+      var d = snap.exists ? snap.data() : null;
+      if(!d){
+        localStorage.removeItem("rwReqId");
+        rgRender("none");
+        msg.textContent = "વિનંતી મળી નથી. ફરી મોકલો.";
+      }else if(d.status === "approved" && d.uid){
+        localStorage.setItem("rwApprUid", d.uid);
+        rgRender("approved");
+        msg.textContent = "મંજૂર ✔ તમારું નામ અને પાસવર્ડ લખો.";
+      }else if(d.status === "rejected"){
+        localStorage.removeItem("rwReqId");
+        rgRender("none");
+        msg.textContent = "Admin એ વિનંતી નામંજૂર કરી.";
+      }else if(!silent){
+        msg.textContent = "હજી Admin ની મંજૂરી બાકી છે.";
+      }
+    }catch(e){
+      if(!silent) msg.textContent = "ઇન્ટરનેટ ચેક કરો અને ફરી પ્રયત્ન કરો.";
+    }
+  }
 
+  // ---- logins ----
+  function finishLogin(user, pw){
+    var uid = uidOfUser(user);
+    if(uid) saveAccount(uid, pw, user.displayName || "");
+    localStorage.removeItem("rwReqId");
+    localStorage.removeItem("rwApprUid");
+    localStorage.setItem("rwStudent", user.displayName || "Student");
+    window.rwLoginBusy = false;
+    openDashboard();
+  }
+  async function rgDenied(st){
+    try{ await auth.signOut(); }catch(e){}
+    window.rwLoginBusy = false;
+    localStorage.removeItem("rwStudent");
+    if(savedAcct()) localStorage.removeItem("rwAccounts");
+    rgInit();
+    $("loginMsg").textContent = st === "deleted"
+      ? "આ ID બંધ થઈ ગયો છે."
+      : "આ ID આ મોબાઇલમાં ચાલુ નથી. Admin ની મંજૂરી જોઈશે.";
+  }
+
+  async function rgLoginSaved(){
+    var msg = $("loginMsg"), a = savedAcct();
     if(!auth){ msg.textContent = "Firebase connection not available."; return; }
-    if(!val){ msg.textContent = legacy ? "નામ અને પાસવર્ડ લખો." : "તમારો Student ID લખો."; return; }
+    if(!a){ rgInit(); return; }
+    msg.textContent = "Logging in...";
+    window.rwLoginBusy = true;
+    try{
+      var r = await auth.signInWithEmailAndPassword(a.uid.toLowerCase() + DOMAIN, a.pw);
+      var st = await claimDevice(r.user, false);
+      if(st !== "ok"){ await rgDenied(st); return; }
+      finishLogin(r.user, a.pw);
+    }catch(e){
+      window.rwLoginBusy = false;
+      msg.textContent = "લૉગિન ન થયું. ઇન્ટરનેટ ચેક કરો અને ફરી પ્રયત્ન કરો.";
+    }
+  }
 
-    var email, password;
-    if(legacy){
-      password = $("studentPassword").value;
-      if(!password){ msg.textContent = "નામ અને પાસવર્ડ લખો."; return; }
-      email = await nameEmail(val);
-    }else{
-      var uid = val.toUpperCase();
-      if(!/^RW\d{6}$/.test(uid)){ msg.textContent = "સાચો Student ID લખો (જેમ કે RW123456)."; return; }
-      var saved = getAccounts();
-      if(!saved[uid]){
-        msg.textContent = "આ ID આ મોબાઇલમાં સેવ નથી. જે મોબાઇલમાં નોંધણી કરી હતી તેમાં જ લૉગિન થશે.";
+  async function rgLoginApproved(){
+    var msg = $("loginMsg");
+    var uid = localStorage.getItem("rwApprUid");
+    var name = $("studentName").value.trim();
+    var pw = $("studentPassword").value;
+    if(!auth){ msg.textContent = "Firebase connection not available."; return; }
+    if(!uid){ rgInit(); return; }
+    if(!name || !pw){ msg.textContent = "નામ અને પાસવર્ડ લખો."; return; }
+    msg.textContent = "Logging in...";
+    window.rwLoginBusy = true;
+    try{
+      var r = await auth.signInWithEmailAndPassword(uid.toLowerCase() + DOMAIN, pw);
+      if(normName(r.user.displayName) !== normName(name)){
+        await auth.signOut();
+        window.rwLoginBusy = false;
+        msg.textContent = "નામ અથવા પાસવર્ડ ખોટો છે.";
         return;
       }
-      password = saved[uid];
-      email = uid.toLowerCase() + DOMAIN;
+      var st = await claimDevice(r.user, true);
+      if(st !== "ok"){
+        await auth.signOut();
+        window.rwLoginBusy = false;
+        msg.textContent = st === "deleted"
+          ? "આ ID બંધ થઈ ગયો છે."
+          : "આ મોબાઇલને હજી મંજૂરી મળી નથી.";
+        return;
+      }
+      finishLogin(r.user, pw);
+    }catch(e){
+      window.rwLoginBusy = false;
+      msg.textContent = "નામ અથવા પાસવર્ડ ખોટો છે.";
     }
+  }
 
+  async function rgLoginByName(){
+    var msg = $("loginMsg");
+    var name = $("studentName").value.trim();
+    var pw = $("studentPassword").value;
+    if(!auth){ msg.textContent = "Firebase connection not available."; return; }
+    if(!name || !pw){ msg.textContent = "નામ અને પાસવર્ડ લખો."; return; }
     msg.textContent = "Logging in...";
+    window.rwLoginBusy = true;
+    try{
+      var r = await auth.signInWithEmailAndPassword(await nameEmail(name), pw);
+      finishLogin(r.user, pw);
+    }catch(e){
+      window.rwLoginBusy = false;
+      msg.textContent = "નામ અથવા પાસવર્ડ ખોટો છે.";
+    }
+  }
+
+  window.loginStudent = function(){
+    if(rgView === "request") return rgSendRequest();
+    if(rgView === "waiting") return rgCheckRequest(false);
+    if(rgView === "approved") return rgLoginApproved();
+    if(rgView === "legacy") return rgLoginByName();
+    return rgLoginSaved();
+  };
+
+  // ---- Delete Account: this ID ends forever ----
+  window.rwDeleteAccount = async function(){
+    var user = auth && auth.currentUser;
+    var uid = uidOfUser(user);
+    if(!uid){ alert("આ સુવિધા નવા ID વાળા વિદ્યાર્થી માટે છે."); return; }
+    if(!db){ alert("ઇન્ટરનેટ ચેક કરો અને ફરી પ્રયત્ન કરો."); return; }
+
+    if(!confirm("⚠ Account Delete કરવું છે?\n\nઆ ID કાયમ માટે બંધ થઈ જશે. કોઈ પણ મોબાઇલમાં ફરી ચાલશે નહીં અને ફરી બનશે પણ નહીં.")) return;
 
     try{
-      var result = await auth.signInWithEmailAndPassword(email, password);
-      localStorage.setItem("rwStudent", result.user.displayName || val);
-      openDashboard();
-    }catch(error){
-      msg.textContent = legacy
-        ? "નામ અથવા પાસવર્ડ ખોટો છે."
-        : "લૉગિન ન થયું. ઇન્ટરનેટ ચેક કરો અને ફરી પ્રયત્ન કરો.";
+      await db.collection("students").doc(uid).set(
+        {name:user.displayName || "", deleted:true, deletedAt:Date.now()}, {merge:true});
+    }catch(e){
+      console.error(e);
+      alert("Delete થઈ શક્યું નહીં. ઇન્ટરનેટ ચેક કરો અને ફરી પ્રયત્ન કરો.");
+      return;
     }
+
+    var name = localStorage.getItem("rwStudent");
+    try{
+      var res = JSON.parse(localStorage.getItem("rwStudentResults") || "[]");
+      localStorage.setItem("rwStudentResults",
+        JSON.stringify(res.filter(function(r){ return r.student !== name; })));
+    }catch(e){}
+    localStorage.removeItem("rwAccounts");
+    localStorage.removeItem("rwStudent");
+    try{ await auth.signOut(); }catch(e){}
+    alert("Account Delete થઈ ગયું.");
+    location.reload();
   };
-  // ---- dashboard: show UID next to name ----
+
+  // ---- dashboard ----
   window.openDashboard = function(push){
     if(push === undefined) push = true;
-    if(window.rwRegistering) return;
+    if(window.rwRegistering || window.rwLoginBusy) return;
 
     var name = localStorage.getItem("rwStudent");
     if(!name) return;
 
-    var id = "";
-    try{
-      var u = auth && auth.currentUser;
-      var m = u && u.email && u.email.match(/^(rw\d{6})@/i);
-      if(m) id = m[1].toUpperCase();
-    }catch(e){}
-
-    $("studentPhone").textContent = name + (id ? "  |  ID: " + id : "");
+    $("studentPhone").textContent = name;
 
     navigateApp({page:"dashboard",section:"home"}, push);
   };
+
+  // ---- already logged in: check this phone still owns the ID ----
+  if(auth){
+    auth.onAuthStateChanged(async function(u){
+      if(!u || !db || window.rwRegistering || window.rwLoginBusy) return;
+      if(!uidOfUser(u)) return;
+      var st = await claimDevice(u, false);
+      if(st === "deleted" || st === "other") forceOut(st);
+    });
+  }
+
+  rgInit();
   // ---- back button: go to the previous screen ----
   window.addEventListener("popstate", function(ev){
     var st = ev.state;
