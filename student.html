@@ -1526,7 +1526,17 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
 #jnvHome .go2:before{inset:calc(var(--u)*-3)!important}
 #jnvHome .jtop{padding:calc(var(--u)*6) calc(var(--u)*8)}
 </style>
-
+<style>
+/* ===== JNV: Block 8 v2 ===== */
+#jnvHome .jban .chip{position:absolute;bottom:calc(var(--u)*6);z-index:5;font-size:calc(var(--u)*10.5);padding:calc(var(--u)*4) calc(var(--u)*9);box-shadow:0 calc(var(--u)*2) calc(var(--u)*4) rgba(0,0,0,.35);border:calc(var(--u)*1.5) solid #fff;white-space:nowrap}
+#jnvHome .jban .jn{left:calc(var(--u)*59);transform:translateX(-50%)}
+#jnvHome .jban .jc{right:calc(var(--u)*59);transform:translateX(50%)}
+#jnvHome .go2{height:calc(var(--u)*40);padding:0 calc(var(--u)*46);margin-top:calc(var(--u)*8)}
+#jnvHome .go2 img{height:calc(var(--u)*46);bottom:calc(var(--u)*-4)}
+#jnvHome .go2 .gm{gap:calc(var(--u)*2)}
+#jnvHome .go2 .gm span{font-size:calc(var(--u)*12.5)}
+#jnvHome .go2 .gm em{font-size:calc(var(--u)*10)}
+</style>
 
 
   <div class="banner-image">
@@ -1758,8 +1768,8 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
 <div id="studentHome">
   <!-- JNV DASHBOARD (Std 5) -->
 <div id="jnvHome">
-<div class="jtop"><span class="chip">👦 Student · ધોરણ 5</span><button type="button" class="chip" onclick="rwChangePick()">✏️ બદલો</button></div>
-<div class="jban"><img src="jnv_banner.png" alt="REAL WORLD">
+
+<div class="jban"><img src="jnv_banner.png" alt="REAL WORLD"><span class="chip jn">👦 Student</span><button type="button" class="chip jc" onclick="rwChangePick()">✏️ બદલો</button>
 <svg viewBox="0 0 412 315" preserveAspectRatio="none"><defs><path id="jrp" d="M125.7 230 A80 23 0 0 0 285.7 230"/>
 <linearGradient id="jrr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4d"/><stop offset=".5" stop-color="#d40f0f"/><stop offset="1" stop-color="#8e0000"/></linearGradient></defs>
 <path d="M125.7 230 A80 23 0 0 0 285.7 230" fill="none" stroke="#6b0000" stroke-width="23" stroke-linecap="round" opacity=".35" transform="translate(0,2.5)"/>
