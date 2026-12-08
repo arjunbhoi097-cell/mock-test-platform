@@ -1505,18 +1505,28 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
 
 <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <style>
-/* ===== JNV: Block 7 (full width, smaller boxes) ===== */
+/* ===== JNV: Block 7 v5 ===== */
 #dashboard.jnv-on,#dashboard.jnv-on #jnvHome,#dashboard.jnv-on #jnvNav{--u:calc(100vw/412)}
 @media(min-width:1400px){#dashboard.jnv-on,#dashboard.jnv-on #jnvHome,#dashboard.jnv-on #jnvNav{--u:calc(560px/412)}}
 #dashboard.jnv-on{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;z-index:30;background:linear-gradient(180deg,#bfe4ff 0%,#e9f6ff 40%,#fff3c9 100%)}
 #dashboard.jnv-on > .card{flex:1 0 auto;display:flex;flex-direction:column;padding:calc(var(--u)*4) 0 0!important;margin:0!important;max-width:none!important;width:100%}
 #dashboard.jnv-on #studentHome{flex:1 0 auto;display:flex;flex-direction:column}
-#dashboard.jnv-on #jnvHome{flex:1 0 auto;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:none;padding:0 calc(var(--u)*7) calc(var(--u)*84);min-height:0}
-#jnvHome .jg{flex:none;grid-auto-rows:minmax(calc(var(--u)*50),calc(var(--u)*62));margin-bottom:calc(var(--u)*10)}
+#dashboard.jnv-on #jnvHome{flex:1 0 auto;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:none;padding:0 calc(var(--u)*3) calc(var(--u)*72 + env(safe-area-inset-bottom));min-height:0}
+#jnvHome .jg{flex:1 1 auto;align-content:space-between;grid-auto-rows:minmax(calc(var(--u)*50),calc(var(--u)*70));margin-bottom:calc(var(--u)*10)}
 #jnvHome .t{min-height:calc(var(--u)*50)}
 #jnvHome .t.full{min-height:calc(var(--u)*42)}
-#jnvHome .sv{margin-top:auto}
+#jnvHome .sv{margin-top:0;border-radius:calc(var(--u)*16);border-width:calc(var(--u)*2)}
+#jnvHome .sv img{width:30%}
+#jnvHome .sv div{padding:calc(var(--u)*3) calc(var(--u)*7)}
+#jnvHome .sv b{font-size:calc(var(--u)*9)}
+#jnvHome .sv p{font-size:calc(var(--u)*10.5);margin-top:calc(var(--u)*1)}
+#dashboard.jnv-on #jnvNav{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;margin:0;height:calc(var(--u)*64 + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0;border-bottom:0;justify-content:space-evenly;box-sizing:border-box}
+#dashboard.jnv-on #jnvNav div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#jnvHome .t:before{inset:calc(var(--u)*-2.5)!important}
+#jnvHome .go2:before{inset:calc(var(--u)*-3)!important}
+#jnvHome .jtop{padding:calc(var(--u)*6) calc(var(--u)*8)}
 </style>
+
 
 
   <div class="banner-image">
