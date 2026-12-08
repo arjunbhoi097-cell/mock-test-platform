@@ -1409,9 +1409,11 @@ body{
 #rwPick .pk-btn{display:block;width:62%;margin:calc(var(--p)*18) auto 0;padding:calc(var(--p)*14) 0;font-family:inherit;font-size:calc(var(--p)*46);font-weight:700;color:#fff;border-radius:999px;background:linear-gradient(180deg,#ff9a1a,#e45f00);border:calc(var(--p)*5) solid #ffd75a;box-shadow:0 0 18px rgba(255,160,0,.8);cursor:pointer}
 #rwPick .pk-btn:disabled{opacity:.55;box-shadow:none}
   #rwPick .pk-btn:not(:disabled){background:linear-gradient(180deg,#ffe98a,#f5b800 55%,#d98a00);color:#4a2a00;border-color:#fff3b0;box-shadow:0 0 22px rgba(255,200,40,.95)}
-  #rwPick .pk-btn{position:relative;overflow:hidden;transition:transform .15s ease}
-#rwPick .pk-btn:active{transform:scale(.96)}
-#rwPick .pk-btn.pk-pressed{transform:scale(.96);opacity:1!important;color:#7a1500;background:linear-gradient(#fff3a8,#ffd23f 45%,#e8a400);box-shadow:0 0 22px rgba(255,215,80,1),0 0 40px rgba(255,170,0,.9)!important}
+#rwPick .pk-btn{position:relative;overflow:hidden;transition:transform .15s ease}
+#rwPick .pk-btn:active,#rwPick .pk-btn.pk-pressed{transform:scale(.95);opacity:1!important;color:#7a1500;background:linear-gradient(#fff8c4,#ffd23f 45%,#e8a400)!important;box-shadow:0 0 26px rgba(255,225,90,1),0 0 55px rgba(255,170,0,1)!important;animation:pkFlash .6s ease-out}
+#rwPick .pk-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);opacity:0}
+#rwPick .pk-btn:active:after,#rwPick .pk-btn.pk-pressed:after{opacity:1;animation:rwSweep .5s ease-out forwards}
+@keyframes pkFlash{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}
 #rwPick .pk-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);opacity:0}
 #rwPick .pk-btn.pk-pressed:after{opacity:1;animation:rwSweep .55s ease-out forwards}
 #rwPick .pk-msg{min-height:calc(var(--p)*34);text-align:center;font-size:calc(var(--p)*28);font-weight:700;color:#ffd75a;margin-top:calc(var(--p)*4)}
@@ -4025,7 +4027,7 @@ document.addEventListener("DOMContentLoaded", function(){
         if(!pkSel.length){ $("pkMsg").textContent = "Please select at least one option."; return; }
         $("pkNext").disabled = true;
     $("pkNext").classList.add("pk-pressed");
-    await new Promise(function(r){ setTimeout(r, 500); });
+        await new Promise(function(r){ setTimeout(r, 700); });
     localStorage.setItem(pkKey(), JSON.stringify(pkSel));
     var a = savedAcct();
     if(a && db){
