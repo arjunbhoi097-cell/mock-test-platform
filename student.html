@@ -1382,6 +1382,29 @@ body{
   from{background-position:130% 0}
   to{background-position:-30% 0}
 }
+  /* ===== STUDENT CHOICE SCREEN ===== */
+#rwPick{--p:calc(var(--u) * .0926);background:#061a4d;display:block;color:#0b2a66}
+#rwPick .pk-in{width:100%;min-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff3c9 0%,#fff 22%,#ffe9bd 55%,#0b2f80 66%,#061a4d 100%)}
+#rwPick .pk-top{flex:none;text-align:center;padding:calc(var(--p)*52) calc(var(--p)*30) calc(var(--p)*40);background:linear-gradient(180deg,#071f5c,#0b3a95);border-bottom:calc(var(--p)*10) solid #f5b800}
+#rwPick .pk-top h1{font-size:calc(var(--p)*60);color:#fff;font-weight:700;line-height:1.3;margin:0}
+#rwPick .pk-top p{font-size:calc(var(--p)*36);color:#ffd75a;margin:calc(var(--p)*8) 0 0}
+#rwPick .pk-wrap{padding:0 calc(var(--p)*50);margin-top:calc(var(--p)*14)}
+#rwPick .pk-h{font-size:calc(var(--p)*42);font-weight:700;color:#c25f00;margin:calc(var(--p)*22) calc(var(--p)*6) calc(var(--p)*12);display:flex;align-items:center;gap:calc(var(--p)*16)}
+#rwPick .pk-h:after{content:"";flex:1;height:calc(var(--p)*5);border-radius:4px;background:linear-gradient(90deg,#f5b800,transparent)}
+#rwPick .pk-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--p)*18)}
+#rwPick .pk-c{font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#fffef8,#fff6dc);border:calc(var(--p)*5) solid #f5b800;border-radius:calc(var(--p)*30);padding:calc(var(--p)*28) calc(var(--p)*30);min-height:calc(var(--p)*232);box-shadow:0 8px 20px rgba(200,120,0,.25);-webkit-tap-highlight-color:transparent}
+#rwPick .pk-c b{display:block;font-size:calc(var(--p)*50);color:#0b2a66;line-height:1.3}
+#rwPick .pk-c span{display:block;font-size:calc(var(--p)*34);color:#b5600a;margin-top:2px}
+#rwPick .pk-c.full{grid-column:1/-1}
+#rwPick .pk-c.on{background:linear-gradient(135deg,#ffd84a,#f28a00);border-color:#fff3b0;box-shadow:0 0 28px rgba(255,170,0,.9)}
+#rwPick .pk-c.on b,#rwPick .pk-c.on span{color:#071f5c}
+#rwPick .pk-btn{display:block;width:67%;margin:calc(var(--p)*26) auto 0;padding:calc(var(--p)*22) 0;font-family:inherit;font-size:calc(var(--p)*52);font-weight:700;color:#fff;border-radius:999px;background:linear-gradient(180deg,#ff9a1a,#e45f00);border:calc(var(--p)*6) solid #ffd75a;box-shadow:0 0 22px rgba(255,160,0,.8);cursor:pointer}
+#rwPick .pk-btn:disabled{opacity:.55;box-shadow:none}
+#rwPick .pk-msg{min-height:calc(var(--p)*44);text-align:center;font-size:calc(var(--p)*34);font-weight:700;color:#ffd75a;margin-top:calc(var(--p)*10)}
+#rwPick .pk-art{display:block;width:100%;margin-top:calc(var(--p)*10)}
+#rwPick .pk-tag{align-self:center;margin:calc(var(--p)*-10) 0 calc(var(--p)*50);padding:calc(var(--p)*16) calc(var(--p)*44);font-size:calc(var(--p)*38);font-weight:800;letter-spacing:.06em;color:#0b2a66;border-radius:999px;background:linear-gradient(180deg,#fff,#dde8ff);border:calc(var(--p)*6) solid #f5b800;box-shadow:0 0 22px rgba(255,190,40,.7);font-family:Georgia,serif;white-space:nowrap}
+#rwPick .pk-c{position:relative}
+#rwPick .pk-c.on:after{content:"✔";position:absolute;right:calc(var(--p)*22);top:calc(var(--p)*12);font-size:calc(var(--p)*46);font-weight:800;color:#071f5c}
 </style>
 </head>
 
@@ -1557,6 +1580,35 @@ body{
    <b>⚠ ID સાચવીને સુરક્ષિત રાખો.</b> ફરીથી લૉગિન કરવા માટે તે જરૂરી છે. આ ID ફક્ત આ જ મોબાઇલમાં ચાલશે. પાસવર્ડ પણ ભૂલશો નહીં.
   </div>
   <button type="button" class="rg-btn green2" onclick="rwGoDashboard()">Go to Dashboard →</button>
+ </div>
+</div>
+  <!-- STUDENT CHOICE SCREEN -->
+<div id="rwPick" class="rg-screen rg-hidden">
+ <div class="pk-in">
+  <div class="pk-top"><h1>તમે શેની તૈયારી કરી રહ્યા છો?</h1><p>એક કે વધુ પસંદ કરો</p></div>
+  <div class="pk-wrap">
+   <div class="pk-h">પ્રવેશ પરીક્ષા</div>
+   <div class="pk-g">
+    <button type="button" class="pk-c" data-v="jnv" onclick="rwPickSel('jnv')"><b>જવાહર નવોદય</b><span>JNV પ્રવેશ</span></button>
+    <button type="button" class="pk-c" data-v="nmms" onclick="rwPickSel('nmms')"><b>NMMS</b><span>ધોરણ 8</span></button>
+   </div>
+   <div class="pk-h">શાળા અભ્યાસ</div>
+   <div class="pk-g">
+    <button type="button" class="pk-c" data-v="std9" onclick="rwPickSel('std9')"><b>ધોરણ 9</b><span>બધા વિષય</span></button>
+    <button type="button" class="pk-c" data-v="std10" onclick="rwPickSel('std10')"><b>ધોરણ 10</b><span>GSEB બોર્ડ</span></button>
+    <button type="button" class="pk-c" data-v="std11" onclick="rwPickSel('std11')"><b>ધોરણ 11</b><span>વિજ્ઞાન</span></button>
+    <button type="button" class="pk-c" data-v="std12" onclick="rwPickSel('std12')"><b>ધોરણ 12</b><span>વિજ્ઞાન, GSHSEB</span></button>
+   </div>
+   <div class="pk-h">સરકારી પરીક્ષા અને કોર્સ</div>
+   <div class="pk-g">
+    <button type="button" class="pk-c full" data-v="govt" onclick="rwPickSel('govt')"><b>સરકારી પરીક્ષા તૈયારી</b><span>Govt Exam Preparation</span></button>
+    <button type="button" class="pk-c full" data-v="course" onclick="rwPickSel('course')"><b>કોઈ પણ કોર્સ</b><span>English + AI + Computer</span></button>
+   </div>
+   <button type="button" class="pk-btn" id="pkNext" onclick="rwPickNext()" disabled>આગળ વધો →</button>
+   <div class="pk-msg" id="pkMsg"></div>
+  </div>
+  <img class="pk-art" src="choice_bottom.png" alt="REAL WORLD">
+  <div class="pk-tag">EDUCATION FOR THE REAL WORLD</div>
  </div>
 </div>
  
@@ -3777,6 +3829,7 @@ document.addEventListener("DOMContentLoaded", function(){
     localStorage.removeItem("rwApprUid");
     localStorage.setItem("rwStudent", user.displayName || "Student");
     window.rwLoginBusy = false;
+        window.rwNeedPick = true;
     openDashboard();
   }
   async function rgDenied(st){
@@ -3898,12 +3951,79 @@ document.addEventListener("DOMContentLoaded", function(){
   };
 
   // ---- dashboard ----
+    // ---- student choice (what are you preparing for) - one or more ----
+  var PK_OK = {jnv:1, nmms:1, std9:1, std10:1, std11:1, std12:1, govt:1, course:1};
+  var pkSel = [];
+  function pkKey(){
+    var a = savedAcct();
+    return "rwExams_" + (a ? a.uid : (localStorage.getItem("rwStudent") || ""));
+  }
+  function pkClean(arr){
+    var out = [];
+    if(Array.isArray(arr)) for(var i = 0; i < arr.length; i++) if(PK_OK[arr[i]] && out.indexOf(arr[i]) < 0) out.push(arr[i]);
+    return out;
+  }
+  function pkGet(){
+    try{ return pkClean(JSON.parse(localStorage.getItem(pkKey()) || "[]")); }
+    catch(e){ return []; }
+  }
+  window.rwExam = function(){ return pkGet(); };
+
+  function pkPaint(){
+    var bs = document.querySelectorAll("#rwPick .pk-c");
+    for(var i = 0; i < bs.length; i++)
+      bs[i].classList.toggle("on", pkSel.indexOf(bs[i].getAttribute("data-v")) >= 0);
+    $("pkNext").disabled = pkSel.length === 0;
+  }
+  window.rwPickSel = function(v){
+    var i = pkSel.indexOf(v);
+    if(i >= 0) pkSel.splice(i, 1); else pkSel.push(v);
+    $("pkMsg").textContent = "";
+    pkPaint();
+  };
+
+  async function pkNeed(){
+    pkSel = pkGet();
+    var a = savedAcct();
+    if(!pkSel.length && a && db){
+      try{
+        var snap = await db.collection("students").doc(a.uid).get();
+        var d = snap.exists ? snap.data() : null;
+        if(d) pkSel = pkClean(d.exams);
+      }catch(e){ console.error(e); }
+    }
+    pkPaint();
+    $("pkMsg").textContent = "";
+    window.rwPicking = true;
+    hid("rwPick", false);
+    $("rwPick").scrollTop = 0;
+  }
+
+  window.rwPickNext = async function(){
+    if(!pkSel.length){ $("pkMsg").textContent = "ઓછામાં ઓછો એક વિકલ્પ પસંદ કરો."; return; }
+    $("pkNext").disabled = true;
+    localStorage.setItem(pkKey(), JSON.stringify(pkSel));
+    var a = savedAcct();
+    if(a && db){
+      try{
+        await db.collection("students").doc(a.uid).set({exams:pkSel, examAt:Date.now()}, {merge:true});
+      }catch(e){ console.error(e); }
+    }
+    window.rwPicking = false;
+    window.rwNeedPick = false;
+    hid("rwPick", true);
+    window.openDashboard();
+  };
+
   window.openDashboard = function(push){
     if(push === undefined) push = true;
-    if(window.rwRegistering || window.rwLoginBusy) return;
+    if(window.rwRegistering || window.rwLoginBusy || window.rwPicking) return;
 
     var name = localStorage.getItem("rwStudent");
     if(!name) return;
+
+    // choice screen: only right after registration or a fresh login
+    if(window.rwNeedPick){ pkNeed(); return; }
 
     $("studentPhone").textContent = name;
 
@@ -3926,6 +4046,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var st = ev.state;
     if(!st || !st.rwAuth) return;
     authDepth = st.d || 0;
+        if(window.rwPicking) return;
 
     // UID page: stay here until the student presses Go to Dashboard
     if(window.rwRegistering){
