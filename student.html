@@ -4118,44 +4118,60 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   window.rwExam = function(){ return pkGet(); };
   // ---- JNV (Std 5) dashboard on/off ----
-      window.rwTheme = function(th){
+        window.rwTheme = function(th){
+    function t(c, ic, nm, sm, go, full){ return {c:c, ic:ic, nm:nm, sm:sm || "", go:go, full:!!full}; }
+    var BK = "પુસ્તકો · નોટ્સ", PR = "પ્રકરણ મુજબ";
     var T = {
-      jnv:  {r:"જવાહર નવોદય", t:[["🧠","માનસિક ક્ષમતા","40 પ્રશ્ન"],["➕","અંકગણિત","20 પ્રશ્ન"],["📖","ભાષા","20 પ્રશ્ન"],["📝","ફુલ મોક ટેસ્ટ","80 પ્રશ્ન"],["📚","ગયા વર્ષનાં પેપર",""],["🎯","રોજની પ્રેક્ટિસ","10 પ્રશ્ન"]]},
-      nmms: {r:"NMMS શિષ્યવૃત્તિ", t:[["🧠","માનસિક ક્ષમતા","MAT · 90 પ્રશ્ન"],["➕","ગણિત","SAT · 20 પ્રશ્ન"],["🔬","વિજ્ઞાન","SAT · 35 પ્રશ્ન"],["📝","ફુલ મોક ટેસ્ટ","180 પ્રશ્ન"],["📚","ગયા વર્ષનાં પેપર",""],["🌍","સમાજવિજ્ઞાન","SAT · 35 પ્રશ્ન"]]}
+      jnv: {r:"જવાહર નવોદય", rows:false, t:[
+        t("c1","🧠","માનસિક ક્ષમતા","40 પ્રશ્ન","tests"), t("c2","➕","અંકગણિત","20 પ્રશ્ન","tests"),
+        t("c3","📖","ભાષા","20 પ્રશ્ન","tests"), t("c4","📝","ફુલ મોક ટેસ્ટ","80 પ્રશ્ન","tests"),
+        t("c5","📚","ગયા વર્ષનાં પેપર","","study"), t("c6","🎯","રોજની પ્રેક્ટિસ","10 પ્રશ્ન","tests"),
+        t("c7","📊","મારી પ્રગતિ","","performance"), t("c8","🏆","રેન્ક","બધા બાળકોમાં","performance"),
+        t("c9","📅","ફોર્મ અને પરીક્ષાની તારીખ","","news",true)]},
+      nmms: {r:"NMMS શિષ્યવૃત્તિ", rows:false, t:[
+        t("c1","🧠","માનસિક ક્ષમતા","MAT · 90 પ્રશ્ન","tests"), t("c2","➕","ગણિત","SAT · 20 પ્રશ્ન","tests"),
+        t("c3","🔬","વિજ્ઞાન","SAT · 35 પ્રશ્ન","tests"), t("c6","🌍","સમાજવિજ્ઞાન","SAT · 35 પ્રશ્ન","tests"),
+        t("c4","📝","ફુલ મોક ટેસ્ટ","180 પ્રશ્ન","tests"), t("c5","📚","ગયા વર્ષનાં પેપર","","study"),
+        t("c10","📘","અભ્યાસ સામગ્રી","પુસ્તકો","study"), t("c7","📊","મારી પ્રગતિ","","performance"),
+        t("c8","🏆","રેન્ક","બધા બાળકોમાં","performance"), t("c9","📅","ફોર્મ અને તારીખ","","news")]},
+      std9: {r:"ધોરણ 9 · GSEB", rows:true, t:[
+        t("c1","➕","ગણિત",BK,"study"), t("c2","🔬","વિજ્ઞાન",BK,"study"),
+        t("c3","🔤","અંગ્રેજી",BK,"study"), t("c6","🎬","વિડિયો લેક્ચર્સ",PR,"video"),
+        t("c9","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"), t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"),
+        t("c4","📝","મોક ટેસ્ટ","MCQ","tests"), t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study")]}
     }[th];
     if(!T) return;
-    for(var i = 0; i < 6; i++){
-      var b = document.querySelector("#jnvHome .t.c" + (i + 1));
-      if(!b) continue;
-      var ic = b.querySelector(".ic"), tx = b.querySelector("div:not(.ic)");
-      if(ic) ic.textContent = T.t[i][0];
-      if(tx) tx.innerHTML = T.t[i][1] + (T.t[i][2] ? "<small>" + T.t[i][2] + "</small>" : "");
-    }
     var g = document.querySelector("#jnvHome .jg");
-    var c9 = g && g.querySelector(".t.c9"), c10 = g && g.querySelector(".t.c10");
-    if(c9){
-      if(th === "nmms"){
-        c9.classList.remove("full");
-        c9.querySelector("div:not(.ic)").textContent = "ફોર્મ અને તારીખ";
-        if(!c10){
-          c10 = document.createElement("button");
-          c10.type = "button";
-          c10.className = "t c10";
-          c10.setAttribute("style", "background:linear-gradient(135deg,#818cf8,#4f46e5);--d:#3730a3");
-          c10.setAttribute("onclick", "showStudentSection('study')");
-          c10.innerHTML = '<div class="ic">📘</div><div>અભ્યાસ સામગ્રી<small>પુસ્તકો</small></div>';
-          g.appendChild(c10);
-        }
-      } else {
-        c9.classList.add("full");
-        c9.querySelector("div:not(.ic)").textContent = "ફોર્મ અને પરીક્ષાની તારીખ";
-        if(c10) c10.remove();
-      }
-      var od = th === "nmms" ? ["c1","c2","c3","c6","c4","c5","c10","c7","c8","c9"] : ["c1","c2","c3","c4","c5","c6","c7","c8","c9"];
-      for(var k = 0; k < od.length; k++){
-        var el = g.querySelector(".t." + od[k]);
-        if(el) g.appendChild(el);
-      }
+    if(!g) return;
+    if(!g.querySelector(".t.c10")){
+      var n = document.createElement("button");
+      n.type = "button";
+      n.className = "t c10";
+      n.setAttribute("style", "background:linear-gradient(135deg,#818cf8,#4f46e5);--d:#3730a3");
+      n.innerHTML = '<div class="ic"></div><div></div>';
+      g.appendChild(n);
+    }
+    var all = g.querySelectorAll(".t");
+    for(var a = 0; a < all.length; a++) all[a].style.display = "none";
+    for(var k = 0; k < T.t.length; k++){
+      var s = T.t[k], b = g.querySelector(".t." + s.c);
+      if(!b) continue;
+      b.style.display = "";
+      b.classList.toggle("full", s.full);
+      b.setAttribute("onclick", "showStudentSection('" + s.go + "')");
+      var ic = b.querySelector(".ic"), tx = b.querySelector("div:not(.ic)");
+      if(ic) ic.textContent = s.ic;
+      if(tx) tx.innerHTML = s.nm + (s.sm ? "<small>" + s.sm + "</small>" : "");
+      g.appendChild(b);
+    }
+    if(T.rows){
+      g.style.gridAutoRows = "calc(var(--u)*78)";
+      g.style.alignContent = "start";
+      g.style.flex = "0 0 auto";
+    } else {
+      g.style.gridAutoRows = "";
+      g.style.alignContent = "";
+      g.style.flex = "";
     }
     setTimeout(function(){
       var tp = document.querySelector("#jnvHome .jban textPath");
@@ -4175,7 +4191,8 @@ document.addEventListener("DOMContentLoaded", function(){
   window.rwJnvApply = function(){
     var p = [];
     try{ p = pkGet(); }catch(e){}
-    var th = p.indexOf("jnv") >= 0 ? "jnv" : (p.indexOf("nmms") >= 0 ? "nmms" : "");
+    var th = "", ord = ["jnv","nmms","std9"];
+    for(var q = 0; q < ord.length; q++){ if(p.indexOf(ord[q]) >= 0){ th = ord[q]; break; } }
     var d = $("dashboard");
     if(d) d.classList.toggle("jnv-on", !!th);
     if(th) window.rwTheme(th);
