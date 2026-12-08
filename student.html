@@ -1425,6 +1425,54 @@ body{
 #login .rg-hero,#rwChoice .rg-hero,#rwReg .rg-hero{width:var(--hw);height:calc(var(--hw) * .92);-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
 #login .rg-art,#rwChoice .rg-art,#rwReg .rg-art{width:100%;left:0;top:calc(var(--hw) * -.615)}
 </style>
+  
+<style>
+/* ===== JNV DASHBOARD ===== */
+#dashboard.jnv-on .rw-profile-strip,
+#dashboard.jnv-on #studentHome > .rw-dashboard-title,
+#dashboard.jnv-on #studentHome > .rw-feature-grid,
+#dashboard.jnv-on #studentHome > .rw-footer{display:none!important}
+#jnvHome{display:none;max-width:520px;margin:0 auto;padding-bottom:96px;font-family:"Noto Sans Gujarati",system-ui,sans-serif}
+#dashboard.jnv-on #jnvHome{display:block}
+#jnvHome *{box-sizing:border-box}
+#jnvHome .jtop{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}
+#jnvHome .chip{background:#ffd75a;color:#071f5c;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;border:0;cursor:pointer}
+#jnvHome .jban{position:relative;width:100%;aspect-ratio:412/315;overflow:hidden;border-radius:18px;border:3px solid #f5b800;background:#1d6fe0}
+#jnvHome .jban img{position:absolute;left:0;top:0;width:100%;display:block}
+#jnvHome .jban svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#jnvHome .go2{position:relative;margin:10px 0 0;height:56px;padding:0 58px;background:linear-gradient(#ff5a4d,#d40f0f);color:#ffe27a;border-radius:99px;border:2.5px solid #ffd75a;box-shadow:0 3px 0 #8a0000,0 0 12px rgba(255,190,40,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:jnvPl 1.4s ease-in-out infinite}
+@keyframes jnvPl{50%{transform:scale(1.03)}}
+#jnvHome .go2 .gm{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1;font-weight:800}
+#jnvHome .go2 .gm span{font-size:14px}
+#jnvHome .go2 .gm em{font-style:normal;background:#fff;color:#8a0000;border-radius:99px;padding:0 10px;font-size:11px}
+#jnvHome .go2 img{position:absolute;bottom:-6px;height:60px;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#jnvHome .go2 .tl{left:6px}#jnvHome .go2 .tr{right:6px}
+#jnvHome .jg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#jnvHome .t{position:relative;border-radius:20px;padding:6px 10px;display:flex;align-items:center;gap:8px;height:58px;color:#fff;font-weight:800;font-size:14.5px;line-height:1.2;border:2.5px solid #fff;box-shadow:0 4px 0 var(--d),0 6px 10px rgba(0,0,0,.15);cursor:pointer;text-align:left}
+#jnvHome .t .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+#jnvHome .t small{display:block;font-size:10.5px;font-weight:700;opacity:.95}
+#jnvHome .t.full{grid-column:1/-1;height:46px;justify-content:center}
+#jnvHome .new{position:absolute;top:-8px;right:8px;background:#ff3b30;color:#fff;font-size:10px;padding:2px 7px;border-radius:99px;border:1.5px solid #fff}
+#jnvHome .c1{background:linear-gradient(135deg,#a855f7,#7c3aed);--d:#5b21b6}
+#jnvHome .c2{background:linear-gradient(135deg,#34d399,#059669);--d:#047857}
+#jnvHome .c3{background:linear-gradient(135deg,#fb923c,#ea580c);--d:#c2410c}
+#jnvHome .c4{background:linear-gradient(135deg,#f87171,#dc2626);--d:#991b1b}
+#jnvHome .c5{background:linear-gradient(135deg,#60a5fa,#2563eb);--d:#1e40af}
+#jnvHome .c6{background:linear-gradient(135deg,#2dd4bf,#0d9488);--d:#0f766e}
+#jnvHome .c7{background:linear-gradient(135deg,#f472b6,#db2777);--d:#9d174d}
+#jnvHome .c8{background:linear-gradient(135deg,#fde047,#eab308);--d:#a16207;color:#4a2a00}
+#jnvHome .c9{background:linear-gradient(135deg,#38bdf8,#0284c7);--d:#075985}
+#jnvHome .sv{margin-top:14px;display:flex;align-items:stretch;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:3px solid #fff;box-shadow:0 4px 0 #e0a800,0 6px 12px rgba(0,0,0,.15)}
+#jnvHome .sv img{width:44%;max-width:200px;height:auto;object-fit:cover;display:block;flex:none}
+#jnvHome .sv div{align-self:center;padding:8px 10px}
+#jnvHome .sv b{display:block;font-size:11px;color:#c25f00;font-weight:800}
+#jnvHome .sv p{font-size:13.5px;color:#0b2a66;font-weight:800;line-height:1.3;margin-top:2px}
+#jnvNav{display:none;position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:500px;margin:0 auto;height:60px;z-index:50;background:linear-gradient(180deg,#0b3a95,#071f5c);border:3px solid #f5b800;border-radius:22px;justify-content:space-around;align-items:center;color:#fff;font-size:12.5px;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#dashboard.jnv-on #jnvNav{display:flex}
+#jnvNav div{text-align:center;cursor:pointer;flex:1}
+#jnvNav em{display:block;font-style:normal;font-size:24px;line-height:1.1}
+</style>
+
 </head>
 
 <body>
@@ -1665,6 +1713,31 @@ body{
 
 <!-- MAIN DASHBOARD -->
 <div id="studentHome">
+  <!-- JNV DASHBOARD (Std 5) -->
+<div id="jnvHome">
+<div class="jtop"><span class="chip">👦 Student · ધોરણ 5</span><button type="button" class="chip" onclick="rwChangePick()">✏️ બદલો</button></div>
+<div class="jban"><img src="jnv_banner.png" alt="REAL WORLD">
+<svg viewBox="0 0 412 315" preserveAspectRatio="none"><defs><path id="jrp" d="M125.7 230 A80 23 0 0 0 285.7 230"/>
+<linearGradient id="jrr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4d"/><stop offset=".5" stop-color="#d40f0f"/><stop offset="1" stop-color="#8e0000"/></linearGradient></defs>
+<path d="M125.7 230 A80 23 0 0 0 285.7 230" fill="none" stroke="#6b0000" stroke-width="23" stroke-linecap="round" opacity=".35" transform="translate(0,2.5)"/>
+<path d="M125.7 230 A80 23 0 0 0 285.7 230" fill="none" stroke="#ffd75a" stroke-width="22" stroke-linecap="round"/>
+<path d="M125.7 230 A80 23 0 0 0 285.7 230" fill="none" stroke="url(#jrr)" stroke-width="18" stroke-linecap="round"/>
+<path d="M125.7 230 A80 23 0 0 0 285.7 230" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" transform="translate(0,-5.5)"/>
+<text font-size="12.5" font-weight="900" letter-spacing=".6" text-anchor="middle" fill="#fff3b0" stroke="#5a0000" stroke-width="1.2" paint-order="stroke" dy="4.6"><textPath href="#jrp" startOffset="50%">જવાહર નવોદય</textPath></text></svg></div>
+<div class="go2" onclick="showStudentSection('tests')"><img class="tl" src="jnv_trophy_left.png" alt=""><div class="gm"><span>▶ આજના 10 પ્રશ્ન શરૂ કરો</span><em>0/10 &nbsp;·&nbsp; ⭐ 0 &nbsp;·&nbsp; 🔥 0</em></div><img class="tr" src="jnv_trophy_right.png" alt=""></div>
+<div class="jg">
+<button type="button" class="t c1" onclick="showStudentSection('tests')"><div class="ic">🧠</div><div>માનસિક ક્ષમતા<small>40 પ્રશ્ન</small></div></button>
+<button type="button" class="t c2" onclick="showStudentSection('tests')"><div class="ic">➕</div><div>અંકગણિત<small>20 પ્રશ્ન</small></div></button>
+<button type="button" class="t c3" onclick="showStudentSection('tests')"><div class="ic">📖</div><div>ભાષા<small>20 પ્રશ્ન</small></div></button>
+<button type="button" class="t c4" onclick="showStudentSection('tests')"><span class="new">NEW</span><div class="ic">📝</div><div>ફુલ મોક ટેસ્ટ<small>80 પ્રશ્ન</small></div></button>
+<button type="button" class="t c5" onclick="showStudentSection('study')"><div class="ic">📚</div><div>ગયા વર્ષનાં પેપર</div></button>
+<button type="button" class="t c6" onclick="showStudentSection('tests')"><div class="ic">🎯</div><div>રોજની પ્રેક્ટિસ<small>10 પ્રશ્ન</small></div></button>
+<button type="button" class="t c7" onclick="showStudentSection('performance')"><div class="ic">📊</div><div>મારી પ્રગતિ</div></button>
+<button type="button" class="t c8" onclick="showStudentSection('performance')"><div class="ic">🏆</div><div>રેન્ક<small>બધા બાળકોમાં</small></div></button>
+<button type="button" class="t c9 full" onclick="showStudentSection('news')"><div class="ic">📅</div><div>ફોર્મ અને પરીક્ષાની તારીખ</div></button>
+</div>
+<div class="sv"><img src="jnv_kids.jpg" alt=""><div><b>💡 આજનો સુવિચાર</b><p>મહેનત એવી કરો કે સફળતા પોતે તમારું નામ પૂછે.</p></div></div>
+</div>
 
 <h3 class="rw-dashboard-title">
 <span class="rw-books">📚</span>
@@ -1793,7 +1866,8 @@ Your Results Will Appear Here
 <h3>📢 Announcements</h3>
 <div id="studentAnnouncements">No Announcements</div>
 </div>
-
+<!-- JNV BOTTOM NAV -->
+<div id="jnvNav"><div onclick="showStudentSection('home')"><em>🏠</em>હોમ</div><div onclick="showStudentSection('tests')"><em>📝</em>ટેસ્ટ</div><div onclick="showStudentSection('performance')"><em>🏆</em>રેન્ક</div><div onclick="showStudentSection('performance')"><em>👤</em>પ્રોફાઇલ</div></div>
 </section>
 <!-- NAVIGATION SCRIPT -->
 <script>
@@ -3991,6 +4065,17 @@ document.addEventListener("DOMContentLoaded", function(){
     catch(e){ return []; }
   }
   window.rwExam = function(){ return pkGet(); };
+  // ---- JNV (Std 5) dashboard on/off ----
+  window.rwJnvApply = function(){
+    var on = false;
+    try{ on = pkGet().indexOf("jnv") >= 0; }catch(e){}
+    var d = $("dashboard");
+    if(d) d.classList.toggle("jnv-on", on);
+  };
+  window.rwChangePick = function(){
+    window.rwNeedPick = true;
+    window.openDashboard();
+  };
 
   function pkPaint(){
     var bs = document.querySelectorAll("#rwPick .pk-c");
@@ -4052,6 +4137,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(window.rwNeedPick){ pkNeed(); return; }
 
     $("studentPhone").textContent = name;
+    window.rwJnvApply
 
     navigateApp({page:"dashboard",section:"home"}, push);
   };
