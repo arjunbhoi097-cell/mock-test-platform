@@ -1384,21 +1384,22 @@ body{
 }
   /* ===== STUDENT CHOICE SCREEN (fits one screen, no scroll) ===== */
 #rwPick{--p:calc(min(100vw,480px) / 1080);background:#061a4d;color:#0b2a66;overflow:hidden;display:flex;justify-content:center}
-@supports (height:100dvh){#rwPick{--p:calc(min(100vw / 1080, 100dvh / 1900))}}
-@supports not (height:100dvh){#rwPick{--p:calc(min(100vw / 1080, 100vh / 1900))}}
-#rwPick .pk-in{width:calc(var(--p)*1080);height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#fff3c9 0%,#fff 20%,#ffe9bd 52%,#0b2f80 63%,#061a4d 100%)}
-#rwPick .pk-top{flex:none;text-align:center;padding:calc(var(--p)*30) calc(var(--p)*30) calc(var(--p)*24);background:linear-gradient(180deg,#071f5c,#0b3a95);border-bottom:calc(var(--p)*8) solid #f5b800}
-#rwPick .pk-top h1{font-size:calc(var(--p)*50);color:#fff;font-weight:700;line-height:1.25;margin:0}
-#rwPick .pk-top p{font-size:calc(var(--p)*30);color:#ffd75a;margin:calc(var(--p)*4) 0 0}
+@supports (height:100dvh){#rwPick{--p:calc(min(100vw / 1080, 100dvh / 2070))}}
+@supports not (height:100dvh){#rwPick{--p:calc(min(100vw / 1080, 100vh / 2070))}}
+#rwPick .pk-in{width:calc(var(--p)*1080);height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#fff3c9 0%,#fff 20%,#ffe9bd 60%,#0b2f80 70%,#061a4d 100%)}
+#rwPick .pk-top{flex:none;position:relative;overflow:hidden;height:calc(var(--p)*160);background:linear-gradient(180deg,#071f5c,#0b3a95);border-bottom:calc(var(--p)*8) solid #f5b800}
+#rwPick .pk-wel{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:calc(var(--p)*160);line-height:1;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#fff 30%,#ffc04d 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(calc(var(--p)*5) calc(var(--p)*5) 0 #ff8f0a) drop-shadow(calc(var(--p)*10) calc(var(--p)*10) 0 #8a3a00)}
+#rwPick .pk-q{text-align:center;margin:calc(var(--p)*10) 0 0}
+#rwPick .pk-q b{display:block;font-size:calc(var(--p)*50);color:#0b2a66;font-weight:800;line-height:1.25}
+#rwPick .pk-q span{display:block;font-size:calc(var(--p)*30);color:#c25f00;font-weight:700}
 #rwPick .pk-wrap{flex:none;padding:0 calc(var(--p)*44)}
-#rwPick .pk-h{font-size:calc(var(--p)*34);font-weight:700;color:#c25f00;margin:calc(var(--p)*14) calc(var(--p)*6) calc(var(--p)*8);display:flex;align-items:center;gap:calc(var(--p)*14)}
+#rwPick .pk-h{font-size:calc(var(--p)*34);font-weight:700;color:#c25f00;margin:calc(var(--p)*10) calc(var(--p)*6) calc(var(--p)*6);display:flex;align-items:center;gap:calc(var(--p)*14)}
 #rwPick .pk-h:after{content:"";flex:1;height:calc(var(--p)*4);border-radius:4px;background:linear-gradient(90deg,#f5b800,transparent)}
-#rwPick .pk-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--p)*14)}
-#rwPick .pk-c{position:relative;font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#fffef8,#fff6dc);border:calc(var(--p)*4) solid #f5b800;border-radius:calc(var(--p)*24);padding:calc(var(--p)*14) calc(var(--p)*24);min-height:calc(var(--p)*146);box-shadow:0 5px 14px rgba(200,120,0,.25);-webkit-tap-highlight-color:transparent}
-#rwPick .pk-c.full{min-height:calc(var(--p)*128)}
+#rwPick .pk-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--p)*16)}
+#rwPick .pk-c{position:relative;font-family:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#fffef8,#fff6dc);border:calc(var(--p)*4) solid #f5b800;border-radius:calc(var(--p)*24);padding:calc(var(--p)*14) calc(var(--p)*24);margin:0;min-height:calc(var(--p)*128);box-shadow:0 5px 14px rgba(200,120,0,.25);-webkit-tap-highlight-color:transparent}
+#rwPick .pk-c.full{grid-column:1/-1;min-height:calc(var(--p)*100)}
 #rwPick .pk-c b{display:block;font-size:calc(var(--p)*44);color:#0b2a66;line-height:1.25}
 #rwPick .pk-c span{display:block;font-size:calc(var(--p)*30);color:#b5600a;margin-top:1px}
-#rwPick .pk-c.full{grid-column:1/-1}
 #rwPick .pk-c.on{background:linear-gradient(135deg,#ffd84a,#f28a00);border-color:#fff3b0;box-shadow:0 0 22px rgba(255,170,0,.9)}
 #rwPick .pk-c.on b,#rwPick .pk-c.on span{color:#071f5c}
 #rwPick .pk-c.on:after{content:"✔";position:absolute;right:calc(var(--p)*18);top:calc(var(--p)*8);font-size:calc(var(--p)*40);font-weight:800;color:#071f5c}
@@ -1408,7 +1409,6 @@ body{
 #rwPick .pk-bot{flex:none;display:flex;flex-direction:column;align-items:center}
 #rwPick .pk-art{display:block;width:100%}
 #rwPick .pk-tag{margin:calc(var(--p)*-8) 0 calc(var(--p)*28);padding:calc(var(--p)*12) calc(var(--p)*40);font-size:calc(var(--p)*34);font-weight:800;letter-spacing:.06em;color:#0b2a66;border-radius:999px;background:linear-gradient(180deg,#fff,#dde8ff);border:calc(var(--p)*5) solid #f5b800;box-shadow:0 0 18px rgba(255,190,40,.7);font-family:Georgia,serif;white-space:nowrap}
-
   /* ===== LOGIN / REGISTER SCREENS: eagle logo fills the full width ===== */
 #login,#rwChoice,#rwReg{--hw:min(100vw, calc(var(--u) * 125))}
 #login .rg-hero,#rwChoice .rg-hero,#rwReg .rg-hero{width:var(--hw);height:calc(var(--hw) * .92);-webkit-mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,#000 94%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
@@ -1591,28 +1591,28 @@ body{
  </div>
 </div>
   <!-- STUDENT CHOICE SCREEN -->
-<div id="rwPick" class="rg-screen rg-hidden">
- <div class="pk-in">
-  <div class="pk-top"><h1>તમે શેની તૈયારી કરી રહ્યા છો?</h1><p>એક કે વધુ પસંદ કરો</p></div>
+  <div class="pk-top"><div class="pk-wel">Welcome</div></div>
   <div class="pk-wrap">
-   <div class="pk-h">પ્રવેશ પરીક્ષા</div>
+   <div class="pk-q"><b>What’s Your Success Journey?</b><span>Select one or more</span></div>
+   <div class="pk-h">🎯 Scholarship &amp; Admission</div>
    <div class="pk-g">
-    <button type="button" class="pk-c" data-v="jnv" onclick="rwPickSel('jnv')"><b>જવાહર નવોદય</b><span>JNV પ્રવેશ</span></button>
-    <button type="button" class="pk-c" data-v="nmms" onclick="rwPickSel('nmms')"><b>NMMS</b><span>ધોરણ 8</span></button>
+    <button type="button" class="pk-c" data-v="jnv" onclick="rwPickSel('jnv')"><b>જવાહર નવોદય</b><span>JNV · Class 6 Admission</span></button>
+    <button type="button" class="pk-c" data-v="nmms" onclick="rwPickSel('nmms')"><b>NMMS</b><span>Scholarship · Class 8</span></button>
+    <button type="button" class="pk-c full" data-v="jeeneet" onclick="rwPickSel('jeeneet')"><b>JEE / NEET</b><span>After Class 12 · Engineering &amp; Medical</span></button>
    </div>
-   <div class="pk-h">શાળા અભ્યાસ</div>
+   <div class="pk-h">📘 Board Studies</div>
    <div class="pk-g">
-    <button type="button" class="pk-c" data-v="std9" onclick="rwPickSel('std9')"><b>ધોરણ 9</b><span>બધા વિષય</span></button>
-    <button type="button" class="pk-c" data-v="std10" onclick="rwPickSel('std10')"><b>ધોરણ 10</b><span>GSEB બોર્ડ</span></button>
-    <button type="button" class="pk-c" data-v="std11" onclick="rwPickSel('std11')"><b>ધોરણ 11</b><span>વિજ્ઞાન</span></button>
-    <button type="button" class="pk-c" data-v="std12" onclick="rwPickSel('std12')"><b>ધોરણ 12</b><span>વિજ્ઞાન, GSHSEB</span></button>
+    <button type="button" class="pk-c" data-v="std9" onclick="rwPickSel('std9')"><b>Class 9</b><span>Maths · Science</span></button>
+    <button type="button" class="pk-c" data-v="std10" onclick="rwPickSel('std10')"><b>Class 10</b><span>Board Topper</span></button>
+    <button type="button" class="pk-c" data-v="std11" onclick="rwPickSel('std11')"><b>Class 11</b><span>Science Stream</span></button>
+    <button type="button" class="pk-c" data-v="std12" onclick="rwPickSel('std12')"><b>Class 12</b><span>Science Stream</span></button>
    </div>
-   <div class="pk-h">સરકારી પરીક્ષા અને કોર્સ</div>
+   <div class="pk-h">🚀 Career &amp; Skills</div>
    <div class="pk-g">
-    <button type="button" class="pk-c full" data-v="govt" onclick="rwPickSel('govt')"><b>સરકારી પરીક્ષા તૈયારી</b><span>Govt Exam Preparation</span></button>
-    <button type="button" class="pk-c full" data-v="course" onclick="rwPickSel('course')"><b>કોઈ પણ કોર્સ</b><span>English + AI + Computer</span></button>
+    <button type="button" class="pk-c full" data-v="govt" onclick="rwPickSel('govt')"><b>Govt Job Preparation</b><span>Government Exams</span></button>
+    <button type="button" class="pk-c full" data-v="course" onclick="rwPickSel('course')"><b>Skill Course</b><span>English · AI · Computer</span></button>
    </div>
-   <button type="button" class="pk-btn" id="pkNext" onclick="rwPickNext()" disabled>આગળ વધો →</button>
+      <button type="button" class="pk-btn" id="pkNext" onclick="rwPickNext()" disabled>Continue →</button>
    <div class="pk-msg" id="pkMsg"></div>
   </div>
     <div class="pk-bot">
@@ -3962,7 +3962,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   // ---- dashboard ----
     // ---- student choice (what are you preparing for) - one or more ----
-  var PK_OK = {jnv:1, nmms:1, std9:1, std10:1, std11:1, std12:1, govt:1, course:1};
+    var PK_OK = {jnv:1, nmms:1, std9:1, std10:1, std11:1, std12:1, jeeneet:1, govt:1, course:1};
   var pkSel = [];
   function pkKey(){
     var a = savedAcct();
@@ -4010,7 +4010,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   window.rwPickNext = async function(){
-    if(!pkSel.length){ $("pkMsg").textContent = "ઓછામાં ઓછો એક વિકલ્પ પસંદ કરો."; return; }
+        if(!pkSel.length){ $("pkMsg").textContent = "Please select at least one option."; return; }
     $("pkNext").disabled = true;
     localStorage.setItem(pkKey(), JSON.stringify(pkSel));
     var a = savedAcct();
