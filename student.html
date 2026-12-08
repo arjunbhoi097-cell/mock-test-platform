@@ -1504,6 +1504,18 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
 </div>
 
 <header class="site-banner" aria-label="REAL WORLD Student Portal">
+  <style>
+/* ===== JNV: Block 7 (full width, smaller boxes) ===== */
+#dashboard.jnv-on{--u:calc(100vw/412);position:fixed;left:0;top:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;z-index:30;background:linear-gradient(180deg,#bfe4ff 0%,#e9f6ff 40%,#fff3c9 100%)}
+@media(min-width:900px){#dashboard.jnv-on{--u:calc(560px/412)}}
+#dashboard.jnv-on > .card{padding:calc(var(--u)*4) 0 0!important;margin:0!important;max-width:none!important}
+#dashboard.jnv-on #jnvHome{display:flex;flex-direction:column;box-sizing:border-box;padding:0 calc(var(--u)*7) calc(var(--u)*84);min-height:calc(100vh - var(--u)*8)}
+#jnvHome .jg{flex:none;grid-auto-rows:minmax(calc(var(--u)*50),calc(var(--u)*62));margin-bottom:calc(var(--u)*10)}
+#jnvHome .t{min-height:calc(var(--u)*50)}
+#jnvHome .t.full{min-height:calc(var(--u)*42)}
+#jnvHome .sv{margin-top:auto}
+</style>
+
   <div class="banner-image">
     <img
       src="rw-final-banner.png"
