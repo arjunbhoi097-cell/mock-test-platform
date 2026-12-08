@@ -4151,6 +4151,12 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
         t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
+            std12: {r:"ધોરણ 12 · સાયન્સ", ban:"jnv_science.png", pic:"file_000000008bb88211ad15914ebe81f0e6.png", rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
+        t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
+        t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
+        t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
+        t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
+        t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","બોર્ડ પેપર","જૂના · વારંવાર પુછાતા","study")]},
     }[th];
     if(!T) return;
     var g = document.querySelector("#jnvHome .jg");
@@ -4209,6 +4215,8 @@ document.addEventListener("DOMContentLoaded", function(){
     }
     var bi = ban && ban.querySelector("img");
     if(bi) bi.setAttribute("src", T.ban || "jnv_banner.png");
+                var pis = ph ? ph.querySelectorAll("img") : [];
+    for(var pj = 0; pj < pis.length; pj++) pis[pj].setAttribute("src", T.pic || "file_000000009e688211a821f235b4d1e712.png");
             
     var dsh = document.getElementById("dashboard");
     if(dsh) dsh.classList.toggle("sky", !!T.sky);
@@ -4241,7 +4249,7 @@ document.addEventListener("DOMContentLoaded", function(){
   window.rwJnvApply = function(){
     var p = [];
     try{ p = pkGet(); }catch(e){}
-        var th = "", ord = ["jnv","nmms","std9","std10","std11"];
+                var th = "", ord = ["jnv","nmms","std9","std10","std11","std12"];
     for(var q = 0; q < ord.length; q++){ if(p.indexOf(ord[q]) >= 0){ th = ord[q]; break; } }
     var d = $("dashboard");
     if(d) d.classList.toggle("jnv-on", !!th);
