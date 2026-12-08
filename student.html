@@ -4118,11 +4118,67 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   window.rwExam = function(){ return pkGet(); };
   // ---- JNV (Std 5) dashboard on/off ----
+      window.rwTheme = function(th){
+    var T = {
+      jnv:  {r:"જવાહર નવોદય", t:[["🧠","માનસિક ક્ષમતા","40 પ્રશ્ન"],["➕","અંકગણિત","20 પ્રશ્ન"],["📖","ભાષા","20 પ્રશ્ન"],["📝","ફુલ મોક ટેસ્ટ","80 પ્રશ્ન"],["📚","ગયા વર્ષનાં પેપર",""],["🎯","રોજની પ્રેક્ટિસ","10 પ્રશ્ન"]]},
+      nmms: {r:"NMMS શિષ્યવૃત્તિ", t:[["🧠","માનસિક ક્ષમતા","MAT · 90 પ્રશ્ન"],["➕","ગણિત","SAT · 20 પ્રશ્ન"],["🔬","વિજ્ઞાન","SAT · 35 પ્રશ્ન"],["📝","ફુલ મોક ટેસ્ટ","180 પ્રશ્ન"],["📚","ગયા વર્ષનાં પેપર",""],["🌍","સમાજવિજ્ઞાન","SAT · 35 પ્રશ્ન"]]}
+    }[th];
+    if(!T) return;
+    for(var i = 0; i < 6; i++){
+      var b = document.querySelector("#jnvHome .t.c" + (i + 1));
+      if(!b) continue;
+      var ic = b.querySelector(".ic"), tx = b.querySelector("div:not(.ic)");
+      if(ic) ic.textContent = T.t[i][0];
+      if(tx) tx.innerHTML = T.t[i][1] + (T.t[i][2] ? "<small>" + T.t[i][2] + "</small>" : "");
+    }
+    var g = document.querySelector("#jnvHome .jg");
+    var c9 = g && g.querySelector(".t.c9"), c10 = g && g.querySelector(".t.c10");
+    if(c9){
+      if(th === "nmms"){
+        c9.classList.remove("full");
+        c9.querySelector("div:not(.ic)").textContent = "ફોર્મ અને તારીખ";
+        if(!c10){
+          c10 = document.createElement("button");
+          c10.type = "button";
+          c10.className = "t c10";
+          c10.setAttribute("style", "background:linear-gradient(135deg,#818cf8,#4f46e5);--d:#3730a3");
+          c10.setAttribute("onclick", "showStudentSection('study')");
+          c10.innerHTML = '<div class="ic">📘</div><div>અભ્યાસ સામગ્રી<small>પુસ્તકો</small></div>';
+          g.appendChild(c10);
+        }
+      } else {
+        c9.classList.add("full");
+        c9.querySelector("div:not(.ic)").textContent = "ફોર્મ અને પરીક્ષાની તારીખ";
+        if(c10) c10.remove();
+      }
+      var od = th === "nmms" ? ["c1","c2","c3","c6","c4","c5","c10","c7","c8","c9"] : ["c1","c2","c3","c4","c5","c6","c7","c8","c9"];
+      for(var k = 0; k < od.length; k++){
+        var el = g.querySelector(".t." + od[k]);
+        if(el) g.appendChild(el);
+      }
+    }
+    setTimeout(function(){
+      var tp = document.querySelector("#jnvHome .jban textPath");
+      if(!tp || !tp.firstChild) return;
+      tp.firstChild.nodeValue = (T.r + " ✦ ").repeat(4);
+      var an = tp.querySelector("animate");
+      try{
+        var per = tp.getComputedTextLength() / 4;
+        if(an && per > 20){
+          an.setAttribute("from", String(-per));
+          an.setAttribute("to", "0");
+          tp.setAttribute("startOffset", String(-per));
+        }
+      }catch(e){}
+    }, 250);
+  };
   window.rwJnvApply = function(){
-    var on = false;
-    try{ on = pkGet().indexOf("jnv") >= 0; }catch(e){}
+    var p = [];
+    try{ p = pkGet(); }catch(e){}
+    var th = p.indexOf("jnv") >= 0 ? "jnv" : (p.indexOf("nmms") >= 0 ? "nmms" : "");
     var d = $("dashboard");
-    if(d) d.classList.toggle("jnv-on", on);
+    if(d) d.classList.toggle("jnv-on", !!th);
+    if(th) window.rwTheme(th);
   };
   window.rwChangePick = function(){
     window.rwNeedPick = true;
