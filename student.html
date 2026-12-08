@@ -1506,15 +1506,18 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
 <header class="site-banner" aria-label="REAL WORLD Student Portal">
   <style>
 /* ===== JNV: Block 7 (full width, smaller boxes) ===== */
-#dashboard.jnv-on{--u:calc(100vw/412);position:fixed;left:0;top:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;z-index:30;background:linear-gradient(180deg,#bfe4ff 0%,#e9f6ff 40%,#fff3c9 100%)}
-@media(min-width:900px){#dashboard.jnv-on{--u:calc(560px/412)}}
-#dashboard.jnv-on > .card{padding:calc(var(--u)*4) 0 0!important;margin:0!important;max-width:none!important}
-#dashboard.jnv-on #jnvHome{display:flex;flex-direction:column;box-sizing:border-box;padding:0 calc(var(--u)*7) calc(var(--u)*84);min-height:calc(100vh - var(--u)*8)}
+#dashboard.jnv-on,#dashboard.jnv-on #jnvHome,#dashboard.jnv-on #jnvNav{--u:calc(100vw/412)}
+@media(min-width:1400px){#dashboard.jnv-on,#dashboard.jnv-on #jnvHome,#dashboard.jnv-on #jnvNav{--u:calc(560px/412)}}
+#dashboard.jnv-on{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;z-index:30;background:linear-gradient(180deg,#bfe4ff 0%,#e9f6ff 40%,#fff3c9 100%)}
+#dashboard.jnv-on > .card{flex:1 0 auto;display:flex;flex-direction:column;padding:calc(var(--u)*4) 0 0!important;margin:0!important;max-width:none!important;width:100%}
+#dashboard.jnv-on #studentHome{flex:1 0 auto;display:flex;flex-direction:column}
+#dashboard.jnv-on #jnvHome{flex:1 0 auto;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:none;padding:0 calc(var(--u)*7) calc(var(--u)*84);min-height:0}
 #jnvHome .jg{flex:none;grid-auto-rows:minmax(calc(var(--u)*50),calc(var(--u)*62));margin-bottom:calc(var(--u)*10)}
 #jnvHome .t{min-height:calc(var(--u)*50)}
 #jnvHome .t.full{min-height:calc(var(--u)*42)}
 #jnvHome .sv{margin-top:auto}
 </style>
+
 
   <div class="banner-image">
     <img
