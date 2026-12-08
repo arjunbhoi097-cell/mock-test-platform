@@ -1473,6 +1473,20 @@ body{
 #jnvNav em{display:block;font-style:normal;font-size:24px;line-height:1.1}
 </style>
 
+  <style>
+/* ===== JNV: full screen, no white card, golden rotating ring ===== */
+body:has(#dashboard.jnv-on:not(.hidden)){background:linear-gradient(180deg,#bfe4ff 0%,#e9f6ff 40%,#fff3c9 100%) fixed}
+body:has(#dashboard.jnv-on:not(.hidden)) .site-banner{display:none!important}
+body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
+#dashboard.jnv-on > .card{background:none;border:0;box-shadow:none;border-radius:0;margin:0;padding:6px 10px 0}
+#dashboard.jnv-on #studentHome{padding-bottom:96px}
+#jnvHome{width:100%}
+@property --pa{syntax:"<angle>";inherits:false;initial-value:0deg}
+#jnvHome .t:before,#jnvHome .go2:before{content:"";position:absolute;inset:-5px;border-radius:25px;padding:3px;background:conic-gradient(from var(--pa),#fff6c0,#ffb800 20%,#b86a00 38%,#ffb800 55%,#fff6c0 75%,#ffe27a,#fff6c0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:jnvSpin 2.4s linear infinite}
+#jnvHome .go2:before{border-radius:99px;inset:-6px}
+@keyframes jnvSpin{to{--pa:360deg}}
+</style>
+
 </head>
 
 <body>
