@@ -4158,6 +4158,7 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
         t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","બોર્ડ પેપર","જૂના · વારંવાર પુછાતા","study")]},
+            jeeneet: {r:"JEE Main · NEET", ban:"file_000000001370821183eac9d0877144ab.png", pic:"file_00000000a27c82119d045c228f388454.png", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, custom:true, t:[]},
     }[th];
     if(!T) return;
     var g = document.querySelector("#jnvHome .jg");
@@ -4221,6 +4222,7 @@ document.addEventListener("DOMContentLoaded", function(){
             
     var dsh = document.getElementById("dashboard");
     if(dsh) dsh.classList.toggle("sky", !!T.sky);
+                if(window.rwJn) window.rwJn(!!T.custom);
     if(T.rows){
       g.style.gridAutoRows = "calc(var(--u)*" + T.rows + ")";
       g.style.gridTemplateRows = T.last ? "repeat(4,calc(var(--u)*" + T.rows + ")) calc(var(--u)*" + T.last + ")" : "";
@@ -4247,10 +4249,66 @@ document.addEventListener("DOMContentLoaded", function(){
       }catch(e){}
     }, 250);
   };
+    window.rwJn = function(on){
+    var g = document.querySelector("#jnvHome .jg");
+    if(g) g.style.display = on ? "none" : "";
+    var jw = document.getElementById("rwJ");
+    if(!document.getElementById("rwJc")){
+      var cs = document.createElement("style");
+      cs.id = "rwJc";
+      cs.textContent = "#rwJ{flex:1 1 auto;display:flex;flex-direction:column;gap:calc(var(--u)*5);margin:calc(var(--u)*7) calc(var(--u)*5) 0;min-height:0}";
+      cs.textContent += "#rwJ .st{flex:none;height:calc(var(--u)*30);display:flex;align-items:center;padding:0 calc(var(--u)*6) 0 calc(var(--u)*12);border-radius:99px;";
+      cs.textContent += "background:linear-gradient(180deg,#fff7a8,#ffd23f 60%,#f5a800);border:calc(var(--u)*2) solid #fff;box-shadow:0 0 calc(var(--u)*8) rgba(255,210,60,.85);color:#071f5c;";
+      cs.textContent += "font-weight:900;font-size:calc(var(--u)*13.5)}";
+      cs.textContent += "#rwJ .st span{flex:1;white-space:nowrap}";
+      cs.textContent += "#rwJ .fm{flex:none;margin:0;height:calc(var(--u)*22);padding:0 calc(var(--u)*11);border-radius:99px;font-size:calc(var(--u)*11.5);font-weight:900;color:#fff;";
+      cs.textContent += "background:linear-gradient(#ff5a4d,#c80f0f);border:calc(var(--u)*1.5) solid #ffe27a;box-shadow:0 calc(var(--u)*2) 0 #8a0000;animation:rwFm 1s ease-in-out infinite}";
+      cs.textContent += "@keyframes rwFm{0%,100%{transform:translateY(0) scale(1);filter:brightness(1)}50%{transform:translateY(calc(var(--u)*-2)) scale(1.1);filter:brightness(1.3)}}";
+      cs.textContent += "#rwJ .sb{flex:1 1 0;min-height:calc(var(--u)*50);border-radius:calc(var(--u)*18);border:calc(var(--u)*2.5) solid #fff;padding:calc(var(--u)*5) calc(var(--u)*8);";
+      cs.textContent += "display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*6);box-shadow:0 calc(var(--u)*3) 0 var(--d),0 0 0 calc(var(--u)*1.5) #ffd75a}";
+      cs.textContent += "#rwJ .sb.p{background:linear-gradient(135deg,#a855f7,#7c3aed);--d:#5b21b6}#rwJ .sb.c{background:linear-gradient(135deg,#34d399,#059669);--d:#047857}";
+      cs.textContent += "#rwJ .sb.m{background:linear-gradient(135deg,#fb923c,#ea580c);--d:#c2410c}#rwJ .sb.b{background:linear-gradient(135deg,#2dd4bf,#0d9488);--d:#0f766e}";
+      cs.textContent += "#rwJ .sb h4{margin:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);color:#fff;font-size:calc(var(--u)*19);font-weight:900;line-height:1}";
+      cs.textContent += "#rwJ .sb h4 i{font-style:normal;width:calc(var(--u)*28);height:calc(var(--u)*28);border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*16)}";
+      cs.textContent += "#rwJ .ch{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*5)}";
+      cs.textContent += "#rwJ .ch button{margin:0;padding:calc(var(--u)*7) 0;border:0;border-radius:99px;background:rgba(255,255,255,.95);color:#0b2a66;font-size:calc(var(--u)*12);";
+      cs.textContent += "font-weight:800;white-space:nowrap;box-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.25)}";
+      cs.textContent += "#rwJ .ch button.mk{background:linear-gradient(#ffe27a,#ffb300);color:#4a2a00}";
+      document.head.appendChild(cs);
+    }
+    var jc = document.querySelector("#jnvHome .jban .jc");
+    if(jc) jc.textContent = on ? "✏️ Change" : "✏️ બદલો";
+    var nv = document.querySelectorAll("#jnvNav > div");
+    var en = ["Home","Tests","Rank","Profile"], gu = ["હોમ","ટેસ્ટ","રેન્ક","પ્રોફાઇલ"];
+    for(var q = 0; q < nv.length && q < 4; q++) nv[q].lastChild.nodeValue = on ? en[q] : gu[q];
+    if(!on){ if(jw) jw.style.display = "none"; return; }
+    if(!jw && g){
+      jw = document.createElement("div");
+      jw.id = "rwJ";
+      g.parentNode.insertBefore(jw, g);
+    }
+    if(!jw) return;
+    jw.style.display = "";
+    function bx(cl, ic, nm){
+      return '<div class="sb ' + cl + '"><h4><i>' + ic + '</i>' + nm + '</h4><div class="ch">' +
+        '<button type="button" onclick="showStudentSection(\'study\')">📚 Books</button>' +
+        '<button type="button" onclick="showStudentSection(\'study\')">📝 Notes</button>' +
+        '<button type="button" onclick="showStudentSection(\'video\')">🎬 Videos</button>' +
+        '<button type="button" class="mk" onclick="showStudentSection(\'tests\')">🎯 Mock Test</button></div></div>';
+    }
+    function br(t, f){
+      return '<div class="st"><span>' + t + '</span>' + (f ?
+        '<button type="button" class="fm" onclick="showStudentSection(\'tests\')">📝 FULL MOCK TEST</button>' : '') + '</div>';
+    }
+    jw.innerHTML = br("🔗 COMMON SUBJECTS · JEE + NEET", false) +
+      bx("p", "⚛️", "Physics") + bx("c", "🧪", "Chemistry") +
+      br("⚙️ FOR JEE MAIN", true) + bx("m", "➗", "Maths") +
+      br("🩺 FOR NEET", true) + bx("b", "🧬", "Biology");
+  };
   window.rwJnvApply = function(){
     var p = [];
     try{ p = pkGet(); }catch(e){}
-                var th = "", ord = ["jnv","nmms","std9","std10","std11","std12"];
+                              var th = "", ord = ["jnv","nmms","std9","std10","std11","std12","jeeneet"];  
     for(var q = 0; q < ord.length; q++){ if(p.indexOf(ord[q]) >= 0){ th = ord[q]; break; } }
     var d = $("dashboard");
     if(d) d.classList.toggle("jnv-on", !!th);
