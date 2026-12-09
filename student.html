@@ -4146,13 +4146,13 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
         t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
-                                                      std11: {r:"ધોરણ 11 · સાયન્સ", ban:"file_00000000360c8211a917d700a0f401a4.png", pic:"file_0000000019f482118626b40d581c4ae3.png", phh:138, rib:1, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
+                                                                        std11: {r:"ધોરણ 11 · સાયન્સ", ban:"file_00000000360c8211a917d700a0f401a4.png", pic:"file_0000000019f482118626b40d581c4ae3.png", phh:138, rib:1, rt:"અહીં તમારી જાહેરાત", rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
         t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
         t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
         t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
-                                                                  std12: {r:"ધોરણ 12 · સાયન્સ બોર્ડ", ban:"file_00000000bc508211b83dad875e9b6081.png", pic:"file_000000006f5882118c9e97d17ad04e5c.png", phh:138, rib:1, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
+                                                                                           std12: {r:"ધોરણ 12 · સાયન્સ બોર્ડ", ban:"file_00000000bc508211b83dad875e9b6081.png", pic:"file_000000006f5882118c9e97d17ad04e5c.png", phh:138, rib:1, rt:"અહીં તમારી જાહેરાત", rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[ 
         t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
         t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
@@ -4227,6 +4227,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var dsh = document.getElementById("dashboard");
     if(dsh) dsh.classList.toggle("sky", !!T.sky);
                 if(dsh) dsh.classList.toggle("rwup", !!T.rib);
+               if(window.rwRt) window.rwRt(T.rt || ""); 
                 if(window.rwJn) window.rwJn(!!T.custom);
     if(T.rows){
       g.style.gridAutoRows = "calc(var(--u)*" + T.rows + ")";
@@ -4253,6 +4254,31 @@ document.addEventListener("DOMContentLoaded", function(){
         }
       }catch(e){}
     }, 250);
+  };
+    window.rwRt = function(txt){
+    var jb = document.querySelector("#jnvHome .jban");
+    if(!jb) return;
+    var o = document.getElementById("rwRt");
+    if(!txt){ if(o) o.style.display = "none"; return; }
+    if(!o){
+      o = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      o.id = "rwRt";
+      o.setAttribute("viewBox", "0 0 412 315");
+      o.setAttribute("preserveAspectRatio", "none");
+      o.setAttribute("style", "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none");
+      o.innerHTML = '<defs><linearGradient id="rwRg" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd23f"/>' +
+        '<stop offset="1" stop-color="#f08a00"/></linearGradient>' +
+        '<path id="rwRp" d="M100 269Q206 235 320 269"/></defs>' +
+        '<text font-size="19" font-weight="900" fill="url(#rwRg)" stroke="#7a1a00" stroke-width=".8" ' +
+        'paint-order="stroke" dy="6.5" style="filter:drop-shadow(0 1px 0 #7a0c0c) drop-shadow(0 2px 0 #6a0808) ' +
+        'drop-shadow(0 3px 0 #5a0000) drop-shadow(0 6px 4px rgba(0,0,0,.5))">' +
+        '<textPath id="rwRtp" href="#rwRp" startOffset="50%" text-anchor="middle"></textPath></text>';
+      jb.appendChild(o);
+    }
+    o.style.display = "";
+    var tp = document.getElementById("rwRtp");
+    if(tp) tp.textContent = txt;
   };
     window.rwJn = function(on){
     var g = document.querySelector("#jnvHome .jg");
