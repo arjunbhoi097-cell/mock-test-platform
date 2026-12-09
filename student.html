@@ -4253,6 +4253,48 @@ document.addEventListener("DOMContentLoaded", function(){
     var g = document.querySelector("#jnvHome .jg");
           var ds0 = document.getElementById("dashboard");
     if(ds0) ds0.classList.toggle("rwjn", !!on);
+              var sv0 = document.querySelector("#jnvHome .jban svg");
+    var pt0 = document.getElementById("rwPt");
+    var NS = "http://www.w3.org/2000/svg";
+    if(sv0 && on && !pt0){
+      pt0 = document.createElementNS(NS, "path");
+      pt0.setAttribute("id", "rwPt");
+      pt0.setAttribute("fill", "#bf1a14");
+      pt0.setAttribute("d", "M126 227Q209.8 239 293 227L293 246Q209.8 271 126 246Z");
+      sv0.insertBefore(pt0, sv0.querySelector("g"));
+      var gp = document.createElementNS(NS, "path");
+      gp.setAttribute("id", "rwGp");
+      gp.setAttribute("d", "M122 232Q206 253 290 232");
+      sv0.querySelector("defs").appendChild(gp);
+      var gg = document.createElementNS(NS, "g");
+      gg.setAttribute("id", "rwGg");
+      gg.setAttribute("mask", "url(#jrm)");
+      var gs = "ધોરણ 12 પછીનું લક્ષ્ય ✦ ";
+      gg.innerHTML = '<text font-size="11" font-weight="900" fill="#fff3b0" stroke="#5a0000" ' +
+        'stroke-width="1" paint-order="stroke" dy="3.8" xml:space="preserve">' +
+        '<textPath id="rwGt" href="#rwGp" startOffset="-130">' + gs + gs + gs + gs +
+        '<animate attributeName="startOffset" from="-130" to="0" dur="6s" repeatCount="indefinite"/></textPath></text>';
+      sv0.appendChild(gg);
+    }
+    if(pt0) pt0.style.display = on ? "" : "none";
+    var gg0 = document.getElementById("rwGg");
+    if(gg0) gg0.style.display = on ? "" : "none";
+    var jp0 = document.getElementById("jrp");
+    if(jp0) jp0.setAttribute("d", on ? "M122 241Q206 265 290 241" : "M122 229A84 25 0 0 0 290 229");
+    var tx0 = sv0 ? sv0.querySelector("g text") : null;
+    if(tx0){ tx0.setAttribute("font-size", on ? "13.5" : "16"); tx0.setAttribute("dy", on ? "4.6" : "5.4"); }
+    setTimeout(function(){
+      var t1 = document.getElementById("rwGt");
+      if(!on || !t1) return;
+      try{
+        var per1 = t1.getComputedTextLength() / 4, an1 = t1.querySelector("animate");
+        if(an1 && per1 > 20){
+          an1.setAttribute("from", String(-per1));
+          an1.setAttribute("to", "0");
+          t1.setAttribute("startOffset", String(-per1));
+        }
+      }catch(e){}
+    }, 500);
     if(g) g.style.display = on ? "none" : "";
     var jw = document.getElementById("rwJ");
     if(!document.getElementById("rwJc")){
@@ -4285,7 +4327,7 @@ document.addEventListener("DOMContentLoaded", function(){
       cs.textContent += "#rwJ .sb h4{font-size:calc(var(--u)*16)}";
       cs.textContent += "#rwJ .sb h4 i{width:calc(var(--u)*22);height:calc(var(--u)*22);font-size:calc(var(--u)*13)}";
       cs.textContent += "#rwJ .ch button{padding:calc(var(--u)*5) 0;font-size:calc(var(--u)*11.5);line-height:1.2}";
-            cs.textContent += "#dashboard.rwjn #jnvHome .jban svg g{transform:translateY(9px)}";
+            
       document.head.appendChild(cs);
     }
     var jc = document.querySelector("#jnvHome .jban .jc");
