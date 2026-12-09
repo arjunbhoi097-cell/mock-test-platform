@@ -4146,7 +4146,7 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
         t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
-                           std11: {r:"ધોરણ 11 · સાયન્સ", ban:"file_00000000360c8211a917d700a0f401a4.png", pic:"file_0000000019f482118626b40d581c4ae3.png", phh:138, rib:1, rt:"સાયન્સ માં સફળતા, અમારી સાથે", ry:256, rs:17, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[                                                                                 
+                           std11: {r:"ધોરણ 11 · સાયન્સ", ban:"file_00000000360c8211a917d700a0f401a4.png", pic:"file_0000000019f482118626b40d581c4ae3.png", phh:138, rib:1, rt:"સાયન્સ માં સફળતા, અમારી સાથે",rf:16,ry:256, rs:17, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[                                                                                 
         t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
         t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
@@ -4227,7 +4227,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var dsh = document.getElementById("dashboard");
     if(dsh) dsh.classList.toggle("sky", !!T.sky);
                 if(dsh) dsh.classList.toggle("rwup", !!T.rib);
-                    if(window.rwRt) window.rwRt(T.rt || "", T.ry, T.rs);
+                    if(window.rwRt) window.rwRt(T.rt || "", T.ry, T.rs, T.rf);
                 if(window.rwJn) window.rwJn(!!T.custom);
     if(T.rows){
       g.style.gridAutoRows = "calc(var(--u)*" + T.rows + ")";
@@ -4255,7 +4255,7 @@ document.addEventListener("DOMContentLoaded", function(){
       }catch(e){}
     }, 250);
   };
-        window.rwRt = function(txt, ry, sag){
+        window.rwRt = function(txt, ry, sag, fs){
     var jb = document.querySelector("#jnvHome .jban");
     if(!jb) return;
     var o = document.getElementById("rwRt");
@@ -4276,7 +4276,7 @@ document.addEventListener("DOMContentLoaded", function(){
         '<textPath id="rwRtp" href="#rwRp" startOffset="50%" text-anchor="middle"></textPath></text>';
       jb.appendChild(o);
     }
-    o.style.display = "";
+    o.style.display = ""; var tx1 = o.querySelector("text"); if(tx1) tx1.setAttribute("font-size", fs || 15);
     var tp = document.getElementById("rwRtp");
         if(tp) tp.textContent = txt; var rp0 = document.getElementById("rwRp"); if(rp0) rp0.setAttribute("d", "M100 " + ((ry||252)+(sag||17)) + "Q206 " + ((ry||252)-(sag||17)) + " 320 " + ((ry||252)+(sag||17)));
   };
