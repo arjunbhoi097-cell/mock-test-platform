@@ -4142,7 +4142,9 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
         t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
         t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
-                       std10: {r:"ધોરણ 10 · GSEB", pic:"file_0000000045d48211ad7dc6545eb43b24.png", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
+                       std10: {r:"ધોરણ 10 · GSEB", ban:"file_000000009b608211b29fe9b4378a33b3.png",
+ norib:1,  pst:1, rf:17, ry:267, rs:8, bd:"2027-03-01",
+ rt:"ધોરણ 10 · બોર્ડ ટોપર બનો", pic:"file_0000000045d48211ad7dc6545eb43b24.png", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
         t("c1","➕","ગણિત",BK,"study"), t("c2","🔬","વિજ્ઞાન",BK,"study"),
         t("c3","🔤","અંગ્રેજી",BK,"study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK,"study"),
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
@@ -4236,6 +4238,8 @@ document.addEventListener("DOMContentLoaded", function(){
                 if(window.rwJn) window.rwJn(!!T.custom);
                             if(window.rwOrb) window.rwOrb(!!T.orb);
                 if(window.rwPl) window.rwPl(T.pl || "");
+                            if(window.rwBd) window.rwBd(T.bd || "");
+                            if(window.rwPst) window.rwPst(!!T.pst);
     if(T.rows){
       g.style.gridAutoRows = "calc(var(--u)*" + T.rows + ")";
       g.style.gridTemplateRows = T.last ? "repeat(4,calc(var(--u)*" + T.rows + ")) calc(var(--u)*" + T.last + ")" : "";
@@ -4368,6 +4372,124 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     }
     window.rwObT = requestAnimationFrame(step);
+  };
+    window.rwBd = function(date){
+    var jb = document.querySelector("#jnvHome .jban");
+    if(!jb) return;
+    var o = document.getElementById("rwBd");
+    if(window.rwBdT){ clearInterval(window.rwBdT); window.rwBdT = 0; }
+    if(!date){ if(o) o.style.display = "none"; return; }
+    var u = "calc(var(--u)*";
+    if(!o){
+      o = document.createElement("div");
+      o.id = "rwBd";
+      o.setAttribute("style", [
+        "position:absolute;left:35.8%;top:41.2%;width:29.8%;height:15.4%;",
+        "z-index:3;pointer-events:none;overflow:hidden;",
+        "display:flex;flex-direction:column;align-items:center;",
+        "justify-content:space-evenly;text-align:center;",
+        "font-weight:900;line-height:1;white-space:nowrap;",
+        "border-radius:" + u + "4);background:rgba(2,18,70,.55);",
+        "border:" + u + "1) solid rgba(120,220,255,.7);",
+        "box-shadow:0 0 " + u + "8) rgba(60,190,255,.7)"
+      ].join(""));
+      o.innerHTML = '<div id="rwBd1" style="font-size:calc(var(--u)*7.5);' +
+        'color:#9fe4ff"></div><div id="rwBd2" style="font-size:calc(var(--u)*19);' +
+        'color:#ffe27a;text-shadow:0 0 calc(var(--u)*5) #ffb300"></div>' +
+        '<div id="rwBd3" style="font-size:calc(var(--u)*7.5);color:#fff;' +
+        'transition:opacity .6s"></div>';
+      jb.appendChild(o);
+    }
+    o.style.display = "";
+    var T0 = date.split("-");
+    var tg = new Date(+T0[0], +T0[1] - 1, +T0[2]);
+    var yr = T0[0];
+    var msg = ["રોજ થોડું વાંચો, સફળતા પાક્કી",
+      "ધોરણ 10 · બોર્ડ ટોપર બનો",
+      "દરરોજ 1 પ્રકરણ, પાક્કું રિવિઝન"];
+    var mi = 0;
+    function days(){
+      var n = new Date();
+      n = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      return Math.round((tg - n) / 86400000);
+    }
+    function paint(){
+      var dd = days();
+      document.getElementById("rwBd1").textContent = "GSEB બોર્ડ " + yr;
+      document.getElementById("rwBd2").textContent =
+        dd > 0 ? dd + " દિવસ બાકી" : "શુભેચ્છાઓ! 🎓";
+    }
+    function say(){
+      var m = document.getElementById("rwBd3");
+      if(!m) return;
+      m.style.opacity = 0;
+      setTimeout(function(){
+        m.textContent = msg[mi++ % msg.length];
+        m.style.opacity = 1;
+      }, 600);
+    }
+    paint();
+    say();
+    var c = 0;
+    window.rwBdT = setInterval(function(){
+      c++;
+      if(c % 4 === 0) say();
+      if(c % 60 === 0) paint();
+    }, 1000);
+  };  window.rwPst = function(on){
+    var jb = document.querySelector("#jnvHome .jban");
+    if(!jb) return;
+    var o = document.getElementById("rwPs");
+    if(!on){ if(o) o.style.display = "none"; return; }
+    if(!document.getElementById("rwPsC")){
+      var st = document.createElement("style");
+      st.id = "rwPsC";
+      st.textContent = "#rwPs div{position:absolute;pointer-events:none;" +
+        "background-repeat:no-repeat;overflow:hidden;" +
+        "border-radius:calc(var(--u)*2);transform-origin:50% 60%;" +
+        "animation:rwPp 4.4s ease-in-out infinite}";
+      st.textContent += "#rwPs div:after{content:'';position:absolute;" +
+        "top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);" +
+        "background:linear-gradient(105deg,transparent," +
+        "rgba(255,255,255,.8),transparent);" +
+        "animation:rwPh 4.4s ease-in-out infinite;" +
+        "animation-delay:inherit}";
+      st.textContent += "@keyframes rwPp{0%,66%,100%{transform:none;" +
+        "filter:none}74%{transform:translateY(-6%) scale(1.1);" +
+        "filter:brightness(1.25) drop-shadow(0 0 6px #ffd23f)}" +
+        "82%{transform:translateY(0) scale(.97)}" +
+        "90%{transform:translateY(-2%) scale(1.04);" +
+        "filter:brightness(1.1)}}";
+      st.textContent += "@keyframes rwPh{0%,70%{left:-60%}100%{left:130%}}";
+      document.head.appendChild(st);
+    }
+    if(!o){
+      o = document.createElement("div");
+      o.id = "rwPs";
+      o.setAttribute("style", "position:absolute;left:0;top:0;" +
+        "width:100%;height:100%;z-index:2;pointer-events:none");
+      var R = [[113,235,228,343],[235,235,350,343],[113,350,350,441],
+        [737,237,850,343],[865,237,975,343],[737,352,855,441],
+        [865,352,975,441]];
+      for(var i = 0; i < R.length; i++){
+        var x0 = R[i][0] / 1080, y0 = R[i][1] / 810;
+        var pw = (R[i][2] - R[i][0]) / 1080, ph = (R[i][3] - R[i][1]) / 810;
+        var p = document.createElement("div");
+        p.style.cssText = "left:" + x0 * 100 + "%;top:" + y0 * 100 + "%;" +
+          "width:" + pw * 100 + "%;height:" + ph * 100 + "%;" +
+          "background-size:" + 100 / pw + "% " + 100 / ph + "%;" +
+          "background-position:" + x0 / (1 - pw) * 100 + "% " +
+          y0 / (1 - ph) * 100 + "%;" +
+          "animation-delay:" + (i * 0.42).toFixed(2) + "s";
+        o.appendChild(p);
+      }
+      jb.appendChild(o);
+    }
+    o.style.display = "";
+    var bi = jb.querySelector("img");
+    var ds = o.children;
+    for(var j = 0; j < ds.length; j++)
+      ds[j].style.backgroundImage = "url(" + (bi ? bi.getAttribute("src") : "") + ")";
   };
     window.rwJn = function(on){
     var g = document.querySelector("#jnvHome .jg");
