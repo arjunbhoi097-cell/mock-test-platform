@@ -4134,7 +4134,9 @@ document.addEventListener("DOMContentLoaded", function(){
         t("c4","📝","ફુલ મોક ટેસ્ટ","180 પ્રશ્ન","tests"), t("c5","📚","ગયા વર્ષનાં પેપર","","study"),
         t("c10","📘","અભ્યાસ સામગ્રી","પુસ્તકો","study"), t("c7","📊","મારી પ્રગતિ","","performance"),
         t("c8","🏆","રેન્ક","બધા બાળકોમાં","performance"), t("c9","📅","ફોર્મ અને તારીખ","","news")]},
-            std9: {r:"ધોરણ 9 · GSEB", pic:"file_0000000071b48211b03f467b309dd899.png", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
+            std9: {r:"ધોરણ 9 · GSEB", ban:"file_0000000093c08211b3ff65fea90fdcef.png",
+ norib:1, rf:14, ry:262, rs:14, orb:1,
+ rt:"ધોરણ 9 નો મજબૂત પાયો", pl:"Std - 9", pic:"file_0000000071b48211b03f467b309dd899.png", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
         t("c1","➕","ગણિત",BK,"study"), t("c2","🔬","વિજ્ઞાન",BK,"study"),
         t("c3","🔤","અંગ્રેજી",BK,"study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK,"study"),
         t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
@@ -4203,6 +4205,8 @@ document.addEventListener("DOMContentLoaded", function(){
             st.textContent += "#dashboard.jnv-on.sky #jnvHome{padding-bottom:calc(var(--u)*72 + env(safe-area-inset-bottom))!important}";
             st.textContent += "#dashboard.rwup #jnvHome .jban>img[src^='jnv_ribbon']{transform-origin:50% 75%;transform:translateY(-13%) scale(.66,.92)}";
                         st.textContent += "#dashboard.rwup #jnvHome .jban>svg:not(#rwRt){transform-origin:50% 75%;transform:translateY(-13%) scale(.9)}";
+                  st.textContent += "#dashboard.rwno #jnvHome .jban>img[src^='jnv_ribbon'],";
+            st.textContent += "#dashboard.rwno #jnvHome .jban>svg:not(#rwRt){display:none}";
       document.head.appendChild(st);
     }
     if(go2) go2.style.display = T.hidego ? "none" : "";
@@ -4227,8 +4231,11 @@ document.addEventListener("DOMContentLoaded", function(){
     var dsh = document.getElementById("dashboard");
     if(dsh) dsh.classList.toggle("sky", !!T.sky);
                 if(dsh) dsh.classList.toggle("rwup", !!T.rib);
+                            if(dsh) dsh.classList.toggle("rwno", !!T.norib);
                     if(window.rwRt) window.rwRt(T.rt || "", T.ry, T.rs, T.rf);
                 if(window.rwJn) window.rwJn(!!T.custom);
+                            if(window.rwOrb) window.rwOrb(!!T.orb);
+                if(window.rwPl) window.rwPl(T.pl || "");
     if(T.rows){
       g.style.gridAutoRows = "calc(var(--u)*" + T.rows + ")";
       g.style.gridTemplateRows = T.last ? "repeat(4,calc(var(--u)*" + T.rows + ")) calc(var(--u)*" + T.last + ")" : "";
@@ -4279,6 +4286,88 @@ document.addEventListener("DOMContentLoaded", function(){
     o.style.display = ""; var tx1 = o.querySelector("text"); if(tx1) tx1.setAttribute("font-size", fs || 15);
     var tp = document.getElementById("rwRtp");
         if(tp) tp.textContent = txt; var rp0 = document.getElementById("rwRp"); if(rp0) rp0.setAttribute("d", "M100 " + ((ry||252)+(sag||17)) + "Q206 " + ((ry||252)-(sag||17)) + " 320 " + ((ry||252)+(sag||17)));
+  };
+    window.rwPl = function(txt){
+    var jb = document.querySelector("#jnvHome .jban");
+    if(!jb) return;
+    var o = document.getElementById("rwPl");
+    if(!txt){ if(o) o.style.display = "none"; return; }
+    if(!o){
+      o = document.createElement("div");
+      o.id = "rwPl";
+      var u = "calc(var(--u)*";
+      o.setAttribute("style", [
+        "position:absolute;left:50%;bottom:" + u + "6);",
+        "transform:translateX(-50%);z-index:5;pointer-events:none;",
+        "padding:" + u + "3.5) " + u + "26);border-radius:" + u + "8);",
+        "border:" + u + "2.5) solid #ffd75a;",
+        "background:linear-gradient(180deg,#ff3b30,#c80f0f 55%,#8f0000);",
+        "box-shadow:0 0 " + u + "6) rgba(255,190,40,.9);",
+        "color:#ffe27a;text-shadow:0 1px 1px rgba(80,0,0,.9);",
+        "font-family:Georgia,serif;font-weight:900;",
+        "font-size:" + u + "15);letter-spacing:.08em;",
+        "line-height:1.1;white-space:nowrap"
+      ].join(""));
+      jb.appendChild(o);
+    }
+    o.style.display = "";
+    o.textContent = txt;
+  };
+  window.rwOrb = function(on){
+    var jb = document.querySelector("#jnvHome .jban");
+    if(!jb) return;
+    var w = document.getElementById("rwOb");
+    if(!on){
+      if(w) w.style.display = "none";
+      if(window.rwObT){
+        cancelAnimationFrame(window.rwObT);
+        window.rwObT = 0;
+      }
+      return;
+    }
+    if(!w){
+      w = document.createElement("div");
+      w.id = "rwOb";
+      w.setAttribute("style", "position:absolute;left:0;top:0;width:100%;" +
+        "height:100%;pointer-events:none;overflow:hidden;z-index:2");
+      ["math", "sci", "eng", "soc"].forEach(function(n){
+        var im = document.createElement("img");
+        im.src = "rw_orb9hd_" + n + ".png";
+        im.alt = "";
+        im.setAttribute("style", "position:absolute;left:0;top:0;" +
+          "height:auto;max-width:none;will-change:transform,opacity");
+        w.appendChild(im);
+      });
+      jb.appendChild(w);
+    }
+    w.style.display = "";
+    if(window.rwObT) cancelAnimationFrame(window.rwObT);
+    var im4 = w.querySelectorAll("img");
+    function step(t){
+      window.rwObT = requestAnimationFrame(step);
+      var W = w.clientWidth, H = w.clientHeight;
+      if(!W) return;
+      var sz = W * 0.18, cx = W * 0.5, cy = H * 0.37;
+      var rx = W * 0.41, ry = H * 0.12;
+      for(var i = 0; i < im4.length; i++){
+        var tt = window.rwObF != null ? window.rwObF : t;
+        var a = tt / 14000 * 6.2832 + i * 1.5708;
+        var d = (Math.sin(a) + 1) / 2, dx = Math.cos(a) * rx;
+        var x = cx + dx, y = cy + Math.sin(a) * ry;
+        var sc = 0.84 + 0.26 * d, op = 0.9 + 0.1 * d;
+        if(d < 0.5){
+          var k = (Math.abs(dx) / W * 1080 - 260) / 90;
+          op *= Math.max(0, Math.min(1, k));
+        }
+        var s = im4[i].style;
+        s.width = sz + "px";
+        s.zIndex = Math.round(d * 10);
+        s.opacity = op;
+        s.transform = "translate(" + (x - sz / 2) + "px," +
+          (y - sz / 2) + "px) scale(" + sc + ")";
+      }
+    }
+    window.rwObT = requestAnimationFrame(step);
   };
     window.rwJn = function(on){
     var g = document.querySelector("#jnvHome .jg");
