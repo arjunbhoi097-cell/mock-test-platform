@@ -4858,7 +4858,7 @@ document.addEventListener("DOMContentLoaded", function(){
   window.rwJnvApply = function(){
     var p = [];
     try{ p = pkGet(); }catch(e){}
-                              var th = "", ord = ["jnv","nmms","std9","std10","std11","std12","jeeneet","govt"];];  
+                              var th = "", ord = ["jnv","nmms","std9","std10","std11","std12","jeeneet","govt"];
     for(var q = 0; q < ord.length; q++){ if(p.indexOf(ord[q]) >= 0){ th = ord[q]; break; } }
     var d = $("dashboard");
     if(d) d.classList.toggle("jnv-on", !!th);
