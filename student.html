@@ -4803,7 +4803,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(w && w.scrollIntoView) w.scrollIntoView({behavior:"smooth", block:"start"});
   };
   window.rwSkLoop = function(){
-    var ob = document.getElementById("rwOb");
+    var ob = document.getElementById("rwSkOb");
     if(!ob || !ob.offsetParent){ window._rwSkL = 0; return; }
     var W = 412, H = 206, T = (Date.now() % 100000000) / 4000;
     var is = ob.querySelectorAll("i");
