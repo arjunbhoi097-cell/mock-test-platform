@@ -1724,7 +1724,7 @@ body:has(#dashboard.jnv-on:not(.hidden)) .container{max-width:none;padding:0}
    <div class="pk-h">🚀 Career &amp; Skills</div>
    <div class="pk-g">
     <button type="button" class="pk-c full" data-v="govt" onclick="rwPickSel('govt')"><b>Govt Job Preparation</b><span>Government Exams</span></button>
-    <button type="button" class="pk-c full" data-v="course" onclick="rwPickSel('course')"><b>Skill Zone</b><span>English · AI · Coding · Health</span>
+    <button type="button" class="pk-c full" data-v="course" onclick="rwPickSel('course')"><b>Life Skills &amp; Courses</b><span>English · Coding · Health · Money</span></button>
    </div>
       <button type="button" class="pk-btn" id="pkNext" onclick="rwPickNext()" disabled>Continue →</button>
    <div class="pk-msg" id="pkMsg"></div>
@@ -4824,7 +4824,7 @@ document.addEventListener("DOMContentLoaded", function(){
   window.rwSk = function(on){
     var g = document.querySelector("#jnvHome .jg");
     var w = document.getElementById("rwSk");
-    var ob = document.getElementById("rwOb");
+        var ob = document.getElementById("rwSkOb");
     if(!on){
       if(w && w._on){
         w._on = 0;
@@ -4859,9 +4859,9 @@ document.addEventListener("DOMContentLoaded", function(){
       c += H0 + " #jnvHome .jban{height:min(" + U(206) + ",25dvh)!important;margin:0 " + U(-3) + " 0!important;border-width:0!important;background:#0a4e58}";
       c += H0 + " #jnvHome .jban>img:first-child{object-fit:cover;object-position:50% 0;height:100%!important}";
       c += H0 + " #jnvHome .jban .chip{display:none!important}";
-      c += "#rwOb{position:absolute;left:0;top:0;width:100%;aspect-ratio:2/1;pointer-events:none}";
-      c += "#rwOb i{position:absolute;display:block;width:" + U(34) + ";height:" + U(29.75) + ";background:url(rw_skill_orbs.png) 0 0/" + U(306) + " 100%;filter:drop-shadow(0 0 4px rgba(255,196,0,.55))}";
-      c += "#rwOb b{position:absolute;left:0;right:0;top:79%;text-align:center;font:900 " + U(20) + "/1 system-ui,sans-serif;color:#5a2d00;text-shadow:0 1px 0 #ffe9a0}";
+            c += "#rwSkOb{position:absolute;left:0;top:0;width:100%;aspect-ratio:2/1;pointer-events:none}";
+      c += "#rwSkOb i{position:absolute;display:block;width:" + U(34) + ";height:" + U(29.75) + ";background:url(rw_skill_orbs.png) 0 0/" + U(306) + " 100%;filter:drop-shadow(0 0 4px rgba(255,196,0,.55))}";
+      c += "#rwSkOb b{position:absolute;left:0;right:0;top:79%;text-align:center;font:900 " + U(20) + "/1 system-ui,sans-serif;color:#5a2d00;text-shadow:0 1px 0 #ffe9a0}";
       c += "#rwSk{flex:1 1 0;min-height:0;display:flex;flex-direction:column;margin:" + U(4) + " " + U(3) + " 0;font-family:system-ui,Arial,sans-serif}";
       c += "#rwSk .sh{flex:none;height:" + U(22) + ";border-radius:" + U(11) + ";border:" + U(1.5) + " solid rgba(255,255,255,.88);background:linear-gradient(90deg,#10a393,#7fe5d2,#10a393);display:flex;align-items:center;justify-content:center;gap:" + U(8) + ";font-weight:800;font-size:" + U(13) + ";color:#063b3f;position:relative}";
       c += "#rwSk .sh u{position:absolute;text-decoration:none;font-size:" + U(9.5) + ";font-weight:800;background:#fff;color:#075a5f;border-radius:99px;padding:" + U(1.5) + " " + U(7) + ";top:50%;transform:translateY(-50%)}";
@@ -4927,7 +4927,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var jb = document.querySelector("#jnvHome .jban");
     if(jb && !ob){
       ob = document.createElement("div");
-      ob.id = "rwOb";
+            ob.id = "rwSkOb";
       var ro = '<svg viewBox="0 0 412 206" preserveAspectRatio="none"><defs><linearGradient id="rwSkG" x1="0" x2="1">' +
         '<stop offset="0" stop-color="#fff3c0"/><stop offset=".12" stop-color="#ffd447"/><stop offset=".26" stop-color="#fff7d6"/>' +
         '<stop offset=".4" stop-color="#e8a817"/><stop offset=".52" stop-color="#fff6cc"/><stop offset=".66" stop-color="#ffd447"/>' +
