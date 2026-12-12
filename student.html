@@ -6083,7 +6083,7 @@ pic:"file_2f80_v2.webp",  phh:111, norib:1,
    if(out.ok){C=out.c;A=out.a;T=out.t;loadedAt=Date.now();
     try{localStorage.setItem("rwTestsAll",JSON.stringify(T));}catch(e){}}
    var p=pending;pending=null;p.forEach(function(f){f(out.ok);});}
-  db.collection("content").get().then(function(s){s.forEach(function(d){var x=d.data();x.id=d.id;out.c.push(x);});done();}).catch(function(){out.ok=false;done();});
+  db.collection("content").get().then(function(s){s.forEach(function(d){var x=d.data();x.id=d.id;out.c.push(x);});done();}).catch(function(e){if(!(e&&e.code==="permission-denied"))out.ok=false;done();});
   db.collection("studyMaterials").get().then(function(s){s.forEach(function(d){var x=d.data();out.c.push({id:d.id,type:"material",cat:"notes",title:x.name,url:x.link,targets:["all"],createdAt:0});});done();}).catch(function(){done();});
   db.collection("announcements").get().then(function(s){s.forEach(function(d){var x=d.data();x.id=d.id;out.a.push(x);});done();}).catch(function(){done();});
   db.collection("tests").get().then(function(s){s.forEach(function(d){var x=d.data();out.t.push(x);});done();}).catch(function(){done();});
