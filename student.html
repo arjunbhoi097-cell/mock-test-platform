@@ -4121,6 +4121,7 @@ document.addEventListener("DOMContentLoaded", function(){
           window.rwTheme = function(th){
     function t(c, ic, nm, sm, go, full){ return {c:c, ic:ic, nm:nm, sm:sm || "", go:go, full:!!full}; }
     var BK = "પુસ્તકો · નોટ્સ", PR = "પ્રકરણ મુજબ";
+                var BK2 = "Books · Notes (Chapter wise)";
     var T = {
                         jnv: {r:"ધોરણ 6 માં નવોદય પ્રવેશ", ban:"file_d5cc_v2.webp", pic:"file_e6e0_v2.webp", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
                 t("c1","🧠","માનસિક ક્ષમતા","","tests"), t("c2","➕","અંકગણિત","","tests"),
@@ -4137,31 +4138,31 @@ document.addEventListener("DOMContentLoaded", function(){
             std9: {r:"ધોરણ 9 · GSEB",ban:"file_93c0_v2.webp",
  norib:1, rf:14, ry:262, rs:14, orb:1,
  rt:"ધોરણ 9 નો મજબૂત પાયો", pl:"Std - 9", pic:"file_71b4_v2.webp", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
-        t("c1","➕","ગણિત",BK,"study"), t("c2","🔬","વિજ્ઞાન",BK,"study"),
-        t("c3","🔤","અંગ્રેજી",BK,"study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK,"study"),
-        t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
-        t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
-        t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
+                t("c1","➕","ગણિત",BK+" (પ્રકરણ મુજબ)","study"), t("c2","🔬","વિજ્ઞાન",BK+" (પ્રકરણ મુજબ)","study"),
+        t("c3","🔤","અંગ્રેજી",BK+" (પ્રકરણ મુજબ)","study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK+" (પ્રકરણ મુજબ)","study"),
+        t("c9","🎬","વિડિયો લેક્ચર્સ","વિષય · પ્રકરણ મુજબ","video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ · વિષય મુજબ","tests"),
+        t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ","વિષય મુજબ","tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
+        t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વર્ષ મુજબ","study")]},
                        std10: {r:"ધોરણ 10 · GSEB",ban:"file_9b60_v2.webp" ,
  norib:1,  pst:1, rf:17, ry:267, rs:8, bd:"2027-03-01",
   rt:"ધોરણ 10 · બોર્ડ ટોપર બનો", pic:"file_45d4_v2.webp", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[
-        t("c1","➕","ગણિત",BK,"study"), t("c2","🔬","વિજ્ઞાન",BK,"study"),
-        t("c3","🔤","અંગ્રેજી",BK,"study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK,"study"),
-        t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
-        t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ",PR,"tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
-        t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
+                t("c1","➕","ગણિત",BK+" (પ્રકરણ મુજબ)","study"), t("c2","🔬","વિજ્ઞાન",BK+" (પ્રકરણ મુજબ)","study"),
+        t("c3","🔤","અંગ્રેજી",BK+" (પ્રકરણ મુજબ)","study"), t("c6","🌍","સામાજિક વિજ્ઞાન",BK+" (પ્રકરણ મુજબ)","study"),
+        t("c9","🎬","વિડિયો લેક્ચર્સ","વિષય · પ્રકરણ મુજબ","video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ · વિષય મુજબ","tests"),
+        t("c5","✍️","લેખન કૌશલ્ય ટેસ્ટ","વિષય મુજબ","tests"), t("c4","📝","મોક ટેસ્ટ","MCQ / લેખન","tests"),
+        t("c7","🧮","સૂત્ર રિવિઝન","ફટાફટ","study"), t("c10","📚","જૂના પેપર","વર્ષ મુજબ","study")]},
                            std11: {r:"ધોરણ 11 · સાયન્સ", ban:"file_360c_v2.webp",pic:"file_19f4_v6_86.webp",  phh:138, rib:1, rt:"સાયન્સ માં સફળતા, અમારી સાથે",rf:16,ry:256, rs:17, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[                                                                                 
-        t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
-        t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
-        t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
-        t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
-        t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","જૂના પેપર","વારંવાર પુછાતા પ્રશ્નો","study")]},
+                t("c1","⚛️","Physics",BK2,"study"), t("c2","🧪","Chemistry",BK2,"study"),
+        t("c3","➗","Maths",BK2,"study"), t("c6","🧬","Biology",BK2,"study"),
+        t("c9","🎬","Video Lectures","Subject · Chapter wise","video"), t("c8","📑","Chapter Practice","MCQ · Subject wise","tests"),
+        t("c5","✍️","Chapter Practice","Mains / Written · Subject wise","tests"), t("c7","🔬","Practical","Experiments · Lab","study"),
+        t("c4","📝","Mock Test","MCQ / Mains","tests"), t("c10","📚","Old Papers","Year wise","study")]},
                                           std12: {r:"ધોરણ 12 · સાયન્સ બોર્ડ",ban:"file_bc50_v2.webp" , pic:"file_6f58_v2.webp", phh:138, rib:1, rt:"બોર્ડ ટોપર બનો, રિયલ વર્લ્ડ સાથે", ry:267, rs:6, rows:false, sky:true, hidego:true, photo:true, nosv:true, t:[                                                                                                 
-        t("c1","⚛️","ફિઝિક્સ",BK,"study"), t("c2","🧪","કેમેસ્ટ્રી",BK,"study"),
-        t("c3","➗","ગણિત",BK,"study"), t("c6","🧬","બાયોલોજી",BK,"study"),
-        t("c9","🎬","વિડિયો લેક્ચર્સ",PR,"video"), t("c8","📑","પ્રકરણ પ્રેક્ટિસ","MCQ","tests"),
-        t("c5","✍️","પ્રકરણ પ્રેક્ટિસ","મેઇન્સ · લેખન","tests"), t("c7","🔬","પ્રેક્ટિકલ","પ્રયોગ · લેબ","study"),
-        t("c4","📝","મોક ટેસ્ટ","MCQ / મેઇન્સ લેખન","tests"), t("c10","📚","બોર્ડ પેપર","જૂના · વારંવાર પુછાતા","study")]},
+                t("c1","⚛️","Physics",BK2,"study"), t("c2","🧪","Chemistry",BK2,"study"),
+        t("c3","➗","Maths",BK2,"study"), t("c6","🧬","Biology",BK2,"study"),
+        t("c9","🎬","Video Lectures","Subject · Chapter wise","video"), t("c8","📑","Chapter Practice","MCQ · Subject wise","tests"),
+        t("c5","✍️","Chapter Practice","Mains / Written · Subject wise","tests"), t("c7","🔬","Practical","Experiments · Lab","study"),
+        t("c4","📝","Mock Test","MCQ / Mains","tests"), t("c10","📚","Board Papers","Year wise","study")]},
                         jeeneet: {r:"JEE Main · NEET",ban:"file_1371_v7_1617_72.webp",  pic:"file_a27c_v2 (1).webp", phh:138, rows:false, sky:true, hidego:true, photo:true, nosv:true, custom:true, t:[]},
        govt: {r:"Govt Job",ban:"file_0e59_v7_76.webp",
 pic:"file_c18e_v6_84.webp",  phh:100, norib:1,
