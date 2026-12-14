@@ -879,10 +879,10 @@ const firebaseConfig = {
  measurementId: "G-WEL0CESLWN"
 };
 
-firebase.initializeApp(firebaseConfig);
+const rwAdminApp = firebase.initializeApp(firebaseConfig, "rwadmin");
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+const auth = rwAdminApp.auth();
+const db = rwAdminApp.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
 .then(() => {
   console.log("Admin Login Session Saved");
