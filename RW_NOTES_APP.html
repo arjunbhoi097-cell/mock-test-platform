@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REAL WORLD Notes</title>
+<link rel="manifest" href="RW_NOTES_APP_manifest.json"><meta name="theme-color" content="#E8A317"><link rel="apple-touch-icon" href="RW_ADMIN_icon_192.png">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FAEEDA;color:#633806;font-family:system-ui,'Noto Sans Gujarati',sans-serif;text-align:center}
+b{font-size:22px}a{color:#633806;margin-top:14px}</style></head><body>
+<div><b>📝 REAL WORLD Notes</b><p id="m">નવી આવૃત્તિ તપાસાય છે…</p><a id="l" href="#" style="display:none">હાથે ખોલો</a></div>
+<script>
+(function(){
+ var REPO="arjunbhoi097-cell/mock-test-platform",K="rwnotes_latest",done=false,m=document.getElementById("m"),l=document.getElementById("l");
+ function go(f){if(done)return;done=true;try{localStorage.setItem(K,f);}catch(e){}location.replace(f);}
+ function last(){var f="";try{f=localStorage.getItem(K)||"";}catch(e){}return f||"RW_NOTES_MAKER14.html";}
+ function fallback(){var f=last();m.textContent="જૂની આવૃત્તિ ખૂલે છે…";l.href=f;l.style.display="block";setTimeout(function(){go(f);},500);}
+ setTimeout(function(){if(!done)fallback();},5000);
+ fetch("https://api.github.com/repos/"+REPO+"/contents/?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(a){
+  var c=[];a.forEach(function(f){var x=/^RW_NOTES_MAKER(\d+)\.html$/.exec(f.name);if(x)c.push([+x[1],f.name]);});
+  c.sort(function(p,q){return q[0]-p[0];});if(!c.length)throw 0;
+  (function tryNext(i){if(i>=c.length||i>2){fallback();return;}
+   fetch(c[i][1]+"?t="+Date.now(),{method:"HEAD"}).then(function(r){if(r.ok)go(c[i][1]);else tryNext(i+1);}).catch(function(){tryNext(i+1);});})(0);
+ }).catch(fallback);
+})();
+</script></body></html>
