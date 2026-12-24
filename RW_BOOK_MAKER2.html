@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#FFF3D6">
+<link rel="manifest" href="RW_BOOK2_manifest.json"><meta name="theme-color" content="#E8A317"><link rel="apple-touch-icon" href="RW_ADMIN_icon_192.png">
+<title>REAL WORLD · Notes Maker 15</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#FFF8EC;color:#2c2c2c;font-family:system-ui,-apple-system,"Noto Sans Gujarati","Noto Sans",Arial,sans-serif;font-size:15px}
+button,input,textarea,select{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:#FAEEDA;border-bottom:1px solid #EF9F27;padding:8px 10px}
+.top h1{margin:0 0 6px;font-size:16px;color:#633806;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1 small{font-size:11px;font-weight:500;color:#854F0B}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #EF9F27;background:#fff;color:#854F0B;font-weight:700}
+.tabs button.on{background:#FFD84D;color:#412402;border-color:#BA7517}
+.rtb{display:flex;gap:6px;margin-top:6px;overflow-x:auto}
+.rtb button{flex:0 0 auto;min-width:44px;padding:7px 10px;border-radius:8px;border:1px solid #EF9F27;background:#fff;color:#854F0B;font-weight:700}
+.wrap{padding:10px 10px 90px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:1px solid #FAC775;border-radius:12px;padding:10px;margin:0 0 10px}
+.card label{display:block;font-size:12px;font-weight:700;color:#633806;margin:6px 0 3px}
+.card input[type=text],.card input[type=number],.card textarea,.card select{width:100%;padding:9px;border:1px solid #EF9F27;border-radius:8px;background:#fff;color:#2c2c2c}
+.card textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid #EF9F27;background:#fff;color:#854F0B;font-size:13px;font-weight:600}
+.chip.on{background:#FFD84D;color:#412402;border-color:#BA7517}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.bh b{color:#633806}
+.bt button{border:1px solid #EF9F27;background:#fff;color:#854F0B;border-radius:8px;width:36px;height:34px;margin-left:4px;font-size:15px}
+.add{display:block;width:100%;padding:13px;border-radius:12px;border:2px solid #BA7517;background:#FFD84D;color:#412402;font-weight:800;font-size:15px}
+.sm{padding:8px 12px;border-radius:8px;border:1px solid #EF9F27;background:#fff;color:#854F0B;font-weight:700;margin:6px 6px 0 0}
+.go{background:#3B6D11;color:#fff;border-color:#3B6D11}
+.hint{font-size:12px;color:#854F0B;margin:4px 0 0}
+.grid{overflow-x:auto}
+.grid table{border-collapse:collapse;min-width:100%}
+.grid td{padding:0}
+.grid input{width:110px;padding:7px;border:1px solid #FAC775;border-radius:0;font-size:13px}
+.sheetbox{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-end}
+.sheetbox.on{display:flex}
+.sheetin{background:#FFF8EC;border-radius:18px 18px 0 0;width:100%;max-height:82vh;overflow:auto;padding:12px;max-width:760px;margin:0 auto}
+.sheetin h3{margin:0 0 8px;color:#633806;font-size:15px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{padding:11px 6px;border-radius:10px;border:1px solid #EF9F27;background:#fff;color:#412402;font-weight:600;text-align:left}
+.dr{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #FAC775;background:#fff;border-radius:10px;margin-bottom:6px}
+.dr span{flex:1;min-width:0}.dr b{display:block;color:#412402;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr small{color:#854F0B}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#412402;color:#fff;padding:9px 16px;border-radius:20px;z-index:99;display:none;font-size:13px}
+/* ---------- the note sheet (what students/PDF see) ---------- */
+.sheet{background:#fff;color:#1c2540;border:1px solid #B5D4F4;border-radius:12px;padding:16px;font-size:14.5px;line-height:1.65}
+.sheet .hd{background:#0B2A5B;color:#fff;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.sheet .hd h2{margin:0;font-size:19px;line-height:1.3}
+.sheet .hd small{color:#B5D4F4;font-size:12px}
+.sheet .tg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sheet .tg span{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#E6F1FB;color:#0C447C}
+.sheet .tg .py{background:#FAEEDA;color:#633806}.sheet .tg .of{background:#FCEBEB;color:#791F1F}
+.sheet .bk{margin:0 0 12px;break-inside:avoid}
+.sheet h3.h{margin:14px 0 6px;color:#0B2A5B;font-size:16.5px;border-bottom:2px solid #FAC775;padding-bottom:3px}
+.sheet ul{margin:4px 0;padding-left:20px}
+.sheet mark{background:#FFE680;color:#412402;padding:0 3px;border-radius:3px}
+.sheet .cr{color:#C0201F;font-weight:700}.sheet .cb{color:#185FA5;font-weight:700}.sheet .cg{color:#2E7D14;font-weight:700}.sheet .co{color:#C25E00;font-weight:700}
+.sheet table{border-collapse:collapse;width:100%;font-size:13.5px}
+.sheet th,.sheet td{border:1px solid #B5D4F4;padding:6px 8px;text-align:left;vertical-align:top}
+.sheet th{background:#E6F1FB;color:#0C447C}
+.sheet .box{border-radius:10px;padding:9px 12px;border:1.5px solid}
+.sheet .box>.bx{display:block;font-weight:700;margin-bottom:2px}
+.sheet .tr{background:#FAEEDA;border-color:#BA7517;color:#633806}
+.sheet .cf{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.sheet .ma{background:#FFF3C4;border-color:#EF9F27;color:#633806}
+.sheet .fa{background:#FFF3C4;border-color:#EF9F27;color:#633806}
+.sheet .im{background:#FDECEC;border-color:#C0201F;color:#5a1010}
+.sheet .su{background:#E6F1FB;border-color:#0B2A5B;color:#0B2A5B}
+.sheet .qa{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.sheet .sr{font-size:12.5px;color:#5E5E5E;border-left:3px solid #B5D4F4;padding-left:8px}
+.sheet .kt{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.sheet .kt b{color:#0B2A5B}
+.sheet .ck div{padding:2px 0}.sheet .ck div:before{content:"☐ ";color:#0B2A5B}
+.sheet hr{border:0;border-top:2px dashed #B5D4F4;margin:14px 0}
+.sheet img{max-width:100%;border-radius:8px;border:1px solid #B5D4F4}.sheet .cap{font-size:12px;color:#5E5E5E;text-align:center}
+.sheet .mm{text-align:center}.sheet .mm .ar{color:#0B2A5B;font-size:17px;line-height:1.1}
+.sheet .mm .mn{display:inline-block;background:#0B2A5B;color:#fff;border-radius:10px;padding:7px 16px;font-weight:700}
+.sheet .mm .br{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:flex-start}
+.sheet .mm .col{display:flex;flex-direction:column;align-items:center;min-width:84px;max-width:46%}
+.sheet .mm .b1{background:#E6F1FB;border:1.5px solid #0B2A5B;color:#0C447C;border-radius:8px;padding:4px 9px;font-weight:700;font-size:13px}
+.sheet .mm .b2{background:#fff;border:1px solid #85B7EB;border-radius:8px;padding:3px 8px;font-size:12.5px}
+.sheet .fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sheet .fl .st{background:#E6F1FB;border:1.5px solid #0B2A5B;color:#0C447C;border-radius:8px;padding:4px 10px;font-weight:600;font-size:13px}.sheet .fl .ar{color:#0B2A5B;font-weight:700}
+.sheet .tl{border-left:3px solid #0B2A5B;padding-left:14px;margin-left:6px}
+.sheet .tl div{position:relative;margin:8px 0}.sheet .tl div:before{content:"";position:absolute;left:-22px;top:7px;width:11px;height:11px;border-radius:50%;background:#0B2A5B;border:2px solid #fff;box-shadow:0 0 0 1px #0B2A5B}
+.sheet .tl b{color:#0B2A5B}
+.sheet .lv{margin:1px 0}
+.sheet.bs{border:0;border-radius:0;padding:0;text-align:justify;line-height:1.75}
+.sheet.bs .hd{background:none;color:#0B2A5B;border-radius:0;padding:0 0 4px;border-bottom:1px solid #0B2A5B;margin:0 0 10px}
+.sheet.bs .hd h2{color:#0B2A5B;font-size:21px}.sheet.bs .hd small{color:#0B2A5B;font-size:12px}
+.sheet.bs .tg,.sheet.bs .ft{display:none}
+.sheet.bs h3.h{border-bottom:0;color:#0B2A5B}
+.sheet.bs .box{background:#fff!important;border:1px solid #0B2A5B!important;border-radius:0;color:#1a1a1a!important}
+.sheet.bs .box>.bx{color:#0B2A5B}
+.sheet.bs th{background:#fff;color:#0B2A5B}.sheet.bs th,.sheet.bs td{border-color:#9AA8C4}
+.sheet .ft{text-align:center;font-size:11px;color:#85B7EB;margin-top:10px}
+#pv{display:none}
+body.pv #ed{display:none}body.pv #pv{display:block}
+@page{size:A4;margin:10mm}
+@media print{
+ html,body{background:#fff}
+ .noprint{display:none!important}
+ body #ed{display:none!important}body #pv{display:block!important}body #tm{display:none!important}
+ .wrap{padding:0;max-width:none}
+ .sheet{border:0;border-radius:0;padding:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.sheet{position:relative}
+.sheet[data-fs=s]{font-size:13px}.sheet[data-fs=l]{font-size:16.5px}
+.sheet .df{background:#E6F1FB;border-color:#0B2A5B;color:#0B2A5B}
+.sheet .ex{background:#EEF6E6;border-color:#639922;color:#27500A}
+.sheet .pq{background:#F3EEFB;border-color:#6B3FB5;color:#3A1F73}
+.sheet .qt{border-left:4px solid #EF9F27;background:#FFF8EC;padding:8px 12px;border-radius:0 10px 10px 0;font-style:italic}
+.sheet .qt small{display:block;font-style:normal;color:#854F0B;font-weight:700;margin-top:3px}
+.sheet .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sheet .rv div{border:1.5px dashed #0B2A5B;border-radius:8px;padding:6px 8px;color:#0B2A5B;font-weight:700;font-size:12.5px;min-height:46px}
+.sheet .toc{background:#F4F8FD;border:1px solid #B5D4F4;border-radius:10px;padding:8px 12px}
+.sheet .toc b{color:#0B2A5B}.sheet .toc div{padding:1px 0}
+.sheet ol{margin:4px 0;padding-left:22px}
+.sheet u{text-decoration-color:#C0201F;text-decoration-thickness:2px}
+.sheet .pgb{height:0;page-break-after:always;break-after:page;border-top:1px dotted #B5D4F4;margin:8px 0}
+.sheet .vs th:first-child{background:#E6F1FB}.sheet .vs th:last-child{background:#FAEEDA;color:#633806}
+.pick h4{grid-column:1/3;margin:8px 0 0;color:#854F0B;font-size:12px}
+.hp{font-size:13.5px;line-height:1.7;color:#412402}
+.hp code{background:#FFE680;padding:1px 5px;border-radius:4px;font-size:13px}
+.hp h4{margin:12px 0 3px;color:#633806}
+.toast button{margin-left:10px;background:#FFD84D;border:0;border-radius:10px;padding:3px 10px;font-weight:800;color:#412402}
+.dg{display:flex;flex-wrap:wrap;gap:6px}
+.card.min .bd{display:none}
+.card textarea{overflow:hidden}
+@media print{.sheet .pgb{border:0;margin:0}}
+#sgb{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FAEEDA;border-top:1px solid #E8A317}
+.sgs,.sgk{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;-webkit-overflow-scrolling:touch;align-items:center}
+.sgs{min-height:48px}
+.sgs button{flex:0 0 auto;padding:7px 13px;border-radius:16px;border:1px solid #E8A317;background:#fff;color:#7A4A00;font-size:15px}
+.sgs button.fx{background:#F5A623;color:#fff;border-color:#BA7517}
+.sgk button{flex:0 0 auto;padding:7px 11px;border-radius:8px;border:1px solid #E8A317;background:#fff;color:#7A4A00;font-size:13px;font-weight:600}
+body.sgon .wrap{padding-bottom:190px}
+@media (orientation:landscape) and (max-height:520px){
+.top{padding:3px 8px}.top h1{margin:0 0 3px;font-size:14px}.top h1 .sm{padding:4px 8px;font-size:13px}
+.tabs{margin:0 0 3px}.tabs button{padding:5px 6px;font-size:14px}.rtb{padding:2px 0}.rtb button{padding:4px 9px;font-size:13px}
+#sgb{display:flex!important}#sgS,#sgK{flex:1 1 50%;min-width:0;padding:3px 6px}#sgS{min-height:38px}
+#sgS button,#sgK button{padding:5px 9px;font-size:13px}body.sgon .wrap{padding-bottom:70px}}
+@media print{#sgb{display:none!important}}
+.pvb{position:sticky;top:0;z-index:20;background:#FFF3D6;border:1px solid #EF9F27;border-radius:10px;padding:6px;margin:0 0 8px}
+.pvb .r{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}.pvb .r+.r{margin-top:5px}
+.pvb button{flex:0 0 auto;min-width:40px;padding:7px 9px;border-radius:8px;border:1px solid #EF9F27;background:#fff;color:#854F0B;font-weight:700;font-size:14px}
+.pvb .h{font-size:12px;color:#854F0B;margin:0 0 5px}
+.sheet .bk.pvsel{outline:2px dashed #EF9F27;outline-offset:2px;border-radius:6px}
+@media print{.pvb{display:none!important}.sheet .bk.pvsel{outline:0}}
+
+.top h1 .sm{padding:7px 9px;font-size:14px}
+.top h1>span:first-child{white-space:nowrap}
+
+.sheet .hy{background:#FFE680;color:#412402;padding:0 3px;border-radius:3px}
+.sheet .ho{background:#FFC38A;color:#412402;padding:0 3px;border-radius:3px}
+.sheet .hg{background:#F6D26B;color:#412402;padding:0 3px;border-radius:3px}
+.sheet .hb{background:#BFE0FA;color:#042C53;padding:0 3px;border-radius:3px}
+.sheet i{font-style:italic}
+.sheet .tp{background:#FFF1DC;border-color:#E8870F;color:#6B3A00}
+.sheet .fm{background:#F4F8FD;border-color:#185FA5;color:#0C447C}
+.sheet .fm .fx{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;margin:3px 0}
+.sheet .ms{background:#F3EEFB;border-color:#6B3FB5;color:#3A1F73}
+.sheet .ms div{margin:2px 0}
+.sheet .cx1{background:#FFF1DC;border-color:#E8870F;color:#6B3A00}
+.sheet .cx2{background:#FFF8CC;border-color:#D9B300;color:#5C4B00}
+.sheet .cx3{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.sheet .cx4{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.sheet.wm{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220'%3E%3Ctext x='24' y='130' font-size='30' font-family='Arial' font-weight='700' fill='%230B2A5B' fill-opacity='0.055' transform='rotate(-25 150 110)'%3EREAL WORLD%3C/text%3E%3C/svg%3E")}
+.al{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.al .chip{padding:4px 11px;font-size:12px}
+#tTm,#ewSg,#sg,#bHp{display:none!important}
+.rtb .sw,.pvb .sw{display:none;flex:0 0 auto;width:30px;min-width:30px!important;height:30px;padding:0!important;border-radius:50%!important}
+.rtb .sw.on,.pvb .sw.on{display:inline-block}
+.sheet.bs{font-size:13.5px;line-height:1.7}
+.insr{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.insr button{flex:1;min-width:90px}
+#ed,#tm{display:none!important}#ew,#sg{display:none}
+body:not(.pv):not(.tm) #ew{display:block}body.tm #sg{display:block}body.pv #ew,body.tm #ew{display:none}
+#ew textarea#ewX{width:100%;min-height:340px;font-size:16px;line-height:1.7;padding:10px;border:1px solid #EF9F27;border-radius:10px;background:#fff;box-sizing:border-box;font-family:inherit}
+.sgi{border:1px solid #EF9F27;border-radius:10px;background:#fff;padding:8px 10px;margin:8px 0}
+.sgi .k{display:inline-block;font-size:12px;font-weight:700;background:#FFF3C4;color:#633806;border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.sgi .c{font-size:15px;line-height:1.6;color:#1a1a1a}.sgi .c mark{background:#FFE680;padding:0 2px}.sgi .c s{color:#a33}.sgi .c u{color:#2E7D14;text-decoration:none;font-weight:700}
+.sgi .b{display:flex;gap:8px;margin-top:6px}.sgi .b button{flex:1}
+#tm{display:none}
+body.tm #ed,body.tm #pv{display:none}body.tm #tm{display:block}
+.tmr{font-size:13px;line-height:1.7;color:#412402;margin-top:6px}
+.chips .chip{cursor:pointer}
+.drs{display:flex;gap:6px;align-items:center}
+.drs input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;margin:0}
+</style>
+</head>
+<body>
+<div class="top noprint">
+ <h1><span>📖 REAL WORLD ઈ-બુક</span><span><button class="sm" id="bKb" style="margin:0 4px 0 0">⌨</button><button class="sm" id="bHp" style="margin:0 4px 0 0">❓</button><button class="sm" id="bGs" style="margin:0 4px 0 0">⚙</button><button class="sm" id="bDr" style="margin:0">📂 મારી Notes</button></span></h1>
+ <div class="tabs"><button id="tEd" class="on">✏️ લખો</button><button id="tPv">📖 પુસ્તક</button><button id="tTm">✨ સુધારા</button></div>
+ <div class="rtb" id="rtb"><button data-w="b">B</button><button data-w="u"><u>U</u></button><button data-w="pal">🎨 રંગ ▾</button><button class="sw" data-w="m" style="background:#FFE680;border:1px solid #bbb"></button><button class="sw" data-w="r" style="background:#C0201F;"></button><button class="sw" data-w="bl" style="background:#185FA5;"></button><button class="sw" data-w="g" style="background:#2E7D14;"></button><button class="sw" data-w="o" style="background:#C25E00;"></button><button class="sw" data-w="ho" style="background:#FFC38A;border:1px solid #bbb"></button><button class="sw" data-w="hb" style="background:#BFE0FA;border:1px solid #bbb"></button><button data-w="li">• યાદી</button><button data-w="in">⇥ અંદર</button><button data-w="out">⇤ બહાર</button><button data-w="al-c">⬌ વચ્ચે</button><button data-w="al-l">⬅ ડાબે</button><button data-w="al-r">➡ જમણે</button><button data-w="bu-★">★</button><button data-w="bu-●">●</button><button data-w="bu-✔">✔</button><button data-w="bu-➤">➤</button><button data-w="bu-">✖ ચિહ્ન</button><button data-w="ar">→</button><button data-w="ar2">⇒</button></div>
+</div>
+
+<div class="wrap">
+<div id="ew" class="noprint"><div class="card" style="border:2px solid #BA7517;background:#FFF3C4">
+<b style="color:#633806">✏️ ઈ-બુક લખો (ફક્ત લખાણ)</b>
+<label>પ્રકરણ / શીર્ષક</label><input type="text" id="ewT" placeholder="જેમ કે: ઇતિહાસના સાધનો">
+<label>ઉપશીર્ષક</label><input type="text" id="ewS" placeholder="જેમ કે: ધો.6 સામાજિક વિજ્ઞાન · પ્રકરણ 1">
+<label>લખાણ</label>
+<textarea id="ewX" data-rt="1" placeholder="## નવું શીર્ષક&#10;- મુખ્ય મુદ્દો&#10;  - તેની અંદરનો મુદ્દો (આગળ 2 space)&#10;    - તેની અંદર (4 space)&#10;&#10;સાદો ફકરો પણ લખી શકાય."></textarea>
+<div class="insr"><button class="sm" id="ewTb">▦ Table</button><button class="sm" id="ewMm">🧠 Mindmap</button><button class="sm" id="ewPh">🖼 ફોટો</button><button class="sm" id="ewPg">⤓ નવું પાનું</button><input type="file" id="ewPf" accept="image/*" style="display:none"></div>
+<button class="sm go" id="ewRv" style="width:100%;margin:2px 0 8px">⚡ Revision પાનું (ફક્ત Mark/રંગ કરેલું)</button>
+<label>PDF ની ઢબ</label><select id="ewSt"><option value="b">પુસ્તક જેવી (સાદી)</option><option value="n">રંગીન Note</option></select>
+<p class="hint">અંદરના મુદ્દા માટે ઉપરની bar માં <b>⇥ અંદર</b> દબાવો. ## શીર્ષક · - મુદ્દો (અંદરના માટે 2 કે 4 space) · **જાડું** · ==પીળું== · ---page--- નવું પાનું · ટેબલ: લીટીમાં <b>|</b> થી ખાના જુદાં (જેમ કે સાધન | શેના પર). ઉપરની bar ના બટન વાપરી શકાય.</p>
+<div style="display:flex;gap:8px"><button class="sm go" id="ewSg" style="flex:1">✨ સુધારા સૂચવો</button><button class="sm go" id="ewPv" style="flex:1">📖 પુસ્તક જુઓ</button></div></div></div>
+<div id="sg" class="noprint"><div class="card"><b style="color:#633806">✨ સુધારા અને highlight સૂચનો</b>
+<p class="hint">જે ગમે તે <b>✅ રાખો</b>, ન ગમે તે <b>❌ કાઢો</b>. આ ઑફલાઇન નિયમો છે (AI નહીં): જોડણી યાદી, વર્ષ-સદી, "સૌથી…", મુખ્ય શબ્દ. નવા તથ્ય કે નવી માહિતી ઉમેરાતી નથી.</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sm" id="sgRe">🔍 ફરી શોધો</button><button class="sm go" id="sgAll">✅ બધા રાખો</button><button class="sm" id="sgUn">↶ પાછું</button><button class="sm go" id="sgPv">📖 પુસ્તક / PDF</button></div>
+<div id="sgL"></div></div></div>
+ <div id="ed" class="noprint">
+  <div class="card" style="border:2px solid #BA7517;background:#FFF3C4">
+   <b style="color:#633806">✨ લખો, બાકી આપોઆપ</b>
+   <textarea id="autoTx" rows="6" placeholder="અહીં 1-2 પેરેગ્રાફ લખો કે paste કરો.&#10;પહેલી લાઇન = શીર્ષક.&#10;ઇચ્છો તો: યુક્તિ: …  ગૂંચવાડો: …  મહત્વનું: …" style="width:100%;margin-top:6px;padding:9px;border:1px solid #EF9F27;border-radius:8px"></textarea>
+   <div class="dg" id="autoChips" style="margin-top:6px"></div>
+   <p class="hint">ઉપર બટન દબાવો → તૈયાર ખાનું લખાણમાં આવશે, ફક્ત નામ બદલી ભરો.</p>
+   <button class="sm go" id="autoNew">✨ નવી Note બનાવો</button><button class="sm" id="autoAdd">＋ હાલની Note માં ઉમેરો</button>
+   <button class="add" id="autoGh" style="margin-top:8px">⚡ બનાવો + GitHub પર મોકલો</button>
+   <p class="hint">બનેલી Note નીચે જોઈ શકાય, ખાનાંમાં સુધારી શકાય.</p>
+  </div>
+  <div class="card">
+   <label>શીર્ષક</label><input type="text" id="mTitle" placeholder="જેમ કે: 1857 નો વિપ્લવ">
+   <label>વિષય</label><input type="text" id="mSub" list="dl" placeholder="ઇતિહાસ / ભૂગોળ / બંધારણ…">
+   <datalist id="dl"><option value="ઇતિહાસ"><option value="ભૂગોળ"><option value="બંધારણ"><option value="સંસ્કૃતિ"><option value="અર્થતંત્ર"><option value="વિજ્ઞાન"><option value="ગુજરાત GK"><option value="કરંટ અફેર્સ"><option value="ગણિત"><option value="રિઝનિંગ"></datalist>
+   <div class="chips" id="mTags"></div>
+   <label>PYQ વર્ષ (જો પૂછાયું હોય)</label><input type="text" id="mPyq" placeholder="જેમ કે: 2019, 2022">
+   <label>અક્ષરનું કદ</label><select id="mFs"><option value="s">નાનું</option><option value="m">મધ્યમ</option><option value="l">મોટું</option></select>
+   <label>છેલ્લી લીટી (નીચે દેખાય, ખાલી રાખો તો REAL WORLD)</label><input type="text" id="mFoot" placeholder="જેમ કે: Arjun Sir · REAL WORLD">
+   <label>વૉટરમાર્ક (PDF/ઇમેજમાં આછું REAL WORLD)</label><select id="mWm"><option value="0">નહીં</option><option value="1">હા, આછું</option></select>
+   <label>શીર્ષક ક્યાં રાખવું</label><select id="mTa"><option value="c">વચ્ચે</option><option value="l">ડાબે</option><option value="r">જમણે</option></select>
+   <label>PDF ની ઢબ</label><select id="mSt"><option value="n">Note ઢબ (રંગીન)</option><option value="b">ઈ-બુક ઢબ (પુસ્તક જેવી)</option></select>
+  </div>
+  <div id="blocks"></div>
+  <button class="add" id="bAdd">＋ ભાગ ઉમેરો</button>
+  <p class="hint">લખેલું આપોઆપ આ ફોનમાં સેવ થાય છે. PDF/Image બનાવવા Preview ટૅબ ખોલો.</p>
+ </div>
+ <div id="tm" class="noprint">
+  <div class="card">
+   <b style="color:#633806">🧪 MCQ ટેસ્ટ બનાવો</b>
+   <label>ટેસ્ટનું નામ</label><input type="text" id="tmName" placeholder="જેમ કે: PSI Part B ટેસ્ટ 1">
+   <div style="display:flex;gap:8px">
+    <div style="flex:1"><label>સમય (મિનિટ)</label><input type="text" id="tmTime" value="90" inputmode="numeric"></div>
+    <div style="flex:1"><label>ગુણ/પ્રશ્ન</label><input type="text" id="tmMk" value="1" inputmode="decimal"></div>
+    <div style="flex:1"><label>Negative</label><input type="text" id="tmNg" value="0.25" inputmode="decimal"></div>
+   </div>
+   <p class="hint">Negative marking સત્તાવાર જાહેરાત મુજબ ભરો (ખબર ન હોય તો 0).</p>
+   <label>પ્રશ્નો (Paste કરો)</label>
+   <textarea id="tmTx" style="height:230px;overflow:auto" placeholder="પ્રશ્ન 1. …&#10;A) …&#10;B) …&#10;C) …&#10;D) …&#10;સાચો જવાબ: B&#10;સમજૂતી: (ઇચ્છા મુજબ)"></textarea>
+   <button class="sm go" id="tmChk">✅ તપાસો</button><button class="sm" id="tmCp">📋 Admin માટે કૉપી</button><button class="sm" id="tmClr">🗑 ખાલી કરો</button>
+   <div id="tmRes" class="tmr"></div>
+   <button class="add" id="tmSend" style="margin-top:8px">📤 ટેસ્ટ મોકલો…</button>
+  </div>
+ </div>
+ <div id="pv">
+<div class="pvb noprint" id="pvb" style="display:none"><div class="h" id="pvH">👆 પહેલાં શબ્દ પસંદ કરો (લાંબું દબાવો) અથવા લીટી/ફકરા પર દબાવો, પછી બટન દબાવો · (આ લીટી દબાવો = bar નાની/મોટી)</div>
+<div class="r"><button data-p="pal">🎨 રંગ ▾</button><button class="sw" data-p="w:==" style="background:#FFE680;border:1px solid #bbb"></button><button class="sw" data-p="c:r" style="background:#C0201F;"></button><button class="sw" data-p="c:bl" style="background:#185FA5;"></button><button class="sw" data-p="c:g" style="background:#2E7D14;"></button><button class="sw" data-p="c:o" style="background:#C25E00;"></button><button class="sw" data-p="c:ho" style="background:#FFC38A;border:1px solid #bbb"></button><button class="sw" data-p="c:hb" style="background:#BFE0FA;border:1px solid #bbb"></button><button data-p="w:**">B</button><button data-p="w:__"><u>U</u></button><button data-p="x:cbox">▭ Box</button><button data-p="x:text">✖ Box</button><button data-p="z">↶ પાછું</button></div>
+<div class="r"><button data-p="b:★">★</button><button data-p="b:●">●</button><button data-p="b:✔">✔</button><button data-p="b:➤">➤</button><button data-p="b:">✖ ચિહ્ન</button><button data-p="a:c">⬌ વચ્ચે</button><button data-p="a:l">⬅ ડાબે</button><button data-p="a:r">➡ જમણે</button></div></div>
+  <div class="noprint card" style="display:flex;flex-wrap:wrap">
+   <button class="sm go" id="bPdf">📄 PDF બનાવો</button>
+   <button class="sm go" id="bImg">🖼 Image બનાવો</button>
+   <button class="sm go" id="bPdf2">📄 PDF ફાઇલ (ફોનમાં સેવ)</button>
+   <button class="add" id="bGh" style="margin-top:8px">📤 મોકલો (પરીક્ષા / વિષય પસંદ કરી)</button>
+   <div id="ebBn" class="hint" style="display:none;width:100%;font-weight:700">📚 ઈ-બુક પ્રિવ્યૂ · પાછા જવા ઉપર ✏️ લખો દબાવો</div>
+   <div id="ghRes" class="hint" style="width:100%"></div>
+   <p class="hint" style="width:100%">PDF: Print વિન્ડોમાં <b>"Save as PDF"</b> પસંદ કરો. Image: ફોનની Downloads માં સેવ થાય છે (લાંબી Note ભાગોમાં વહેંચાય).</p>
+  </div>
+  <div class="sheet" id="sheet"></div>
+ </div>
+</div>
+
+<div class="sheetbox noprint" id="sbAdd"><div class="sheetin"><h3>શું ઉમેરવું છે?</h3><div class="pick" id="pick"></div><button class="sm" id="cAdd" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div class="sheetbox noprint" id="sbDr"><div class="sheetin"><h3>📂 મારી Notes</h3><input type="text" id="drQ" placeholder="🔍 શોધો (નામ કે લખાણ)" style="width:100%;padding:9px;border:1px solid #EF9F27;border-radius:8px;margin-bottom:8px"><div id="drList"></div>
+ <div class="card" style="margin-top:8px"><b style="color:#633806">📚 ઈ-બુક (ઘણી Notes ભેગી)</b><p class="hint">ઉપર જે Notes ભેગી કરવી તે ટિક કરો (જે ક્રમે ટિક કરશો તે ક્રમે અધ્યાય બનશે), નામ લખો.</p><input type="text" id="ebTitle" placeholder="ઈ-બુકનું નામ, જેમ કે: PSI ઇતિહાસ ઈ-બુક" style="width:100%;padding:9px;border:1px solid #EF9F27;border-radius:8px"><button class="sm go" id="ebMake">📚 ઈ-બુક બનાવો</button></div><button class="add" id="dNew" style="margin-top:8px">＋ નવી Note</button>
+ <details style="margin-top:10px"><summary style="font-weight:700;color:#633806">💾 Backup / બીજા ફોનમાં લઈ જાઓ</summary>
+  <p class="hint">"Export" દબાવી નીચેનું લખાણ કોપી કરી સાચવી રાખો. બીજે "Import" માં paste કરો.</p>
+  <textarea id="bk" style="width:100%;min-height:90px;border:1px solid #EF9F27;border-radius:8px;padding:8px"></textarea>
+  <button class="sm go" id="bkAll">⬇ બધી Notes ની Backup ફાઇલ</button><label class="sm" style="display:inline-block">⬆ Backup ફાઇલ પાછી લાવો<input type="file" id="bkFile" accept=".json,application/json" style="display:none"></label><br><button class="sm" id="bkEx">આ એક Note Export</button><button class="sm" id="bkIm">Import</button></details>
+ <button class="sm" id="cDr" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div class="sheetbox noprint" id="sbGh"><div class="sheetin"><h3>☁ GitHub સેટિંગ (એક જ વાર)</h3>
+ <div class="card"><label>Repository</label><input type="text" id="ghRepo" placeholder="arjunbhoi097-cell/mock-test-platform">
+ <label>ફોલ્ડર (GitHub માં)</label><input type="text" id="ghDir" placeholder="notes">
+ <label>Token (ગુપ્ત — કોઈને આપવું નહીં)</label><input type="password" id="ghTok" placeholder="github_pat_…">
+ <p class="hint">Token ફક્ત આ ફોનમાં સાચવાય છે. ફક્ત આ એક repo, "Contents: Read and write" પરવાનગી સાથે બનાવો.</p>
+ <button class="sm go" id="ghSave">સેવ</button><button class="sm" id="ghHow">Token કેવી રીતે બનાવવો?</button><button class="sm" id="ghClr">Token કાઢી નાખો</button></div>
+ <div class="hp" id="ghHelp" style="display:none"></div>
+ <div class="hp" style="margin-top:12px"><b>⬆ GitHub માં ફાઇલ મૂકો / બદલો</b><p class="hint">ફોનમાંથી ફાઇલ પસંદ કરો (એક સાથે ઘણી ચાલે). એ જ નામની ફાઇલ GitHub માં હોય તો <b>બદલાઈ જશે</b>, "(1)" નકલ નહીં બને. ફાઇલ repo ના મુખ્ય ફોલ્ડરમાં જશે. ગુપ્ત ચાવી/પાસવર્ડ વાળી ફાઇલ ક્યારેય ન મૂકો.</p><label class="sm go" style="display:inline-block;cursor:pointer">📂 ફાઇલ પસંદ કરો<input type="file" id="upF" multiple style="display:none"></label><div id="upRes" style="margin-top:8px;font-size:14px"></div></div>
+ <button class="sm" id="cGh" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div class="sheetbox noprint" id="sbHp"><div class="sheetin"><h3>❓ કેવી રીતે વાપરવું</h3><div class="hp" id="hpBody"></div><button class="sm" id="cHp" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div class="sheetbox noprint" id="sbTp"><div class="sheetin"><h3>કેવી Note બનાવવી છે?</h3><div class="pick" id="tpPick"></div><button class="sm" id="cTp" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div class="sheetbox noprint" id="sbSend"><div class="sheetin"><h3>📤 કોને અને કેવી રીતે મોકલવું?</h3>
+ <div class="card"><label>1. પરીક્ષા</label><div class="chips" id="sdEx"></div>
+ <label>2. વિષય / વિભાગ</label><div class="chips" id="sdSecC"></div><input type="text" id="sdSec" placeholder="અથવા અહીં લખો" style="margin-top:6px">
+ <label>3. પ્રકાર</label><div class="chips" id="sdTy"></div>
+ <div id="sdPmBox"><label>4. Student ને શું મળે (દબાવી ચાલુ/બંધ)</label><div class="chips" id="sdPm"></div></div>
+ <button class="add" id="sdGo" style="margin-top:12px;background:#3B6D11;color:#fff;border-color:#3B6D11">મોકલો</button>
+ <div id="sdRes" class="hint" style="margin-top:8px;word-break:break-all"></div></div>
+ <button class="sm" id="cSd" style="width:100%;margin:10px 0 0">બંધ કરો</button></div></div>
+<div id="sgb" class="noprint" style="display:none"><div id="sgS" class="sgs"></div><div id="sgK" class="sgk"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast(m,lab,fn){var t=$("toast");t.textContent=m;if(lab){var b=document.createElement("button");b.textContent=lab;b.onclick=function(){t.style.display="none";fn();};t.appendChild(b);}t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},lab?6000:2200);}
+window.addEventListener("error",function(e){try{toast("નાની ભૂલ આવી, ફરી પ્રયત્ન કરો");}catch(x){}});
+function uid(){return "n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+
+
+/* ---------- block types ---------- */
+var TT={
+ head:{n:"શીર્ષક (ભાગનું)",ic:"🔠",g:"લખાણ",f:[["v","i","જેમ કે: મુખ્ય કારણો"]]},
+ text:{n:"લખાણ",ic:"✍️",g:"લખાણ",f:[["v","a","અહીં લખો…  **જાડું**  ==પીળું==  __નીચે લીટી__  {r|લાલ}\n- યાદી  /  1. ક્રમ",5]]},
+ num:{n:"ક્રમાંક યાદી (1,2,3)",ic:"🔢",g:"લખાણ",f:[["v","a","એક લાઇનમાં એક મુદ્દો\nબીજો મુદ્દો",4]]},
+ def:{n:"વ્યાખ્યા (Definition)",ic:"📘",g:"લખાણ",f:[["term","i","શબ્દ, જેમ કે: મૂળભૂત અધિકાર"],["v","a","વ્યાખ્યા / અર્થ",3]]},
+ ex:{n:"ઉદાહરણ",ic:"🧩",g:"લખાણ",f:[["v","a","ઉદાહરણ લખો",3]]},
+ quote:{n:"અવતરણ / વિધાન",ic:"❝",g:"લખાણ",f:[["v","a","વિધાન",2],["by","i","કોનું? જેમ કે: ડૉ. આંબેડકર"]]},
+ sum:{n:"એક લીટીમાં સારાંશ",ic:"🧾",g:"યાદ રાખવા",f:[["v","a","આખા ટૉપિકનો સાર 1-2 લીટીમાં",2]]},
+ imp:{n:"★ મહત્વનું",ic:"★",g:"યાદ રાખવા",f:[["v","a","પરીક્ષામાં જરૂર પૂછાય એવો મુદ્દો",3]]},
+ trick:{n:"Trick / યુક્તિ",ic:"💡",g:"યાદ રાખવા",f:[["v","a","જેમ કે: મે-મેરઠ, જૂન-કાનપુર",3]]},
+ conf:{n:"⚠ ગૂંચવાડો ટાળો",ic:"⚠",g:"યાદ રાખવા",f:[["v","a","લેપ નીતિ ≠ સહાયક સંધિ",3]]},
+ fact:{n:"જાણો છો? (Fact)",ic:"🔎",g:"યાદ રાખવા",f:[["v","a","રસપ્રદ તથ્ય",3]]},
+ mains:{n:"Mains લિંક",ic:"✍",g:"યાદ રાખવા",f:[["v","a","જવાબમાં કેવી રીતે વાપરવું",3]]},
+ key:{n:"Key terms (શબ્દ | અર્થ)",ic:"📖",g:"યાદ રાખવા",f:[["v","a","શબ્દ | અર્થ\nબીજો શબ્દ | અર્થ",4]]},
+ check:{n:"Checklist",ic:"☑",g:"યાદ રાખવા",f:[["v","a","યાદ કરવાનો મુદ્દો 1\nમુદ્દો 2",4]]},
+ rev:{n:"Revision ટ્રૅકર (1લી/2જી/3જી)",ic:"🔁",g:"યાદ રાખવા",f:[]},
+ qa:{n:"પ્રશ્ન-જવાબ",ic:"❓",g:"પરીક્ષા",f:[["q","a","પ્રશ્ન",2],["a","a","જવાબ",2]]},
+ pyq:{n:"PYQ (પૂછાયેલો પ્રશ્ન)",ic:"📝",g:"પરીક્ષા",f:[["y","i","વર્ષ/પરીક્ષા, જેમ કે: GPSC 2022"],["q","a","પ્રશ્ન",2],["a","a","જવાબ",2]]},
+ flow:{n:"Flowchart",ic:"➜",g:"આકૃતિ",f:[["v","a","એક લાઇનમાં એક પગલું\nબિલ રજૂ\nચર્ચા\nમતદાન",4]]},
+ time:{n:"Timeline (તારીખ | ઘટના)",ic:"⏱",g:"આકૃતિ",f:[["v","a","1857 | વિપ્લવ શરૂ\n1858 | રાણીનો ઢંઢેરો",4]]},
+ mind:{n:"Mindmap",ic:"🧠",g:"આકૃતિ",f:[["main","i","મુખ્ય શબ્દ (ઉપર)"],["v","a","રાજકીય > લેપ નીતિ; સહાયક સંધિ\nઆર્થિક > કરવેરા\nસામાજિક",5]]},
+ vs:{n:"તફાવત / સરખામણી (A vs B)",ic:"⚖",g:"આકૃતિ",f:[["lt","i","ડાબું શીર્ષક, જેમ કે: નરમ દળ"],["l","a","એક લાઇનમાં એક મુદ્દો",3],["rt","i","જમણું શીર્ષક, જેમ કે: ગરમ દળ"],["r","a","સામે એ જ ક્રમમાં મુદ્દા",3]]},
+ table:{n:"Table",ic:"▦",g:"આકૃતિ",f:[]},
+ img:{n:"Image / નકશો",ic:"🖼",g:"આકૃતિ",f:[]},
+ toc:{n:"અનુક્રમણિકા (આપોઆપ)",ic:"📑",g:"ગોઠવણ",f:[]},
+ src:{n:"Source / સંદર્ભ",ic:"📚",g:"ગોઠવણ",f:[["v","a","NCERT ધો.12, લક્ષ્મીકાંત પ્રકરણ 7",2]]},
+ tip:{n:"પરીક્ષા ટિપ",ic:"🎯",g:"પરીક્ષા",f:[["v","a","પરીક્ષામાં આ મુદ્દો કેવી રીતે પૂછાય / શું ધ્યાન રાખવું",3]]},
+ frm:{n:"સૂત્ર / ફૉર્મ્યુલા",ic:"📐",g:"યાદ રાખવા",f:[["term","i","સૂત્રનું નામ, જેમ કે: સાદું વ્યાજ"],["v","a","એક લાઇનમાં એક સૂત્ર\nSI = P × R × T ÷ 100",3]]},
+ mans:{n:"Mains જવાબ ફ્રેમ",ic:"✍",g:"પરીક્ષા",f:[["i","a","પ્રસ્તાવના (1-2 લીટી)",2],["b","a","મુખ્ય ભાગ: એક લાઇનમાં એક મુદ્દો",5],["c","a","નિષ્કર્ષ (1-2 લીટી)",2]]},
+ cbox:{n:"તમારું બૉક્સ (રંગ પસંદ કરો)",ic:"🎨",g:"ગોઠવણ",f:[["ttl","i","શીર્ષક, જેમ કે: ખાસ નોંધ"],["v","a","લખાણ",3]]},
+ div:{n:"લીટી (Divider)",ic:"▬",g:"ગોઠવણ",f:[]},
+ pg:{n:"નવું પાનું (PDF માટે)",ic:"⤓",g:"ગોઠવણ",f:[]}
+};
+var GROUPS=["લખાણ","યાદ રાખવા","પરીક્ષા","આકૃતિ","ગોઠવણ"];
+var TPL={
+ his:{n:"📜 ઇતિહાસ",b:["sum","head","text","time","mind","trick","conf","imp","pyq","rev","src"]},
+ geo:{n:"🌍 ભૂગોળ",b:["sum","head","text","img","table","key","fact","trick","pyq","rev","src"]},
+ pol:{n:"⚖ બંધારણ / રાજ્યશાસ્ત્ર",b:["sum","head","def","num","table","vs","conf","imp","pyq","rev","src"]},
+ cul:{n:"🎭 સંસ્કૃતિ",b:["sum","head","text","table","img","fact","trick","pyq","rev","src"]},
+ cur:{n:"📰 કરંટ અફેર્સ",b:["sum","head","text","key","mains","check","rev","src"]},
+ rv1:{n:"📄 1 પાનાની રિવિઝન શીટ",b:["sum","key","time","trick","conf","imp","rev"]},
+ pre:{n:"🎯 Prelims તથ્યો",b:["sum","key","fact","trick","tip","pyq","rev"]},
+ mns:{n:"✍ Mains જવાબ",b:["head","def","mans","mind","src"]},
+ day:{n:"📅 Daily કાર્ડ",b:["sum","imp","fact","trick","pyq"]},
+ blank:{n:"⬜ ખાલી",b:[]}
+};
+var ORDER=Object.keys(TT);
+function newBlock(t){
+ var b={t:t};
+ if(t==="table"){b.rows=[["",""],["",""],["",""]];}
+ else if(t==="img"){b.src="";b.cap="";}
+ else (TT[t].f||[]).forEach(function(f){b[f[0]]="";});
+ return b;
+}
+
+/* ---------- storage ---------- */
+var KEY="rwebook_v1",DB={cur:null,docs:{}},UNDO=null;
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.docs)DB=d;}catch(e){}
+ Object.keys(DB.docs).forEach(function(k){var d=DB.docs[k];d.blocks=(d.blocks||[]).filter(function(b){return b&&TT[b.t];});d.tags=d.tags||{};});
+ if(!DB.cur||!DB.docs[DB.cur]){var ks=Object.keys(DB.docs);if(ks.length)DB.cur=ks[0];else{var id=uid();DB.docs[id]=blank();DB.cur=id;}}}
+function blank(){return{title:"",sub:"",tags:{pre:false,mains:false,often:false},pyq:"",fs:"m",foot:"",blocks:[],t:Date.now()};}
+function save(){try{S().t=Date.now();localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast("⚠ સેવ ન થયું! જગ્યા ભરાઈ ગઈ — Backup લઈ જૂની Note/ફોટા કાઢો");}}
+function S(){return DB.docs[DB.cur];}
+
+/* ---------- rich text ---------- */
+function rt(s){
+ s=esc(s||"");
+ s=s.replace(/&lt;-+&gt;/g,"↔").replace(/-{1,2}&gt;/g,"→").replace(/={1,2}&gt;/g,"⇒");
+ s=s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/__(.+?)__/g,"<u>$1</u>").replace(/~~(.+?)~~/g,"<i>$1</i>").replace(/\{(r|bl|g|o|hy|ho|hg|hb)\|(.+?)\}/g,function(m,c,t){return '<span class="'+({r:"cr",bl:"cb",g:"cg",o:"co",hy:"hy",ho:"ho",hg:"hg",hb:"hb"}[c])+'">'+t+'</span>';});
+ var L=s.split("\n"),o="",mode="";
+ function close(){if(mode)o+="</"+mode+">";mode="";}
+ var NEST=/(^|\n)[ \t]{2,}[-•]\s/.test(s);
+ L.forEach(function(l){var al="",am=/^::([clr]) ?(.*)$/.exec(l);if(am){al=am[1];l=am[2];}
+  var nm=NEST&&/^([ \t]*)[-•]\s+(.*)/.exec(l);if(nm){var ind=nm[1].replace(/\t/g,"  ").length,lv=ind>=4?2:(ind>=2?1:0);close();o+='<div class="lv" style="margin-left:'+(lv*24)+'px;padding-left:16px;text-indent:-16px">'+'<span style="font-size:.72em;vertical-align:.1em">'+["●","○","■"][lv]+"</span> "+nm[2]+"</div>";return;}var u=/^\s*[-•]\s+(.*)/.exec(l),n=/^\s*\d+[.)]\s+(.*)/.exec(l);
+  if(u||n){var m=u?"ul":"ol";if(mode!==m){close();o+="<"+m+">";mode=m;}o+="<li>"+(u||n)[1]+"</li>";}
+  else if(al){close();o+='<div style="text-align:'+({c:"center",l:"left",r:"right"}[al])+'">'+(l||"&nbsp;")+"</div>";}else{close();o+=l+"<br>";}});
+ close();
+ return o.replace(/(<br>)+$/,"");
+}
+function lines(v){return String(v||"").split("\n").map(function(x){return x.trim();}).filter(Boolean);}
+
+/* ---------- render ---------- */
+function mindHTML(b){
+ var h='<div class="mm"><div class="mn">'+rt(b.main||"મુખ્ય શબ્દ")+'</div>';
+ var L=lines(b.v);
+ if(L.length){
+  h+='<div class="ar">▼</div><div class="br">';
+  L.forEach(function(l){
+   var m=l.split(/\s*(?:->|→|>)\s*/),b1=m[0],subs=m.length>1?m.slice(1).join(" > ").split(/\s*[;|]\s*/).filter(Boolean):[];
+   h+='<div class="col"><div class="b1">'+rt(b1)+'</div>';
+   subs.forEach(function(s){h+='<div class="ar">▼</div><div class="b2">'+rt(s)+'</div>';});
+   h+='</div>';
+  });
+  h+='</div>';
+ }
+ return h+'</div>';
+}
+var BKS=false;
+function box(cls,title,v){if(BKS)title=String(title).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").trim();return '<div class="box '+cls+'"><span class="bx">'+title+'</span>'+rt(v)+'</div>';}
+function blockHTML0(b,s){
+ switch(b.t){
+  case "head":return b.v?'<h3 class="h">'+rt(b.v)+'</h3>':"";
+  case "text":return b.v?'<div>'+rt(b.v)+'</div>':"";
+  case "num":{var N=lines(b.v);return N.length?'<ol>'+N.map(function(l){return '<li>'+rt(l)+'</li>';}).join("")+'</ol>':"";}
+  case "def":return (b.term||b.v)?box("df","📘 "+rt(b.term||"વ્યાખ્યા"),b.v):"";
+  case "ex":return b.v?box("ex","🧩 ઉદાહરણ",b.v):"";
+  case "quote":return b.v?'<div class="qt">❝ '+rt(b.v)+(b.by?'<small>— '+rt(b.by)+'</small>':'')+'</div>':"";
+  case "sum":return b.v?box("su","🧾 એક લીટીમાં",b.v):"";
+  case "imp":return b.v?box("im","★ મહત્વનું",b.v):"";
+  case "trick":return b.v?box("tr","💡 યાદ રાખવાની યુક્તિ",b.v):"";
+  case "conf":return b.v?box("cf","⚠ ગૂંચવાડો ટાળો",b.v):"";
+  case "mains":return b.v?box("ma","✍ Mains લિંક",b.v):"";
+  case "fact":return b.v?box("fa","🔎 જાણો છો?",b.v):"";
+  case "qa":return (b.q||b.a)?'<div class="box qa"><span class="bx">Q: '+rt(b.q)+'</span>A: '+rt(b.a)+'</div>':"";
+  case "pyq":return (b.q||b.a)?'<div class="box pq"><span class="bx">📝 PYQ'+(b.y?' · '+rt(b.y):'')+'</span><b>Q:</b> '+rt(b.q)+'<br><b>A:</b> '+rt(b.a)+'</div>':"";
+  case "key":{var L=lines(b.v);if(!L.length)return"";return '<div class="kt">'+L.map(function(l){var p=l.split("|");return '<b>'+rt(p[0])+'</b><span>'+rt(p.slice(1).join("|"))+'</span>';}).join("")+'</div>';}
+  case "check":{var C=lines(b.v);return C.length?'<div class="ck">'+C.map(function(l){return '<div>'+rt(l)+'</div>';}).join("")+'</div>':"";}
+  case "rev":return '<div class="rv"><div>🔁 1લી Revision<br>તારીખ: ____</div><div>🔁 2જી Revision<br>તારીખ: ____</div><div>🔁 3જી Revision<br>તારીખ: ____</div></div>';
+  case "flow":{var F=lines(b.v);return F.length?'<div class="fl">'+F.map(function(l,i){return (i?'<span class="ar">➜</span>':'')+'<span class="st">'+rt(l)+'</span>';}).join("")+'</div>':"";}
+  case "time":{var T=lines(b.v);return T.length?'<div class="tl">'+T.map(function(l){var p=l.split("|");return p.length>1?'<div><b>'+rt(p[0])+'</b> — '+rt(p.slice(1).join("|"))+'</div>':'<div>'+rt(l)+'</div>';}).join("")+'</div>':"";}
+  case "vs":{var A=lines(b.l),B=lines(b.r),n=Math.max(A.length,B.length);if(!n&&!b.lt&&!b.rt)return"";
+   var h='<table class="vs"><tr><th>'+rt(b.lt||"A")+'</th><th>'+rt(b.rt||"B")+'</th></tr>';
+   for(var i=0;i<n;i++)h+='<tr><td>'+rt(A[i]||"")+'</td><td>'+rt(B[i]||"")+'</td></tr>';return h+'</table>';}
+  case "table":{var R=b.rows||[];if(!R.length)return"";
+   var t='<table>';R.forEach(function(r,i){t+='<tr>'+r.map(function(c){return (i===0?'<th>':'<td>')+rt(c)+(i===0?'</th>':'</td>');}).join("")+'</tr>';});return t+'</table>';}
+  case "mind":return (b.main||b.v)?mindHTML(b):"";
+  case "img":return b.src?'<div style="text-align:center"><img src="'+esc(b.src)+'" alt="">'+(b.cap?'<div class="cap">'+rt(b.cap)+'</div>':'')+'</div>':"";
+  case "toc":{var H=(s&&s.blocks||[]).filter(function(x){return x.t==="head"&&x.v;});return H.length?'<div class="toc"><b>📑 અનુક્રમણિકા</b>'+H.map(function(x,i){return '<div>'+(i+1)+'. '+rt(x.v)+'</div>';}).join("")+'</div>':"";}
+  case "src":return b.v?'<div class="sr">📚 '+rt(b.v)+'</div>':"";
+  case "tip":return b.v?box("tp","🎯 પરીક્ષા ટિપ",b.v):"";
+  case "frm":{var FL=lines(b.v);return (b.term||FL.length)?'<div class="box fm"><span class="bx">📐 '+rt(b.term||"સૂત્ર")+'</span>'+FL.map(function(l){return '<div class="fx">'+rt(l)+'</div>';}).join("")+'</div>':"";}
+  case "mans":{if(!(b.i||b.b||b.c))return"";var mb=lines(b.b);return '<div class="box ms"><span class="bx">✍ Mains જવાબ ફ્રેમ</span>'+(b.i?'<div><b>પ્રસ્તાવના:</b> '+rt(b.i)+'</div>':'')+(mb.length?'<div><b>મુખ્ય ભાગ:</b>'+rt(mb.map(function(l){return "- "+l;}).join("\n"))+'</div>':'')+(b.c?'<div><b>નિષ્કર્ષ:</b> '+rt(b.c)+'</div>':'')+'</div>';}
+  case "cbox":return b.v?'<div class="box cx'+(/^[1-4]$/.test(b.col||"")?b.col:"1")+'">'+(b.ttl===""?"":'<span class="bx">'+rt(b.ttl||"નોંધ")+'</span>')+rt(b.v)+'</div>':"";
+  case "div":return "<hr>";
+  case "pg":return '<div class="pgb"></div>';
+ }
+ return "";
+}
+var ALT={head:1,text:1,num:1,sum:1,imp:1,trick:1,conf:1,fact:1,mains:1,ex:1,def:1,quote:1,tip:1,src:1,frm:1,cbox:1};
+var ALN={l:"left",c:"center",r:"right"};
+function blockHTML(b,s){
+ if(b.t==="head"){if(!b.v)return "";var st=(b.al&&ALN[b.al]?"text-align:"+ALN[b.al]+";":"")+(b.fz==="s"?"font-size:14px;":b.fz==="l"?"font-size:20px;":"");return '<h3 class="h"'+(st?' style="'+st+'"':'')+'>'+rt(b.v)+'</h3>';}
+ var h=blockHTML0(b,s);
+ if(h&&b.al&&ALT[b.t]&&ALN[b.al])h='<div style="text-align:'+ALN[b.al]+'">'+h+'</div>';
+ return h;
+}
+var OVR=null;
+function sheetBody(s){
+ var h="",tg="";
+ if(s.tags.pre)tg+="<span>Prelims</span>";if(s.tags.mains)tg+="<span>Mains</span>";
+ if(s.pyq)tg+='<span class="py">PYQ '+esc(s.pyq)+'</span>';if(s.tags.often)tg+='<span class="of">★ વારંવાર પૂછાય</span>';
+ if(tg)h+='<div class="tg">'+tg+'</div>';
+ s.blocks.forEach(function(b,bi){var x=blockHTML(b,s);if(x)h+='<div class="bk" data-bi="'+bi+'">'+x+'</div>';});
+ return h;
+}
+function sheetHTML(){
+ var s=S();
+ return '<div class="hd" style="text-align:'+({l:"left",r:"right"}[s.ta]||"center")+'"><h2>'+esc(String(s.title||"શીર્ષક લખો").replace(/\*\*/g,""))+'</h2><small>'+esc(String(s.sub||"").replace(/\*\*/g,""))+'</small></div>'+sheetBody(s)+'<div class="ft">'+esc(s.foot||"REAL WORLD · Education for the Real World")+'</div>';
+}
+
+/* ---------- editor ---------- */
+function fld(i,f,b){
+ var k=f[0],kind=f[1],ph=f[2],rows=f[3]||4;
+ var lab=({term:"શબ્દ",i:"પ્રસ્તાવના",b:"મુખ્ય ભાગ",c:"નિષ્કર્ષ",ttl:"શીર્ષક",by:"કોનું",y:"વર્ષ / પરીક્ષા",q:"પ્રશ્ન",a:"જવાબ",lt:"ડાબું શીર્ષક",rt:"જમણું શીર્ષક",l:"ડાબા મુદ્દા (એક લાઇનમાં એક)",r:"જમણા મુદ્દા (એક લાઇનમાં એક)",main:"મુખ્ય શબ્દ (ઉપર)"})[k];
+ var h=lab&&!(k==="v")?'<label>'+lab+'</label>':"";
+ if(kind==="i")h+='<input type="text" data-i="'+i+'" data-k="'+k+'" data-rt="1" value="'+esc(b[k])+'" placeholder="'+esc(ph)+'">';
+ else h+='<textarea data-i="'+i+'" data-k="'+k+'" data-rt="1" rows="'+rows+'" placeholder="'+esc(ph)+'">'+esc(b[k])+'</textarea>';
+ return h;
+}
+function editBlock(b,i){
+ var T=TT[b.t],h='<div class="card blk" id="blk'+i+'"><div class="bh"><b>'+T.ic+" "+T.n+'</b><span class="bt"><button data-a="up" data-i="'+i+'">↑</button><button data-a="dn" data-i="'+i+'">↓</button><button data-a="cp" data-i="'+i+'">⧉</button><button data-a="rm" data-i="'+i+'">🗑</button></span></div>';
+ if(ALT[b.t])h+=alHTML(b,i);
+ if(b.t==="table"){
+  h+='<div class="grid"><table>'+b.rows.map(function(r,ri){return '<tr>'+r.map(function(c,ci){return '<td><input type="text" data-i="'+i+'" data-r="'+ri+'" data-c="'+ci+'" data-rt="1" value="'+esc(c)+'" placeholder="'+(ri===0?"મથાળું":"")+'"></td>';}).join("")+'</tr>';}).join("")+'</table></div>'+
+  '<button class="sm" data-a="ar" data-i="'+i+'">＋ પંક્તિ</button><button class="sm" data-a="ac" data-i="'+i+'">＋ કૉલમ</button><button class="sm" data-a="dr" data-i="'+i+'">－ પંક્તિ</button><button class="sm" data-a="dc" data-i="'+i+'">－ કૉલમ</button>'+
+  '<details><summary class="hint" style="font-weight:700">Excel/ચેટમાંથી Paste કરો</summary><textarea id="tp'+i+'" rows="4" placeholder="નેતા | સ્થળ | સેનાપતિ&#10;બહાદુરશાહ | દિલ્હી | નિકલસન" style="width:100%;border:1px solid #EF9F27;border-radius:8px;padding:8px"></textarea><button class="sm go" data-a="tp" data-i="'+i+'">આપોઆપ Table બનાવો</button></details>';
+ }
+ else if(b.t==="img"){
+  h+='<label>ફોટો પસંદ કરો (ગૅલેરીમાંથી)</label><input type="file" accept="image/*" data-a="file" data-i="'+i+'">'+(b.src?'<img src="'+esc(b.src)+'" style="max-width:100%;margin-top:6px;border-radius:8px">':'')+'<label>અથવા ફોટાની લિંક</label><input type="text" data-i="'+i+'" data-k="src" value="'+esc(b.src&&b.src.indexOf("data:")===0?"":b.src)+'" placeholder="https://…" '+(b.src&&b.src.indexOf("data:")===0?'data-keep="1"':'')+'><label>ફોટા નીચે લખાણ</label><input type="text" data-i="'+i+'" data-k="cap" data-rt="1" value="'+esc(b.cap)+'" placeholder="જેમ કે: ભારતની મુખ્ય નદીઓ">'+(b.src?'<button class="sm" data-a="noimg" data-i="'+i+'">ફોટો કાઢો</button>':'');
+ }
+ else if(!T.f.length)h+='<p class="hint">'+({div:"અહીં એક લીટી દેખાશે.",pg:"PDF માં અહીંથી નવું પાનું શરૂ થશે.",toc:"બધા શીર્ષકોની યાદી અહીં આપોઆપ બનશે.",rev:"3 ખાનાં દેખાશે; પ્રિન્ટ કરી તારીખ લખી શકાય."})[b.t]+'</p>';
+ else T.f.forEach(function(f){h+=fld(i,f,b);});
+ if(b.t==="cbox")h+='<label>રંગ</label><select data-i="'+i+'" data-k="col">'+[["1","નારંગી"],["2","પીળો"],["3","વાદળી"],["4","લીલો"]].map(function(o){return '<option value="'+o[0]+'"'+((b.col||"1")===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select>';
+ if(b.t==="mind")h+='<p class="hint">શાખા અને પેટા-મુદ્દા વચ્ચે  &gt;  મૂકો. એકથી વધુ પેટા-મુદ્દા  ;  થી જુદા કરો.</p>';
+ return h+'</div>';
+}
+function alHTML(b,i){
+ var h='<div class="al">';
+ [["l","ડાબે"],["c","વચ્ચે"],["r","જમણે"]].forEach(function(x){h+='<button class="chip'+((b.al||"l")===x[0]?" on":"")+'" data-a="al" data-v="'+x[0]+'" data-i="'+i+'">'+x[1]+'</button>';});
+ if(b.t==="head"){h+='<span style="width:8px"></span>';[["s","નાનું"],["m","મધ્યમ"],["l","મોટું"]].forEach(function(x){h+='<button class="chip'+((b.fz||"m")===x[0]?" on":"")+'" data-a="fz" data-v="'+x[0]+'" data-i="'+i+'">'+x[1]+'</button>';});}
+ return h+'</div>';
+}
+function grow(t){t.style.height="auto";t.style.height=Math.max(t.scrollHeight+2,60)+"px";}
+function drawEd(){
+ var s=S();
+ $("mTitle").value=s.title;$("mSub").value=s.sub;$("mPyq").value=s.pyq||"";$("mFs").value=s.fs||"m";$("mFoot").value=s.foot||"";$("mWm").value=s.wm||"0";$("mTa").value=s.ta||"c";$("mSt").value=s.sty||"n";
+ $("mTags").innerHTML=[["pre","Prelims"],["mains","Mains"],["often","★ વારંવાર"]].map(function(x){return '<span class="chip'+(s.tags[x[0]]?" on":"")+'" data-tag="'+x[0]+'">'+x[1]+'</span>';}).join("");
+ $("blocks").innerHTML=s.blocks.map(editBlock).join("")||'<div class="card hint">હજી કોઈ ભાગ નથી. નીચે "＋ ભાગ ઉમેરો" દબાવો.</div>';
+ Array.prototype.forEach.call(document.querySelectorAll("#blocks textarea"),grow);
+}
+function drawPv(){var sh=$("sheet");BKS=OVR?OVR.sty==="b":S().sty==="b";sh.setAttribute("data-fs",(OVR?OVR.fs:S().fs)||"m");sh.className="sheet"+((OVR?OVR.wm:S().wm==="1")?" wm":"")+(BKS?" bs":"");sh.innerHTML=OVR?OVR.html:sheetHTML();}
+var EBO=[];
+function docText(d){var a=[d.title||"",d.sub||""];(d.blocks||[]).forEach(function(b){["v","term","q","a","y","main","l","r","i","b","c","ttl","cap","by"].forEach(function(k){if(typeof b[k]==="string")a.push(b[k]);});if(b.rows)a.push(b.rows.join(" "));});return a.join(" ").toLowerCase();}
+function drawDr(){
+ var q=($("drQ").value||"").trim().toLowerCase();
+ var ids=Object.keys(DB.docs).sort(function(a,b){return DB.docs[b].t-DB.docs[a].t;}).filter(function(id){return !q||docText(DB.docs[id]).indexOf(q)>=0;});
+ EBO=EBO.filter(function(id){return DB.docs[id];});
+ $("drList").innerHTML=ids.map(function(id){var d=DB.docs[id],ix=EBO.indexOf(id);return '<div class="dr"><input type="checkbox" data-eb="'+id+'" '+(ix>=0?"checked":"")+' style="width:22px;height:22px;flex:0 0 22px;margin:0" aria-label="ઈ-બુક માટે ટિક"><span><b>'+esc(d.title||"(નામ વગર)")+'</b><small>'+esc(d.sub||"")+' · '+d.blocks.length+' ભાગ'+(id===DB.cur?" · ખુલ્લી":"")+(ix>=0?" · અધ્યાય "+(ix+1):"")+'</small></span><button class="sm" style="margin:0" data-d="open" data-id="'+id+'">ખોલો</button><button class="sm" style="margin:0" data-d="dup" data-id="'+id+'">નકલ</button><button class="sm" style="margin:0" data-d="del" data-id="'+id+'">🗑</button></div>';}).join("")||'<p class="hint">કોઈ Note મળી નહીં.</p>';
+}
+
+/* ---------- events ---------- */
+var last=null;
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.getAttribute&&(t.getAttribute("data-rt")||t.id==="mTitle"||t.id==="autoTx"))last=t;});
+$("rtb").addEventListener("mousedown",function(e){e.preventDefault();});
+$("rtb").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(!last||!document.body.contains(last)){toast("પહેલાં જે ખાનામાં લખવું છે તેમાં દબાવો");return;}
+ var w=b.getAttribute("data-w"),el=last,st=el.selectionStart,en=el.selectionEnd,v=el.value,sel=v.slice(st,en)||"લખાણ";
+ if(w==="pal"){var on=!document.querySelector("#rtb .sw.on");document.querySelectorAll("#rtb .sw").forEach(function(x){x.classList.toggle("on",on);});return;}
+ if(b.classList.contains("sw"))document.querySelectorAll("#rtb .sw").forEach(function(x){x.classList.remove("on");});
+ var pre,suf;
+ if(w.indexOf("al-")===0||w.indexOf("bu-")===0||w==="in"||w==="out"){
+  var ls=v.lastIndexOf("\n",st-1)+1,le=v.indexOf("\n",en);if(le<0)le=v.length;
+  var seg=v.slice(ls,le).split("\n"),isA=w.charAt(0)==="a",val=w.slice(3);
+  seg=seg.map(function(l){
+   if(w==="in")return "  "+l;if(w==="out")return l.replace(/^ {1,2}/,"");
+   if(isA){l=l.replace(/^::[clr] ?/,"");return val==="l"?l:"::"+val+" "+l;}
+   var m=/^((?:::[clr] ?)?)(?:[★●✔➤] )?(.*)$/.exec(l);return m[1]+(val?val+" ":"")+m[2];});
+  var nt=seg.join("\n");el.value=v.slice(0,ls)+nt+v.slice(le);el.focus();var c=ls+nt.length;el.setSelectionRange(c,c);
+  el.dispatchEvent(new Event("input",{bubbles:true}));return;}
+ if(w==="ar"||w==="ar2"){var ch=w==="ar"?" → ":" ⇒ ";el.value=v.slice(0,st)+ch+v.slice(en);el.focus();el.setSelectionRange(st+ch.length,st+ch.length);el.dispatchEvent(new Event("input",{bubbles:true}));return;}
+ if(w==="i"){pre="~~";suf="~~";}
+ else if(w==="b"){pre="**";suf="**";}else if(w==="m"){pre="==";suf="==";}else if(w==="u"){pre="__";suf="__";}
+ else if(w==="li"){pre="- ";suf="";}else if(w==="no"){pre="1. ";suf="";}
+ else{pre="{"+w+"|";suf="}";}
+ el.value=v.slice(0,st)+pre+sel+suf+v.slice(en);
+ el.focus();el.setSelectionRange(st+pre.length,st+pre.length+sel.length);
+ el.dispatchEvent(new Event("input",{bubbles:true}));
+});
+
+/* ---------- Preview edit bar ---------- */
+(function(){
+ var tg=null,undo=[],FL=["v","term","q","a","y","main","lt","l","rt","r","by","cap"],CL={r:1,bl:1,g:1,o:1};
+ var BOXT={text:1,ex:1,sum:1,imp:1,trick:1,conf:1,fact:1,mains:1,tip:1,cbox:1};
+ function nz(x){return String(x||"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim();}
+ function blkOf(n){var e=n&&(n.nodeType===1?n:n.parentElement);var k=e&&e.closest?e.closest("#sheet .bk[data-bi]"):null;return k;}
+ function setTg(text,node,kind){var k=blkOf(node);text=nz(text);if(!k||!text)return;tg={text:text,bi:+k.getAttribute("data-bi"),kind:kind};
+  document.querySelectorAll("#sheet .bk.pvsel").forEach(function(x){x.classList.remove("pvsel");});k.classList.add("pvsel");
+  var h=$("pvH");if(h)h.textContent="✅ પસંદ: “"+(text.length>28?text.slice(0,28)+"…":text)+"” — હવે બટન દબાવો";}
+ document.addEventListener("selectionchange",function(){if(OVR||!document.body.classList.contains("pv"))return;var se=window.getSelection();if(!se||se.isCollapsed||!se.rangeCount)return;
+  var t=se.toString();if(nz(t).length)setTg(t,se.anchorNode,"s");});
+ $("sheet").addEventListener("click",function(e){if(OVR||!document.body.classList.contains("pv"))return;var se=window.getSelection();if(se&&!se.isCollapsed)return;
+  var r=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null;if(!r||r.startContainer.nodeType!==3)return;
+  var d=r.startContainer.data,o=r.startOffset,a=d.lastIndexOf("\n",o-1)+1;var t=d;setTg(t,r.startContainer,"t");});
+ $("pvb").addEventListener("mousedown",function(e){e.preventDefault();});
+ $("pvH").style.cursor="pointer";$("pvH").addEventListener("click",function(){var c=$("pvb").classList.toggle("sm");$("pvb").querySelectorAll(".r+.r").forEach(function(x){x.style.display=c?"none":"flex";});});
+ function find(){ if(!tg)return null;var b=S().blocks[tg.bi];if(!b)return null;
+  for(var i=0;i<FL.length;i++){var f=FL[i];if(typeof b[f]!=="string")continue;var v=b[f];var ix=v.indexOf(tg.text);
+   if(ix<0){var m=tg.text.replace(/→/g,"->").replace(/⇒/g,"=>");ix=v.indexOf(m);if(ix>=0)return{b:b,f:f,i:ix,n:m.length};
+    var L=v.split("\n");for(var k=0,p=0;k<L.length;k++){var pl=L[k].replace(/\*\*|==|__|~~|\{(?:r|bl|g|o|hy|ho|hg|hb)\||\}|^::[clr] ?|^[★●✔➤] |^[-•] /g,"");pl=nz(pl.replace(/->/g,"→").replace(/=>/g,"⇒"));if(pl&&(pl===tg.text||tg.text.indexOf(pl)>=0&&pl.length>2||pl.indexOf(tg.text)>=0)){return{b:b,f:f,i:p,n:L[k].length,whole:1};}p+=L[k].length+1;}
+    continue;}
+   return{b:b,f:f,i:ix,n:tg.text.length};}
+  return null;}
+ function snap(){undo.push(JSON.stringify(S().blocks));if(undo.length>30)undo.shift();}
+ function done(m){document.querySelectorAll("#pvb .sw").forEach(function(x){x.classList.remove("on");});save();drawPv();if(tg){var k=document.querySelector('#sheet .bk[data-bi="'+tg.bi+'"]');if(k)k.classList.add("pvsel");}toast(m||"✅ થઈ ગયું");}
+ function lineOf(r){var v=r.b[r.f],ls=v.lastIndexOf("\n",r.i-1)+1,le=v.indexOf("\n",r.i+r.n);if(le<0)le=v.length;return[ls,le];}
+ $("pvb").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var p=bt.getAttribute("data-p").split(":"),k=p[0],a=p[1];
+  if(k==="pal"){var on2=!document.querySelector("#pvb .sw.on");document.querySelectorAll("#pvb .sw").forEach(function(x){x.classList.toggle("on",on2);});return;}
+  if(k==="z"){if(!undo.length){toast("પાછું લેવા જેવું કંઈ નથી");return;}S().blocks=JSON.parse(undo.pop());done("↶ પાછું લીધું");return;}
+  if(!tg){toast("પહેલાં શબ્દ પસંદ કરો કે લીટી પર દબાવો");return;}
+  var r=find();if(!r){toast("આ લખાણ ખાનામાં મળ્યું નહીં — ✏️ લખો ટૅબમાં કરો");return;}
+  var v=r.b[r.f];
+  if(k==="w"||k==="c"){
+   if(r.whole){toast("ફક્ત શબ્દ પસંદ કરીને (લાંબું દબાવો) વાપરો");return;}
+   var pre=k==="c"?"{"+a+"|":a,suf=k==="c"?"}":a,s0=r.i,e0=r.i+r.n;
+   snap();
+   if(k==="c"){var m=/\{(r|bl|g|o|ho|hg|hb|hy)\|$/.exec(v.slice(0,s0));if(m&&v.charAt(e0)==="}"){v=v.slice(0,s0-m[0].length)+v.slice(s0,e0)+v.slice(e0+1);s0-=m[0].length;e0-=m[0].length;if(m[1]===a){r.b[r.f]=v;done();return;}}}
+   if(v.slice(s0-pre.length,s0)===pre&&v.slice(e0,e0+suf.length)===suf){v=v.slice(0,s0-pre.length)+v.slice(s0,e0)+v.slice(e0+suf.length);}
+   else v=v.slice(0,s0)+pre+v.slice(s0,e0)+suf+v.slice(e0);
+   r.b[r.f]=v;done();return;}
+  if(k==="b"||k==="a"){
+   snap();var ll=lineOf(r),ls=ll[0],le=ll[1],ln=v.slice(ls,le);
+   if(k==="a"){ln=ln.replace(/^::[clr] ?/,"");if(a!=="l")ln="::"+a+" "+ln;}
+   else{var m2=/^((?:::[clr] ?)?)(?:[★●✔➤] )?([\s\S]*)$/.exec(ln);ln=m2[1]+(a?a+" ":"")+m2[2];}
+   r.b[r.f]=v.slice(0,ls)+ln+v.slice(le);done();return;}
+  if(k==="x"){
+   var b=r.b;if(!BOXT[b.t]||r.f!=="v"){toast("આ ખાનું box માં બદલી શકાતું નથી");return;}
+   snap();var ll2=lineOf(r),L=v.split("\n"),li=v.slice(0,ll2[0]).split("\n").length-1,mid=L[li],bef=L.slice(0,li).join("\n"),aft=L.slice(li+1).join("\n");
+   var idx=tg.bi,nb=[];
+   if(a==="text"&&b.t!=="text"){b.t="text";}
+   else if(a!=="text"&&L.length>1&&b.t==="text"){var B2=function(t,v2){var o={t:t};o.v=v2;if(t==="cbox"){o.ttl="";o.col="1";}return o;};
+    if(bef.trim())nb.push(B2("text",bef));nb.push(B2(a,mid));if(aft.trim())nb.push(B2("text",aft));
+    var bl=S().blocks;Array.prototype.splice.apply(bl,[idx,1].concat(nb));done();return;}
+   else{b.t=a;if(a==="cbox"){b.ttl="";b.col="1";}}
+   done();return;}
+ });
+})();
+function arrowConv(x){return x.replace(/<-+>/g,"↔").replace(/={1,2}>/g,"⇒").replace(/-{1,2}>/g,"→");}
+function arrowFix(t){var v=t.value;if(typeof v!=="string"||v.indexOf(">")<0)return;var n=arrowConv(v);if(n===v)return;var p=t.selectionStart,np=p==null?null:arrowConv(v.slice(0,p)).length;t.value=n;if(np!=null){try{t.setSelectionRange(np,np);}catch(e){}}}
+document.addEventListener("input",function(e){
+ var t=e.target,s=S();if(!t.getAttribute)return;
+ if(t.getAttribute("data-rt"))arrowFix(t);
+ if(t.tagName==="TEXTAREA"&&t.closest("#blocks"))grow(t);
+ if(t.id==="mTitle"){s.title=t.value;}
+ else if(t.id==="mSub"){s.sub=t.value;}
+ else if(t.id==="mPyq"){s.pyq=t.value;}
+ else if(t.id==="mFoot"){s.foot=t.value;}
+ else if(t.id==="mFs"){s.fs=t.value;}
+ else if(t.id==="mWm"){s.wm=t.value;}else if(t.id==="mTa"){s.ta=t.value;}else if(t.id==="mSt"){s.sty=t.value;}
+ else if(t.getAttribute("data-r")!=null){var b=s.blocks[+t.getAttribute("data-i")];b.rows[+t.getAttribute("data-r")][+t.getAttribute("data-c")]=t.value;}
+ else if(t.getAttribute("data-k")){var b2=s.blocks[+t.getAttribute("data-i")],k=t.getAttribute("data-k");if(t.getAttribute("data-keep")&&t.value==="")return;b2[k]=t.value;t.removeAttribute("data-keep");}
+ else return;
+ save();
+});
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(t.id==="mFs"){S().fs=t.value;save();}
+ if(t.id==="mWm"){S().wm=t.value;save();}if(t.id==="mTa"){S().ta=t.value;save();drawPv&&drawPv();}if(t.id==="mSt"){S().sty=t.value;save();drawPv&&drawPv();}
+ if(t.getAttribute&&t.getAttribute("data-a")==="file"&&t.files&&t.files[0]){
+  var i=+t.getAttribute("data-i"),fr=new FileReader();
+  fr.onerror=function(){toast("ફોટો વાંચી ન શકાયો");};
+  fr.onload=function(){var im=new Image();im.onerror=function(){toast("આ ફોટો ચાલતો નથી");};im.onload=function(){
+   var M=1000,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+   var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S().blocks[i].src=c.toDataURL("image/jpeg",0.8);save();drawEd();toast("ફોટો ઉમેરાયો");};im.src=fr.result;};
+  fr.readAsDataURL(t.files[0]);
+ }
+});
+function mv(i,d){var a=S().blocks,j=i+d;if(j<0||j>=a.length)return false;var x=a[i];a[i]=a[j];a[j]=x;return true;}
+$("blocks").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;var a=b.getAttribute("data-a");if(!a)return;
+ var i=+b.getAttribute("data-i"),s=S(),bl=s.blocks[i],focus=i;
+ if(a==="up"){if(mv(i,-1))focus=i-1;}else if(a==="dn"){if(mv(i,1))focus=i+1;}
+ else if(a==="cp"){s.blocks.splice(i+1,0,JSON.parse(JSON.stringify(bl)));focus=i+1;toast("નકલ બની");}
+ else if(a==="rm"){var rem=s.blocks.splice(i,1)[0];toast("ભાગ કાઢ્યો","પાછો લાવો",function(){s.blocks.splice(i,0,rem);save();drawEd();});focus=Math.max(0,i-1);}
+ else if(a==="noimg"){bl.src="";}
+ else if(a==="al"){bl.al=b.getAttribute("data-v");}
+ else if(a==="fz"){bl.fz=b.getAttribute("data-v");}
+ else if(a==="ar"){bl.rows.push(bl.rows[0].map(function(){return"";}));}
+ else if(a==="ac"){bl.rows.forEach(function(r){r.push("");});}
+ else if(a==="dr"){if(bl.rows.length>1)bl.rows.pop();}
+ else if(a==="dc"){if(bl.rows[0].length>1)bl.rows.forEach(function(r){r.pop();});}
+ else if(a==="tp"){
+  var tx=$("tp"+i).value.trim();if(!tx){toast("પહેલાં લખાણ Paste કરો");return;}
+  var R=tx.split("\n").map(function(l){return l.indexOf("\t")>-1?l.split("\t"):l.split("|");}).map(function(r){return r.map(function(c){return c.trim();});}).filter(function(r){return r.join("")!=="";});
+  var W=Math.max.apply(null,R.map(function(r){return r.length;}));R=R.map(function(r){while(r.length<W)r.push("");return r;});bl.rows=R;
+ }
+ else return;
+ save();drawEd();
+ if(a==="up"||a==="dn"||a==="cp"){var el=$("blk"+focus);if(el)el.scrollIntoView({block:"center"});}
+});
+$("mTags").addEventListener("click",function(e){var c=e.target.closest("[data-tag]");if(!c)return;var k=c.getAttribute("data-tag");S().tags[k]=!S().tags[k];save();drawEd();});
+(function(){var h="";GROUPS.forEach(function(g){h+='<h4>'+g+'</h4>';ORDER.forEach(function(t){if(TT[t].g===g)h+='<button data-t="'+t+'">'+TT[t].ic+" "+TT[t].n+'</button>';});});$("pick").innerHTML=h;})();
+$("bAdd").onclick=function(){$("sbAdd").classList.add("on");};
+$("cAdd").onclick=function(){$("sbAdd").classList.remove("on");};
+$("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S().blocks.push(newBlock(b.getAttribute("data-t")));save();$("sbAdd").classList.remove("on");drawEd();
+ setTimeout(function(){var a=document.querySelectorAll(".blk");if(a.length)a[a.length-1].scrollIntoView({behavior:"smooth",block:"center"});},60);});
+function tab(p){
+ var m=p===true?"pv":(p==="tm"?"tm":"ed");
+ if(m!=="pv")OVR=null;
+ document.body.classList.toggle("pv",m==="pv");document.body.classList.toggle("tm",m==="tm");
+ $("tEd").classList.toggle("on",m==="ed");$("tPv").classList.toggle("on",m==="pv");$("tTm").classList.toggle("on",m==="tm");
+ $("rtb").style.display=m==="ed"?"flex":"none";
+ $("pvb").style.display=(m==="pv"&&!OVR)?"block":"none";
+ $("ebBn").style.display=OVR?"block":"none";
+ if(m==="pv")drawPv();else if(m==="ed")drawEd();
+ window.scrollTo(0,0);
+}
+$("tEd").onclick=function(){tab(false);};$("tPv").onclick=function(){tab(true);};$("tTm").onclick=function(){tab("tm");};
+$("bPdf").onclick=function(){drawPv();var o=document.title;document.title=((OVR?OVR.title:S().title)||"Notes").replace(/[^\w\u0A80-\u0AFF ]/g,"").trim()||"Notes";window.print();setTimeout(function(){document.title=o;},1500);};
+
+function dl(blob,name){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+function sheetCss(){var t=document.getElementsByTagName("style")[0].textContent,o="",i=0;
+ t=t.replace(/\/\*[\s\S]*?\*\//g,"");
+ while(i<t.length){var b=t.indexOf("{",i);if(b<0)break;var sel=t.slice(i,b).trim();
+  if(sel.charAt(0)==="@"){var d=1,j=b+1;while(j<t.length&&d>0){if(t[j]==="{")d++;else if(t[j]==="}")d--;j++;}i=j;continue;}
+  var e=t.indexOf("}",b);if(e<0)break;if(sel.indexOf(".sheet")>=0)o+=sel+"{"+t.slice(b+1,e)+"}";i=e+1;}
+ return o;}
+/* ---- render sheet to canvas (no internet needed) ---- */
+function renderSheet(cb){
+ drawPv();var el=$("sheet"),bkm=el.classList.contains("bs");if(bkm)el.style.width="640px";var W=el.offsetWidth,H=el.scrollHeight,SC=2;
+ var tops=[],pv=null;Array.prototype.forEach.call(el.querySelectorAll(".bk"),function(x){if(!(pv&&pv.querySelector("h3.h")))tops.push(x.offsetTop);pv=x;});
+ var clone=el.cloneNode(true);clone.setAttribute("xmlns","http://www.w3.org/1999/xhtml");clone.style.width=W+"px";clone.style.margin="0";clone.style.border="0";
+ var css=sheetCss();
+ var xml=new XMLSerializer().serializeToString(clone);if(bkm)el.style.width="";
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:system-ui,Noto Sans Gujarati,Arial,sans-serif;font-size:15px"><style>*{box-sizing:border-box}'+css+'</style>'+xml+'</div></foreignObject></svg>';
+ var im=new Image();
+ im.onerror=function(){cb(null);};
+ im.onload=function(){try{
+  var c=document.createElement("canvas");c.width=W*SC;c.height=H*SC;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.scale(SC,SC);x.drawImage(im,0,0);
+  cb({c:c,W:W,H:H,SC:SC,tops:tops,bk:el.classList.contains("bs"),hr:String(OVR?OVR.title:(S().sub||"")).replace(/\*\*/g,"")});}catch(e){cb(null);}};
+ im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function cuts(H,tops,lim){var cut=[0],st=0;while(H-st>lim){var best=null;tops.forEach(function(t){if(t>st+lim*0.5&&t<=st+lim)best=t;});if(best==null)best=st+lim;cut.push(best);st=best;}cut.push(H);return cut;}
+function safeName(){return(((OVR?OVR.title:S().title)||"Notes").replace(/[^\w\u0A80-\u0AFF]+/g,"_")||"Notes");}
+$("bImg").onclick=function(){
+ toast("Image બની રહી છે…");
+ renderSheet(function(r){
+  if(!r){toast("Image બની નહીં — PDF વાપરો");return;}
+  var cut=cuts(r.H,r.tops,2600),n=cut.length-1,done=0,SC=r.SC;
+  for(var k=0;k<n;k++)(function(k){var y0=cut[k],y1=cut[k+1],p=document.createElement("canvas");p.width=r.W*SC;p.height=Math.round((y1-y0)*SC);
+   p.getContext("2d").drawImage(r.c,0,y0*SC,r.W*SC,p.height,0,0,r.W*SC,p.height);
+   p.toBlob(function(bl){if(!bl){toast("Image બની નહીં");return;}setTimeout(function(){dl(bl,safeName()+(n>1?"_"+(k+1):"")+".png");},k*700);if(++done===n)toast("✅ "+n+" Image સેવ થઈ (Downloads)");},"image/png");})(k);
+ });
+};
+/* ---- real PDF file (A4, built here, no library) ---- */
+function drawPage(r,cut,k,n,M,MT,CW,scale,PW,PH){
+ var FF="system-ui,'Noto Sans Gujarati',Arial,sans-serif",NV="#0B2A5B";
+  var y0=cut[k],y1=cut[k+1],hh=Math.round((y1-y0)*r.SC),pw=r.W*r.SC,ph=Math.round(pw*PH/PW),f=pw/PW,p=document.createElement("canvas");p.width=pw;p.height=ph;
+  var x=p.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,pw,ph);
+  x.drawImage(r.c,0,y0*r.SC,r.W*r.SC,hh,M*f,MT*f,CW*f,(y1-y0)*scale*f);
+  x.fillStyle=NV;x.strokeStyle=NV;x.lineWidth=0.8*f;x.font="600 "+(10*f)+"px "+FF;x.textBaseline="alphabetic";
+  var fy=PH-22;
+  if(r.bk){x.textAlign="left";x.fillText("REAL WORLD",M*f,32*f);x.textAlign="right";x.fillText(r.hr||"",(PW-M)*f,32*f);
+   x.beginPath();x.moveTo(M*f,38*f);x.lineTo((PW-M)*f,38*f);x.stroke();
+   x.beginPath();x.moveTo(M*f,(PH-34)*f);x.lineTo((PW-M)*f,(PH-34)*f);x.stroke();
+   x.textAlign="left";x.fillText("REAL WORLD",M*f,fy*f);x.textAlign="center";x.fillText(String(k+1),PW/2*f,fy*f);x.textAlign="right";x.fillText("Education for the Real World",(PW-M)*f,fy*f);}
+  else{x.fillStyle="#7A8FB0";x.textAlign="center";x.font="500 "+(9*f)+"px "+FF;x.fillText("REAL WORLD  |  "+(k+1)+" / "+n,PW/2*f,fy*f);}
+ return p;
+}
+function makePdf(r){
+ var PW=595,PH=842,M=22,MT=r.bk?50:26,BMg=44,CW=PW-2*M,scale=CW/r.W,lim=(PH-MT-BMg)/scale,cut=cuts(r.H,r.tops,lim),n=cut.length-1;
+ var enc=function(t){var u=new Uint8Array(t.length);for(var i=0;i<t.length;i++)u[i]=t.charCodeAt(i)&255;return u;};
+ var parts=[],pos=0,offs=[];
+ function put(x){var u=typeof x==="string"?enc(x):x;parts.push(u);pos+=u.length;}
+ function obj(i,body){offs[i]=pos;put(i+" 0 obj\n"+body+"\nendobj\n");}
+ put("%PDF-1.4\n");
+ var kids=[];for(var k=0;k<n;k++)kids.push((3+k*3)+" 0 R");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>");
+ var FF="system-ui,'Noto Sans Gujarati',Arial,sans-serif",NV="#0B2A5B";
+ for(var k=0;k<n;k++){
+  var p=drawPage(r,cut,k,n,M,MT,CW,scale,PW,PH);
+  var b64=p.toDataURL("image/jpeg",0.88).split(",")[1],bin=atob(b64),jb=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)jb[q]=bin.charCodeAt(q);
+  var pid=3+k*3,cid=pid+1,iid=pid+2;
+  obj(pid,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+PW+" "+PH+"] /Resources << /XObject << /Im0 "+iid+" 0 R >> >> /Contents "+cid+" 0 R >>");
+  var cs="q "+PW+" 0 0 "+PH+" 0 0 cm /Im0 Do Q";
+  obj(cid,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+  offs[iid]=pos;put(iid+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+p.width+" /Height "+p.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jb.length+" >>\nstream\n");put(jb);put("\nendstream\nendobj\n");
+ }
+ var total=3+n*3,xr=pos;put("xref\n0 "+total+"\n0000000000 65535 f \n");
+ for(var i=1;i<total;i++)put(("0000000000"+offs[i]).slice(-10)+" 00000 n \n");
+ put("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+ var out=new Uint8Array(pos),o=0;parts.forEach(function(u){out.set(u,o);o+=u.length;});return out;
+}
+function withPdf(cb){toast("PDF બની રહી છે…");renderSheet(function(r){if(!r){toast("PDF બની નહીં. ફરી પ્રયત્ન કરો");return;}try{cb(makePdf(r));}catch(e){toast("PDF બની નહીં");}});}
+$("bPdf2").onclick=function(){withPdf(function(u){dl(new Blob([u],{type:"application/pdf"}),safeName()+".pdf");toast("✅ PDF સેવ થઈ (Downloads)");});};
+$("bPdf").onclick=$("bPdf2").onclick;$("bPdf").textContent="📄 PDF બનાવો (A4 · પાના નંબર)";$("bPdf2").style.display="none";
+$("bImg").onclick=function(){toast("Image બની રહી છે…");renderSheet(function(r){if(!r){toast("Image બની નહીં — PDF વાપરો");return;}
+ var PW=595,PH=842,M=22,MT=r.bk?50:26,BMg=44,CW=PW-2*M,scale=CW/r.W,lim=(PH-MT-BMg)/scale,cut=cuts(r.H,r.tops,lim),n=cut.length-1,done=0;
+ for(var k=0;k<n;k++)(function(k){var p=drawPage(r,cut,k,n,M,MT,CW,scale,PW,PH);p.toBlob(function(bl){if(!bl){toast("Image બની નહીં");return;}setTimeout(function(){dl(bl,safeName()+"_"+(k+1)+".png");},k*700);if(++done===n)toast("✅ "+n+" Image સેવ થઈ (Downloads)");},"image/png");})(k);});};
+/* ---- GitHub upload ---- */
+var GK="rwnotes_gh";
+function ghCfg(){try{return JSON.parse(localStorage.getItem(GK)||"{}");}catch(e){return{};}}
+function b64u8(u){var s="",ch=0x8000;for(var i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s);}
+$("bGs").onclick=function(){var c=ghCfg();$("ghRepo").value=c.repo||"arjunbhoi097-cell/mock-test-platform";$("ghDir").value=c.dir==null?"notes":c.dir;$("ghTok").value=c.tok||"";$("sbGh").classList.add("on");};
+$("cGh").onclick=function(){$("sbGh").classList.remove("on");};
+$("ghSave").onclick=function(){var r=$("ghRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),d=$("ghDir").value.trim().replace(/^\/|\/$/g,"");if(!/^[\w.-]+\/[\w.-]+$/.test(r)){toast("Repository ખોટું (નામ/repo)");return;}
+ localStorage.setItem(GK,JSON.stringify({repo:r,dir:d,tok:$("ghTok").value.trim()}));toast("✅ સેવ થયું");$("sbGh").classList.remove("on");};
+$("ghClr").onclick=function(){var c=ghCfg();c.tok="";localStorage.setItem(GK,JSON.stringify(c));$("ghTok").value="";toast("Token કાઢી નાખ્યો");};
+$("ghHow").onclick=function(){var h=$("ghHelp");h.style.display=h.style.display==="none"?"block":"none";
+ h.innerHTML='<h4>Token બનાવવાના સ્ટેપ</h4>1. GitHub.com માં login → ઉપર જમણે ફોટો → <b>Settings</b><br>2. નીચે <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b><br>3. Name: <code>notes-upload</code>, Expiration: 90 days<br>4. <b>Only select repositories</b> → <code>mock-test-platform</code> પસંદ કરો<br>5. <b>Permissions → Repository permissions → Contents → Read and write</b><br>6. <b>Generate token</b> → દેખાતો <code>github_pat_…</code> કોપી કરી અહીં paste કરો<br><b>કોઈને ન મોકલશો.</b> Token સાથે કોઈ પણ તમારા repo માં ફાઇલ મૂકી શકે.';};
+function ghPutFile(c,path,bytes,msg){return fetch("https://api.github.com/repos/"+c.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/"),{method:"PUT",headers:{"Authorization":"Bearer "+c.tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64u8(bytes)})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j};});});}
+function say(h){$("sdRes").innerHTML=h;$("ghRes").innerHTML=h;}
+function stampNow(){var d=new Date(),p2=function(n){return("0"+n).slice(-2);};return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"_"+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds());}
+function curTitle(){return(OVR?OVR.title:S().title)||"Note";}
+function nmBase(t){return(t||curTitle()).replace(/[^\w\u0A80-\u0AFF ]+/g," ").trim().replace(/\s+/g,"_").slice(0,40)||"Note";}
+function pubUrl(c,path){var own=c.repo.split("/")[0],rep=c.repo.split("/")[1];return "https://"+own+".github.io/"+rep+"/"+path.split("/").map(encodeURIComponent).join("/");}
+function ghErr(x){return x.st===401?"Token ખોટો/પૂરો થઈ ગયો":x.st===404?"Repository/Token પરવાનગી ખોટી":x.st===403?"પરવાનગી નથી (Contents: Write જોઈએ)":x.st===422?"ફાઇલ પહેલેથી છે":"GitHub ભૂલ "+x.st;}
+function needCfg(){var c=ghCfg();if(!c.tok||!c.repo){toast("પહેલાં ⚙ માં GitHub સેટિંગ ભરો");$("sbSend").classList.remove("on");$("bGs").click();return null;}return c;}
+function copyLink(url){try{navigator.clipboard.writeText(url).then(function(){toast("લિંક કોપી થઈ");});}catch(e){toast("લિંક દબાવી પકડી કોપી કરો");}}
+
+$("upF").onchange=function(){
+ var c=needCfg();if(!c)return;var fs=[].slice.call(this.files);this.value="";var R=$("upRes");R.innerHTML="";
+ var H={"Authorization":"Bearer "+c.tok,"Accept":"application/vnd.github+json"};
+ (function next(i){
+  if(i>=fs.length){if(fs.length)toast("પૂરું. 1-2 મિનિટ પછી નવી ફાઇલ ચાલશે");return;}
+  var f=fs[i],row=document.createElement("div");row.style.margin="3px 0";row.textContent="⏳ "+f.name;R.appendChild(row);
+  if(!/^[A-Za-z0-9_.\-]+$/.test(f.name)||/^\./.test(f.name)){row.textContent="❌ "+f.name+" — નામમાં ખાલી જગ્યા/ખાસ ચિહ્ન ન હોવું જોઈએ";next(i+1);return;}
+  var u="https://api.github.com/repos/"+c.repo+"/contents/"+encodeURIComponent(f.name);
+  f.arrayBuffer().then(function(buf){
+   var bytes=new Uint8Array(buf);
+   return fetch(u+"?t="+Date.now(),{headers:H}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    var body={message:(j&&j.sha?"Update ":"Add ")+f.name,content:b64u8(bytes)};if(j&&j.sha)body.sha=j.sha;
+    return fetch(u,{method:"PUT",headers:{"Authorization":H.Authorization,"Accept":H.Accept,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j2){return{ok:r.ok,st:r.status,j:j2,upd:!!(j&&j.sha)};});});
+   });
+  }).then(function(x){row.textContent=(x.ok?"✅ ":"❌ ")+f.name+(x.ok?(x.upd?" — બદલાઈ":" — નવી મૂકાઈ"):" — "+ghErr(x));}).catch(function(){row.textContent="❌ "+f.name+" — નેટ/ફાઇલ સમસ્યા";}).then(function(){next(i+1);});
+ })(0);
+};
+function okMsg(what,url,extra){say('✅ '+what+' મોકલાઈ. 1-2 મિનિટ પછી ચાલશે.'+(url?'<br><b style="color:#0B2A5B">'+esc(url)+'</b><br><button class="sm go" id="cpLink">📋 લિંક કોપી</button>':'')+(extra||'')+'<br>હવે Admin ખોલો → નવી ફાઇલો.');var b=$("cpLink");if(b)b.onclick=function(){copyLink(url);};toast("✅ GitHub પર મોકલાઈ");}
+function ghUpload(u,meta){
+ var c=needCfg();if(!c)return;
+ var stamp=stampNow(),base=(c.dir?c.dir+"/":"")+nmBase()+"_"+stamp,path=base+".pdf";
+ var js=JSON.stringify({v:1,t:curTitle(),css:sheetCss(),html:$("sheet").innerHTML,meta:meta||null});
+ say("GitHub પર મોકલાય છે…");
+ ghPutFile(c,path,u,"Add note "+stamp)
+ .then(function(x){
+  if(!x.ok){say("❌ "+ghErr(x));toast("❌ "+ghErr(x));return;}
+  return ghPutFile(c,base+".json",new TextEncoder().encode(js),"Add note reader "+stamp).then(function(y){
+   var url=pubUrl(c,path);
+   okMsg("PDF + વાંચવાની ફાઇલ",url,y.ok?"":'<br>⚠ વાંચવાની ફાઇલ ન ગઈ, ફક્ત PDF ખુલશે.');
+   try{navigator.clipboard.writeText(url);}catch(e){}
+  });
+ }).catch(function(){say("❌ ઇન્ટરનેટ નથી");toast("❌ ઇન્ટરનેટ નથી");});
+}
+function ghUploadImages(meta){
+ var c=needCfg();if(!c)return;
+ say("ઇમેજ બની રહી છે…");
+ renderSheet(function(r){
+  if(!r){say("❌ ઇમેજ બની નહીં. PDF વાપરો");return;}
+  var cut=cuts(r.H,r.tops,2600),n=cut.length-1,SC=r.SC,stamp=stampNow(),base=(c.dir?c.dir+"/":"")+nmBase()+"_"+stamp,names=[],k=0;
+  function next(){
+   if(k>=n){
+    var js=JSON.stringify({v:1,type:"image",t:curTitle(),meta:meta||null,imgs:names});
+    return ghPutFile(c,base+".json",new TextEncoder().encode(js),"Add image set "+stamp).then(function(){okMsg(n+" ઇમેજ",pubUrl(c,names[0]));});
+   }
+   var y0=cut[k],y1=cut[k+1],p=document.createElement("canvas");p.width=r.W*SC;p.height=Math.round((y1-y0)*SC);
+   p.getContext("2d").drawImage(r.c,0,y0*SC,r.W*SC,p.height,0,0,r.W*SC,p.height);
+   return new Promise(function(res){p.toBlob(function(bl){res(bl);},"image/png");}).then(function(bl){
+    if(!bl)throw new Error("blob");
+    return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(new Uint8Array(fr.result));};fr.readAsArrayBuffer(bl);});
+   }).then(function(u8){
+    var nm=base+"_"+(k+1)+".png";
+    return ghPutFile(c,nm,u8,"Add image "+stamp).then(function(x){if(!x.ok)throw new Error("G"+x.st);names.push(nm);k++;say("મોકલાય છે… "+k+"/"+n);return next();});
+   });
+  }
+  next().catch(function(e){say("❌ ઇમેજ મોકલાઈ નહીં ("+(e&&e.message?e.message:"ભૂલ")+")");});
+ });
+}
+function tmNum(id,def){var v=parseFloat(String($(id).value).replace(",","."));return isNaN(v)?def:v;}
+function ghUploadTest(meta){
+ var c=needCfg();if(!c)return;
+ var P=parseTest($("tmTx").value);
+ if(!P.qs.length||P.errs.length){say("❌ પહેલાં ટેસ્ટ તપાસો અને ભૂલો સુધારો");return;}
+ var ttl=$("tmName").value.trim()||"ટેસ્ટ",stamp=stampNow(),path=(c.dir?c.dir+"/":"")+nmBase(ttl)+"_"+stamp+"_test.json";
+ var obj={v:1,type:"test",t:ttl,meta:meta,test:{time:tmNum("tmTime",90),mk:tmNum("tmMk",1),neg:tmNum("tmNg",0),qs:P.qs}};
+ say("ટેસ્ટ મોકલાય છે…");
+ ghPutFile(c,path,new TextEncoder().encode(JSON.stringify(obj)),"Add test "+stamp).then(function(x){
+  if(!x.ok){say("❌ "+ghErr(x));return;}
+  okMsg("ટેસ્ટ ("+P.qs.length+" પ્રશ્ન)","");
+ }).catch(function(){say("❌ ઇન્ટરનેટ નથી");});
+}
+$("bGh").onclick=function(){$("ghRes").innerHTML="";openSend("notes");};
+
+/* ---- send panel ---- */
+var EX={"PSI":["રિઝનિંગ અને Data Interpretation","Quantitative Aptitude","બંધારણ અને જાહેર વહીવટ","ઇતિહાસ · ભૂગોળ · સાંસ્કૃતિક વારસો","Current Affairs અને GK","પર્યાવરણ · વિજ્ઞાન-ટેક્નોલૉજી · અર્થશાસ્ત્ર"],
+ "Constable":["રિઝનિંગ","ગણિત","ગુજરાતી ભાષા","સામાન્ય જ્ઞાન (GK)"],
+ "GPSC":["ઇતિહાસ","ભૂગોળ","બંધારણ","અર્થતંત્ર","વિજ્ઞાન-ટેક્નોલૉજી","ગુજરાત GK","કરંટ અફેર્સ","નિબંધ"],
+ "UPSC":["ઇતિહાસ","ભૂગોળ","પોલિટી","અર્થતંત્ર","પર્યાવરણ","વિજ્ઞાન-ટેક્નોલૉજી","કરંટ અફેર્સ","નિબંધ / Ethics"],
+ "અન્ય":[]};
+var PERMS=[["dlPdf","PDF ડાઉનલોડ",1],["dlImg","ઇમેજ ડાઉનલોડ",0],["hl","હાઇલાઇટ",1],["cp","કૉપી",0],["bx","બૉક્સ",1],["cm","કોમેન્ટ",1],["rv","રિવિઝન રિમાઇન્ડર",1],["sr","સર્ચ",1],["st","તારો",1]];
+var SDK="rwnotes_send",SD={exam:"PSI",sec:"",perms:{}},SK="notes";
+try{var _sd=JSON.parse(localStorage.getItem(SDK)||"null");if(_sd&&_sd.exam){SD=_sd;SD.perms=SD.perms||{};}}catch(e){}
+function permVal(k,def){return SD.perms[k]==null?!!def:!!SD.perms[k];}
+function drawSend(){
+ $("sdEx").innerHTML=Object.keys(EX).map(function(k){return '<button class="chip'+(SD.exam===k?" on":"")+'" data-ex="'+esc(k)+'">'+esc(k)+'</button>';}).join("");
+ $("sdSecC").innerHTML=(EX[SD.exam]||[]).map(function(s){return '<button class="chip'+(SD.sec===s?" on":"")+'" data-sc="'+esc(s)+'">'+esc(s)+'</button>';}).join("");
+ $("sdSec").value=SD.sec||"";
+ var tys=SK==="test"?[["test","🧪 MCQ ટેસ્ટ"]]:SK==="ebook"?[["ebook","📚 ઈ-બુક"]]:[["notes","📄 નોટ્સ (PDF + વાંચવા)"],["image","🖼 ઇમેજ"]];
+ $("sdTy").innerHTML=tys.map(function(x){return '<button class="chip'+(SK===x[0]?" on":"")+'" data-ty="'+x[0]+'">'+x[1]+'</button>';}).join("");
+ $("sdPmBox").style.display=SK==="test"?"none":"block";
+ $("sdPm").innerHTML=PERMS.map(function(p){var on=permVal(p[0],p[2]);return '<button class="chip'+(on?" on":"")+'" data-pm="'+p[0]+'">'+(on?"✔ ":"✖ ")+p[1]+'</button>';}).join("");
+}
+function openSend(kind){SK=kind==="notes"&&OVR?"ebook":kind;$("sdRes").innerHTML="";drawSend();$("sbSend").classList.add("on");}
+$("cSd").onclick=function(){$("sbSend").classList.remove("on");};
+$("sbSend").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.getAttribute("data-ex")!=null){var ex=b.getAttribute("data-ex");if(ex!==SD.exam){SD.exam=ex;SD.sec="";}drawSend();}
+ else if(b.getAttribute("data-sc")!=null){SD.sec=b.getAttribute("data-sc");drawSend();}
+ else if(b.getAttribute("data-ty")!=null){SK=b.getAttribute("data-ty");drawSend();}
+ else if(b.getAttribute("data-pm")!=null){var k=b.getAttribute("data-pm"),d=PERMS.filter(function(p){return p[0]===k;})[0];SD.perms[k]=!permVal(k,d[2]);drawSend();}
+});
+$("sdSec").addEventListener("input",function(){SD.sec=this.value;});
+$("sdGo").onclick=function(){
+ SD.sec=$("sdSec").value.trim();
+ if(!SD.exam){toast("પરીક્ષા પસંદ કરો");return;}
+ if(!SD.sec){toast("વિષય / વિભાગ પસંદ કરો કે લખો");return;}
+ try{localStorage.setItem(SDK,JSON.stringify(SD));}catch(e){}
+ var perms={};PERMS.forEach(function(p){perms[p[0]]=permVal(p[0],p[2]);});
+ var meta={exam:SD.exam,sec:SD.sec,type:SK,at:new Date().toISOString(),title:SK==="test"?($("tmName").value.trim()||"ટેસ્ટ"):curTitle()};
+ if(SK!=="test")meta.perms=perms;
+ if(SK==="test")ghUploadTest(meta);
+ else if(SK==="image")ghUploadImages(meta);
+ else withPdf(function(u){ghUpload(u,meta);});
+};
+
+/* ---- MCQ test maker ---- */
+function parseTest(tx){
+ var G="૦૧૨૩૪૫૬૭૮૯";tx=String(tx||"").replace(/[૦-૯]/g,function(c){return G.indexOf(c);}).replace(/\r/g,"");
+ var qs=[],errs=[],cur=null,last="";
+ function fin(){if(!cur)return;var n=qs.length+1;
+  if(!cur.q)errs.push("પ્રશ્ન "+n+": પ્રશ્નનું લખાણ ખાલી");
+  if(cur.o.length!==4)errs.push("પ્રશ્ન "+n+": "+cur.o.length+" વિકલ્પ મળ્યા (4 જોઈએ)");
+  if(cur.a<0)errs.push("પ્રશ્ન "+n+": સાચો જવાબ મળ્યો નહીં");
+  qs.push(cur);cur=null;last="";}
+ tx.split("\n").forEach(function(raw){
+  var ln=raw.trim();if(!ln)return;var m;
+  if((m=/^(?:સાચો\s*જવાબ|સાચા\s*જવાબ|જવાબ|Ans(?:wer)?)\s*[:：\-]\s*\(?([A-Da-d])\b/i.exec(ln))){if(cur){cur.a="ABCD".indexOf(m[1].toUpperCase());last="a";}return;}
+  if((m=/^(?:સમજૂતી|સમજુતી|Explanation|Exp)\s*[:：]\s*(.*)$/i.exec(ln))){if(cur){cur.e=m[1];last="e";}return;}
+  if((m=/^\(?([A-Da-d])[).]\s*(.*)$/.exec(ln))&&cur){cur.o.push(m[2].trim());last="o";return;}
+  if((m=/^(?:પ્રશ્ન|પ્ર|Q)?\s*\.?\s*(\d{1,3})\s*[.)\-:]\s*(.+)$/i.exec(ln))){fin();cur={q:m[2].trim(),o:[],a:-1,e:""};last="q";return;}
+  if(cur){if(last==="o"&&cur.o.length)cur.o[cur.o.length-1]+=" "+ln;else if(last==="e")cur.e+=" "+ln;else if(last==="q"||last==="")cur.q+=" "+ln;}
+ });
+ fin();
+ return{qs:qs,errs:errs};
+}
+function tmShow(P){
+ var h="";
+ if(!P.qs.length)h="❌ કોઈ પ્રશ્ન મળ્યો નહીં. ફોર્મેટ: પ્રશ્ન 1. … / A) … D) … / સાચો જવાબ: B";
+ else{
+  var d={A:0,B:0,C:0,D:0};P.qs.forEach(function(q){if(q.a>=0)d["ABCD".charAt(q.a)]++;});
+  h=(P.errs.length?"⚠ ":"✅ ")+P.qs.length+" પ્રશ્નો મળ્યા · કુલ ગુણ "+(Math.round(P.qs.length*tmNum("tmMk",1)*100)/100)+" · સમય "+tmNum("tmTime",90)+" મિનિટ";
+  if(P.errs.length)h+="<br>"+P.errs.slice(0,8).map(esc).join("<br>")+(P.errs.length>8?"<br>…વધુ "+(P.errs.length-8):"");
+  h+="<br>જવાબ વહેંચણી: A "+d.A+" · B "+d.B+" · C "+d.C+" · D "+d.D;
+ }
+ $("tmRes").innerHTML=h;
+}
+function copyText(t,okmsg){try{navigator.clipboard.writeText(t).then(function(){toast(okmsg);},function(){throw 0;});}catch(e){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(okmsg);}catch(x){toast("કોપી ન થયું");}a.remove();}}
+$("tmChk").onclick=function(){tmShow(parseTest($("tmTx").value));};
+$("tmCp").onclick=function(){var P=parseTest($("tmTx").value);tmShow(P);if(!P.qs.length||P.errs.length){toast("પહેલાં ભૂલો સુધારો");return;}
+ copyText(P.qs.map(function(q,i){return "પ્રશ્ન "+(i+1)+". "+q.q+"\n"+q.o.map(function(o,j){return "ABCD".charAt(j)+") "+o;}).join("\n")+"\nસાચો જવાબ: "+"ABCD".charAt(q.a);}).join("\n\n"),"કોપી થયું: Admin માં Paste કરો");};
+$("tmClr").onclick=function(){if(!confirm("ટેસ્ટનું લખાણ ખાલી કરવું?"))return;$("tmTx").value="";$("tmName").value="";$("tmRes").innerHTML="";tmSave();};
+$("tmSend").onclick=function(){var P=parseTest($("tmTx").value);tmShow(P);
+ if(!P.qs.length||P.errs.length){toast("પહેલાં ભૂલો સુધારો");return;}
+ if(!$("tmName").value.trim()){toast("ટેસ્ટનું નામ લખો");return;}
+ openSend("test");};
+var TMK="rwnotes_tm";
+function tmSave(){try{localStorage.setItem(TMK,JSON.stringify({n:$("tmName").value,t:$("tmTime").value,m:$("tmMk").value,g:$("tmNg").value,x:$("tmTx").value}));}catch(e){}}
+try{var _tm=JSON.parse(localStorage.getItem(TMK)||"null");if(_tm){$("tmName").value=_tm.n||"";$("tmTime").value=_tm.t||"90";$("tmMk").value=_tm.m||"1";$("tmNg").value=_tm.g==null?"0.25":_tm.g;$("tmTx").value=_tm.x||"";}}catch(e){}
+$("tm").addEventListener("input",tmSave);
+
+/* ---- e-book ---- */
+$("drQ").addEventListener("input",drawDr);
+$("drList").addEventListener("change",function(e){var t=e.target,id=t.getAttribute&&t.getAttribute("data-eb");if(!id)return;var ix=EBO.indexOf(id);if(t.checked&&ix<0)EBO.push(id);if(!t.checked&&ix>=0)EBO.splice(ix,1);drawDr();});
+$("ebMake").onclick=function(){
+ var ids=EBO.filter(function(id){return DB.docs[id];});
+ if(!ids.length){toast("પહેલાં ઉપર Notes ટિક કરો");return;}
+ var ttl=$("ebTitle").value.trim();if(!ttl){toast("ઈ-બુકનું નામ લખો");return;}
+ var allB=ids.every(function(id){return DB.docs[id].sty==="b";});BKS=allB;
+ var h='<div class="hd" style="text-align:center"><h2>'+esc(ttl)+'</h2><small>REAL WORLD · '+ids.length+' અધ્યાય</small></div>';
+ h+='<div class="bk"><div class="toc"><b>📑 અનુક્રમણિકા</b>'+ids.map(function(id,i){return '<div>'+(i+1)+'. '+esc(DB.docs[id].title||"(નામ વગર)")+'</div>';}).join("")+'</div></div>';
+ ids.forEach(function(id,i){var d=DB.docs[id];
+  h+='<div class="bk"><div class="pgb"></div></div><div class="bk"><h3 class="h">અધ્યાય '+(i+1)+' · '+esc(d.title||"(નામ વગર)")+'</h3></div>'+sheetBody(d);});
+ h+='<div class="ft">REAL WORLD · Education for the Real World</div>';
+ OVR={title:ttl,html:h,fs:"m",wm:false,sty:allB?"b":"n"};
+ $("sbDr").classList.remove("on");tab(true);toast("📚 ઈ-બુક તૈયાર: નીચે જુઓ, પછી 📤 મોકલો");
+};
+/* ---- notes list, templates, backup ---- */
+$("bDr").onclick=function(){drawDr();$("sbDr").classList.add("on");};
+$("cDr").onclick=function(){$("sbDr").classList.remove("on");};
+$("dNew").onclick=function(){$("sbDr").classList.remove("on");$("sbTp").classList.add("on");};
+$("cTp").onclick=function(){$("sbTp").classList.remove("on");};
+$("tpPick").innerHTML=Object.keys(TPL).map(function(k){return '<button data-k="'+k+'">'+TPL[k].n+'</button>';}).join("");
+$("tpPick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=TPL[b.getAttribute("data-k")],id=uid(),d=blank();d.blocks=t.b.map(newBlock);DB.docs[id]=d;DB.cur=id;save();$("sbTp").classList.remove("on");tab(false);toast("નવી Note તૈયાર");});
+$("drList").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-id"),a=b.getAttribute("data-d");
+ if(a==="open"){DB.cur=id;save();$("sbDr").classList.remove("on");tab(false);}
+ else if(a==="dup"){var n=uid(),c=JSON.parse(JSON.stringify(DB.docs[id]));c.title=(c.title||"Note")+" (નકલ)";c.t=Date.now();DB.docs[n]=c;save();drawDr();}
+ else if(a==="del"){if(!confirm("આ Note કાઢી નાખવી? (પહેલાં Backup લીધું છે?)"))return;delete DB.docs[id];if(DB.cur===id){var k=Object.keys(DB.docs);if(k.length)DB.cur=k[0];else{var n2=uid();DB.docs[n2]=blank();DB.cur=n2;}}save();drawDr();drawEd();}
+});
+$("bkAll").onclick=function(){dl(new Blob([JSON.stringify(DB)],{type:"application/json"}),"RW_Notes_Backup_"+new Date().toISOString().slice(0,10)+".json");toast("Backup ફાઇલ સેવ થઈ");};
+$("bkFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);var add=0;
+ if(d&&d.docs){Object.keys(d.docs).forEach(function(k){var id=DB.docs[k]?uid():k;DB.docs[id]=d.docs[k];add++;});}
+ else if(d&&d.blocks){DB.docs[uid()]=d;add=1;}else throw 0;
+ load();save();drawDr();drawEd();toast("✅ "+add+" Note પાછી આવી");}catch(e){toast("ફાઇલ ખોટી છે");}};r.readAsText(f);this.value="";};
+$("cHp").onclick=function(){$("sbHp").classList.remove("on");};
+$("bHp").onclick=function(){$("sbHp").classList.add("on");};
+$("hpBody").innerHTML='<h4>0. સૌથી સહેલું</h4>ઉપર "✨ લખો, બાકી આપોઆપ" ખાનામાં 1-2 પેરેગ્રાફ લખો → "⚡ બનાવો + GitHub પર મોકલો". લિંક કોપી થઈ જશે. લાઇનની શરૂઆતમાં <code>યુક્તિ:</code> <code>ગૂંચવાડો:</code> <code>મહત્વનું:</code> <code>ઉદાહરણ:</code> લખો તો બોક્સ બને. <code>કારણો:</code> પછી નીચે <code>રાજકીય - લેપ નીતિ</code> લાઇનો = Mindmap; <code>નેતા | સ્થળ</code> = Table.<h4>1. શરૂઆત</h4>"📂 મારી Notes → ＋ નવી Note" દબાવી વિષય પસંદ કરો (ઇતિહાસ/ભૂગોળ…). જરૂરી ભાગો તૈયાર મળશે, ખાલી ખાનાં ભરો.'+
+'<h4>2. લખાણમાં સજાવટ</h4><code>**જાડું**</code> · <code>==પીળું==</code> · <code>__લીટી__</code> · <code>{r|લાલ}</code> (r લાલ, bl વાદળી, g લીલો, o નારંગી) · લાઇનની શરૂઆતમાં <code>- </code> યાદી, <code>1. </code> ક્રમ. અથવા ઉપરના બટન દબાવો. <b>⬌ વચ્ચે / ⬅ ડાબે / ➡ જમણે</b> લીટી ગોઠવે છે; <b>★ ● ✔ ➤</b> લીટીની આગળ ચિહ્ન મૂકે છે.'+
+'<h4>3. Mindmap</h4>મુખ્ય શબ્દ ઉપર લખો. દરેક લાઇન એક શાખા: <code>રાજકીય &gt; લેપ નીતિ; સહાયક સંધિ</code>.'+
+'<h4>4. Table</h4>ખાનામાં લખો, અથવા <code>નેતા | સ્થળ</code> જેવી લાઇનો paste કરી "આપોઆપ Table".'+
+'<h4>5. PDF / Image</h4>Preview ટૅબ → PDF (Save as PDF પસંદ કરો) અથવા Image. "નવું પાનું" ભાગથી PDF માં નવું પાનું.'+
+'<h4>6. સુરક્ષા (બહુ અગત્યનું)</h4>Notes આ ફોનના બ્રાઉઝરમાં સેવ થાય છે. બ્રાઉઝરનો data/cache સાફ કરશો તો જશે. એટલે અઠવાડિયે એક વાર "📂 મારી Notes → Backup" લો અને ફાઇલ સાચવો.'+
+'<h4>7. Student સુધી</h4>Preview માં "☁ GitHub પર મોકલો" દબાવો (પહેલાં ⚙ માં Token એક વાર ભરો). લિંક આપોઆપ કોપી થશે → Admin app માં Add New Item → લિંક paste.';
+$("hpBody").innerHTML+='<h4>8. નવું (Notes Maker 9)</h4><code>-&gt;</code> લખો → તીર → બને (<code>=&gt;</code> ⇒, <code>&lt;-&gt;</code> ↔). ઉપરના બટન: I (ત્રાંસુ), → ⇒, Mark2/3/4 (નારંગી/ગોલ્ડન/વાદળી). દરેક ખાનામાં <b>ડાબે / વચ્ચે / જમણે</b> ગોઠવણ. 📤 મોકલો માં પરીક્ષા, વિષય, પ્રકાર અને Student ને શું મળે તે પસંદ કરો. 🧪 ટેસ્ટ ટૅબમાં MCQ બનાવી મોકલો. 📂 મારી Notes માં ટિક કરી 📚 ઈ-બુક બનાવો.';
+$("hpBody").innerHTML+='<h4>9. સહાયક કીબોર્ડ (Notes Maker 15)</h4>ખાનામાં લખતાં કીબોર્ડ ઉપર શબ્દ-સૂચન આવશે: ટેપ કરતાં આખો શબ્દ લખાશે. ખોટી જોડણી હોય તો ✔ નારંગી સૂચન આવશે (તમે ટેપ કરો ત્યારે જ બદલાશે). નીચેની હરોળમાં Undo, Redo, Tab, તીર, Home/End, કૌંસ, બધું પસંદ, કૉપી, Paste. "＋ મારો શબ્દ" થી તમારા શબ્દ ઉમેરો. ઉપરના ⌨ બટનથી ચાલુ/બંધ.';
+$("bkEx").onclick=function(){$("bk").value=JSON.stringify(S());$("bk").select();try{document.execCommand("copy");toast("કોપી થયું");}catch(e){}};
+$("bkIm").onclick=function(){try{var d=JSON.parse($("bk").value);if(!d||!d.blocks)throw 0;var id=uid();d.t=Date.now();DB.docs[id]=d;DB.cur=id;load();save();$("sbDr").classList.remove("on");tab(false);toast("Import થયું");}catch(e){toast("લખાણ ખોટું છે");}};
+
+/* ---- auto note ---- */
+/* RW auto-format: plain text -> note blocks */
+function rwAuto(text){
+ var G="૦૧૨૩૪૫૬૭૮૯";text=String(text||"").replace(/[૦-૯]/g,function(c){return G.indexOf(c);}).replace(/\r/g,"");
+ var L=text.split("\n").map(function(x){return x.replace(/\s+$/,"");});
+ var out={title:"",blocks:[]},B=out.blocks,i=0,hasSum=false,hasTime=false;
+ var LAB={"સાર":"sum","સારાંશ":"sum","યુક્તિ":"trick","trick":"trick","ગૂંચવાડો":"conf","મહત્વનું":"imp","મહત્વ":"imp","ઉદાહરણ":"ex","જાણો છો":"fact","mains":"mains","સ્ત્રોત":"src","સંદર્ભ":"src","વ્યાખ્યા":"def"};
+ var YR=/\b(1[0-9]{3}|20[0-9]{2})\b/;
+ function nb(t,o){var b={t:t};for(var k in o)b[k]=o[k];B.push(b);return b;}
+ function boldYears(s){return s.replace(/((?:\d{1,2}\s+[^\s\d]+\s+)?\b(?:1[0-9]{3}|20[0-9]{2})\b)/g,"**$1**");}
+ function sentences(p){return p.split(/(?<=[.।!?])\s+/).map(function(s){return s.trim();}).filter(Boolean);}
+ // title
+ while(i<L.length&&!L[i].trim())i++;
+ if(i<L.length&&L[i].trim().length<=60&&!/[.।]$/.test(L[i].trim())&&!/^\s*[-•]/.test(L[i])&&!LAB[(L[i].split(/[:：]/)[0]||"").trim().toLowerCase()]){out.title=L[i].trim().replace(/^::[clr] ?/,"").replace(/^[★●✔➤] /,"");i++;}
+ var para=[];
+ function flush(){
+  if(!para.length)return;var p=para.join(" ").trim();para=[];if(!p)return;
+  var S=sentences(p);
+  if(!hasSum&&S.length>1&&!B.some(function(b){return b.t==="sum";})){nb("sum",{v:S[0]});hasSum=true;}
+  nb("text",{v:boldYears(p)});
+  S.forEach(function(s){if(YR.test(s))(flush.ev=flush.ev||[]).push(s);});
+ }
+ while(i<L.length){
+  var ln=L[i].trim();
+  if(!ln){flush();i++;continue;}
+  if(/^##\s+/.test(ln)){flush();nb("head",{v:ln.replace(/^##\s+/,"")});i++;continue;}
+  if(/^-{3,}\s*(page|પાનું)\s*-{3,}$/i.test(ln)){flush();nb("pg",{});i++;continue;}
+  if(/^-{3,}$/.test(ln)){flush();nb("div",{});i++;continue;}
+  if(/^(revision|રિવિઝન)( ટ્રૅકર| ટ્રેકર)?$/i.test(ln)){flush();nb("rev",{});i++;continue;}
+  if(/^અનુક્રમણિકા$/.test(ln)){flush();nb("toc",{});i++;continue;}
+  if(/^(::[clr] ?|[★●✔➤] )/.test(ln)){flush();var gl=[];while(i<L.length&&/^(::[clr] ?|[★●✔➤] )/.test(L[i].trim())){gl.push(L[i].trim());i++;}nb("text",{v:gl.join("\n")});continue;}
+   var m=/^([^:：]{1,14})[:：]\s*(.*)$/.exec(ln),key=m?m[1].trim().toLowerCase():"";
+  if(m&&m[2]&&/^(q|pyq|અવતરણ|ફોટો|photo)$/.test(key)){flush();var pp=m[2].split("|").map(function(x){return x.trim();});
+   if(key==="q")nb("qa",{q:pp[0]||"",a:pp[1]||""});
+   else if(key==="pyq")nb("pyq",{y:pp[0]||"",q:pp[1]||"",a:pp[2]||""});
+   else if(key==="અવતરણ")nb("quote",{v:pp[0]||"",by:pp[1]||""});
+   else nb("img",{src:pp[0]||"",cap:pp[1]||""});
+   i++;continue;}
+  if(m&&LAB[key]&&m[2]){flush();var ty=LAB[key];if(ty==="sum")hasSum=true;
+   if(ty==="def"){var d=m[2].split(/\s*[-–=]\s*/);nb("def",{term:d[0],v:d.slice(1).join(" - ")});}
+   else nb(ty,{v:m[2]});i++;continue;}
+  // heading ending with colon + following list lines
+  if(/[:：]$/.test(ln)&&ln.length<=50){flush();var h=ln.replace(/[:：]$/,"");i++;var items=[];
+   while(i<L.length&&L[i].trim()){items.push(L[i].trim().replace(/^[-•]\s*/,""));i++;}
+   if(!items.length)continue;
+   var hk=h.toLowerCase();
+   if(/^(પ્રક્રિયા|પગલાં|flowchart)$/.test(hk)&&items.length>=2){nb("head",{v:h});nb("flow",{v:items.join("\n")});continue;}
+   if(/^(ક્રમ|ક્રમાંક)$/.test(hk)){nb("head",{v:h});nb("num",{v:items.join("\n")});continue;}
+   if(/^(checklist|ચેકલિસ્ટ|યાદ કરો)$/.test(hk)){nb("head",{v:h});nb("check",{v:items.join("\n")});continue;}
+   if(/(તફાવત|સરખામણી|vs)/.test(hk)&&items.length>=2&&items.every(function(x){return /\|/.test(x);})){var rr=items.map(function(x){return x.split("|").map(function(c){return c.trim();});});
+    nb("head",{v:h});nb("vs",{lt:rr[0][0],rt:rr[0][1]||"",l:rr.slice(1).map(function(r){return r[0];}).join("\n"),r:rr.slice(1).map(function(r){return r[1]||"";}).join("\n")});continue;}
+   if(items.length>=2&&items.every(function(x){return /\|/.test(x);})){var tr=items.map(function(x){return x.split("|").map(function(c){return c.trim();});}),TW=Math.max.apply(null,tr.map(function(r){return r.length;}));tr=tr.map(function(r){while(r.length<TW)r.push("");return r;});nb("head",{v:h});nb("table",{rows:tr});continue;}
+   var pairs=items.filter(function(x){return /\s[-–=]\s/.test(x);}).length;
+   var yrs=items.filter(function(x){return /^(\d{1,2}\s+\S+\s+)?\d{3,4}\b/.test(x);}).length;
+   if(items.length>=2&&yrs===items.length){nb("head",{v:h});nb("time",{v:items.map(function(x){return x.replace(/\s[-–=]\s/," | ");}).join("\n")});hasTime=true;}
+   else if(items.length>=3&&pairs===items.length){nb("mind",{main:h,v:items.map(function(x){return x.replace(/\s[-–=]\s/," > ");}).join("\n")});}
+   else if(items.length>=2&&pairs===items.length){nb("head",{v:h});nb("key",{v:items.map(function(x){return x.replace(/\s[-–=]\s/," | ");}).join("\n")});}
+   else{nb("head",{v:h});nb("text",{v:items.map(function(x){return "- "+x;}).join("\n")});}
+   continue;}
+  // table lines
+  if(/\|/.test(ln)||/\t/.test(ln)){flush();var rows=[];while(i<L.length&&(/\|/.test(L[i])||/\t/.test(L[i]))){rows.push((L[i].indexOf("\t")>-1?L[i].split("\t"):L[i].split("|")).map(function(c){return c.trim();}));i++;}
+   var W=Math.max.apply(null,rows.map(function(r){return r.length;}));rows=rows.map(function(r){while(r.length<W)r.push("");return r;});nb("table",{rows:rows});continue;}
+  // bullet group
+  if(/^[-•]\s+/.test(ln)){flush();var bl=[];while(i<L.length&&/^\s*[-•]\s+/.test(L[i])){bl.push(L[i].trim());i++;}nb("text",{v:bl.join("\n")});continue;}
+  para.push(ln);i++;
+ }
+ flush();
+ if(!hasTime&&flush.ev&&flush.ev.length>=2){
+  var seen={},tl=[];flush.ev.forEach(function(s){var m2=/((?:\d{1,2}\s+[^\s\d]+\s+)?(?:1[0-9]{3}|20[0-9]{2}))/.exec(s);if(!m2)return;var lab=m2[1],ev=s.replace(lab,"").replace(/\s+/g," ").replace(/^[\s,.\-–]+/,"").replace(/^(ના રોજ|ના|માં|થી|એ)\s+/,"").replace(/[.।]$/,"");if(ev.length>70)ev=ev.slice(0,68).replace(/\s+\S*$/,"")+"…";var k=lab+ev;if(seen[k])return;seen[k]=1;tl.push(lab+" | "+ev);});
+  if(tl.length>=2){var at=B.map(function(b){return b.t;}).lastIndexOf("text")+1;B.splice(at,0,{t:"head",v:"ઘટનાક્રમ"},{t:"time",v:tl.join("\n")});}
+ }
+ delete flush.ev;
+ return out;
+}
+
+
+var CH=[["▦ Table","\nનેતા | સ્થળ | સેનાપતિ\nનામ 1 | સ્થળ 1 | સેનાપતિ 1\nનામ 2 | સ્થળ 2 | સેનાપતિ 2\n"],
+["🧠 Mindmap","\nમુખ્ય મુદ્દો:\nશાખા 1 - વિગત\nશાખા 2 - વિગત\nશાખા 3 - વિગત\n"],
+["⏱ Timeline","\nઘટનાક્રમ:\n1857 - ઘટના\n1858 - ઘટના\n"],
+["➜ Flowchart","\nપ્રક્રિયા:\nપગલું 1\nપગલું 2\nપગલું 3\n"],
+["⚖ તફાવત (A vs B)","\nતફાવત:\nડાબું શીર્ષક | જમણું શીર્ષક\nમુદ્દો 1 | મુદ્દો 1\nમુદ્દો 2 | મુદ્દો 2\n"],
+["📖 Key terms","\nમહત્વના શબ્દો:\nશબ્દ 1 - અર્થ\nશબ્દ 2 - અર્થ\n"],
+["📘 વ્યાખ્યા","\nવ્યાખ્યા: શબ્દ - અર્થ\n"],
+["🔢 ક્રમાંક યાદી","\nક્રમ:\nમુદ્દો 1\nમુદ્દો 2\nમુદ્દો 3\n"],
+["☑ Checklist","\nચેકલિસ્ટ:\nયાદ કરવાનું 1\nયાદ કરવાનું 2\n"],
+["🔠 શીર્ષક","\n## ભાગનું શીર્ષક\n"],
+["💡 યુક્તિ","\nયુક્તિ: "],["⚠ ગૂંચવાડો","\nગૂંચવાડો: "],["★ મહત્વનું","\nમહત્વનું: "],["🧩 ઉદાહરણ","\nઉદાહરણ: "],
+["🔎 જાણો છો","\nજાણો છો: "],["✍ Mains લિંક","\nMains: "],
+["❓ પ્રશ્ન-જવાબ","\nQ: પ્રશ્ન | જવાબ\n"],["📝 PYQ","\nPYQ: GPSC 2022 | પ્રશ્ન | જવાબ\n"],
+["❝ અવતરણ","\nઅવતરણ: વિધાન | કોનું\n"],["🖼 ફોટો (લિંક)","\nફોટો: https://… | ફોટા નીચે લખાણ\n"],
+["🧾 સારાંશ","\nસાર: "],["📚 સ્ત્રોત","\nસ્ત્રોત: "],
+["🔁 Revision","\nRevision\n"],["📑 અનુક્રમણિકા","\nઅનુક્રમણિકા\n"],["⤓ નવું પાનું","\n---page---\n"],["▬ લીટી","\n---\n"]];
+$("autoChips").innerHTML=CH.map(function(c,i){return '<span class="chip" data-ci="'+i+'">'+c[0]+'</span>';}).join("");
+$("autoChips").addEventListener("click",function(e){var c=e.target.closest("[data-ci]");if(!c)return;var t=$("autoTx"),ins=CH[+c.getAttribute("data-ci")][1],v=t.value,p=t.selectionStart==null?v.length:t.selectionStart;
+ if(v&&!/\n$/.test(v.slice(0,p))&&ins.charAt(0)==="\n"){ins="\n"+ins;}
+ t.value=v.slice(0,p)+ins+v.slice(p);var np=p+ins.length;t.focus();t.setSelectionRange(np,np);t.scrollTop=t.scrollHeight;});
+function autoRun(replace){
+ var tx=$("autoTx").value;if(!tx.trim()){toast("પહેલાં ઉપર લખાણ લખો");return false;}
+ var r=rwAuto(tx);if(!r.blocks.length&&!r.title){toast("કંઈ બન્યું નહીં");return false;}
+ var s;
+ if(replace){var id=uid();DB.docs[id]=blank();DB.cur=id;s=S();s.title=r.title;s.blocks=r.blocks;}
+ else{s=S();if(!s.title)s.title=r.title;s.blocks=s.blocks.concat(r.blocks);}
+ save();$("autoTx").value="";return true;
+}
+$("autoNew").onclick=function(){if(autoRun(true)){drawEd();toast("✅ Note બની ગઈ, નીચે જુઓ");var e=$("mTitle");if(e)e.scrollIntoView({block:"center"});}};
+$("autoAdd").onclick=function(){if(autoRun(false)){drawEd();toast("✅ નીચે ઉમેરાઈ");}};
+$("autoGh").onclick=function(){if(autoRun(true)){tab(true);$("ghRes").innerHTML="";openSend("notes");}};
+/* ---- RW smart keyboard helper: suggestion bar + laptop keys (works inside this page only) ---- */
+(function(){
+ var KBK="rwnotes_kb",WK="rwnotes_words";
+ var on=true;try{on=localStorage.getItem(KBK)!=="0";}catch(e){}
+ var DICT=("સિંધુ સંસ્કૃતિ|ધોળાવીરા|લોથલ|રંગપુર|સુરકોટડા|હડપ્પા|મોહેં-જો-દડો|કાલીબંગન|બનાવલી|રાખીગઢી|વૈદિક કાળ|ઋગ્વેદ|યજુર્વેદ|સામવેદ|અથર્વવેદ|ઉપનિષદ|પુરાણ|મહાજનપદ|જૈન ધર્મ|બૌદ્ધ ધર્મ|મહાવીર સ્વામી|ગૌતમ બુદ્ધ|તીર્થંકર|પાર્શ્વનાથ|ઋષભદેવ|અહિંસા|ત્રિરત્ન|પંચશીલ|અષ્ટાંગિક માર્ગ|બિંબિસાર|અજાતશત્રુ|ઉદયિન|શિશુનાગ|નંદ વંશ|મહાપદ્મનંદ|મૌર્ય વંશ|ચંદ્રગુપ્ત મૌર્ય|બિંદુસાર|અશોક|કલિંગ|કૌટિલ્ય|અર્થશાસ્ત્ર|ચાણક્ય|મેગેસ્થેનિસ|ઇન્ડિકા|શુંગ વંશ|કુષાણ|કનિષ્ક|સાતવાહન|ગુપ્ત વંશ|સમુદ્રગુપ્ત|ચંદ્રગુપ્ત બીજો|વિક્રમાદિત્ય|સ્કંદગુપ્ત|કાલિદાસ|આર્યભટ્ટ|નાલંદા|હર્ષવર્ધન|પુલકેશી બીજો|પલ્લવ|ચોલ|ચાલુક્ય|રાષ્ટ્રકૂટ|પાલ વંશ|પ્રતિહાર|દિલ્હી સલ્તનત|ગુલામ વંશ|કુતુબુદ્દીન ઐબક|ઇલ્તુત્મિશ|રઝિયા સુલતાન|બલબન|ખલજી વંશ|અલાઉદ્દીન ખલજી|તુઘલક વંશ|મોહમ્મદ બિન તુઘલક|ફિરોઝ શાહ|સૈયદ વંશ|લોદી વંશ|ઇબ્રાહિમ લોદી|મુઘલ સામ્રાજ્ય|બાબર|હુમાયુ|શેરશાહ સૂરી|અકબર|જહાંગીર|શાહજહાં|ઔરંગઝેબ|પાણીપતનું યુદ્ધ|હલ્દીઘાટી|વિજયનગર|હરિહર|બુક્કા|કૃષ્ણદેવરાય|બહમની|શિવાજી|છત્રપતિ|પેશવા|સંભાજી|અષ્ટપ્રધાન|ચોથ|સરદેશમુખ|રાયગઢ|પોર્ટુગીઝ|વાસ્કો-દ-ગામા|ડચ|ફ્રેંચ|ઇસ્ટ ઇન્ડિયા કંપની|પ્લાસીનું યુદ્ધ|બક્સરનું યુદ્ધ|રોબર્ટ ક્લાઇવ|વૉરન હેસ્ટિંગ્સ|કોર્નવોલિસ|કાયમી જમીન મહેસૂલ|લોર્ડ ડેલહાઉસી|ખાલસા નીતિ|સહાયક સંધિ|લોર્ડ વેલેસ્લી|1857 નો વિપ્લવ|મંગલ પાંડે|રાણી લક્ષ્મીબાઈ|તાત્યા ટોપે|નાનાસાહેબ|બહાદુરશાહ ઝફર|કુંવરસિંહ|લોર્ડ કેનિંગ|ભારતીય રાષ્ટ્રીય કોંગ્રેસ|દાદાભાઈ નવરોજી|ગોપાળકૃષ્ણ ગોખલે|બાળ ગંગાધર તિલક|લાલા લજપતરાય|બિપિનચંદ્ર પાલ|સ્વદેશી ચળવળ|બંગભંગ|મુસ્લિમ લીગ|હોમ રૂલ|લખનૌ કરાર|અસહકાર આંદોલન|ચૌરીચૌરા|સવિનય કાનૂનભંગ|દાંડીકૂચ|ગોળમેજી પરિષદ|ગાંધી-ઇર્વિન કરાર|પૂના કરાર|ભારત છોડો આંદોલન|ક્રિપ્સ મિશન|કેબિનેટ મિશન|માઉન્ટબેટન|સુભાષચંદ્ર બોઝ|આઝાદ હિંદ ફોજ|ભગતસિંહ|ચંદ્રશેખર આઝાદ|સરદાર વલ્લભભાઈ પટેલ|જવાહરલાલ નહેરુ|મહાત્મા ગાંધી|ખેડા સત્યાગ્રહ|બારડોલી સત્યાગ્રહ|ચંપારણ સત્યાગ્રહ|સત્યાગ્રહ|રવિશંકર મહારાજ|ઇન્દુલાલ યાજ્ઞિક|મહાગુજરાત આંદોલન|સામાજિક સુધારા|બ્રહ્મ સમાજ|આર્ય સમાજ|રામકૃષ્ણ મિશન|પ્રાર્થના સમાજ|સત્યશોધક સમાજ|રાજા રામમોહન રાય|દયાનંદ સરસ્વતી|સ્વામી વિવેકાનંદ|જ્યોતિબા ફુલે|ઈશ્વરચંદ્ર વિદ્યાસાગર|સર સૈયદ અહમદ ખાન|સતી પ્રથા|વિધવા પુનર્વિવાહ|મૈત્રક|વલભી|ચાવડા|સોલંકી|વાઘેલા|મૂળરાજ|ભીમદેવ|સિદ્ધરાજ જયસિંહ|કુમારપાળ|હેમચંદ્રાચાર્ય|વસ્તુપાળ|તેજપાળ|રાણકી વાવ|મોઢેરા સૂર્યમંદિર|અહમદશાહ|મહમૂદ બેગડો|ગુજરાત સલ્તનત|ગાયકવાડ|સયાજીરાવ|પાવાગઢ|ચાંપાનેર|"+
+ "સૌરમંડળ|બુધ|શુક્ર|પૃથ્વી|મંગળ|ગુરુ|શનિ|યુરેનસ|નેપ્ચ્યુન|ચંદ્ર|ઉપગ્રહ|પરિભ્રમણ|પરિક્રમણ|અક્ષાંશ|રેખાંશ|કર્કવૃત્ત|મકરવૃત્ત|વિષુવવૃત્ત|ધ્રુવ|ભૂકંપ|જ્વાળામુખી|સુનામી|પૂર|દુષ્કાળ|ચક્રવાત|ભૂસ્ખલન|વાતાવરણ|ક્ષોભમંડળ|સમતાપમંડળ|મધ્યમંડળ|આયનમંડળ|ઓઝોન|આબોહવા|તાપમાન|વરસાદ|ચોમાસું|ઋતુઓ|પવન|મહાસાગર|પ્રશાંત મહાસાગર|એટલાન્ટિક મહાસાગર|હિંદ મહાસાગર|આર્કટિક|ભરતી|ઓટ|ખંડ|એશિયા|આફ્રિકા|યુરોપ|ઉત્તર અમેરિકા|દક્ષિણ અમેરિકા|ઓસ્ટ્રેલિયા|એન્ટાર્કટિકા|હિમાલય|ગંગા|યમુના|બ્રહ્મપુત્ર|નર્મદા|તાપી|સાબરમતી|ભાદર|શેત્રુંજી|ગોદાવરી|કૃષ્ણા|કાવેરી|મહાનદી|સતલુજ|પશ્ચિમ ઘાટ|પૂર્વ ઘાટ|દખ્ખણનું ઠાર|થરનું રણ|કચ્છનું રણ|સૌરાષ્ટ્ર|ગિરનાર|સાપુતારા|અરવલ્લી|વિંધ્ય|સાતપુડા|જમીન|કાંપની જમીન|રેગુર|લાલ જમીન|લેટેરાઇટ|ખડકો|આગ્નેય|જળકૃત|રૂપાંતરિત|ખનીજ|કોલસો|ખનિજ તેલ|બૉક્સાઇટ|ચૂનાનો પથ્થર|લોખંડ|વનસ્પતિ|રાષ્ટ્રીય ઉદ્યાન|અભયારણ્ય|વેળાવદર|વાંસદા|નળ સરોવર|વસ્તી|સાક્ષરતા|જનજાતિ|ભીલ|ગામિત|રાઠવા|ભાષાઓ|ખેતી|કપાસ|મગફળી|તમાકુ|ઘઉં|બાજરી|શેરડી|સિંચાઈ|ઉદ્યોગ|કાપડ ઉદ્યોગ|સિમેન્ટ|ખાતર|પરિવહન|બંદર|કંડલા|મુન્દ્રા|પીપાવાવ|રેલવે|વેપાર|"+
+ "નૃત્ય|ગરબા|રાસ|ભવાઈ|તરણેતર|માધવપુર|ભાતીગળ|પટોળા|બાંધણી|અજરખ|કચ્છી ભરતકામ|નવરાત્રિ|ઉત્તરાયણ|જન્માષ્ટમી|દિવાળી|હોળી|ભવનાથનો મેળો|શામળાજીનો મેળો|ડાંગ દરબાર|સંગ્રહાલય|કચ્છ મ્યુઝિયમ|પુસ્તકાલય|નરસિંહ મહેતા|મીરાંબાઈ|પ્રેમાનંદ|અખો|દયારામ|નર્મદ|દલપતરામ|ગોવર્ધનરામ ત્રિપાઠી|કનૈયાલાલ મુનશી|ઝવેરચંદ મેઘાણી|ઉમાશંકર જોશી|પન્નાલાલ પટેલ|રઘુવીર ચૌધરી|સરસ્વતીચંદ્ર|મળેલા જીવ|યાત્રાધામ|દ્વારકા|સોમનાથ|અંબાજી|ડાકોર|પાલિતાણા|શામળાજી|ચોટીલા|બહુચરાજી|પ્રવાસન સ્થળ|સ્ટેચ્યુ ઓફ યુનિટી|કેવડિયા|ગાંધીનગર|અમદાવાદ|સુરત|વડોદરા|રાજકોટ|ભાવનગર|જામનગર|જૂનાગઢ|ભુજ|પાટણ|તહેવારો|ખાનપાન|પહેરવેશ|આદિવાસી જીવન|ગુજરાતી સાહિત્ય|રંગભૂમિ|"+
+ "બંધારણ સભા|પ્રસ્તાવના|મૂળભૂત અધિકારો|મૂળભૂત ફરજો|રાજ્યનીતિના નિર્દેશક સિદ્ધાંતો|નાગરિકતા|રાષ્ટ્રપતિ|ઉપરાષ્ટ્રપતિ|વડાપ્રધાન|મંત્રી પરિષદ|સંસદ|લોકસભા|રાજ્યસભા|અધ્યક્ષ|વિધાનસભા|રાજ્યપાલ|મુખ્યમંત્રી|સર્વોચ્ચ અદાલત|ઉચ્ચ અદાલત|ન્યાયિક સમીક્ષા|હેબિયસ કોર્પસ|મેન્ડેમસ|નાણાં પંચ|ચૂંટણી પંચ|નિયંત્રક અને મહાલેખા પરીક્ષક|મહાન્યાયવાદી|કટોકટી|રાષ્ટ્રપતિ શાસન|બંધારણીય સુધારો|પંચાયતી રાજ|નગરપાલિકા|જિલ્લા પંચાયત|તાલુકા પંચાયત|ગ્રામ પંચાયત|સરપંચ|માહિતી અધિકાર|લોકપાલ|લોકાયુક્ત|જાહેર વહીવટ|નીતિ આયોગ|સચિવાલય|કલેક્ટર|વહીવટી સુધારા|"+
+ "જૈવ વિવિધતા|ગ્રીનહાઉસ વાયુ|ગ્લોબલ વોર્મિંગ|ઓઝોન સ્તર|એસિડ વર્ષા|પ્રદૂષણ|હવા પ્રદૂષણ|જળ પ્રદૂષણ|ધ્વનિ પ્રદૂષણ|રામસર|કિઓટો પ્રોટોકોલ|પેરિસ કરાર|મોન્ટ્રિયલ પ્રોટોકોલ|પ્રોજેક્ટ ટાઇગર|એશિયાટિક સિંહ|ઘુડખર|કાળિયાર|વન્યજીવ|સંરક્ષણ|પર્યાવરણ|વિટામિન|પ્રોટીન|કાર્બોહાઇડ્રેટ|ચરબી|પ્રતિરક્ષા|રોગો|સ્કર્વી|રિકેટ્સ|યકૃત|સ્વાદુપિંડ|હૃદય|ફેફસાં|કિડની|ધ્વનિ|પ્રકાશ|વિદ્યુત|ચુંબકત્વ|ઊર્જા|સૌર ઊર્જા|પવન ઊર્જા|પરમાણુ ઊર્જા|ઇસરો|ડીઆરડીઓ|ચંદ્રયાન|મંગળયાન|આદિત્ય|ગગનયાન|સાયબર સુરક્ષા|ફિશિંગ|રેન્સમવેર|ડિજિટલ ઇન્ડિયા|આધાર|યુપીઆઇ|અર્થતંત્ર|જીડીપી|ફુગાવો|બજેટ|નાણાકીય વર્ષ|કરવેરા|જીએસટી|રિઝર્વ બેંક|રેપો રેટ|બેંકિંગ|વિદેશ વેપાર|આયાત|નિકાસ|સહકારી|અમૂલ|હરિત ક્રાંતિ|શ્વેત ક્રાંતિ|પંચવર્ષીય યોજના|ખાદ્ય સુરક્ષા|લઘુતમ ટેકાનો ભાવ|જૈવિક ખેતી|"+
+ "પ્રધાનમંત્રી|જન ધન યોજના|સ્વચ્છ ભારત|ઉજ્જવલા યોજના|આયુષ્માન ભારત|કિસાન સન્માન નિધિ|વાઇબ્રન્ટ ગુજરાત|ખેલ મહાકુંભ|સૌની યોજના|ગિફ્ટ સિટી|ઓલિમ્પિક|એશિયન ગેમ્સ|નોબેલ પુરસ્કાર|ભારતરત્ન|પદ્મ ભૂષણ|પદ્મશ્રી|જ્ઞાનપીઠ|સાહિત્ય અકાદમી|કરંટ અફેર્સ|સામાન્ય જ્ઞાન|પ્રશ્ન|જવાબ|ઉદાહરણ|વ્યાખ્યા|મહત્વનું|યુક્તિ|સારાંશ|"+
+ "Parliament|Constitution|Fundamental Rights|Directive Principles|Prelims|Mains|GPSC|UPSC|PSI|Constable|Current Affairs|GK|NCERT|Laxmikant|Government|Environment|Economy|History|Geography|Revision|Reasoning|Quantitative Aptitude|Data Interpretation").split("|");
+ var WRONG={"ધોળાવિરા":"ધોળાવીરા","સંસ્ક્રુતિ":"સંસ્કૃતિ","સંસ્કુતિ":"સંસ્કૃતિ","સંસ્ક્રૂતિ":"સંસ્કૃતિ","ભુગોળ":"ભૂગોળ","ભૂગોડ":"ભૂગોળ","બંધરણ":"બંધારણ","રાષ્ટ્રપતી":"રાષ્ટ્રપતિ","લોકશભા":"લોકસભા","રાજ્યશભા":"રાજ્યસભા","પ્રસ્તવના":"પ્રસ્તાવના","મુળભુત":"મૂળભૂત","મૂળભુત":"મૂળભૂત","મુળભૂત":"મૂળભૂત","અધીકાર":"અધિકાર","સર્વોચ":"સર્વોચ્ચ","સત્યાગૃહ":"સત્યાગ્રહ","મોર્ય":"મૌર્ય","બૌધ્ધ":"બૌદ્ધ","બોદ્ધ":"બૌદ્ધ","વેદિક":"વૈદિક","અર્થશાશ્ત્ર":"અર્થશાસ્ત્ર","વીજ્ઞાન":"વિજ્ઞાન","વિગ્યાન":"વિજ્ઞાન","પર્યાવરન":"પર્યાવરણ","વાતાવરન":"વાતાવરણ","ભુકંપ":"ભૂકંપ","જ્વાલામુખી":"જ્વાળામુખી","પ્રદુષણ":"પ્રદૂષણ","ઉધોગ":"ઉદ્યોગ","પરીવહન":"પરિવહન","સિંચાઇ":"સિંચાઈ","અભ્યારણ્ય":"અભયારણ્ય","રાસ્ટ્રીય":"રાષ્ટ્રીય","Parliment":"Parliament","Constituion":"Constitution","Goverment":"Government","Enviroment":"Environment","Economcy":"Economy","Histroy":"History","Geograpy":"Geography","Prilims":"Prelims","Currant":"Current"};
+ var bar=$("sgb"),S1=$("sgS"),K1=$("sgK"),el=null,H=new WeakMap(),raf=0;
+ var WC="\\u0A80-\\u0AFF\\u200C\\u200DA-Za-z0-9";
+ var reCur=new RegExp("(["+WC+"]+)$"),rePrev=new RegExp("(["+WC+"]+)([ \\t]+)$"),reTwo=new RegExp("(["+WC+"]+) (["+WC+"]+)$");
+ var custom=[];try{custom=JSON.parse(localStorage.getItem(WK)||"[]")||[];}catch(e){}
+ var learned=[],learnAt=0;
+ function learn(){
+  if(Date.now()-learnAt<20000)return;learnAt=Date.now();
+  var cnt={},re=new RegExp("["+WC+"]{3,}","g");
+  Object.keys(DB.docs).forEach(function(id){var t=docText(DB.docs[id]),m;re.lastIndex=0;while((m=re.exec(t))){cnt[m[0]]=(cnt[m[0]]||0)+1;}});
+  learned=Object.keys(cnt).filter(function(w){return cnt[w]>=2&&!WRONG[w];}).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,3000);
+ }
+ function isText(t){return !!t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&/^(text|search)?$/.test(t.type||"text"))&&!t.readOnly);}
+ function hist(t){var h=H.get(t);if(!h){h={a:[{v:t.value,c:t.value.length}],i:0};H.set(t,h);}return h;}
+ function snap(t){var h=hist(t),cur=h.a[h.i];if(cur.v===t.value)return;h.a=h.a.slice(0,h.i+1);h.a.push({v:t.value,c:t.selectionStart==null?t.value.length:t.selectionStart});if(h.a.length>80)h.a.shift();h.i=h.a.length-1;}
+ function fire(t){t.dispatchEvent(new Event("input",{bubbles:true}));}
+ function setVal(t,v,c){t.value=v;try{t.setSelectionRange(c,c);}catch(e){}fire(t);}
+ function ins(t,txt,back){var s=t.selectionStart==null?t.value.length:t.selectionStart,e=t.selectionEnd==null?s:t.selectionEnd;t.setRangeText(txt,s,e,"end");var c=t.selectionStart-(back||0);try{t.setSelectionRange(c,c);}catch(x){}fire(t);}
+ function sugg(){
+  var out=[],seen={};if(!el)return out;
+  var v=el.value,p=el.selectionStart==null?v.length:el.selectionStart,b=v.slice(0,p),m=reCur.exec(b);
+  function add(o){var k=o.rep;if(seen[k])return;seen[k]=1;out.push(o);}
+  if(m){
+   var w=m[1],wl=w.toLowerCase(),st=p-w.length;
+   if(WRONG[w])add({show:"✔ "+WRONG[w],rep:WRONG[w]+" ",s:st,e:p,fx:1});
+   if(w.length>=2){
+    var two=reTwo.exec(b),tw=two?two[0].toLowerCase():"";
+    [custom,DICT,learned].forEach(function(L){L.forEach(function(c){if(out.length>=8)return;var cl=c.toLowerCase();
+     if(cl.indexOf(wl)===0&&c!==w)add({show:c,rep:c+" ",s:st,e:p});
+     else if(tw&&c.indexOf(" ")>0&&cl.indexOf(tw)===0&&c.toLowerCase()!==tw)add({show:c,rep:c+" ",s:p-two[0].length,e:p});});});
+   }
+  }else{
+   var pm=rePrev.exec(b);
+   if(pm&&WRONG[pm[1]]){var s2=p-pm[0].length;add({show:"✔ "+WRONG[pm[1]],rep:WRONG[pm[1]],s:s2,e:s2+pm[1].length,fx:1});}
+  }
+  return out.slice(0,8);
+ }
+ function draw(){
+  raf=0;if(!on||!el){return;}
+  var L=sugg();
+  S1.innerHTML=L.length?L.map(function(o,i){return '<button class="'+(o.fx?"fx":"")+'" data-sg="'+i+'">'+esc(o.show)+'</button>';}).join(""):'<span style="color:#854F0B;font-size:13px;padding:8px 4px">શબ્દ લખો, સૂચન અહીં આવશે…</span>';
+  S1._L=L;
+ }
+ function later(){if(!raf)raf=requestAnimationFrame(draw);}
+ function place(){var vv=window.visualViewport;if(!vv){bar.style.bottom="0px";return;}bar.style.bottom=Math.max(0,window.innerHeight-(vv.height+vv.offsetTop))+"px";}
+ function show(){if(!on||!el){bar.style.display="none";document.body.classList.remove("sgon");return;}bar.style.display="block";document.body.classList.add("sgon");place();later();}
+ function hide(){bar.style.display="none";document.body.classList.remove("sgon");}
+ var KEYS=[["↶ Undo","undo"],["↷ Redo","redo"],["→","ar"],["⇒","ar2"],["|","|"],["-","- "],["Tab","tab"],["←","l"],["→ કર્સર","r"],["↑","u"],["↓","d"],["Home","home"],["End","end"],["⌫ શબ્દ","bw"],["( )","()"],["[ ]","[]"],["“ ”","“”"],["બધું પસંદ","sel"],["કૉપી","cp"],["Paste","ps"],["＋ મારો શબ્દ","addw"],["✕ બંધ","hide"]];
+ K1.innerHTML=KEYS.map(function(k,i){return '<button data-k="'+i+'">'+esc(k[0])+'</button>';}).join("");
+ function key(k){
+  var t=el;if(!t)return;var v=t.value,s=t.selectionStart==null?v.length:t.selectionStart,e=t.selectionEnd==null?s:t.selectionEnd;
+  if(k==="undo"){var h=hist(t);if(h.i>0){h.i--;var a=h.a[h.i];setVal(t,a.v,a.c);}else toast("વધુ પાછળ નથી");}
+  else if(k==="redo"){var h2=hist(t);if(h2.i<h2.a.length-1){h2.i++;var a2=h2.a[h2.i];setVal(t,a2.v,a2.c);}else toast("વધુ આગળ નથી");}
+  else if(k==="ar")ins(t," → ");else if(k==="ar2")ins(t," ⇒ ");
+  else if(k==="|")ins(t," | ");else if(k==="- ")ins(t,"- ");
+  else if(k==="tab")ins(t,"    ");
+  else if(k==="l"){var n=Math.max(0,s-1);t.setSelectionRange(n,n);}
+  else if(k==="r"){var n2=Math.min(v.length,e+1);t.setSelectionRange(n2,n2);}
+  else if(k==="u"||k==="d"){var ls=v.lastIndexOf("\n",s-1)+1,col=s-ls,pos;
+   if(k==="u"){if(ls===0)pos=0;else{var ps=v.lastIndexOf("\n",ls-2)+1;pos=Math.min(ps+col,ls-1);}}
+   else{var le=v.indexOf("\n",s);if(le<0)pos=v.length;else{var ne=v.indexOf("\n",le+1);if(ne<0)ne=v.length;pos=Math.min(le+1+col,ne);}}
+   t.setSelectionRange(pos,pos);}
+  else if(k==="home"){var h3=v.lastIndexOf("\n",s-1)+1;t.setSelectionRange(h3,h3);}
+  else if(k==="end"){var e3=v.indexOf("\n",s);if(e3<0)e3=v.length;t.setSelectionRange(e3,e3);}
+  else if(k==="bw"){if(s!==e){t.setRangeText("",s,e,"end");fire(t);}else{var bb=v.slice(0,s),mm=/(\s*[^\s]+\s*)$/.exec(bb);if(mm){var st=s-mm[1].length;t.setRangeText("",st,s,"end");fire(t);}}}
+  else if(k==="()")ins(t,"()",1);else if(k==="[]")ins(t,"[]",1);else if(k==="“”")ins(t,"“”",1);
+  else if(k==="sel"){t.select();}
+  else if(k==="cp"){var tx=v.slice(s,e)||v;copyText(tx,"કોપી થયું");}
+  else if(k==="ps"){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(x){if(x){t.focus();ins(t,x);}else toast("ક્લિપબોર્ડ ખાલી છે");},function(){toast("Paste માટે ખાનું દબાવી પકડી Paste કરો");});}else toast("Paste માટે ખાનું દબાવી પકડી Paste કરો");}
+  else if(k==="addw"){var nw=prompt("તમારો શબ્દ / નામ ઉમેરો (સૂચનમાં આવશે)");if(nw&&nw.trim()){custom.unshift(nw.trim());custom=custom.filter(function(x,i){return custom.indexOf(x)===i;}).slice(0,500);try{localStorage.setItem(WK,JSON.stringify(custom));}catch(x){}toast("ઉમેરાયો: "+nw.trim());}}
+  else if(k==="hide"){on=false;try{localStorage.setItem(KBK,"0");}catch(x){}hide();toast("સહાયક કીબોર્ડ બંધ. ⌨ દબાવી ચાલુ કરો");return;}
+  try{t.focus();}catch(x){}
+  later();
+ }
+ bar.addEventListener("mousedown",function(e){e.preventDefault();});
+ S1.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!el)return;var o=S1._L&&S1._L[+b.getAttribute("data-sg")];if(!o)return;
+  var t=el,v=t.value,np=o.s+o.rep.length;
+  t.setRangeText(o.rep,o.s,o.e,"end");try{t.setSelectionRange(np,np);}catch(x){}
+  fire(t);try{t.focus();}catch(x){}later();});
+ K1.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;key(KEYS[+b.getAttribute("data-k")][1]);});
+ document.addEventListener("focusin",function(e){var t=e.target;if(!isText(t))return;el=t;hist(t);learn();show();});
+ document.addEventListener("focusout",function(){setTimeout(function(){if(!isText(document.activeElement)){el=null;hide();}},250);});
+ document.addEventListener("input",function(e){if(e.target===el){snap(el);later();}});
+ document.addEventListener("selectionchange",function(){if(el&&document.activeElement===el)later();});
+ document.addEventListener("keyup",function(e){if(e.target===el)later();});
+ if(window.visualViewport){window.visualViewport.addEventListener("resize",place);window.visualViewport.addEventListener("scroll",place);}
+ $("bKb").onclick=function(){on=!on;try{localStorage.setItem(KBK,on?"1":"0");}catch(e){}toast(on?"⌨ સહાયક કીબોર્ડ ચાલુ":"⌨ સહાયક કીબોર્ડ બંધ");if(on&&isText(document.activeElement)){el=document.activeElement;show();}else hide();};
+ window.RWKB={sugg:sugg,DICT:DICT,WRONG:WRONG};
+})();
+
+window.addEventListener("beforeprint",function(){drawPv();});
+window.addEventListener("beforeunload",function(){try{save();}catch(e){}});
+
+/* ---------- ઈ-બુક લેખક ---------- */
+(function(){
+ var T=$("ewT"),SU=$("ewS"),X=$("ewX"),un=[],ign={};
+ var WR={"ધોળાવિરા":"ધોળાવીરા","સંસ્ક્રુતિ":"સંસ્કૃતિ","સંસ્કુતિ":"સંસ્કૃતિ","સંસ્ક્રૂતિ":"સંસ્કૃતિ","ભુગોળ":"ભૂગોળ","ભૂગોડ":"ભૂગોળ","બંધરણ":"બંધારણ","રાષ્ટ્રપતી":"રાષ્ટ્રપતિ","લોકશભા":"લોકસભા","રાજ્યશભા":"રાજ્યસભા","પ્રસ્તવના":"પ્રસ્તાવના","મુળભુત":"મૂળભૂત","મૂળભુત":"મૂળભૂત","મુળભૂત":"મૂળભૂત","અધીકાર":"અધિકાર","સત્યાગૃહ":"સત્યાગ્રહ","મોર્ય":"મૌર્ય","બૌધ્ધ":"બૌદ્ધ","બોદ્ધ":"બૌદ્ધ","વેદિક":"વૈદિક","અર્થશાશ્ત્ર":"અર્થશાસ્ત્ર","વીજ્ઞાન":"વિજ્ઞાન","વિગ્યાન":"વિજ્ઞાન","પર્યાવરન":"પર્યાવરણ","વાતાવરન":"વાતાવરણ","ભુકંપ":"ભૂકંપ","જ્વાલામુખી":"જ્વાળામુખી","પ્રદુષણ":"પ્રદૂષણ","ઉધોગ":"ઉદ્યોગ","પરીવહન":"પરિવહન","સિંચાઇ":"સિંચાઈ","અભ્યારણ્ય":"અભયારણ્ય","રાસ્ટ્રીય":"રાષ્ટ્રીય","હસ્તપ્રતો":"હસ્તપ્રતો","શિલાલેખો":"શિલાલેખો"};
+ var KEYW=["સિંધુ સંસ્કૃતિ","હડપ્પા","મોહેં-જો-દરો","ધોળાવીરા","લોથલ","અશોક","ચંદ્રગુપ્ત મૌર્ય","શિલાલેખ","તામ્રપત્ર","હસ્તપ્રત","પંચમાર્ક","બંધારણ","રાષ્ટ્રપતિ","લોકસભા","રાજ્યસભા","મૂળભૂત અધિકાર"];
+ var LET="\u0A80-\u0AFFA-Za-z0-9";
+ function esc2(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+ function inSpan(t,i){var ls=t.lastIndexOf("\n",i-1)+1,pre=t.slice(ls,i);return ((pre.match(/\*\*/g)||[]).length%2===1)||((pre.match(/==/g)||[]).length%2===1)||/\{(?:r|bl|g|o)\|[^}]*$/.test(pre);}
+ function wrapped(t,i,n){return inSpan(t,i);}
+ function ctx(t,i,n,after){var s0=Math.max(0,i-14),e0=Math.min(t.length,i+n+14);var pre=t.slice(s0,i).replace(/\n/g," "),mid=t.slice(i,i+n),post=t.slice(i+n,e0).replace(/\n/g," ");if(s0>0)pre=pre.replace(/^\S*\s/,"");if(e0<t.length)post=post.replace(/\s\S*$/,"");
+  return esc(pre)+(after?'<s>'+esc(mid)+'</s> → <u>'+esc(after)+'</u>':'<mark>'+esc(mid)+'</mark>')+esc(post);}
+ function scan(){
+  var t=X.value,L=[];function add(k,key,c,fn){if(ign[key])return;L.push({k:k,key:key,c:c,fn:fn});}
+  Object.keys(WR).forEach(function(w){if(w===WR[w])return;var re=new RegExp("(?<!["+LET+"])"+esc2(w)+"(?!["+LET+"])"),m=re.exec(t);if(m)add("જોડણી","sp:"+w,ctx(t,m.index,w.length,WR[w]),function(x){return x.replace(new RegExp("(?<!["+LET+"])"+esc2(w)+"(?!["+LET+"])","g"),WR[w]);});});
+  var m1=/(\S)  +(?=\S)/.exec(t);if(m1)add("જગ્યા","dsp","શબ્દો વચ્ચે બે-ત્રણ ખાલી જગ્યા → એક",function(x){return x.replace(/(\S)  +(?=\S)/g,"$1 ");});
+  var m2=/ +([,;।?!.])/.exec(t);if(m2)add("જગ્યા","spc",ctx(t,m2.index,m2[0].length,m2[1]),function(x){return x.replace(/ +([,;।?!.])/g,"$1");});
+  var seen={},re3=/(?:ઈ\.પૂ\.|ઈ\.સ\.)\s?\d{1,4}(?:મી|લી|ની)?(?:\s?સદી)?|\d{1,2}(?:મી|લી)\s?સદી|\b(?:1[0-9]{3}|20[0-9]{2})\b/g,m;
+  while((m=re3.exec(t))){var w=m[0];if(seen[w]||wrapped(t,m.index,w.length))continue;seen[w]=1;(function(w,i){add("વર્ષ / સદી","yr:"+w,ctx(t,i,w.length),function(x){var p=x.indexOf(w);while(p>=0&&wrapped(x,p,w.length))p=x.indexOf(w,p+w.length);return p<0?x:x.slice(0,p)+"=="+w+"=="+x.slice(p+w.length);});})(w,m.index);}
+  var re4=/સૌથી\s[^\s,.;।)]+|સૌપ્રથમ|એકમાત્ર/g,seen4={};
+  while((m=re4.exec(t))){var w4=m[0];if(seen4[w4]||wrapped(t,m.index,w4.length))continue;seen4[w4]=1;(function(w,i){add("ખાસ શબ્દ","sup:"+w,ctx(t,i,w.length),function(x){var p=x.indexOf(w);while(p>=0&&wrapped(x,p,w.length))p=x.indexOf(w,p+w.length);return p<0?x:x.slice(0,p)+"=="+w+"=="+x.slice(p+w.length);});})(w4,m.index);}
+  var re5=/^([ \t]*- )([^:\n*=]{2,26}):(?=\s)/gm,seen5={};
+  while((m=re5.exec(t))){var tm=m[2];if(seen5[tm])continue;seen5[tm]=1;(function(tm,i){add("મુખ્ય શબ્દ (જાડું)","lead:"+tm,ctx(t,i+m[1].length,tm.length+1),function(x){var rg=new RegExp("^([ \\t]*- )"+esc2(tm)+":(?=\\s)","gm");return x.replace(rg,"$1**"+tm+":**");});})(tm,m.index);}
+  function okb(t,p,n){var pc=t.charAt(p-1),nc=t.charAt(p+n),R=/[\u0A80-\u0AFFA-Za-z0-9]/;return !(pc&&R.test(pc))&&!(nc&&R.test(nc));}
+  KEYW.forEach(function(w){var p=t.indexOf(w);while(p>=0&&(wrapped(t,p,w.length)||!okb(t,p,w.length)))p=t.indexOf(w,p+w.length);if(p>=0&&!/\*\*[^*\n]*$/.test(t.slice(Math.max(0,p-30),p).split("\n").pop())){add("મુખ્ય શબ્દ (જાડું)","kw:"+w,ctx(t,p,w.length),function(x){var q=x.indexOf(w);while(q>=0&&(wrapped(x,q,w.length)||!okb(x,q,w.length)))q=x.indexOf(w,q+w.length);return q<0?x:x.slice(0,q)+"**"+w+"**"+x.slice(q+w.length);});}});
+  return L;}
+ var cur=[];
+ function show(){var h=cur.length?"":'<p class="hint">કોઈ સુધારો મળ્યો નહીં 👍 (અથવા બધા થઈ ગયા)</p>';
+  cur.forEach(function(x,i){h+='<div class="sgi"><span class="k">'+x.k+'</span><div class="c">'+x.c+'</div><div class="b"><button class="sm go" data-sg="k" data-i="'+i+'">✅ રાખો</button><button class="sm" data-sg="d" data-i="'+i+'">❌ કાઢો</button></div></div>';});
+  $("sgL").innerHTML=h;}
+ function run(){cur=scan();show();}
+ function setX(v){un.push(X.value);if(un.length>40)un.shift();X.value=v;sync();}
+ $("sgL").addEventListener("click",function(e){var b=e.target.closest("[data-sg]");if(!b)return;var i=+b.getAttribute("data-i"),x=cur[i];if(!x)return;
+  if(b.getAttribute("data-sg")==="k"){setX(x.fn(X.value));run();}else{ign[x.key]=1;cur.splice(i,1);show();}});
+ $("sgRe").onclick=function(){ign={};run();};
+ $("sgAll").onclick=function(){var v=X.value;cur.forEach(function(x){v=x.fn(v);});if(v!==X.value)setX(v);run();toast("✅ બધા સુધારા થયા");};
+ $("sgUn").onclick=function(){if(!un.length){toast("પાછું લેવા જેવું કંઈ નથી");return;}X.value=un.pop();sync();run();};
+ $("sgPv").onclick=function(){tab(true);};$("ewPv").onclick=function(){tab(true);};
+ $("ewSg").onclick=function(){tab("tm");run();};$("tTm").addEventListener("click",run);
+ /* parse */
+ function parse(raw){var L=raw.replace(/\r/g,"").split("\n"),B=[],buf=[],i=0;
+  function fl(){if(buf.length){B.push({t:"text",v:buf.join("\n")});buf=[];}}
+  while(i<L.length){var ln=L[i],tt=ln.trim();
+   if(/^---page---$/i.test(tt)){fl();B.push({t:"pg"});i++;continue;}
+   if(/^##\s+/.test(tt)){fl();B.push({t:"head",v:tt.replace(/^##\s+/,"")});i++;continue;}
+   var mm=/^@mindmap\s+(.*)$/.exec(tt);
+   if(mm){fl();var ml=[];i++;while(i<L.length&&L[i].trim()){ml.push(L[i].trim());i++;}B.push({t:"mind",main:mm[1],v:ml.join("\n")});continue;}
+   var ph=/^@photo\s+(\S+)\s*\|?\s*(.*)$/.exec(tt);
+   if(ph){fl();var im=S().imgs||{};B.push({t:"img",src:im[ph[1]]||ph[1],cap:ph[2]});i++;continue;}
+   if(tt.indexOf("|")>0){var g=[];
+while(i<L.length&&L[i].indexOf("|")>0){g.push(L[i]);i++;}
+    if(g.length>=2){fl();B.push({t:"table",rows:g.map(function(r){return r.split("|").map(function(c){return c.trim();});})});}else buf.push(g[0]);continue;}
+   if(!tt){fl();i++;continue;}
+   buf.push(ln.replace(/\s+$/,""));i++;}
+  fl();return B;}
+ function sync(){var s=S();s.title=T.value;s.sub=SU.value;s.raw=X.value;s.sty=$("ewSt").value;s.ta=s.sty==="b"?"l":"c";s.tags={pre:false,mains:false,often:false};s.pyq="";s.wm="0";s.blocks=parse(X.value);s.t=Date.now();save();}
+ T.addEventListener("input",sync);SU.addEventListener("input",sync);X.addEventListener("input",sync);$("ewSt").addEventListener("change",function(){sync();});
+ function rawOf(s){return (s.blocks||[]).map(function(b){return b.t==="head"?"## "+(b.v||""):b.t==="pg"?"---page---":b.t==="table"?(b.rows||[]).map(function(r){return r.join(" | ");}).join("\n"):(b.v||"");}).join("\n\n");}
+
+ function insAt(txt){var p=X.selectionStart==null?X.value.length:X.selectionStart,v=X.value;if(p>0&&v.charAt(p-1)!=="\n")txt="\n"+txt;X.value=v.slice(0,p)+txt+v.slice(p);var np=p+txt.length;X.focus();try{X.setSelectionRange(np,np);}catch(e){}sync();}
+ $("ewTb").onclick=function(){insAt("સાધન | શેના પર | ખાસ યાદ રાખો\nઉદાહરણ | વિગત | નોંધ\n\n");};
+ $("ewMm").onclick=function(){insAt("@mindmap મુખ્ય શબ્દ\nશાખા 1 -> ઉપશાખા અ; ઉપશાખા બ\nશાખા 2 -> ઉપશાખા ક\n\n");};
+ $("ewPh").onclick=function(){$("ewPf").click();};
+ $("ewPf").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var mx=900,k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);var id="p"+Date.now().toString(36),s=S();s.imgs=s.imgs||{};s.imgs[id]=c.toDataURL("image/jpeg",0.78);insAt("@photo "+id+" | ફોટોનું શીર્ષક\n\n");toast("✅ ફોટો ઉમેરાયો");};im.onerror=function(){toast("ફોટો ખુલ્યો નહીં");};im.src=fr.result;};fr.readAsDataURL(f);};
+
+ $("ewPg").onclick=function(){insAt("---page---\n\n");};
+ $("ewRv").onclick=function(){var s=S(),h='<div class="hd" style="text-align:left"><h2>'+esc((s.title||"Revision")+" · Revision")+'</h2><small>ફક્ત Mark / રંગ કરેલા મુદ્દા</small></div>',n=0,pend="",RX=/==|\{(?:r|bl|g|o|ho|hg|hb|hy)\|/;
+  (s.blocks||[]).forEach(function(b){
+   if(b.t==="head"){pend='<div class="bk"><h3 class="h">'+rt(b.v)+'</h3></div>';return;}
+   if(typeof b.v!=="string")return;
+   var L=b.v.split("\n").filter(function(l){return RX.test(l);});
+   if(L.length){h+=pend+'<div class="bk">'+rt(L.join("\n"))+'</div>';pend="";n++;}});
+  if(!n){toast("પહેલાં થોડું Mark કે રંગ કરો, પછી અહીં દેખાશે");return;}
+  h+='<div class="ft">REAL WORLD · Revision</div>';
+  OVR={title:(s.title||"Revision")+" · Revision",html:h,fs:"m",wm:false,sty:s.sty||"b"};tab(true);toast("⚡ Revision પાનું તૈયાર — PDF/Image બનાવી શકાય");};
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+ var _de=drawEd;drawEd=function(){_de();var s=S();if(s.raw==null)s.raw=rawOf(s);if(!s.sty){s.sty="b";s.ta="l";}$("ewSt").value=s.sty;if(T.value!==(s.title||""))T.value=s.title||"";if(SU.value!==(s.sub||""))SU.value=s.sub||"";if(X.value!==s.raw)X.value=s.raw;un=[];};
+})();
+load();drawEd();
+window.RWN={S:S,DB:function(){return DB;},sheetHTML:sheetHTML,newBlock:newBlock,drawEd:drawEd,drawPv:drawPv,save:save,tab:tab,TT:TT,parseTest:parseTest,rt:rt,renderSheet:renderSheet,makePdf:makePdf};
+</script>
+</body>
+</html>
