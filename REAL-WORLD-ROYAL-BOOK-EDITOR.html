@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#12243d">
+<title>REAL WORLD Royal Book Editor</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:#e9edf2;color:#1e293b}
+:root{--navy:#12243d;--gold:#d4a33b;--gold2:#f2d58c}
+header{height:52px;background:linear-gradient(100deg,#10213a,#213b5d);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 11px;box-shadow:0 2px 8px #0002}
+.brand{font-weight:800;letter-spacing:.5px;font-size:14px;color:#f4d68d}.sub{font-size:9px;color:#e9dfc9;font-weight:400;letter-spacing:1px}
+.actions{display:flex;gap:5px}.actions button{background:#d4a33b;color:#17243a;border:0;border-radius:7px;padding:7px 9px;font-weight:800;font-size:11px}
+.toolbar{background:#fff;border-bottom:1px solid #d9dee6;padding:6px 6px 5px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.tool{height:34px;border:1px solid #e0e5eb;border-radius:7px;background:#f8fafc;color:#24364c;font-weight:700;font-size:13px;display:grid;place-items:center;padding:0;min-width:0}
+.tool:active,.tool.active{background:#fff1cf;border-color:#d4a33b}.tool small{font-size:8px;font-weight:500;line-height:1}
+.selects{height:36px;background:white;border-bottom:1px solid #d9dee6;display:flex;gap:5px;align-items:center;padding:3px 6px}
+select,input[type=number]{border:1px solid #dce2e9;border-radius:6px;background:#fff;padding:5px 4px;font-size:11px;color:#24364c;min-width:0}
+#font{flex:1}#size{width:52px}#color{width:31px;height:28px;padding:1px;border:0;background:none}#highlight{width:31px;height:28px;padding:1px;border:0;background:none}
+.canvas{height:calc(100dvh - 52px - 80px - 36px - 25px);overflow:auto;padding:9px 8px 10px;display:flex;justify-content:center}
+.paper{width:min(100%,650px);min-height:100%;background:#fffdf7;border:5px double #c99a37;outline:1px solid #ead9ad;outline-offset:-9px;box-shadow:0 3px 14px #25364a22;padding:22px 17px 28px;position:relative}
+.paper:before,.paper:after{content:"✦";position:absolute;color:#c39432;font-size:16px}.paper:before{top:7px;left:10px}.paper:after{top:7px;right:10px}
+#page{min-height:100%;outline:none;font-size:16px;line-height:1.8;overflow-wrap:anywhere;white-space:normal;direction:auto}
+#page:empty:before{content:"અહીં ટચ કરો અને તમારી માહિતી લખવાનું શરૂ કરો...";color:#a1a1aa}
+#page h1{font-size:26px;color:#9a6817;text-align:center;border-bottom:2px solid #d4a33b;padding-bottom:8px;margin:8px 0 14px}
+#page h2{font-size:20px;color:#9a6817;margin:14px 0 7px}
+#page blockquote{margin:10px 0;padding:9px 12px;border-left:4px solid #d4a33b;background:#fff4d9;color:#5d481f}
+#page table{border-collapse:collapse;width:100%;margin:8px 0}#page td,#page th{border:1px solid #caa45c;padding:5px}
+.status{height:25px;background:#f8fafc;border-top:1px solid #dce2e9;padding:4px 9px;font-size:10px;color:#64748b;display:flex;justify-content:space-between}
+#page[contenteditable=true]{-webkit-user-select:text;user-select:text}
+@media(max-height:700px){.toolbar{gap:3px;padding:4px}.tool{height:30px}.canvas{height:calc(100dvh - 52px - 72px - 36px - 25px)}.paper{padding:18px 14px 22px}}
+</style></head>
+<body>
+<header><div><div class="brand">✦ REAL WORLD</div><div class="sub">ROYAL BOOK EDITOR</div></div><div class="actions"><button onclick="saveDoc()">SAVE</button><button onclick="exportPDF()">PDF</button></div></header>
+<div class="toolbar" aria-label="Formatting toolbar">
+<button class="tool" title="Bold" onclick="cmd('bold')"><b>B</b></button>
+<button class="tool" title="Italic" onclick="cmd('italic')"><i>I</i></button>
+<button class="tool" title="Underline" onclick="cmd('underline')"><u>U</u></button>
+<button class="tool" title="Heading 1" onclick="block('h1')">H1</button>
+<button class="tool" title="Heading 2" onclick="block('h2')">H2</button>
+<button class="tool" title="Highlight" onclick="highlight()">🖍</button>
+<button class="tool" title="Text colour" onclick="$('color').click()">A◉</button>
+<button class="tool" title="Left align" onclick="cmd('justifyLeft')">⇤</button>
+<button class="tool" title="Center" onclick="cmd('justifyCenter')">≡</button>
+<button class="tool" title="Right align" onclick="cmd('justifyRight')">⇥</button>
+<button class="tool" title="Justify" onclick="cmd('justifyFull')">☷</button>
+<button class="tool" title="Left to right" onclick="direction('ltr')">L→R</button>
+<button class="tool" title="Right to left" onclick="direction('rtl')">R→L</button>
+<button class="tool" title="Bullet list" onclick="cmd('insertUnorderedList')">• List</button>
+<button class="tool" title="Number list" onclick="cmd('insertOrderedList')">1. List</button>
+<button class="tool" title="Indent" onclick="cmd('indent')">⇥+</button>
+<button class="tool" title="Outdent" onclick="cmd('outdent')">⇤−</button>
+<button class="tool" title="Quote" onclick="quote()">❝</button>
+<button class="tool" title="Insert table" onclick="table()">▦</button>
+<button class="tool" title="Insert image" onclick="$('image').click()">▧</button>
+</div>
+<div class="selects">
+<select id="font" onchange="setFont(this.value)"><option value="Noto Sans Gujarati">Noto Sans Gujarati</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Nirmala UI">Nirmala UI</option></select>
+<select id="size" aria-label="Font size" onchange="setSize(this.value)"><option>12</option><option>14</option><option selected>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>40</option></select>
+<input id="color" type="color" value="#202938" title="Text colour" onchange="cmd('foreColor',this.value)">
+<input id="highlight" type="color" value="#fff09a" title="Highlight colour" onchange="cmd('hiliteColor',this.value)">
+<select id="spacing" title="Line spacing" onchange="document.execCommand('styleWithCSS',false,true);document.execCommand('formatBlock',false,'p');$('page').style.lineHeight=this.value"><option value="1.4">Line 1.4</option><option value="1.6" selected>Line 1.6</option><option value="1.8">Line 1.8</option><option value="2">Line 2</option></select>
+</div>
+<div class="canvas"><div class="paper"><div id="page" contenteditable="true" spellcheck="true" autocapitalize="sentences"></div></div></div>
+<div class="status"><span id="msg">લખવાનું શરૂ કરો • લખાણ આપમેળે સેવ થશે</span><span id="count">0 શબ્દ</span></div>
+<input id="image" type="file" accept="image/*" hidden onchange="insertImage(event)">
+<script>
+const $=id=>document.getElementById(id),page=$('page');let savedRange=null;
+function remember(){let s=getSelection();if(s&&s.rangeCount)savedRange=s.getRangeAt(0).cloneRange()}
+page.addEventListener('keyup',remember);page.addEventListener('mouseup',remember);page.addEventListener('input',()=>{remember();autoSave();countWords()});
+function restore(){if(savedRange){let s=getSelection();s.removeAllRanges();s.addRange(savedRange)}page.focus()}
+function cmd(name,val=null){restore();document.execCommand(name,false,val);remember();autoSave()}
+function block(tag){restore();document.execCommand('formatBlock',false,tag);remember();autoSave()}
+function setFont(v){restore();document.execCommand('fontName',false,v);remember();autoSave()}
+function setSize(v){restore();document.execCommand('fontSize',false,'7');page.querySelectorAll('font[size="7"]').forEach(e=>{e.removeAttribute('size');e.style.fontSize=v+'px'});remember();autoSave()}
+function highlight(){cmd('hiliteColor',$('highlight').value)}
+function direction(d){restore();document.execCommand('styleWithCSS',false,true);document.execCommand('justifyLeft',false);let s=getSelection();if(s&&s.rangeCount){let n=s.anchorNode&&s.anchorNode.parentElement;if(n&&page.contains(n))n.dir=d;else page.dir=d}else page.dir=d;remember();autoSave()}
+function quote(){restore();document.execCommand('formatBlock',false,'blockquote');remember();autoSave()}
+function table(){restore();let rows=prompt('કેટલી પંક્તિઓ?', '3'),cols=prompt('કેટલા કૉલમ?', '2');rows=Math.min(8,Math.max(1,parseInt(rows)||3));cols=Math.min(6,Math.max(1,parseInt(cols)||2));let t=document.createElement('table');for(let r=0;r<rows;r++){let tr=t.insertRow();for(let c=0;c<cols;c++){let td=tr.insertCell();td.innerHTML='&nbsp;'}}insertNode(t);autoSave()}
+function insertNode(n){restore();let s=getSelection();if(!s||!s.rangeCount){page.append(n);return}let r=s.getRangeAt(0);r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r);remember();page.focus()}
+function insertImage(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let img=document.createElement('img');img.src=reader.result;img.style.cssText='max-width:100%;height:auto;display:block;margin:10px auto';insertNode(img);autoSave()};reader.readAsDataURL(f);e.target.value=''}
+function countWords(){let n=(page.innerText.trim().match(/\S+/g)||[]).length;$('count').textContent=n+' શબ્દ'}
+let timer;function autoSave(){clearTimeout(timer);timer=setTimeout(()=>{localStorage.setItem('rw_royal_editor',page.innerHTML);$('msg').textContent='✓ આપમેળે સેવ થયું'},250)}
+function saveDoc(){localStorage.setItem('rw_royal_editor',page.innerHTML);$('msg').textContent='✓ સેવ થયું'}
+function exportPDF(){saveDoc();let w=window.open('','_blank');if(!w){alert('Pop-up મંજૂર કરો.');return}let content=page.innerHTML;w.document.write(`<!doctype html><html lang="gu"><head><meta charset="utf-8"><title>REAL WORLD E-BOOK</title><style>body{font-family:'Noto Sans Gujarati','Nirmala UI',Arial;padding:24px;color:#202938}main{border:6px double #c99a37;outline:1px solid #ead9ad;outline-offset:-12px;padding:24px;min-height:95vh;line-height:1.7}h1,h2{color:#9a6817}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c99a37;padding:6px}@page{size:A4;margin:15mm}</style></head><body><main>${content}</main><script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close()}
+try{page.innerHTML=localStorage.getItem('rw_royal_editor')||''}catch(e){}countWords();
+</script></body></html>
