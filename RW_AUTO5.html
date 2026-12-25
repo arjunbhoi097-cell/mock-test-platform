@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#14233F">
+<link rel="manifest" href="RW_AUTO5_manifest.json">
+<link rel="apple-touch-icon" href="RW_ADMIN_icon_192.png">
+<title>REAL WORLD · આપોઆપ નોંધ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff;color:#222;font-family:system-ui,-apple-system,"Noto Sans Gujarati","Noto Sans",Arial,sans-serif;font-size:15px}
+button,input,textarea{font:inherit}
+:root{--navy:#14233F;--gold:#C9A24D;--goldd:#A9742A;--gl:#E3C06A;--cream:#F5EFE3;--box:#FBF7EE;--ice:#E6ECF7;--rib:#14233F;--thbg:#14233F;--thfg:#E3C06A}
+.th2{--navy:#7A4310;--gold:#E8B24A;--goldd:#D2691E;--gl:#FFE9B8;--cream:#FFF6E3;--box:#FFF1D0;--ice:#FFF1D0;--rib:#E8821E;--thbg:#F6C660;--thfg:#5A3208}
+#app{display:flex;flex-direction:column;height:100%}
+#top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px}
+#top b{flex:1;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top button{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+#tabs{display:flex;border-bottom:2px solid var(--navy);background:#fff}
+#tabs button{flex:1;border:0;background:#fff;padding:11px 4px;font-size:15px;font-weight:600;color:var(--navy)}
+#tabs button.on{background:var(--navy);color:var(--gl)}
+#main{flex:1;min-height:0;position:relative}
+.pane{position:absolute;inset:0;overflow:auto;display:none}
+.pane.on{display:block}
+#p1.on{display:flex;flex-direction:column}
+#tb{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:6px;background:#F4F0E6;border-bottom:2px solid var(--navy)}
+#tb button{background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:10px 0;font-size:13.5px;font-weight:700}
+#tb button.g{background:var(--navy);color:var(--gl)}
+#tb button.y{background:#FFF6D6;border-color:var(--gold)}
+#ed{flex:1;min-height:0;width:100%;border:0;outline:0;resize:none;padding:14px 14px 80px;font-size:17px;line-height:1.7;color:#111;background:#fff}
+#edtools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+#edtools button{background:var(--navy);color:var(--gl);border:0;border-radius:22px;padding:10px 14px;font-size:14px;box-shadow:0 2px 6px #0003}
+#edtools button.l{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+#saved{position:absolute;left:12px;bottom:14px;font-size:12px;color:#5E5E5E;background:#fffd;padding:2px 6px;border-radius:6px}
+#pvbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;display:flex;gap:6px;padding:6px 8px;align-items:center}
+#pvbar button{background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
+#pvbar button.p{background:var(--navy);color:var(--gl)}
+#pvbar span{flex:1;text-align:center;font-size:12px;color:#5E5E5E}
+#pvwrap{background:#e9e9e9;padding:8px 0;min-height:100%}
+#pvhold{margin:0 auto;position:relative}
+#pages{transform-origin:top left;width:794px}
+.page{width:794px;height:1123px;background:var(--cream);position:relative;overflow:hidden;margin-bottom:14px;display:flex;flex-direction:column;color:#222}
+.page .body{flex:1;overflow:hidden;padding:26px 52px 10px}
+.hdr{display:flex;background:var(--navy)}
+.hdr .gb{background:var(--gold);color:var(--navy);width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0}
+.hdr .gb small{font-size:14px;letter-spacing:2px;font-weight:700}
+.hdr .gb big{font-size:54px;font-weight:700;line-height:1.05}
+.hdr .tt{padding:16px 24px;flex:1}
+.hdr .tt .k{font-size:15px;color:var(--gl);letter-spacing:2px}
+.hdr .tt .t{font-size:38px;font-weight:700;color:#fff;line-height:1.3;margin:3px 0}
+.stripe{height:9px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,var(--navy) 26px 36px)}
+.page.fr{padding:22px}
+.page .frm{position:absolute;inset:9px;border:3px solid var(--gold);pointer-events:none;z-index:3}
+.page .frm::after{content:"";position:absolute;inset:5px;border:1px solid var(--navy)}
+.page .cn{position:absolute;width:84px;height:84px;z-index:4;pointer-events:none}
+.cn.a{left:3px;top:3px}.cn.b{right:3px;top:3px;transform:scaleX(-1)}.cn.c{left:3px;bottom:3px;transform:scaleY(-1)}.cn.d{right:3px;bottom:3px;transform:scale(-1,-1)}
+.hdr .lg{padding:10px 22px 10px 0;display:flex;align-items:center}
+.hdr .lg svg,.hdr .lg img{width:84px;height:84px;object-fit:contain;border-radius:50%}
+.slg{display:flex;justify-content:center;margin-bottom:10px}.slg svg,.slg img{width:96px;height:96px;object-fit:contain;border-radius:50%}
+#op{position:fixed;inset:0;background:#0007;z-index:70;display:none;align-items:flex-end}
+#op.on{display:flex}
+#opp{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 16px 18px}
+#opp h3{margin:0 0 8px;color:var(--navy)}
+.og{margin:10px 0}.og b{display:block;color:var(--navy);margin-bottom:4px}
+.og label{display:block;padding:9px 4px;font-size:16px}
+.og input{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+#opp button{padding:9px 14px;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;margin-right:6px}
+#opp button.p{background:var(--navy);color:var(--gl)}
+#pvbar .ic{padding:6px 10px}
+.sep{color:var(--goldd);font-weight:700;margin:0 2px}
+.c-r{color:#D63B3B}.c-b{color:#185FA5}.c-g{color:#2E7D32}.c-o{color:#E8821E}.c-p{color:#6A3FB5}.c-k{color:#111}.c-w{color:#fff}
+.h-y{background:#FFE45C;padding:0 3px}.h-g{background:#B9E8A8;padding:0 3px}.h-p{background:#FAC4D8;padding:0 3px}.h-b{background:#B5D4F4;padding:0 3px}.h-o{background:#FFD2A0;padding:0 3px}
+.bl.ul>span:last-child{border-bottom:4px solid var(--navy);flex:1;padding-bottom:2px}
+.para.ul{border-bottom:4px solid var(--navy);padding-bottom:3px}
+.bl .d.ck{background:var(--rib);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;padding:0;margin-top:.2em;flex:none}
+.row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:6px 0}
+.row .l{flex:1.5 1 58%;min-width:0}.row .r{flex:1 1 36%;min-width:0}
+.row .r .bx{margin-top:18px}
+.tl{display:flex;align-items:stretch;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tl .tc{flex:1;min-width:110px;text-align:center;background:var(--ice);border:2px solid var(--gold);border-radius:12px;padding:8px 6px;font-size:calc(var(--fs,22px) - 2px);line-height:1.4;color:var(--navy)}
+.tl .ar{align-self:center;color:var(--goldd);font-size:22px}
+.im .cap{display:inline-block;background:var(--rib);color:#fff;border-radius:12px;padding:2px 14px;font-size:18px;margin-top:-14px;position:relative}
+.im.s{margin:0}
+.ohw{padding:26px 52px 0}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.oh .pl{background:#fff;border:2px solid var(--gold);border-radius:22px;padding:5px 20px;font-weight:700;color:var(--navy);font-size:20px}
+.oh .olg svg,.oh .olg img{width:54px;height:54px;object-fit:contain;border-radius:50%}
+.ot{text-align:center;margin:6px 0 4px}
+.ot{display:flex;align-items:center;justify-content:center;gap:6px}
+.ot .wg svg{width:70px;height:30px;display:block}.ot .wg.r{transform:scaleX(-1)}
+.oh .pl .bk svg{width:22px;height:22px;vertical-align:-4px;margin-right:6px}
+.ot .tt2{display:inline-block;background:#B8691A;color:#fff;font-size:38px;font-weight:700;border-radius:34px;padding:8px 46px;border:3px solid #E8B24A;line-height:1.3}
+.th2 .ftr{background:transparent;color:var(--navy);border-top:2px solid var(--gold);margin:0 34px 8px;padding:8px 6px}
+.th2 .ftr i{background:#fff;border:2px solid var(--gold);color:var(--navy)}
+.th2 .bx .lb{background:var(--rib);color:#fff}
+.th2 .bx{border-color:var(--goldd);background:#FFF1D0}
+.th2 .saar{background:var(--navy)}
+#p1.fbon #edtools,#p1.fbon #saved{display:none}
+#fb{display:none;background:var(--navy);padding:6px 8px}
+#fb .rw{display:flex;gap:4px;align-items:center;margin-bottom:5px;flex-wrap:nowrap}
+#fb .rw:last-child{margin-bottom:0}
+#fb i{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid #fff}
+#fb i.m{border-radius:5px}
+#fb button{background:#fff;border:0;border-radius:6px;padding:6px 11px;font-weight:700;color:var(--navy);font-size:14px}
+#fb button.x{background:#C9A24D}
+#fb .sz{color:var(--gl);font-weight:700;min-width:28px;text-align:center}
+#fb small{color:var(--gl);font-size:10.5px;width:26px;flex:none}
+.sheet{position:fixed;inset:0;background:#0007;z-index:70;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:14px 16px 18px;max-height:80%;overflow:auto}
+.sheet h3{margin:0 0 8px;color:var(--navy)}
+.sheet .nb{display:flex;gap:6px;margin:4px 0 10px}
+.sheet .nb button{flex:1;padding:12px 0;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;font-weight:700;font-size:16px}
+.sheet .nb button.on{background:var(--navy);color:var(--gl)}
+.sheet .big{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border-radius:8px;border:2px solid var(--navy);background:#fff;font-size:15px;color:var(--navy);font-weight:600}
+.sheet .go{background:var(--navy);color:var(--gl);text-align:center}
+.slim{background:var(--navy);color:var(--gl);font-size:14px;letter-spacing:1px;padding:8px 52px;display:flex;justify-content:space-between}
+.ftr{background:var(--navy);color:var(--gl);display:flex;justify-content:space-between;align-items:center;padding:8px 40px 8px 52px;font-size:15px;letter-spacing:1px}
+.ftr i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec{display:flex;align-items:center;margin:20px 0 10px;gap:0}
+.sec .mdl{width:50px;height:56px;flex:none;position:relative;z-index:2}
+.sec .mdl svg{width:50px;height:56px;display:block}
+.sec .h{background:var(--rib);color:#fff;font-weight:700;font-size:27px;padding:5px 32px 5px 36px;margin-left:-28px;border-radius:0 26px 26px 0;line-height:1.25;box-shadow:inset 0 -4px 0 #0002}
+.sec .ln{flex:1;height:3px;background:var(--gold);margin-left:8px}
+.sub{font-weight:700;color:var(--navy);font-size:25px;margin:16px 0 6px;border-left:6px solid var(--gold);padding-left:10px}
+.bl{display:flex;gap:10px;margin:7px 0;line-height:1.6;font-size:var(--fs,22px)}
+.bl .d{color:var(--goldd);flex:none;font-size:.8em;padding-top:.35em}
+.bl.s{margin-left:34px}
+.bl.s .d{color:var(--navy)}
+.bl b{color:var(--navy)}
+.num{color:var(--goldd);font-weight:700}
+.para{margin:8px 0;line-height:1.7;font-size:var(--fs,22px)}
+.bx{margin:28px 0 14px;border:2px solid var(--goldd);border-radius:16px;background:var(--box);position:relative;padding:0 16px 8px}
+.bx .lb{position:relative;margin:-20px 0 8px -4px;width:fit-content;background:var(--rib);color:#fff;font-weight:700;font-size:20px;padding:4px 16px 4px 46px;border-radius:20px;min-height:38px;max-width:calc(100% - 18px);line-height:1.2;display:flex;align-items:center}
+.bx .lb .ic{position:absolute;left:-3px;top:-3px;width:44px;height:44px;border-radius:50%;background:var(--gold);border:3px solid #fff;display:flex;align-items:center;justify-content:center}
+.bx .lb .ic svg{width:22px;height:22px}
+.bx .bl{margin:5px 0}
+.bx.y{border-color:var(--gold);background:#FFF6D6}
+.bx.y .lb{background:var(--gold);color:var(--navy)}
+.bx.y .lb .ic{background:#fff;border-color:var(--gold)}
+.saar{display:flex;margin:18px 0;background:var(--navy);color:#fff}
+.saar .a{background:var(--gold);color:var(--navy);font-weight:700;font-size:23px;padding:12px 20px;display:flex;align-items:center}
+.saar .b{padding:12px 18px;font-size:var(--fs,22px);line-height:1.6}
+table.tb{border-collapse:collapse;width:100%;margin:14px 0;font-size:calc(var(--fs,22px) - 2px)}
+table.tb th{background:var(--thbg);color:var(--thfg);padding:9px 12px;border:1.5px solid var(--thbg);text-align:left}
+table.tb td{padding:9px 12px;border:1.5px solid var(--gold);background:#fff}
+table.tb tr:nth-child(odd) td{background:var(--cream)}
+.im{text-align:center;margin:14px 0}
+.im img{max-width:100%;max-height:340px;border:3px solid #fff;outline:1.5px solid var(--gold)}
+#sl{position:fixed;inset:0;background:var(--cream);z-index:50;display:none;flex-direction:column}
+#sl.on{display:flex}
+#slbar{background:var(--navy);color:var(--gl);display:flex;align-items:center;gap:8px;padding:8px 10px}
+#slbar b{flex:1;font-size:13px;letter-spacing:1px}
+#slbar button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:6px 12px;font-size:14px}
+#slbody{flex:1;overflow:auto;padding:16px 18px;--fs:22px}
+#slbody .sec{margin-top:6px}
+#slbody .sec .h{font-size:22px}
+#slbody .sec .mdl,#slbody .sec .mdl svg{width:40px;height:45px}
+#slnav{display:flex;gap:10px;padding:10px;background:#fff;border-top:2px solid var(--navy)}
+#slnav button{flex:1;padding:14px;border:0;border-radius:10px;background:var(--navy);color:var(--gl);font-size:18px;font-weight:700}
+#slnav button.o{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+#slnav span{align-self:center;font-weight:700;color:var(--navy);min-width:54px;text-align:center}
+.slt{text-align:center;padding-top:30px}
+.slt .k{color:var(--goldd);letter-spacing:3px;font-size:14px}
+.slt .t{color:var(--navy);font-weight:700;font-size:34px;line-height:1.35;margin:14px 0;border-bottom:3px solid var(--gold);padding-bottom:14px}
+.slt .m{color:var(--goldd);font-size:17px}
+#dr{position:fixed;inset:0;background:#0007;z-index:60;display:none}
+#dr.on{display:block}
+#drp{position:absolute;left:0;top:0;bottom:0;width:86%;max-width:340px;background:#fff;display:flex;flex-direction:column}
+#drp h3{margin:0;padding:14px;background:var(--navy);color:var(--gl);font-size:16px}
+#drl{flex:1;overflow:auto}
+.it{display:flex;align-items:center;border-bottom:1px solid #eee}
+.it div{flex:1;padding:13px 12px;font-size:15px;color:var(--navy);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.it.on div{background:var(--ice);font-weight:700}
+.it button{border:0;background:none;font-size:18px;padding:12px}
+.drb{display:flex;gap:6px;padding:8px;border-top:1px solid #ddd;flex-wrap:wrap}
+.drb button{flex:1;min-width:30%;padding:10px 4px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;font-size:13px;font-weight:600}
+.drb button.p{background:var(--navy);color:var(--gl)}
+#help{display:none;padding:16px;font-size:15px;line-height:1.8}
+#help.on{display:block}
+#help h4{margin:0 0 6px;color:var(--navy)}
+#help code{background:#F4F0E6;padding:1px 6px;border-radius:4px;font-size:14px}
+@media print{
+ #op{display:none!important}
+ html,body,#app,#main,.pane{height:auto!important;overflow:visible!important;position:static!important;background:#fff!important}
+ #top,#tabs,#pvbar,#sl,#dr,#edtools,#saved,#ed,#help{display:none!important}
+ #pvwrap{background:#fff;padding:0}
+ #pvhold{height:auto!important;width:auto!important;margin:0}
+ #pages{transform:none!important}
+ .page{margin:0;page-break-after:always;break-after:page}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><button id="bMenu" aria-label="નોંધોની યાદી">☰</button><b id="ttl">REAL WORLD</b><button id="bHelp">?</button></div>
+ <div id="tabs"><button id="t1" class="on">✏️ લખો</button><button id="t2">📄 પાનાં</button><button id="t3">▶ સ્લાઇડ</button></div>
+ <div id="main">
+  <div class="pane on" id="p1">
+   <div id="tb">
+    <button data-a="h" class="g">મથાળું</button><button data-a="b" class="g">• મુદ્દો</button><button data-a="s" class="g">↳ પેટા</button><button data-a="ck" class="g">✔ ટીક</button><button data-a="bx" class="y">▭ ખાનું</button>
+    <button data-a="tbl" class="y">▦ table</button><button data-a="img">🖼 ફોટો</button><button data-a="sa">સાર</button><button data-a="fm">✨ ફોર્મેટ</button><button data-a="ul">― લીટી</button>
+   </div>
+   <textarea id="ed" spellcheck="false" placeholder="અહીં ફક્ત માહિતી લખો.&#10;&#10;પહેલી લીટી = પ્રકરણનું નામ.&#10;બાકી બધું આપોઆપ ગોઠવાશે.&#10;&#10;(નમૂનો જોવા નીચે 'નમૂનો' દબાવો)"></textarea>
+   <div id="fb">
+    <div class="rw"><small>રંગ</small><i data-c="r" style="background:#D63B3B"></i><i data-c="bl" style="background:#185FA5"></i><i data-c="g" style="background:#2E7D32"></i><i data-c="o" style="background:#E8821E"></i><i data-c="p" style="background:#6A3FB5"></i><i data-c="k" style="background:#111"></i><small style="width:36px;margin-left:2px">માર્કર</small><i class="m" data-c="hy" style="background:#FFE45C"></i><i class="m" data-c="hg" style="background:#B9E8A8"></i><i class="m" data-c="hp" style="background:#FAC4D8"></i><i class="m" data-c="hb" style="background:#B5D4F4"></i></div>
+    <div class="rw"><button data-f="b"><b>B</b></button><button data-f="u"><u>U</u></button><button data-f="m">A−</button><span class="sz" id="fbSz">22</span><button data-f="p">A+</button><button class="x" data-f="x">✕ સાફ</button></div>
+   </div>
+   <div id="saved"></div>
+   <div id="edtools"><button class="l" id="bSample">નમૂનો</button><button id="bGo">📄 પાનાં જુઓ</button></div>
+   <input type="file" id="fImg" accept="image/*" hidden>
+  </div>
+  <div class="pane" id="p2">
+   <div id="pvbar"><button id="fMinus">A−</button><button id="fPlus">A+</button><button class="ic" id="bOp">🎨</button><span id="pgInfo"></span><button class="p" id="bPdf">⤓ PDF</button></div>
+   <div id="pvwrap"><div id="pvhold"><div id="pages"></div></div></div>
+  </div>
+ </div>
+</div>
+
+<div id="sl"><div id="slbar"><button id="slX">✕</button><b id="slT"></b></div><div id="slbody"></div>
+ <div id="slnav"><button class="o" id="slP">◀</button><span id="slN"></span><button id="slNx">▶</button></div></div>
+
+<div id="dr"><div id="drp"><h3>મારી નોંધો</h3><div id="drl"></div>
+ <div class="drb"><button class="p" id="dNew">➕ નવી નોંધ</button><button id="dExp">⤓ બૅકઅપ</button><button id="dImp">⤒ પાછું લાવો</button></div></div></div>
+<div id="op"><div id="opp"><h3>પાનાની ઢબ</h3>
+ <div class="og"><b>કિનારી</b><label><input type="radio" name="ob" value="0">કોઈ નહીં</label><label><input type="radio" name="ob" value="1">સાદી સોનેરી</label><label><input type="radio" name="ob" value="2">શણગારેલી</label></div>
+ <div class="og"><b>રંગની ઢબ</b><label><input type="radio" name="ot" value="1">ભૂરી-સોનેરી</label><label><input type="radio" name="ot" value="2">નારંગી-સોનેરી</label></div>
+ <div class="og"><b>લોગો</b><label><input type="radio" name="ol" value="1">REAL WORLD નિશાન</label><label><input type="radio" name="ol" value="2">મારો લોગો</label><button id="bLogo">લોગો પસંદ કરો</button><label><input type="radio" name="ol" value="0">કોઈ નહીં</label></div>
+ <button class="p" id="opX">બરાબર</button></div></div>
+<div class="sheet" id="tp"><div><h3>▦ table</h3><b>ખાનાં (આડાં)</b><div class="nb" id="tcB"></div><b>લીટી (ઊભી)</b><div class="nb" id="trB"></div><button class="big go" id="tpGo">ઉમેરો</button></div></div>
+<div class="sheet" id="bp"><div><h3>▭ ખાનું</h3>
+ <button class="big" data-k="ex">★ પરીક્ષા ખાનું</button><button class="big" data-k="kh">★ ખાસ ખાનું (પીળું)</button><button class="big" data-k="sd">💡 બાજુનું ખાનું (વિશેષ નોંધ)</button><button class="big" data-k="tl">➜ સમયરેખા (તીરવાળાં ખાનાં)</button><button class="big" data-k="bj">📖 બાજુમાં (પોતાનું શીર્ષક)</button><button class="big" data-k="up">🎯 ઉપસંહાર</button></div></div>
+<input type="file" id="fLogo" accept="image/*" hidden>
+<input type="file" id="fImp" accept=".json,application/json" hidden>
+
+<div id="help" class="pane" style="position:absolute;inset:0;overflow:auto;background:#fff;z-index:40">
+ <h4>કેવી રીતે લખવું</h4>
+ <p>ફક્ત માહિતી લખો. બાકી ઍપ ગોઠવશે:</p>
+ <p><b>ટૂલ બાર:</b> લીટી પર ઊભા રહી બટન દબાવો: મથાળું, મુદ્દો, પેટા, Box, સાર. લખેલું આપોઆપ ગોઠવાશે.</p>
+ <p><b>ખાનાં:</b> <code>વિશેષ નોંધ:</code> = બાજુનું ખાનું, <code>સમયરેખા: એક → બે → ત્રણ</code> = તીરવાળાં ખાનાં, <code>✔</code> = ટીક મુદ્દા, <code>[ફોટો:..]</code> ફોટો.<br>
+ <b>રંગ-કદ:</b> શબ્દ પસંદ કરો, નીચે પટ્ટી આવશે (કે ✨ દબાવો).</p>
+ <p><b>શબ્દ ⇒ વિગત:</b> <code>ઇતિહાસ --- માનવ સમાજની માહિતી</code> લખો. શબ્દ જાડો થશે અને dash ની જગ્યાએ ⇒ આવશે. (<code>-</code>, <code>--</code>, <code>---</code>, <code>—</code> કે <code>→</code> ચાલશે)</p>
+ <p><b>બાજુનું ખાનું પોતાના શીર્ષક સાથે:</b> <code>બાજુમાં: મુખ્ય આર્થિક પ્રવૃત્તિઓ</code> અને નીચે લીટીઓ.</p>
+ <p>• <b>પહેલી લીટી</b> = પ્રકરણનું નામ<br>
+ • <code>વિષય: ઇતિહાસ</code> અને <code>પ્રકરણ: 1</code> ઉપરની પટ્ટીમાં આવશે<br>
+ • <b>ટૂંકી લીટી (પહેલાં ખાલી લીટી)</b> = નંબરવાળું મથાળું<br>
+ • <b>અંતે : વાળી લીટી</b> = નાનું મથાળું<br>
+ • બાકીની લીટીઓ = મુદ્દા (ટપકાં આપોઆપ). લીટી આગળ 2 જગ્યા છોડો = પેટા મુદ્દો<br>
+ • <code>પરીક્ષા:</code> <code>ખાસ:</code> <code>યાદ રાખો:</code> <code>નોંધ:</code> થી શરૂ થતી લીટી = Box<br>
+ • <code>સાર:</code> થી શરૂ = નીચે સાર પટ્ટી<br>
+ • લીટીમાં <code>|</code> મૂકો = table (પહેલી લીટી મથાળું)<br>
+ • સાલ, આંકડા આપોઆપ ઉઠાવ આવશે. <code>નામ: વિગત</code> માં નામ જાડું થશે</p>
+ <p><button id="hX" style="padding:10px 18px;border:0;background:#14233F;color:#E3C06A;border-radius:8px;font-size:15px">બરાબર</button></p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LK="rwauto_lib_v1",CK="rwauto_cur_v1",FK="rwauto_fs_v1";
+var lib=[],cur=null,fs=+(localStorage.getItem(FK)||22);
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(){try{localStorage.setItem(LK,JSON.stringify(lib));localStorage.setItem(CK,cur||"")}catch(e){$("saved").textContent="⚠ જગ્યા પૂરી, ફોટા ઓછા કરો"}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function now(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function getN(){for(var i=0;i<lib.length;i++)if(lib[i].id===cur)return lib[i];return null}
+function titleOf(t){var l=(t||"").split("\n");for(var i=0;i<l.length;i++){var s=l[i].trim();if(s)return s.slice(0,40)}return "નવી નોંધ"}
+function init(){lib=ls(LK,[]);cur=localStorage.getItem(CK)||"";if(!getN()){if(!lib.length)newNote();else cur=lib[0].id}open(cur)}
+function newNote(){var id="n"+Date.now();lib.unshift({id:id,text:"",t:Date.now()});cur=id;save()}
+function open(id){cur=id;var n=getN();$("ed").value=n?n.text:"";$("ttl").textContent=titleOf($("ed").value);save();showTab(1)}
+var st;
+$("ed").addEventListener("input",function(){var n=getN();if(!n)return;n.text=$("ed").value;n.t=Date.now();$("ttl").textContent=titleOf(n.text);clearTimeout(st);st=setTimeout(function(){save();$("saved").textContent="✔ સેવ થયું "+now()},350)});
+function flush(){var n=getN();if(n){n.text=$("ed").value;save()}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)flush()});window.addEventListener("pagehide",flush);
+
+function showTab(k){["p1","p2"].forEach(function(p,i){$(p).classList.toggle("on",k===i+1)});[1,2].forEach(function(i){$("t"+i).classList.toggle("on",k===i)});if(k===2)render()}
+$("t1").onclick=function(){showTab(1)};$("t2").onclick=function(){flush();showTab(2)};$("bGo").onclick=function(){flush();showTab(2)};
+$("t3").onclick=function(){flush();openSlides()};
+$("bHelp").onclick=function(){$("help").classList.add("on")};$("hX").onclick=function(){$("help").classList.remove("on")};
+
+var SAMPLE="પ્રાગૈતિહાસિક કાળ\nવિષય: ઇતિહાસ\nપ્રકરણ: 1\n\nઅર્થ અને સમયગાળો\nલેખિત પુરાવા ન હોય તેવો સમય\nસમય: 25 લાખ વર્ષ પહેલાંથી 3300 ઈ.સ.પૂર્વ સુધી\nમુખ્ય સાધન: પથ્થરનાં હથિયાર\n  શિકાર માટે વપરાતાં\n\nયુગો:\nયુગ | લક્ષણ | સાલ\nજૂનો પાષાણ | શિકાર, આગની શોધ | 25 લાખ-10000\nનવો પાષાણ | ખેતી અને પશુપાલન | 6000-3000\n\nપરીક્ષા: આગની શોધ જૂના પાષાણ યુગમાં થઈ\nખેતીની શરૂઆત નવા પાષાણ યુગમાં થઈ\n\nમાનવજીવનનો વિકાસ\nભટકતું જીવન છોડી માનવી ખેતી કરતો થયો\nમાટીનાં વાસણ અને ગામડાં શરૂ થયાં\n\nસાર: પથ્થરનાં હથિયારોથી ખેતી તરફ માનવજીવન બદલાયું";
+$("bSample").onclick=function(){if($("ed").value.trim()&&!confirm("હાલનું લખાણ બદલાઈ જશે. ચાલુ રાખવું?"))return;$("ed").value=SAMPLE;$("ed").dispatchEvent(new Event("input"))};
+
+/* ---------- photos ---------- */
+
+$("fImg").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=im.width,h=im.height,m=700;if(w>m){h=h*m/w;w=m}var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);var id="i"+Date.now();try{localStorage.setItem("rwauto_img_"+id,c.toDataURL("image/jpeg",.72))}catch(e){alert("જગ્યા પૂરી");return}var ta=$("ed"),p=ta.selectionStart||ta.value.length,v=ta.value;var side=confirm("ફોટો લખાણની બાજુમાં મૂકવો?\nઠીક = બાજુમાં, રદ = નીચે");var ins=(p&&v[p-1]!=="\n"?"\n":"")+(side?"[બાજુ-ફોટો:":"[ફોટો:")+id+"] કૅપ્શન\n";ta.value=v.slice(0,p)+ins+v.slice(p);ta.dispatchEvent(new Event("input"))};im.src=r.result};r.readAsDataURL(f)};
+
+/* ---------- options ---------- */
+var OK="rwauto_opt_v1",opt=ls(OK,{b:2,l:1});
+function saveOpt(){try{localStorage.setItem(OK,JSON.stringify(opt))}catch(e){}}
+var EMB='<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#14233F" stroke="#C9A24D" stroke-width="4"/><circle cx="40" cy="40" r="29" fill="none" stroke="#E3C06A" stroke-width="1.2"/><text x="40" y="47" text-anchor="middle" font-size="24" font-weight="700" fill="#E3C06A" font-family="Arial,sans-serif">RW</text><path d="M20 56Q40 68 60 56" stroke="#C9A24D" stroke-width="2" fill="none"/></svg>';
+var CNR='<svg viewBox="0 0 80 80"><path d="M4 76V30Q4 4 30 4H76" fill="none" style="stroke:var(--gold)" stroke-width="3"/><path d="M14 76V36Q14 14 36 14H76" fill="none" style="stroke:var(--navy)" stroke-width="1.5"/><circle cx="14" cy="14" r="5" style="fill:var(--gold)"/><path d="M28 28l7 7-7 7-7-7z" style="fill:var(--navy)"/><path d="M28 31l4 4-4 4-4-4z" style="fill:var(--gl)"/></svg>';
+function logoHtml(){if(opt.l===1)return EMB;if(opt.l===2){var d=localStorage.getItem("rwauto_logo");return d?'<img src="'+d+'" alt="">':EMB}return ""}
+$("bOp").onclick=function(){var r=document.getElementsByName("ob");for(var i=0;i<r.length;i++)r[i].checked=(+r[i].value===opt.b);r=document.getElementsByName("ol");for(i=0;i<r.length;i++)r[i].checked=(+r[i].value===opt.l);r=document.getElementsByName("ot");for(i=0;i<r.length;i++)r[i].checked=(+r[i].value===(opt.t||1));$("op").classList.add("on")};
+$("opX").onclick=function(){$("op").classList.remove("on")};
+$("op").onclick=function(e){if(e.target===$("op"))$("op").classList.remove("on")};
+$("opp").addEventListener("change",function(e){var t=e.target;if(t.name==="ob")opt.b=+t.value;if(t.name==="ot")opt.t=+t.value;if(t.name==="ol"){opt.l=+t.value;if(opt.l===2&&!localStorage.getItem("rwauto_logo"))$("fLogo").click()}saveOpt();render()});
+$("bLogo").onclick=function(){$("fLogo").click()};
+$("fLogo").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=220,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);try{localStorage.setItem("rwauto_logo",c.toDataURL("image/png"))}catch(e){alert("જગ્યા પૂરી");return}opt.l=2;saveOpt();var rr=document.getElementsByName("ol");for(var i=0;i<rr.length;i++)rr[i].checked=(+rr[i].value===2);render()};im.src=r.result};r.readAsDataURL(f)};
+
+/* ---------- toolbar ---------- */
+function LI(){var v=$("ed").value,p=$("ed").selectionStart,s=v.lastIndexOf("\n",p-1)+1,e=v.indexOf("\n",p);if(e<0)e=v.length;return{v:v,p:p,s:s,e:e,t:v.slice(s,e)}}
+function strip(t){return t.replace(/^\s+/,"").replace(/^(#+\s*|[\-\u2022\u25CF\u25C6]\s+)/,"").replace(/^(★\s*)?(સાર|પરીક્ષા ફોકસ|પરીક્ષા|ખાસ)\s*[:：]\s*/,"")}
+function setLine(L,nt,nl,pf){var ta=$("ed"),end=L.e===L.v.length,tail=nl&&end?"\n"+(pf||""):"";ta.value=L.v.slice(0,L.s)+nt+L.v.slice(L.e)+tail;var c=L.s+nt.length+tail.length;ta.focus();ta.setSelectionRange(c,c);ta.dispatchEvent(new Event("input"))}
+function ins(txt){var ta=$("ed"),p=ta.selectionStart,v=ta.value;ta.value=v.slice(0,p)+txt+v.slice(ta.selectionEnd);var c=p+txt.length;ta.focus();ta.setSelectionRange(c,c);ta.dispatchEvent(new Event("input"))}
+var ACT={
+ h:function(){var L=LI();setLine(L,"# "+strip(L.t),true)},
+ b:function(){var L=LI();setLine(L,"- "+strip(L.t),true,"- ")},
+ s:function(){var L=LI();setLine(L,"  - "+strip(L.t),true,"  - ")},
+ ck:function(){var L=LI();setLine(L,"✔ "+strip(L.t),true,"✔ ")},
+ sa:function(){var L=LI();setLine(L,"સાર: "+strip(L.t),false)},
+ ul:function(){var L=LI(),m=L.t.match(/^(\s*(?:[\-\u2022]\s+|\u2714\s+|#+\s*)?)(~~\s*)?(.*)$/);setLine(L,m[1]+(m[2]?"":"~~ ")+m[3],false)},
+ img:function(){$("fImg").click()},
+ fm:function(){fbForce=!fbForce;fbShow()},
+ bx:function(){$("bp").classList.add("on")},
+ tbl:function(){tpDraw();$("tp").classList.add("on")}
+};
+function insBlock(txt,sel){
+ var ta=$("ed"),v=ta.value,p=ta.selectionStart,s=v.lastIndexOf("\n",p-1)+1,e=v.indexOf("\n",p);if(e<0)e=v.length;
+ var has=v.slice(s,e).trim(),at=has?e:s,pre=has?"\n":"";
+ ta.value=v.slice(0,at)+pre+txt+v.slice(at);var base=at+pre.length;ta.focus();
+ if(sel){var i=txt.indexOf(sel);ta.setSelectionRange(base+i,base+i+sel.length)}else ta.setSelectionRange(base+txt.length,base+txt.length);
+ ta.dispatchEvent(new Event("input"));
+}
+var tc=3,tr=4;
+function tpDraw(){var a="",b="",i;for(i=2;i<=5;i++)a+='<button data-c="'+i+'" class="'+(i===tc?"on":"")+'">'+i+'</button>';for(i=2;i<=7;i++)b+='<button data-r="'+i+'" class="'+(i===tr?"on":"")+'">'+i+'</button>';$("tcB").innerHTML=a;$("trB").innerHTML=b}
+$("tp").addEventListener("click",function(e){var t=e.target;if(t===$("tp")){$("tp").classList.remove("on");return}
+ if(t.getAttribute("data-c")){tc=+t.getAttribute("data-c");tpDraw()}
+ if(t.getAttribute("data-r")){tr=+t.getAttribute("data-r");tpDraw()}
+ if(t.id==="tpGo"){var h=[],r=[],i,out="";for(i=1;i<=tc;i++){h.push("મથાળું "+i);r.push("વિગત")}out=h.join(" | ")+"\n";for(i=1;i<tr;i++)out+=r.join(" | ")+"\n";insBlock(out,"મથાળું 1");$("tp").classList.remove("on")}});
+var BT={ex:["પરીક્ષા: અહીં લખો\n\n","અહીં લખો"],kh:["ખાસ: અહીં લખો\n\n","અહીં લખો"],sd:["વિશેષ નોંધ: અહીં લખો\n\n","અહીં લખો"],tl:["સમયરેખા: પહેલો ભાગ (સાલ) → બીજો ભાગ (સાલ) → ત્રીજો ભાગ (સાલ)\n","પહેલો ભાગ"],up:["ઉપસંહાર: અહીં લખો\n\n","અહીં લખો"],bj:["બાજુમાં: શીર્ષક અહીં\n- પહેલો મુદ્દો\n- બીજો મુદ્દો\n\n","શીર્ષક અહીં"]};
+$("bp").addEventListener("click",function(e){var t=e.target;if(t===$("bp")){$("bp").classList.remove("on");return}var k=t.getAttribute("data-k");if(k&&BT[k]){insBlock(BT[k][0],BT[k][1]);$("bp").classList.remove("on")}});
+
+/* ---------- format bar ---------- */
+var fbForce=false,lastSel=[0,0];
+function selTxt(){return $("ed").value.slice(lastSel[0],lastSel[1])}
+function szShow(){var m=selTxt().match(/^\{z(\d\d)\|/);$("fbSz").textContent=m?m[1]:"22"}
+function fbShow(){var ta=$("ed"),has=ta.selectionStart!==ta.selectionEnd;lastSel=[ta.selectionStart,ta.selectionEnd];var vis=has||fbForce;$("fb").style.display=vis?"block":"none";$("p1").classList.toggle("fbon",vis);if(has)szShow()}
+document.addEventListener("selectionchange",function(){if(document.activeElement===$("ed"))fbShow()});
+function curRange(){var ta=$("ed"),a=lastSel[0],b=lastSel[1],v=ta.value;if(a===b){var p=a;while(a>0&&!/\s/.test(v[a-1]))a--;b=p;while(b<v.length&&!/\s/.test(v[b]))b++}return[a,b]}
+function putRange(a,b,txt){var ta=$("ed");ta.focus();ta.setRangeText(txt,a,b,"select");lastSel=[ta.selectionStart,ta.selectionEnd];ta.dispatchEvent(new Event("input"));szShow()}
+function fmt(op,cl){var r=curRange();if(r[0]===r[1])return;putRange(r[0],r[1],op+$("ed").value.slice(r[0],r[1])+cl)}
+function fsize(d){var r=curRange();if(r[0]===r[1])return;var t=$("ed").value.slice(r[0],r[1]),m=t.match(/^\{z(\d\d)\|([\s\S]*)\}$/);
+ if(m){var n=Math.max(10,Math.min(90,+m[1]+d));putRange(r[0],r[1],"{z"+n+"|"+m[2]+"}")}else{var n2=Math.max(10,Math.min(90,22+d));putRange(r[0],r[1],"{z"+n2+"|"+t+"}")}}
+function fclear(){var r=curRange();if(r[0]===r[1])return;var t=$("ed").value.slice(r[0],r[1]);putRange(r[0],r[1],t.replace(/\{[a-z0-9]+\|/g,"").replace(/\}/g,"").replace(/\*\*|__|==/g,""))}
+$("fb").addEventListener("mousedown",function(e){e.preventDefault()});
+$("fb").addEventListener("click",function(e){var t=e.target,c=t.getAttribute("data-c"),f=t.getAttribute("data-f");
+ if(c)fmt("{"+c+"|","}");
+ if(f==="b")fmt("**","**");if(f==="u")fmt("__","__");if(f==="p")fsize(4);if(f==="m")fsize(-4);if(f==="x")fclear()});
+
+$("tb").addEventListener("mousedown",function(e){e.preventDefault()});
+$("tb").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.getAttribute("data-a");if(ACT[a])ACT[a]()});
+$("ed").addEventListener("input",function(e){
+ if(e.inputType!=="insertLineBreak"&&e.inputType!=="insertParagraph")return;
+ var ta=$("ed"),p=ta.selectionStart,v=ta.value,ps=v.lastIndexOf("\n",p-2)+1,prev=v.slice(ps,p-1),m=prev.match(/^(\s*(?:-|\u2714)\s)(.*)$/);
+ if(!m)return;
+ if(!m[2].trim()){ta.value=v.slice(0,ps)+v.slice(p-1);ta.setSelectionRange(ps,ps);ta.dispatchEvent(new Event("input"));return}
+ ta.value=v.slice(0,p)+m[1]+v.slice(p);ta.setSelectionRange(p+m[1].length,p+m[1].length);ta.dispatchEvent(new Event("input"))});
+
+/* ---------- parser ---------- */
+var DG="0-9૦-૯";
+var BOXK=/^(★\s*)?(પરીક્ષા ફોકસ|પરીક્ષાલક્ષી|પરીક્ષા|ખાસ|યાદ રાખો|ધ્યાન રાખો|નોંધ|મહત્ત્વપૂર્ણ|મહત્વપૂર્ણ|મહત્વની માહિતી|ઉદાહરણ|વિશેષ નોંધ|ઉપસંહાર)\s*[:：\-–]\s*(.*)$/;
+var BOXLB={"પરીક્ષાલક્ષી":"પરીક્ષા ફોકસ","પરીક્ષા":"પરીક્ષા ફોકસ","પરીક્ષા ફોકસ":"પરીક્ષા ફોકસ","મહત્ત્વપૂર્ણ":"મહત્ત્વપૂર્ણ માહિતી","મહત્વપૂર્ણ":"મહત્ત્વપૂર્ણ માહિતી","મહત્વની માહિતી":"મહત્ત્વપૂર્ણ માહિતી"};
+var SAARK=/^(સાર|સારાંશ|ટૂંકમાં)\s*[:：\-–]\s*(.*)$/;
+var TLK=/^(સમયરેખા|ક્રમ|પ્રવાહ)\s*[:：]\s*(.+)$/;
+var META=/^(વિષય|પ્રકરણ|ધોરણ|વિભાગ)\s*[:：]\s*(.+)$/;
+var BUL=/^[\-\u2022\u25CF\u25C6\u2714\u2713\u2611\u27A4\*\u2013\u2605]\s*/;
+function stripBr(t){return t.replace(/\{[a-z0-9]+\|[^{}]*\}/g,"")}
+function splitRow(t){return t.split(/\|(?![^{}]*\})/).map(function(x){return x.trim()})}
+function isHead(t,prevBlank,nextOk){
+ if(t.length>46)return false;
+ if(/[.।;,!?]$/.test(t))return false;
+ if(/:$/.test(t))return false;
+ if(BUL.test(t)||/^~~/.test(t))return false;
+ if(stripBr(t).indexOf("|")>=0)return false;
+ return prevBlank&&nextOk;
+}
+function lineObj(t,ind){
+ var ck=/^[\u2714\u2713\u2611]/.test(t),s=ind>=2||/^[\-\u2013]{2}/.test(t);
+ t=t.replace(/^[\-\u2013]{2}\s*/,"").replace(BUL,"");
+ var ul=/^~~\s*/.test(t);t=t.replace(/^~~\s*/,"");
+ return {t:t,s:s?1:0,ck:ck,ul:ul};
+}
+function parse(txt){
+ var L=txt.replace(/\r/g,"").split("\n"),B=[],meta={},title="",i,prevBlank=true,box=null,tb=null,seen=false;
+ function endBox(){if(box){B.push(box);box=null}}
+ function endTb(){if(tb){B.push(tb);tb=null}}
+ for(i=0;i<L.length;i++){
+  var raw=L[i],ind=(raw.match(/^[ \t]*/)[0].replace(/\t/g,"  ")).length,t=raw.trim(),m;
+  if(!t){endBox();endTb();prevBlank=true;continue}
+  if(!seen){title=t;seen=true;prevBlank=false;continue}
+  if(!B.length&&(m=t.match(META))){meta[m[1]]=m[2].trim();prevBlank=false;continue}
+  if((m=t.match(/^\[(બાજુ-)?ફોટો:(\w+)\]\s*(.*)$/))){endBox();endTb();B.push({k:"img",id:m[2],side:!!m[1],cap:m[3]});prevBlank=false;continue}
+  if(stripBr(t).indexOf("|")>=0){endBox();if(!tb)tb={k:"tb",rows:[]};tb.rows.push(splitRow(t));prevBlank=false;continue}
+  endTb();
+  if((m=t.match(TLK))){var its=m[2].split(/\s*(?:→|->|=>|➜|➡)\s*/).filter(Boolean);if(its.length>1){endBox();B.push({k:"tl",items:its});prevBlank=false;continue}}
+  if((m=t.match(SAARK))){endBox();B.push({k:"saar",t:m[2]});prevBlank=false;continue}
+  if((m=t.match(/^બાજુમાં\s*[:：]\s*(.*)$/))){endBox();box={k:"box",lb:m[1]||"નોંધ",ic:"book",side:true,lines:[]};prevBlank=false;continue}
+  if((m=t.replace(/^[\-\u2022]\s*/,"").match(BOXK))){endBox();box={k:"box",lb:BOXLB[m[2]]||m[2],y:/ખાસ|યાદ|ધ્યાન/.test(m[2]),side:m[2]==="વિશેષ નોંધ",ic:m[2]==="વિશેષ નોંધ"?"bulb":(m[2]==="ઉપસંહાર"?"target":"star"),lines:[]};if(m[3])box.lines.push(lineObj(m[3],0));prevBlank=false;continue}
+  if(box){box.lines.push(lineObj(t,ind));prevBlank=false;continue}
+  var nextOk=false;for(var j=i+1;j<L.length;j++){if(L[j].trim()){nextOk=true;break}else break}
+  var hm=t.match(/^#+\s*(.+)$/),nm=t.match(new RegExp("^["+DG+"]+[.)]\\s+(.{1,46})$"));
+  if(hm){B.push({k:"h",t:hm[1]});prevBlank=false;continue}
+  if(nm&&!/[.।;,]$/.test(nm[1])){B.push({k:"h",t:nm[1]});prevBlank=false;continue}
+  if(/:$/.test(t)&&t.length<=46){B.push({k:"sub",t:t.replace(/:$/,"")});prevBlank=false;continue}
+  if(ind===0&&isHead(t,prevBlank,nextOk)){B.push({k:"h",t:t});prevBlank=false;continue}
+  var o=lineObj(t,ind);
+  if(o.t.length>95&&!o.s&&!BUL.test(t)&&!o.ck)B.push({k:"p",t:o.t,ul:o.ul});else B.push({k:"b",t:o.t,s:o.s,ck:o.ck,ul:o.ul});
+  prevBlank=false;
+ }
+ endBox();endTb();
+ return {title:title,meta:meta,blocks:group(B)};
+}
+function group(B){
+ var out=[],run=[];
+ function flush(){run.forEach(function(x){out.push(x)});run=[]}
+ B.forEach(function(b){
+  var flow=(b.k==="b"||b.k==="p"||b.k==="tb"||b.k==="sub");
+  if(b.side&&(b.k==="box"||b.k==="img")&&run.length){out.push({k:"row",l:run,r:b});run=[];return}
+  if(flow){run.push(b);while(run.length>6)out.push(run.shift());return}
+  flush();out.push(b);
+ });
+ flush();return out;
+}
+
+/* ---------- html builders ---------- */
+var ICO={
+ bulb:'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z" style="fill:var(--rib)"/><rect x="9" y="18" width="6" height="2.6" rx="1.2" style="fill:var(--rib)"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" style="fill:var(--rib)"/></svg>',
+ target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke-width="2.5" style="stroke:var(--rib)"/><circle cx="12" cy="12" r="4.4" style="fill:var(--rib)"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M2.5 5h8a2 2 0 0 1 2 2v12.5a2 2 0 0 0-2-2h-8zM21.5 5h-8a2 2 0 0 0-2 2v12.5a2 2 0 0 1 2-2h8z" style="fill:var(--rib)"/></svg>'};
+var MEDAL='<svg viewBox="0 0 50 56"><path d="M15 32l-6 18 10-5 6 8 3-19z" style="fill:var(--rib)"/><path d="M35 32l6 18-10-5-6 8-3-19z" style="fill:var(--goldd)"/><circle cx="25" cy="23" r="17" stroke="#fff" stroke-width="2.5" style="fill:var(--gold)"/><circle cx="25" cy="23" r="11.5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".85"/><path d="M25 15l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#fff"/></svg>';
+var WING='<svg viewBox="0 0 70 30"><path d="M2 16C18 16 20 4 38 8c-6 3-5 9 5 9-9 4-14 4-22 4C13 21 8 19 2 16z" style="fill:var(--gold)"/><path d="M40 12c8-5 18-3 28 3-10-1-14 1-20 5 3-4 2-6-8-8z" style="fill:var(--goldd)"/></svg>';
+var CC={r:"c-r",bl:"c-b",g:"c-g",o:"c-o",p:"c-p",k:"c-k",w:"c-w",hy:"h-y",hg:"h-g",hp:"h-p",hb:"h-b",ho:"h-o"};
+var NUMRE=new RegExp("(["+DG+"]{3,}(?:\\s*[\\-–]\\s*["+DG+"]{3,})?)","g");
+function emph(s,nokey){
+ s=esc(s);
+ if(!nokey){var m=s.match(/^([^:：{}|]{1,30}?)\s*(?:-{2,}|—|–|⇒|=&gt;|-&gt;|→|\s-\s)\s*(.+)$/);if(m&&!/^[0-9૦-૯\s]+$/.test(m[1]))s="<b>"+m[1]+'</b> <span class="sep">⇒</span> '+m[2];else{m=s.match(/^([^:：{}]{1,28})([:：])\s+(.+)$/);if(m)s="<b>"+m[1]+m[2]+"</b> "+m[3]}}
+ s=s.replace(NUMRE,'<span class="num">$1</span>');
+ var g=0;
+ while(g++<8&&/\{[a-z0-9]+\|[^{}]*\}/.test(s))s=s.replace(/\{([a-z0-9]+)\|([^{}]*)\}/g,function(a,c,t){var z=c.match(/^z(\d\d)$/);if(z)return '<span style="font-size:'+z[1]+'px;line-height:1.3">'+t+'</span>';return CC[c]?'<span class="'+CC[c]+'">'+t+'</span>':t});
+ return s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/__([^_]+)__/g,"<u>$1</u>").replace(/==([^=]+)==/g,'<span class="h-y">$1</span>');
+}
+function blHtml(x){return '<div class="bl'+(x.s?" s":"")+(x.ul?" ul":"")+'"><span class="d'+(x.ck?" ck":"")+'">'+(x.ck?"✔":(x.s?"○":"◆"))+'</span><span>'+emph(x.t)+'</span></div>'}
+function tcHtml(x){var m=x.match(/^(.*?)\s*(\(.*\)|[0-9૦-૯].*)$/);return m&&m[1]?"<b>"+emph(m[1],1)+"</b><br>"+emph(m[2],1):"<b>"+emph(x,1)+"</b>"}
+function blockHtml(b,hno){
+ if(b.k==="h")return '<div class="sec"><div class="mdl">'+MEDAL+'</div><div class="h">'+hno+'. '+emph(b.t,1)+'</div><div class="ln"></div></div>';
+ if(b.k==="sub")return '<div class="sub">'+emph(b.t,1)+'</div>';
+ if(b.k==="b")return blHtml(b);
+ if(b.k==="p")return '<div class="para'+(b.ul?" ul":"")+'">'+emph(b.t)+'</div>';
+ if(b.k==="box")return '<div class="bx'+(b.y?" y":"")+'"><div class="lb"><span class="ic">'+ICO[b.ic||"star"]+'</span>'+esc(b.lb)+'</div>'+b.lines.map(blHtml).join("")+'</div>';
+ if(b.k==="saar")return '<div class="saar"><div class="a">સાર</div><div class="b">'+emph(b.t,1)+'</div></div>';
+ if(b.k==="tl")return '<div class="tl">'+b.items.map(function(x,i){return (i?'<span class="ar">➜</span>':'')+'<div class="tc">'+tcHtml(x)+'</div>'}).join("")+'</div>';
+ if(b.k==="row")return '<div class="row"><div class="l">'+b.l.map(function(x){return blockHtml(x,hno)}).join("")+'</div><div class="r">'+blockHtml(b.r,hno)+'</div></div>';
+ if(b.k==="tb"){var h='<table class="tb">';b.rows.forEach(function(r,ri){h+="<tr>"+r.map(function(c){return ri?"<td>"+emph(c,1)+"</td>":"<th>"+emph(c,1)+"</th>"}).join("")+"</tr>"});return h+"</table>"}
+ if(b.k==="img"){var d=localStorage.getItem("rwauto_img_"+b.id);return d?'<div class="im'+(b.side?" s":"")+'"><img src="'+d+'" alt="">'+(b.cap?'<div class="cap">'+esc(b.cap)+'</div>':'')+'</div>':""}
+ return "";
+}
+function hdrHtml(P){
+ var mt=P.meta,sub=[mt["ધોરણ"],mt["વિષય"]].filter(Boolean).join(" · ");
+ var num=mt["પ્રકરણ"]||"";
+ return '<div class="hdr"><div class="gb"><small>'+(num?"પ્રકરણ":"REAL")+'</small><big>'+(num?esc(num):"★")+'</big></div><div class="tt"><div class="k">REAL WORLD'+(sub?" · "+esc(sub):"")+'</div><div class="t">'+esc(P.title)+'</div></div>'+(opt.l?'<div class="lg">'+logoHtml()+'</div>':'')+'</div><div class="stripe"></div>';
+}
+function hdrHtml2(P){
+ var mt=P.meta,left=[mt["ધોરણ"],mt["વિષય"]].filter(Boolean).join(" · ")||"REAL WORLD",num=mt["પ્રકરણ"];
+ return '<div class="oh"><span class="pl"><span class="bk">'+ICO.book+'</span>'+esc(left)+'</span>'+(opt.l?'<span class="olg">'+logoHtml()+'</span>':'')+(num?'<span class="pl">પ્રકરણ – '+esc(num)+'</span>':'<span></span>')+'</div><div class="ot"><span class="wg">'+WING+'</span><span class="tt2">'+esc(P.title)+'</span><span class="wg r">'+WING+'</span></div>';
+}
+function slimHtml2(P){return '<div class="oh"><span class="pl">'+esc(P.meta["વિષય"]||"REAL WORLD")+'</span><span class="pl">'+esc(P.title.slice(0,28))+'</span></div>'}
+
+/* ---------- pages ---------- */
+function render(){
+ var P=parse($("ed").value),pg=$("pages");pg.innerHTML="";
+ pg.style.setProperty("--fs",fs+"px");
+ var subj=P.meta["વિષય"]||"",th=opt.t===2,pages=[];
+ function newPage(first){
+  var d=document.createElement("div");d.className="page"+(opt.b?" fr":"")+(th?" th2":"");
+  var top=th?'<div class="ohw">'+(first?hdrHtml2(P):slimHtml2(P))+'</div>':(first?hdrHtml(P):'<div class="slim"><span>REAL WORLD'+(subj?" · "+esc(subj):"")+'</span><span>'+esc(P.title.slice(0,34))+'</span></div>');
+  d.innerHTML=(opt.b?'<div class="frm"></div>':'')+(opt.b===2?'<div class="cn a">'+CNR+'</div><div class="cn b">'+CNR+'</div><div class="cn c">'+CNR+'</div><div class="cn d">'+CNR+'</div>':'')+top+'<div class="body"></div><div class="ftr"><span>REAL WORLD'+(subj?" · "+esc(subj):"")+'</span><i></i></div>';
+  pg.appendChild(d);pages.push(d);return d.querySelector(".body")
+ }
+ var body=newPage(true),hno=0,units=[],G=P.blocks;
+ if(!P.title&&!G.length){$("pgInfo").textContent="પહેલા લખો";fit();return}
+ for(var i=0;i<G.length;i++){var b=G[i];
+  if(b.k==="h"){hno++;var h=blockHtml(b,hno);if(G[i+1]&&G[i+1].k!=="h"){h+=blockHtml(G[i+1],hno);i++}units.push(h)}
+  else units.push(blockHtml(b,hno));
+ }
+ units.forEach(function(h){
+  var w=document.createElement("div");w.innerHTML=h;
+  var nodes=[].slice.call(w.children);
+  nodes.forEach(function(n){body.appendChild(n)});
+  if(body.scrollHeight>body.clientHeight+1&&body.children.length>nodes.length){
+   nodes.forEach(function(n){body.removeChild(n)});
+   body=newPage(false);nodes.forEach(function(n){body.appendChild(n)});
+  }
+ });
+ pages.forEach(function(p,i){p.querySelector(".ftr i").textContent=i+1});
+ $("pgInfo").textContent=pages.length+" પાનાં";
+ fit();
+}
+function fit(){
+ var w=$("pvwrap").clientWidth-12,s=Math.min(1,w/794),pg=$("pages"),n=pg.children.length;
+ pg.style.transform="scale("+s+")";
+ var hold=$("pvhold");hold.style.width=(794*s)+"px";hold.style.height=(n*(1123+14)*s)+"px";
+}
+window.addEventListener("resize",function(){if($("p2").classList.contains("on"))fit()});
+$("fPlus").onclick=function(){fs=Math.min(30,fs+2);localStorage.setItem(FK,fs);render()};
+$("fMinus").onclick=function(){fs=Math.max(16,fs-2);localStorage.setItem(FK,fs);render()};
+$("bPdf").onclick=function(){render();var old=document.title;document.title=titleOf($("ed").value).replace(/[^\u0A80-\u0AFFA-Za-z0-9 _-]/g,"").replace(/ /g,"_")||"RW_note";setTimeout(function(){window.print();document.title=old},300)};
+
+/* ---------- slides ---------- */
+var slides=[],si=0;
+function openSlides(){
+ var P=parse($("ed").value);slides=[];
+ var mt=P.meta,sub=[mt["ધોરણ"],mt["વિષય"]].filter(Boolean).join(" · ");
+ slides.push('<div class="slt">'+(opt.l?'<div class="slg">'+logoHtml()+'</div>':'')+'<div class="k">REAL WORLD'+(sub?" · "+esc(sub):"")+'</div><div class="t">'+esc(P.title||"નોંધ")+'</div>'+(mt["પ્રકરણ"]?'<div class="m">પ્રકરણ '+esc(mt["પ્રકરણ"])+'</div>':"")+'</div>');
+ var cur="",hno=0;
+ P.blocks.forEach(function(b){
+  if(b.k==="h"){if(cur)slides.push(cur);hno++;cur=blockHtml(b,hno)}
+  else cur+=blockHtml(b,hno);
+ });
+ $("sl").classList.toggle("th2",opt.t===2);
+ if(cur)slides.push(cur);
+ si=0;$("sl").classList.add("on");$("slT").textContent="REAL WORLD · "+esc(P.title.slice(0,28));showSl();
+}
+function showSl(){$("slbody").innerHTML=slides[si];$("slbody").scrollTop=0;$("slN").textContent=(si+1)+"/"+slides.length}
+$("slNx").onclick=function(){if(si<slides.length-1){si++;showSl()}};
+$("slP").onclick=function(){if(si>0){si--;showSl()}};
+$("slX").onclick=function(){$("sl").classList.remove("on")};
+var tx=null;$("slbody").addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+$("slbody").addEventListener("touchend",function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>70){d<0?$("slNx").click():$("slP").click()}});
+
+/* ---------- drawer ---------- */
+function drawer(){var h="";lib.forEach(function(n){h+='<div class="it'+(n.id===cur?" on":"")+'"><div data-o="'+n.id+'">'+esc(titleOf(n.text))+'</div><button data-d="'+n.id+'" aria-label="કાઢો">🗑</button></div>'});$("drl").innerHTML=h||"<p style='padding:14px'>કોઈ નોંધ નથી</p>"}
+$("bMenu").onclick=function(){flush();drawer();$("dr").classList.add("on")};
+$("dr").onclick=function(e){if(e.target===$("dr"))$("dr").classList.remove("on")};
+$("drl").onclick=function(e){var o=e.target.getAttribute("data-o"),d=e.target.getAttribute("data-d");
+ if(o){open(o);$("dr").classList.remove("on")}
+ if(d){if(!confirm("આ નોંધ કાઢી નાખવી? પાછી નહીં આવે."))return;lib=lib.filter(function(n){return n.id!==d});if(!lib.length)newNote();if(d===cur)cur=lib[0].id;save();open(cur);drawer()}};
+$("dNew").onclick=function(){flush();newNote();open(cur);$("dr").classList.remove("on");$("ed").focus()};
+$("dExp").onclick=function(){flush();var o={lib:lib,img:{}};for(var k in localStorage)if(k.indexOf("rwauto_img_")===0)o.img[k]=localStorage.getItem(k);var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="RW_backup.json";document.body.appendChild(a);a.click();a.remove()};
+$("dImp").onclick=function(){$("fImp").click()};
+$("fImp").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);for(var k in o.img)localStorage.setItem(k,o.img[k]);var ids={};lib.forEach(function(n){ids[n.id]=1});o.lib.forEach(function(n){if(!ids[n.id])lib.push(n)});save();drawer();alert("પાછું આવ્યું")}catch(e){alert("ફાઇલ સાચી નથી")}};r.readAsText(f)};
+
+init();
+})();
+</script>
+</body>
+</html>

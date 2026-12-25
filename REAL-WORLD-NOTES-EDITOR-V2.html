@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b38">
+<title>REAL WORLD Notes Editor</title>
+<style>
+:root{--navy:#101b38;--gold:#d79a24;--cream:#fffaf0;--orange:#c75a12}
+*{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#182033;font-family:system-ui,"Noto Sans Gujarati",sans-serif}
+header{height:48px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:14px;letter-spacing:.4px}.brand small{display:block;font-size:9px;color:#f4ca73;font-weight:500;letter-spacing:1px}
+.headbtn{border:1px solid #b98b37;background:#1c2b50;color:#fff;border-radius:7px;padding:7px 9px;font-size:11px}
+.toolbar{position:sticky;top:48px;z-index:15;background:#fff;border-bottom:2px solid #d9b66d;padding:5px;box-shadow:0 2px 5px #0002}
+.toolrow{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:2px 0;scrollbar-width:thin}
+.tool{flex:0 0 auto;min-width:37px;height:35px;border:1px solid #d8c59a;border-radius:6px;background:#fffaf0;color:#26314b;font-size:11px;font-weight:700;padding:3px 5px}
+.tool b{font-size:15px;display:block;line-height:16px}.tool:active,.tool.active{background:#ffe6a5;border-color:#c47a13}
+select,.mini{height:29px;border:1px solid #d6c39a;border-radius:5px;background:#fff;font-size:11px;padding:2px 4px;color:#25304a}
+.color{width:30px;height:29px;padding:1px;border:1px solid #cbb98f;border-radius:5px;background:#fff}
+.hint{font-size:10px;color:#66552f;padding:3px 5px}
+.workspace{padding:12px 7px 70px;overflow:auto}
+.page{width:min(100%,650px);min-height:850px;aspect-ratio:210/297;margin:0 auto;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 2px 12px #0003;border:7px double #d9a43e}
+.page:before{content:"";position:absolute;inset:5px;border:1px solid #e5c77d;pointer-events:none}
+.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at top,#fff9 0,transparent 38%)}
+.pageTitle{position:absolute;top:12px;left:10%;width:80%;text-align:center;color:#9b4c0b;font-weight:900;font-size:20px;pointer-events:none}
+.pageSub{position:absolute;top:43px;left:10%;width:80%;text-align:center;color:#a87523;font-size:10px;pointer-events:none}
+.canvasItem{position:absolute;z-index:2;min-width:35px;min-height:22px;touch-action:none;cursor:move;outline:1px dashed transparent}
+.canvasItem.selected{outline:1px dashed #1684d8}
+.canvasItem .content{min-width:100%;min-height:100%;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.canvasItem[ data-kind="heading"] .content{font-size:20px;font-weight:900;color:#fff;background:linear-gradient(90deg,#a94b08,#d98716);border-radius:18px;padding:6px 13px;text-align:center}
+.canvasItem[data-kind="subheading"] .content{font-size:15px;font-weight:900;color:#a84d0c;border-bottom:2px solid #d9a43e;padding:3px}
+.canvasItem[data-kind="box"] .content{border:1.5px solid #d5a34a;background:#fff2c9;border-radius:10px;padding:9px;color:#333}
+.canvasItem[data-kind="note"] .content{border-left:4px solid #e58a17;background:#fff3d6;padding:7px 9px;border-radius:5px}
+.canvasItem[data-kind="arrow"]{font-size:28px;color:#b65b0a;font-weight:bold}
+.canvasItem[data-kind="shape"] .content{border:2px solid #c77716;border-radius:50%;width:65px;height:65px;text-align:center;padding-top:18px;background:#fff0c5}
+.canvasItem img{max-width:100%;display:block;border:2px solid #d9a43e;border-radius:8px}
+.canvasItem table{border-collapse:collapse;width:100%;background:#fff;font-size:12px}
+.canvasItem td,.canvasItem th{border:1px solid #c9a66a;padding:5px;min-width:30px}
+.resize{display:none;position:absolute;width:13px;height:13px;right:-7px;bottom:-7px;background:#1684d8;border:2px solid white;border-radius:50%;z-index:4;touch-action:none}
+.selected .resize{display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101b38;color:#fff;padding:6px 9px;display:flex;justify-content:space-between;align-items:center;font-size:11px;z-index:25}
+.bottom button{border:1px solid #d6aa50;background:#1b2b4d;color:white;border-radius:7px;padding:7px 9px;font-size:11px}
+#photoInput{display:none}.status{font-size:10px;color:#e9c875}
+@media(min-width:700px){.page{min-height:1050px}.tool{min-width:43px}}
+@media print{body{background:#fff}.toolbar,header,.bottom,.hint{display:none!important}.workspace{padding:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;border:7px double #d9a43e;box-shadow:none;break-after:page}.canvasItem{outline:none!important}.resize{display:none!important}}
+</style></head>
+<body>
+<header><div class="brand">🦅 REAL WORLD <small>NOTES EDITOR</small></div><div><button class="headbtn" onclick="saveNote()">💾 Save</button> <button class="headbtn" onclick="newPage()">＋ Page</button></div></header>
+<section class="toolbar" aria-label="Editing tools">
+ <div class="toolrow">
+  <button class="tool" onclick="addItem('text')"><b>A</b>Text</button>
+  <button class="tool" onclick="addItem('heading')"><b>H</b>Heading</button>
+  <button class="tool" onclick="addItem('subheading')"><b>H₂</b>Subhead</button>
+  <button class="tool" onclick="addItem('box')"><b>▣</b>Box</button>
+  <button class="tool" onclick="addItem('note')"><b>✦</b>Note</button>
+  <button class="tool" onclick="addItem('arrow')"><b>➜</b>Arrow</button>
+  <button class="tool" onclick="addItem('shape')"><b>○</b>Shape</button>
+  <button class="tool" onclick="document.getElementById('photoInput').click()"><b>▧</b>Photo</button>
+  <button class="tool" onclick="addTable()"><b>▦</b>Table</button>
+  <button class="tool" onclick="deleteSelected()"><b>⌫</b>Delete</button>
+ </div>
+ <div class="toolrow">
+  <button class="tool" onclick="format('bold')"><b>B</b>Bold</button>
+  <button class="tool" onclick="format('italic')"><b><i>I</i></b>Italic</button>
+  <button class="tool" onclick="format('underline')"><b><u>U</u></b>Underline</button>
+  <button class="tool" onclick="format('justifyLeft')"><b>≡</b>Left</button>
+  <button class="tool" onclick="format('justifyCenter')"><b>☰</b>Center</button>
+  <button class="tool" onclick="format('justifyRight')"><b>≡</b>Right</button>
+  <button class="tool" onclick="format('insertUnorderedList')"><b>•</b>Bullets</button>
+  <button class="tool" onclick="format('insertOrderedList')"><b>1.</b>Numbers</button>
+  <button class="tool" onclick="format('hiliteColor','#fff176')"><b>🖍</b>Highlight</button>
+  <button class="tool" onclick="format('foreColor',document.getElementById('textColor').value)"><b>A</b>Text color</button>
+ </div>
+ <div class="toolrow">
+  <select id="fontName" onchange="format('fontName',this.value)"><option value="Noto Sans Gujarati">Gujarati</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="serif">Serif</option><option value="sans-serif">Sans</option></select>
+  <select id="fontSize" onchange="setSize(this.value)"><option value="3">Normal</option><option value="2">Small</option><option value="4">Large</option><option value="5">Very large</option><option value="6">Title</option></select>
+  <span class="hint">Text</span><input class="color" id="textColor" type="color" value="#222222" title="Text color">
+  <span class="hint">Box</span><input class="color" id="boxColor" type="color" value="#fff0c5" title="Box color" onchange="changeBoxColor(this.value)">
+  <button class="tool" onclick="moveLayer(-1)"><b>↓</b>Back</button><button class="tool" onclick="moveLayer(1)"><b>↑</b>Front</button>
+  <button class="tool" onclick="clearSelection()"><b>✓</b>Done</button>
+ </div>
+</section>
+<div class="hint">પાનું ખાલી છે: ટૂલ પસંદ કરો → લખો → વસ્તુને આંગળીથી ખેંચીને ગમે ત્યાં મૂકો. લખાણ બદલવા માટે તેના પર બે વાર ટચ કરો.</div>
+<main class="workspace"><div class="page" id="page" onclick="pageClick(event)">
+ <div class="pageTitle" id="pageTitle">તમારા નોટ્સનું શીર્ષક</div><div class="pageSub">REAL WORLD • EDUCATION FOR THE REAL WORLD</div>
+</div></main>
+<input id="photoInput" type="file" accept="image/*" onchange="insertPhoto(event)">
+<div class="bottom"><span id="status" class="status">Ready • Auto save</span><button onclick="saveNote()">Save</button><button onclick="window.print()">PDF બનાવો</button><button onclick="downloadImageHelp()">Image</button></div>
+<script>
+const page=document.getElementById('page');let selected=null;let z=3;let savedTimer;
+function addItem(kind){
+ const el=document.createElement('div');el.className='canvasItem';el.dataset.kind=kind;el.style.left='8%';el.style.top=(kind==='text'? '105px':(110+document.querySelectorAll('.canvasItem').length*48)+'px');el.style.width=kind==='arrow'?'50px':'78%';el.style.zIndex=++z;
+ const c=document.createElement('div');c.className='content';c.contentEditable='true';c.spellcheck=false;
+ const defaults={text:'અહીં તમારું લખાણ લખો...',heading:'મુખ્ય શીર્ષક',subheading:'ઉપશીર્ષક',box:'અહીં માહિતી લખો...',note:'વિશેષ નોંધ લખો...',arrow:'➜',shape:'મહત્વપૂર્ણ'};
+ c.textContent=defaults[kind]||'લખો...';el.appendChild(c);
+ const h=document.createElement('span');h.className='resize';el.appendChild(h);page.appendChild(el);select(el);makeMove(el);c.focus();scheduleSave();
+}
+function select(el){if(selected)selected.classList.remove('selected');selected=el;el.classList.add('selected');}
+function clearSelection(){if(selected)selected.classList.remove('selected');selected=null;}
+function makeMove(el){
+ let sx=0,sy=0,ox=0,oy=0,mode='move';
+ el.addEventListener('pointerdown',e=>{if(e.target.isContentEditable||e.target.tagName==='TD'||e.target.tagName==='TH')return;select(el);mode=e.target.classList.contains('resize')?'resize':'move';sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;el.setPointerCapture(e.pointerId);e.preventDefault();});
+ el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(mode==='move'){el.style.left=Math.max(0,ox+dx)+'px';el.style.top=Math.max(0,oy+dy)+'px'}else{el.style.width=Math.max(45,el.offsetWidth+dx)+'px';el.style.height=Math.max(25,el.offsetHeight+dy)+'px';sx=e.clientX;sy=e.clientY;}});
+ el.addEventListener('pointerup',()=>{scheduleSave()});
+ el.addEventListener('click',e=>{e.stopPropagation();select(el)});
+}
+function format(cmd,val){if(!selected){alert('પહેલાં લખાણના બોક્સ પર ટચ કરો.');return;}const c=selected.querySelector('.content');c.focus();document.execCommand(cmd,false,val);scheduleSave()}
+function setSize(v){if(!selected)return;const c=selected.querySelector('.content');c.focus();document.execCommand('fontSize',false,v);scheduleSave()}
+function changeBoxColor(v){if(selected){const c=selected.querySelector('.content');c.style.background=v;scheduleSave()}}
+function deleteSelected(){if(selected){selected.remove();selected=null;scheduleSave()}}
+function moveLayer(dir){if(!selected)return;z+=dir;selected.style.zIndex=z;scheduleSave()}
+function addTable(){addItem('text');if(!selected)return;selected.dataset.kind='table';const c=selected.querySelector('.content');c.innerHTML='<table><tr><th>ક્રમ</th><th>મુદ્દો</th><th>વિગત</th></tr><tr><td>1</td><td>અહીં લખો</td><td>અહીં લખો</td></tr><tr><td>2</td><td>અહીં લખો</td><td>અહીં લખો</td></tr></table>';c.contentEditable='true';}
+function insertPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{addItem('text');selected.dataset.kind='photo';const c=selected.querySelector('.content');c.innerHTML='<img alt="તમારો ફોટો" src="'+r.result+'">';c.contentEditable='false';selected.style.width='45%';scheduleSave()};r.readAsDataURL(f);e.target.value=''}
+function pageClick(e){if(e.target===page||e.target.id==='pageTitle')clearSelection()}
+function scheduleSave(){clearTimeout(savedTimer);savedTimer=setTimeout(saveNote,600)}
+function saveNote(){try{localStorage.setItem('rw_notes_editor',page.innerHTML);document.getElementById('status').textContent='Saved on this device ✓'}catch(e){document.getElementById('status').textContent='Save failed: photo may be too large'}}
+function loadNote(){const s=localStorage.getItem('rw_notes_editor');if(s){page.innerHTML=s;page.querySelectorAll('.canvasItem').forEach(el=>makeMove(el));}}
+function newPage(){if(confirm('નવું ખાલી પાનું બનાવવું છે? પહેલાંનું લખાણ Save થઈ ગયું છે.')){page.querySelectorAll('.canvasItem').forEach(e=>e.remove());scheduleSave()}}
+function downloadImageHelp(){alert('Image માટે Android માં PDF બનાવો, પછી PDF viewer માંથી પાનાનું screenshot અથવા export image કરો.')}
+loadNote();
+</script></body></html>
