@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d3b">
+<title>REAL WORLD E-BOOK WRITER</title>
+<style>
+:root{--navy:#101d3b;--gold:#c79b38;--cream:#f7f1e3;--line:#dedede;--ink:#20232b}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:var(--ink);font-family:Arial,"Noto Sans Gujarati",sans-serif}
+header{background:var(--navy);color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:1px}.brand small{display:block;color:#e6c56f;font-size:11px;letter-spacing:2px;margin-top:3px}
+header button{background:var(--gold);color:#111;border:0;border-radius:7px;padding:9px 12px;font-weight:700}
+.top-actions{display:flex;gap:7px;flex-wrap:wrap}
+.toolbar{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid #ddd;padding:9px;display:flex;gap:6px;flex-wrap:wrap;box-shadow:0 2px 7px #0000000b}
+button,select,input{font:inherit}
+.tool{border:1px solid #d5d5d5;background:#fff;border-radius:6px;padding:7px 9px;min-height:35px}
+.tool:active{background:#f5ebd1}
+select.tool{max-width:145px}
+.workspace{max-width:1100px;margin:18px auto;padding:0 12px}
+.docbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#docName{font-size:16px;font-weight:700;border:1px solid #ddd;border-radius:7px;padding:9px;min-width:180px;flex:1}
+.status{font-size:12px;color:#687080}
+.page-wrap{overflow:auto;padding:8px 0 30px}
+.page{width:210mm;min-height:297mm;margin:0 auto;background:white;padding:22mm 20mm;box-shadow:0 3px 18px #00000018;outline:none;line-height:1.65;font-size:16px;overflow-wrap:anywhere}
+.page:focus{outline:none}
+.page h1,.page h2,.page h3{color:var(--navy)}
+.page h1{font-size:28px;border-bottom:2px solid var(--gold);padding-bottom:8px}
+.page h2{font-size:22px}.page h3{font-size:18px}
+.page table{border-collapse:collapse;width:100%;margin:12px 0}
+.page td,.page th{border:1px solid #777;padding:7px;min-width:40px}
+.page blockquote{border-left:4px solid var(--gold);padding:8px 14px;background:#fbf7ed;margin:12px 0}
+.page img{max-width:100%;height:auto}
+.page hr{border:0;border-top:2px solid var(--gold);margin:22px 0}
+.help{font-size:12px;color:#646b78;line-height:1.5;margin:12px 2px}
+@media(max-width:700px){
+ header{padding:12px}.workspace{margin:12px auto;padding:0 8px}
+ .page{width:100%;min-height:75vh;padding:24px 18px;box-shadow:0 2px 10px #00000012}
+ .toolbar{gap:5px;padding:7px}.tool{padding:7px;font-size:13px}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:white}
+ header,.toolbar,.docbar,.help,.status{display:none!important}
+ .workspace{margin:0;padding:0;max-width:none}
+ .page-wrap{overflow:visible;padding:0}
+ .page{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:20mm 18mm;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">REAL WORLD <small>E-BOOK WRITER · EDUCATION FOR THE REAL WORLD</small></div>
+  <div class="top-actions">
+    <button onclick="newDoc()">＋ New</button>
+    <button onclick="document.getElementById('openFile').click()">Open</button>
+    <button onclick="saveBackup()">Backup</button>
+    <button onclick="document.getElementById('restoreFile').click()">Restore</button>
+    <button onclick="exportPDF()">Export PDF</button>
+  </div>
+</header>
+
+<div class="toolbar" aria-label="Formatting toolbar">
+  <button class="tool" onclick="cmd('undo')" title="Undo">↶</button>
+  <button class="tool" onclick="cmd('redo')" title="Redo">↷</button>
+  <button class="tool" onclick="cmd('bold')"><b>B</b></button>
+  <button class="tool" onclick="cmd('italic')"><i>I</i></button>
+  <button class="tool" onclick="cmd('underline')"><u>U</u></button>
+  <button class="tool" onclick="cmd('strikeThrough')"><s>S</s></button>
+  <select class="tool" onchange="setBlock(this.value);this.value=''" aria-label="Heading">
+    <option value="">Paragraph / Heading</option><option value="p">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="blockquote">Quote</option>
+  </select>
+  <select class="tool" onchange="setFont(this.value)" aria-label="Font family">
+    <option value="Arial">Arial</option><option value="Noto Sans Gujarati">Noto Sans Gujarati</option><option value="Shruti">Shruti</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Verdana">Verdana</option>
+  </select>
+  <select class="tool" onchange="setSize(this.value)" aria-label="Font size">
+    <option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Large</option><option value="5">Extra large</option><option value="6">Title</option><option value="7">Huge</option>
+  </select>
+  <label class="tool">A <input type="color" title="Text color" onchange="cmd('foreColor',this.value)" style="width:24px;vertical-align:middle"></label>
+  <label class="tool">🖍 <input type="color" title="Highlight color" value="#fff19a" onchange="cmd('hiliteColor',this.value)" style="width:24px;vertical-align:middle"></label>
+  <button class="tool" onclick="cmd('superscript')">x²</button>
+  <button class="tool" onclick="cmd('subscript')">x₂</button>
+  <button class="tool" onclick="cmd('justifyLeft')">≡←</button>
+  <button class="tool" onclick="cmd('justifyCenter')">≡</button>
+  <button class="tool" onclick="cmd('justifyRight')">→≡</button>
+  <button class="tool" onclick="cmd('justifyFull')">☰</button>
+  <button class="tool" onclick="cmd('insertUnorderedList')">• Bullets</button>
+  <button class="tool" onclick="cmd('insertOrderedList')">1. Numbering</button>
+  <button class="tool" onclick="cmd('indent')">Indent</button>
+  <button class="tool" onclick="cmd('outdent')">Outdent</button>
+  <button class="tool" onclick="insertTable()">▦ Table</button>
+  <button class="tool" onclick="insertImage()">▧ Image</button>
+  <button class="tool" onclick="cmd('insertHorizontalRule')">― Divider</button>
+  <button class="tool" onclick="insertPageBreak()">Page break</button>
+  <button class="tool" onclick="findText()">Find</button>
+  <button class="tool" onclick="replaceText()">Replace</button>
+  <button class="tool" onclick="paintParagraph()">¶ Background</button>
+  <button class="tool" onclick="cmd('removeFormat')">Clear format</button>
+</div>
+
+<main class="workspace">
+  <div class="docbar">
+    <input id="docName" value="મારું નવું પુસ્તક" aria-label="Document name" oninput="saveNow()">
+    <span class="status" id="saveStatus">આ ડિવાઇસમાં સેવ થશે</span>
+  </div>
+  <div class="page-wrap">
+    <article id="editor" class="page" contenteditable="true" spellcheck="true">
+      <h1>પુસ્તકનું શીર્ષક</h1>
+      <p>અહીંથી તમારી નોંધો અને પુસ્તક લખવાનું શરૂ કરો...</p>
+      <h2>પ્રકરણ 1</h2>
+      <p>તમારી માહિતી અહીં લખો. લખાણ પસંદ કરીને ઉપરના ટૂલબારથી તેની શૈલી બદલો.</p>
+    </article>
+  </div>
+  <p class="help">ટીપ: લખાણ આપમેળે આ બ્રાઉઝરમાં સેવ થાય છે. PDF બનાવવા માટે Export PDF દબાવો અને Print વિકલ્પમાં “Save as PDF” પસંદ કરો. અલગ ડિવાઇસમાં ડેટા આપમેળે નહીં આવે; Backup અને Restore વાપરો.</p>
+</main>
+<input type="file" id="openFile" accept=".html,.txt,.json" hidden>
+<input type="file" id="restoreFile" accept=".json" hidden>
+
+<script>
+const editor=document.getElementById('editor');
+const nameBox=document.getElementById('docName');
+const KEY='realWorldEbookWriter_v1';
+let saveTimer;
+function cmd(command,value=null){editor.focus();document.execCommand(command,false,value);saveNow()}
+function setBlock(tag){if(tag){editor.focus();document.execCommand('formatBlock',false,tag);saveNow()}}
+function setFont(font){editor.focus();document.execCommand('fontName',false,font);saveNow()}
+function setSize(size){if(size){editor.focus();document.execCommand('fontSize',false,size);saveNow()}}
+function saveNow(){
+ clearTimeout(saveTimer);
+ document.getElementById('saveStatus').textContent='સેવ થઈ રહ્યું છે…';
+ saveTimer=setTimeout(()=>{
+  try{localStorage.setItem(KEY,JSON.stringify({name:nameBox.value,html:editor.innerHTML,updated:new Date().toISOString()}));document.getElementById('saveStatus').textContent='✓ સેવ થયું';}
+  catch(e){document.getElementById('saveStatus').textContent='Storage ભરાઈ ગયું — Backup લો';}
+ },250);
+}
+function loadSaved(){
+ try{const data=JSON.parse(localStorage.getItem(KEY)||'null');if(data){nameBox.value=data.name||'મારું નવું પુસ્તક';editor.innerHTML=data.html||editor.innerHTML;}}
+ catch(e){}
+}
+function newDoc(){if(!confirm('નવું પુસ્તક બનાવવું છે? હાલનું પુસ્તક સેવ થયેલું રહેશે નહીં તો પહેલાં Backup લો.'))return;nameBox.value='નવું પુસ્તક';editor.innerHTML='<h1>પુસ્તકનું શીર્ષક</h1><p>અહીં લખવાનું શરૂ કરો...</p>';saveNow()}
+function exportPDF(){saveNow();window.print()}
+function downloadFile(filename,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+function saveBackup(){const data={name:nameBox.value,html:editor.innerHTML,created:new Date().toISOString()};downloadFile('real-world-book-backup.json',JSON.stringify(data,null,2),'application/json')}
+function insertTable(){const rows=Math.max(1,parseInt(prompt('કેટલી Rows?', '3'))||3);const cols=Math.max(1,parseInt(prompt('કેટલા Columns?', '3'))||3);let t='<table><tbody>';for(let r=0;r<rows;r++){t+='<tr>';for(let c=0;c<cols;c++)t+=r===0?'<th>શીર્ષક</th>':'<td>લખાણ</td>';t+='</tr>'}t+='</tbody></table><p></p>';editor.focus();document.execCommand('insertHTML',false,t);saveNow()}
+function insertImage(){const input=document.createElement('input');input.type='file';input.accept='image/*';input.onchange=()=>{const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{editor.focus();document.execCommand('insertImage',false,reader.result);saveNow()};reader.readAsDataURL(file)};input.click()}
+function insertPageBreak(){editor.focus();document.execCommand('insertHTML',false,'<div style="break-before:page;page-break-before:always;border-top:2px dashed #c79b38;margin:24px 0;padding-top:8px;color:#98752b">— નવું પાનું —</div><p></p>');saveNow()}
+function findText(){const q=prompt('શોધવાનો શબ્દ લખો');if(!q)return;const ok=window.find(q);if(!ok)alert('શબ્દ મળ્યો નથી.')}
+function replaceText(){const a=prompt('કયો શબ્દ બદલવો છે?');if(a===null||!a)return;const b=prompt('તેના બદલે શું લખવું છે?');if(b===null)return;const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let n,count=0;while(n=walker.nextNode()){if(n.nodeValue.includes(a)){n.nodeValue=n.nodeValue.split(a).join(b);count++}}saveNow();alert(count+' લખાણ ભાગમાં ફેરફાર થયો.')}
+function paintParagraph(){editor.focus();document.execCommand('formatBlock',false,'p');const sel=window.getSelection();let node=sel&&sel.anchorNode;while(node&&node!==editor&&node.nodeType!==1)node=node.parentNode;if(node&&node!==editor)node.style.backgroundColor='#fff2c9';saveNow()}
+document.getElementById('openFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(f.name.endsWith('.json')){try{const d=JSON.parse(r.result);nameBox.value=d.name||f.name;editor.innerHTML=d.html||'<p></p>'}catch(err){alert('આ JSON ફાઇલ વાંચી શકાતી નથી')}}else if(f.name.endsWith('.txt')){editor.innerText=r.result;nameBox.value=f.name}else{const doc=new DOMParser().parseFromString(r.result,'text/html');editor.innerHTML=doc.body.innerHTML;nameBox.value=f.name}saveNow()};r.readAsText(f);e.target.value=''});
+document.getElementById('restoreFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.html)throw Error();nameBox.value=d.name||'Restored book';editor.innerHTML=d.html;saveNow();alert('Backup Restore થયું')}catch(err){alert('ખોટી Backup ફાઇલ')}};r.readAsText(f);e.target.value=''});
+editor.addEventListener('input',saveNow);
+loadSaved();
+</script>
+</body>
+</html>
