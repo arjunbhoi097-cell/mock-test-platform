@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14233f">
+<title>REAL WORLD • Notes Maker</title>
+<style>
+:root{--navy:#14233f;--navy2:#203b63;--gold:#c99527;--pale:#fff5d9;--ink:#182338;--line:#d9dfeb}
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;color:var(--ink);font-family:"Noto Sans Gujarati","Shruti",system-ui,sans-serif}
+header{background:linear-gradient(135deg,#0c1930,#203b63);color:white;padding:16px 14px 13px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:2px solid #e6bd62;border-radius:50%;display:grid;place-items:center;color:#f5cf72;font-size:25px;flex-shrink:0}.brand h1{font:700 20px Georgia,serif;letter-spacing:1px;margin:0;color:#f5d17d}.brand small{display:block;font-size:11px;color:#e9edf5;margin-top:3px}.tag{font-size:12px;color:#f5d17d;margin-top:9px}
+main{max-width:980px;margin:auto;padding:12px}.tabs{display:flex;gap:8px;margin-bottom:10px}.tab{flex:1;border:1px solid var(--navy);background:white;color:var(--navy);padding:12px 8px;border-radius:12px;font-weight:700}.tab.active{background:var(--navy);color:#fff}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 3px 12px #1823380c}
+label{font-size:13px;font-weight:700;color:var(--navy);display:block;margin:4px 0}
+input,textarea,select{font:inherit;width:100%;border:1px solid #cbd3e0;border-radius:9px;padding:10px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+button{font:inherit;cursor:pointer;border:1px solid #cbd3e0;background:#fff;border-radius:9px;padding:9px 11px;color:var(--navy);font-weight:650}
+button.primary{background:var(--navy);color:white;border-color:var(--navy)}button.gold{background:var(--pale);border-color:var(--gold)}button.danger{color:#a22}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.toolbar button{padding:8px 10px;font-size:13px}
+.sheet{background:white;border:1px solid #d8dce5;box-shadow:0 4px 18px #17243a12;padding:18px 16px;min-height:460px;border-radius:5px;line-height:1.8}
+.sheet h2{margin:0 0 8px;text-align:center;color:var(--navy);border-bottom:3px double var(--gold);padding:8px;font-size:22px}
+.sheet h3{background:#fff0c6;border-left:5px solid var(--gold);padding:5px 9px;margin:13px 0 5px;color:#172b49;font-size:17px}
+.sheet p{margin:5px 0}.sheet ul,.sheet ol{padding-left:24px;margin:4px 0}.sheet li{margin:3px 0}
+.note-box{border:1.5px solid var(--gold);background:#fff9e8;border-radius:10px;padding:9px 11px;margin:10px 0}
+.exam-box{border:2px solid var(--navy);border-radius:10px;margin:10px 0;overflow:hidden}.exam-box b{display:block;background:var(--navy);color:white;padding:6px 10px}.exam-box div{padding:9px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}td,th{border:1px solid #52627a;padding:7px;text-align:left}th{background:#fff0c6;color:var(--navy)}
+[contenteditable=true]:focus{outline:2px solid #d9b45f;outline-offset:2px}
+.hint{font-size:12px;color:#647086;line-height:1.5}.status{font-size:12px;color:#47734b;min-height:18px}
+@media(min-width:720px){main{padding:20px}.sheet{padding:26px 34px}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.editor-grid .panel{margin-bottom:0}}
+@media print{header,.tabs,.no-print,.panel.controls{display:none!important}body{background:white}.sheet{border:0;box-shadow:none;padding:0;min-height:0}main{padding:0;max-width:none}.panel{border:0;padding:0;box-shadow:none}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">✦</div><div><h1>REAL WORLD</h1><small>EDUCATION FOR THE REAL WORLD</small></div></div><div class="tag">REVISION NOTES MAKER • Auto + Manual Editor</div></header>
+<main>
+<div class="tabs no-print"><button class="tab active" id="manualTab" onclick="showMode('manual')">✍ Manual Notes</button><button class="tab" id="autoTab" onclick="showMode('auto')">✨ Auto Notes</button></div>
+<section id="autoPanel" class="panel" hidden>
+<label>મૂળ લખાણ અહીં પેસ્ટ કરો</label><textarea id="raw" placeholder="પ્રકરણનું નામ લખો&#10;&#10;1. પરિચય: અહીં માહિતી લખો&#10;મુખ્ય મુદ્દા: મુદ્દો એક, મુદ્દો બે&#10;ખાસ: પરીક્ષા માટે યાદ રાખો...&#10;સાર: ટૂંકમાં નિષ્કર્ષ"></textarea>
+<p class="hint">નિયમ: પહેલી લીટી પ્રકરણનું શીર્ષક. ખાલી લીટી પછીની ટૂંકી લીટી નવું મથાળું. “ખાસ:”, “પરીક્ષા:”, “યાદ રાખો:” થી બોક્સ બને. “સાર:” થી સાર બોક્સ બને. `|` વડે ટેબલ બનાવો.</p>
+<div class="row"><button class="primary" onclick="autoFormat()">✨ આપોઆપ નોંધ બનાવો</button><button onclick="document.getElementById('raw').value=''">સાફ કરો</button></div>
+</section>
+<section class="panel controls">
+<div class="row"><div><label>પ્રકરણનું નામ</label><input id="chapter" placeholder="દા.ત. સિંધુ ખીણની સંસ્કૃતિ" oninput="syncTitle()"></div><div><label>વિષય / વિભાગ</label><input id="subject" placeholder="દા.ત. ઇતિહાસ"></div></div>
+<div class="toolbar no-print">
+<button onclick="cmd('bold')"><b>B</b></button><button onclick="cmd('italic')"><i>I</i></button><button onclick="cmd('underline')"><u>U</u></button><button onclick="cmd('insertUnorderedList')">• મુદ્દા</button><button onclick="cmd('insertOrderedList')">1. ક્રમ</button>
+<button onclick="addHeading()">H મથાળું</button><button onclick="addSubheading()">H₂ પેટા મથાળું</button><button class="gold" onclick="addBox()">▣ Box</button><button class="gold" onclick="addExam()">★ Exam Box</button><button onclick="addTable()">▦ Table</button><button onclick="addLine()">— લીટી</button><button onclick="cmd('undo')">↶</button><button onclick="cmd('redo')">↷</button>
+</div>
+<div class="row no-print"><button class="primary" onclick="saveNote()">💾 નોંધ સાચવો</button><button onclick="window.print()">📄 PDF / Print</button><button onclick="newNote()">＋ નવી નોંધ</button><button class="danger" onclick="clearEditor()">સાફ કરો</button></div>
+<div class="status" id="status">લખાણ આપમેળે આ ઉપકરણમાં સાચવાય છે.</div>
+</section>
+<section class="panel">
+<div class="sheet">
+<h2 id="sheetTitle">પ્રકરણનું નામ અહીં લખો</h2>
+<p><b>વિષય:</b> <span id="sheetSubject">અહીં લખો</span>　 <b>પાનું:</b> ૧</p>
+<div id="editor" contenteditable="true" spellcheck="false"><h3>૧. પરિચય</h3><p>અહીં તમારું લખાણ લખો. કોઈ પણ લીટી પસંદ કરીને ઉપરના ટૂલબારથી તેને ગોઠવો.</p><h3>૨. મહત્ત્વના મુદ્દા</h3><ul><li>મુખ્ય મુદ્દો અહીં લખો.</li><li>બીજો મુદ્દો અહીં લખો.</li></ul><div class="note-box"><b>યાદ રાખો:</b><p>મહત્ત્વની માહિતી અહીં લખો.</p></div></div>
+</div>
+</section>
+<section class="panel no-print"><label>મારી સાચવેલી નોંધો</label><div id="savedList" class="row"></div><p class="hint">નોંધો આ જ મોબાઇલના બ્રાઉઝરમાં સાચવાય છે. બ્રાઉઝરનો ડેટા સાફ કરશો તો નોંધો ગુમાઈ શકે; Backup રાખો.</p><div class="row"><button onclick="backup()">⬇ Backup</button><button onclick="document.getElementById('restoreFile').click()">⬆ Restore</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"></div></section>
+</main>
+<script>
+const editor=document.getElementById('editor');let notes=JSON.parse(localStorage.getItem('rw_notes_maker')||'[]');
+function showMode(m){document.getElementById('autoPanel').hidden=m!=='auto';document.getElementById('manualTab').classList.toggle('active',m==='manual');document.getElementById('autoTab').classList.toggle('active',m==='auto')}
+function cmd(c){editor.focus();document.execCommand(c,false,null)}
+function addHeading(){editor.focus();document.execCommand('insertHTML',false,'<h3>નવું મથાળું</h3><p>અહીં લખો.</p>')}
+function addSubheading(){editor.focus();document.execCommand('insertHTML',false,'<p><b style="color:#203b63">નાનું મથાળું:</b> અહીં લખો.</p>')}
+function addBox(){editor.focus();document.execCommand('insertHTML',false,'<div class="note-box"><b>ખાસ નોંધ</b><p>અહીં માહિતી લખો.</p></div><p></p>')}
+function addExam(){editor.focus();document.execCommand('insertHTML',false,'<div class="exam-box"><b>★ પરીક્ષા માટે ખાસ</b><div>અહીં મહત્ત્વની માહિતી લખો.</div></div><p></p>')}
+function addTable(){editor.focus();document.execCommand('insertHTML',false,'<table><tr><th>મુદ્દો</th><th>વિગત</th></tr><tr><td>અહીં લખો</td><td>અહીં લખો</td></tr><tr><td>અહીં લખો</td><td>અહીં લખો</td></tr></table><p></p>')}
+function addLine(){editor.focus();document.execCommand('insertHTML',false,'<hr><p></p>')}
+function syncTitle(){document.getElementById('sheetTitle').textContent=document.getElementById('chapter').value||'પ્રકરણનું નામ અહીં લખો'}
+function autoFormat(){let lines=document.getElementById('raw').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return;document.getElementById('chapter').value=lines.shift();syncTitle();let out='',list=[];function flush(){if(list.length){out+='<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';list=[]}}
+for(let line of lines){if(line==='+++'){flush();out+='<hr>';continue}
+if(/^(ખાસ|પરીક્ષા|યાદ રાખો|નોંધ)\s*[:：]/.test(line)){flush();let a=line.split(/[:：]/);out+='<div class="note-box"><b>'+esc(a.shift())+'</b><p>'+esc(a.join(':'))+'</p></div>';continue}
+if(/^સાર\s*[:：]/.test(line)){flush();out+='<div class="exam-box"><b>સારાંશ</b><div>'+esc(line.replace(/^સાર\s*[:：]/,''))+'</div></div>';continue}
+if(line.includes('|')){flush();let cells=line.split('|');out+='<table><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></table>';continue}
+if(/^\d+[.)、]\s*/.test(line)){flush();out+='<h3>'+esc(line)+'</h3>';continue}
+if(line.endsWith(':')){flush();out+='<h3>'+esc(line)+'</h3>';continue}
+list.push(line)}
+flush();editor.innerHTML=out;document.getElementById('status').textContent='Auto Notes તૈયાર. હવે તમે દરેક ભાગને હાથેથી ફેરફાર કરી શકો છો.';saveDraft()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveDraft(){localStorage.setItem('rw_draft_maker',JSON.stringify({chapter:document.getElementById('chapter').value,subject:document.getElementById('subject').value,html:editor.innerHTML}))}
+function saveNote(){let n={id:Date.now(),chapter:document.getElementById('chapter').value||'નવી નોંધ',subject:document.getElementById('subject').value,html:editor.innerHTML};notes.unshift(n);localStorage.setItem('rw_notes_maker',JSON.stringify(notes));saveDraft();renderNotes();document.getElementById('status').textContent='નોંધ સાચવાઈ ગઈ.'}
+function renderNotes(){let box=document.getElementById('savedList');box.innerHTML='';notes.forEach(n=>{let b=document.createElement('button');b.textContent='📘 '+n.chapter;b.onclick=()=>loadNote(n.id);box.appendChild(b)})}
+function loadNote(id){let n=notes.find(x=>x.id===id);if(!n)return;document.getElementById('chapter').value=n.chapter;document.getElementById('subject').value=n.subject||'';syncTitle();editor.innerHTML=n.html}
+function newNote(){document.getElementById('chapter').value='';document.getElementById('subject').value='';syncTitle();editor.innerHTML='<h3>નવું મથાળું</h3><p>અહીં લખો.</p>';document.getElementById('status').textContent='નવી નોંધ શરૂ કરી.'}
+function clearEditor(){if(confirm('આ પાનાનું લખાણ સાફ કરવું છે?'))editor.innerHTML='<p></p>'}
+function backup(){let blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='REAL_WORLD_Notes_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{notes=JSON.parse(r.result);localStorage.setItem('rw_notes_maker',JSON.stringify(notes));renderNotes();alert('Backup restore થયું.')}catch{alert('આ Backup ફાઇલ યોગ્ય નથી.')}};r.readAsText(f)}
+editor.addEventListener('input',saveDraft);document.getElementById('subject').addEventListener('input',e=>document.getElementById('sheetSubject').textContent=e.target.value||'અહીં લખો');
+try{let d=JSON.parse(localStorage.getItem('rw_draft_maker')||'null');if(d){document.getElementById('chapter').value=d.chapter||'';document.getElementById('subject').value=d.subject||'';editor.innerHTML=d.html||editor.innerHTML;syncTitle();document.getElementById('sheetSubject').textContent=d.subject||'અહીં લખો'}}catch{}renderNotes();
+</script></body></html>
