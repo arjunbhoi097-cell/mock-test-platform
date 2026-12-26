@@ -1,0 +1,33 @@
+{
+  "name": "REAL WORLD A4 બોર્ડ",
+  "short_name": "RW બોર્ડ",
+  "description": "લખાણ પેસ્ટ કરો, આપોઆપ માઇન્ડમેપ બને",
+  "lang": "gu",
+  "id": "RW_Board_Pavan4608.html",
+  "start_url": "RW_Board_Pavan4608.html",
+  "scope": "RW_Board_Pavan4608.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#14233F",
+  "icons": [
+    {
+      "src": "RW_ADMIN_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "RW_ADMIN_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "RW_ADMIN_icon_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
