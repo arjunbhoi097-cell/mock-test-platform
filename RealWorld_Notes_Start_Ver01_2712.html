@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="RealWorld_Notes_Start_Ver01_2712_manifest.json"><meta name="theme-color" content="#14233F"><title>REAL WORLD નોંધ</title>
+<style>body{margin:0;font-family:sans-serif;background:#16244f;color:#f3c85a;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}div{padding:20px}small{display:block;margin-top:10px;color:#fff;opacity:.8}a{color:#f3c85a}</style></head>
+<body><div><h2>REAL WORLD નોંધ</h2><p id="m">સૌથી નવી ફાઇલ શોધી રહ્યા છીએ…</p><small id="s"></small></div>
+<script>
+(function(){
+var MIN=48,MAX=120,KEY="rw_start_last_v1",done=false;
+function name(n){return "RealWorld_Notes_Ver"+n+"_2712.html"}
+function go(n){if(done)return;done=true;try{localStorage.setItem(KEY,String(n))}catch(e){}
+ document.getElementById("m").textContent="Ver"+n+" ખૂલી રહી છે…";location.replace(name(n))}
+var last=MIN;try{last=Math.max(MIN,+localStorage.getItem(KEY)||MIN)}catch(e){}
+var best=0,left=0,i;
+function fin(){if(done)return;if(best)go(best);else go(last)}
+for(i=MIN;i<=MAX;i++)(function(n){left++;
+ fetch(name(n),{method:"HEAD",cache:"no-store"}).then(function(r){if(r.ok&&n>best)best=n}).catch(function(){}).then(function(){left--;if(left===0)fin()})})(i);
+setTimeout(function(){if(!done){if(best)go(best);else go(last)}},6000);
+document.getElementById("s").innerHTML="ખૂલે નહીં તો <a href=\""+name(last)+"\">અહીં દબાવો</a>";
+})();
+</script></body></html>
