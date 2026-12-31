@@ -1,0 +1,33 @@
+{
+  "name": "REAL WORLD Admin",
+  "short_name": "RW Admin",
+  "description": "REAL WORLD Admin",
+  "lang": "gu",
+  "id": "RW_k7x2q_admin.html",
+  "start_url": "ADMIN_APP_V20.html",
+  "scope": "/mock-test-platform/ADMIN_APP_V",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_ADMIN_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "RW_ADMIN_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "RW_ADMIN_icon_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

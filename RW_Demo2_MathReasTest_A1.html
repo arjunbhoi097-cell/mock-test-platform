@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#14233F">
+<link rel="manifest" href="RW_Demo2_MathReasTest_A1_manifest.json">
+<title>ગણિત અને રીઝનિંગ ટેસ્ટ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Gujarati",sans-serif;background:#f6efe2;color:#14233F;-webkit-user-select:none;user-select:none}
+header{background:#14233F;color:#E3C06A;padding:10px 14px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+#tm{background:#E3C06A;color:#14233F;padding:4px 10px;border-radius:14px;font-size:15px}
+.wrap{padding:12px;max-width:640px;margin:auto}
+.card{background:#fff;border:2px solid #C9A24D;border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:19px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:2px solid #14233F;background:#fff;font-size:17px;font-weight:700;color:#14233F;margin:8px 0}
+.btn.p{background:#14233F;color:#fff}.btn.g{background:#E3C06A}
+.row{display:flex;gap:8px}.row .btn{margin:6px 0}
+.q{font-size:19px;line-height:1.55;margin:6px 0 12px;font-weight:600}
+.op{display:flex;gap:10px;align-items:center;padding:13px;border:2px solid #d8cdb4;border-radius:12px;margin:8px 0;font-size:18px;background:#fff}
+.op b{min-width:28px;height:28px;border-radius:50%;background:#efe6d0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.op.sel{border-color:#14233F;background:#e8eefc}.op.sel b{background:#14233F;color:#fff}
+.op.ok{border-color:#1b8a3a;background:#e5f6ea}.op.no{border-color:#c0392b;background:#fdeaea}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.pal button{padding:9px 0;border-radius:9px;border:2px solid #d8cdb4;background:#fff;font-size:15px;font-weight:700;color:#14233F}
+.pal .a{background:#14233F;color:#fff;border-color:#14233F}.pal .m{border-color:#E3C06A;background:#fff3cf}.pal .c{outline:3px solid #E3C06A}
+.pal .ok{background:#1b8a3a;color:#fff;border-color:#1b8a3a}.pal .no{background:#c0392b;color:#fff;border-color:#c0392b}.pal .sk{background:#ddd}
+.ex{background:#fff8e1;border-left:4px solid #E3C06A;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:16px}
+.big{font-size:40px;font-weight:800;text-align:center}
+label{display:block;margin:8px 0;font-size:17px}select{padding:10px;font-size:17px;border-radius:10px;width:100%;border:2px solid #14233F}
+.sm{font-size:14px;color:#555}
+</style></head><body>
+<header><span id="ht">📝 ગણિત અને રીઝનિંગ ટેસ્ટ</span><span id="tm" style="display:none"></span></header>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var MIN_PER_Q=1,MARK=1,NEG=0.25;
+var G="ગણિત",R="રીઝનિંગ";
+var Q=[
+[G,"480 ના 15% કેટલા થાય?",["62","72","76","82"],1,"480 × 15/100 = 72"],
+[G,"12 અને 18 નો લ.સા.અ. (LCM) કેટલો?",["24","36","54","72"],1,"12 = 2²×3, 18 = 2×3². LCM = 2²×3² = 36"],
+[G,"બે સંખ્યાનો ગુણોત્તર 3 : 5 છે અને સરવાળો 160 છે. મોટી સંખ્યા કઈ?",["60","80","100","120"],2,"કુલ ભાગ 8. એક ભાગ = 20. મોટી = 5×20 = 100"],
+[G,"એક ટ્રેન કલાકના 60 કિમીની ઝડપે 150 કિમી જાય, તો કેટલા કલાક લાગે?",["2","2.5","3","3.5"],1,"સમય = અંતર ÷ ઝડપ = 150 ÷ 60 = 2.5 કલાક"],
+[G,"₹5000 નું 8% લેખે 3 વર્ષનું સાદું વ્યાજ કેટલું?",["₹1000","₹1200","₹1500","₹1600"],1,"વ્યાજ = (5000 × 8 × 3) ÷ 100 = ₹1200"],
+[G,"10, 20, 30, 40, 50 નો સરેરાશ (સરાસરી) કેટલો?",["25","30","35","40"],1,"સરવાળો 150 ÷ 5 = 30"],
+[G,"એક વસ્તુની પડતર કિંમત ₹400 છે. 20% નફાથી વેચે તો વેચાણ કિંમત?",["₹420","₹460","₹480","₹500"],2,"400 + 400 × 20/100 = 400 + 80 = ₹480"],
+[G,"A એક કામ 10 દિવસમાં અને B 15 દિવસમાં કરે છે. બંને સાથે કેટલા દિવસમાં કરશે?",["5","6","8","12"],1,"1/10 + 1/15 = 5/30 = 1/6. એટલે 6 દિવસ"],
+[G,"2025 નું વર્ગમૂળ કેટલું?",["35","45","55","65"],1,"45 × 45 = 2025"],
+[G,"7/8 − 1/4 = ?",["3/4","5/8","3/8","1/2"],1,"1/4 = 2/8. 7/8 − 2/8 = 5/8"],
+[G,"શ્રેણી પૂરી કરો: 2, 6, 12, 20, 30, ?",["36","40","42","48"],2,"તફાવત 4, 6, 8, 10, હવે 12. 30 + 12 = 42"],
+[G,"લંબચોરસની લંબાઈ 12 સેમી અને પહોળાઈ 8 સેમી હોય, તો ક્ષેત્રફળ?",["40 ચો.સેમી","80 ચો.સેમી","96 ચો.સેમી","120 ચો.સેમી"],2,"ક્ષેત્રફળ = લંબાઈ × પહોળાઈ = 12 × 8 = 96"],
+[G,"છાપેલી કિંમત ₹800 અને 25% વળતર હોય, તો ચૂકવવાની રકમ?",["₹500","₹600","₹650","₹700"],1,"વળતર = 800 × 25/100 = 200. 800 − 200 = ₹600"],
+[G,"x + 15 = 2x − 5 હોય તો x = ?",["10","15","20","25"],2,"15 + 5 = 2x − x, એટલે x = 20"],
+[G,"4 7 _ 2 માં ખાલી જગ્યાએ કયો અંક મૂકવાથી સંખ્યા 9 વડે વિભાજ્ય બને?",["3","4","5","6"],2,"અંકોનો સરવાળો 4+7+2 = 13. 9 નો ગુણક બનાવવા 5 જોઈએ (18). 4752 ÷ 9 = 528"],
+[R,"શ્રેણી પૂરી કરો: 3, 6, 12, 24, ?",["36","42","48","54"],2,"દરેક સંખ્યા પહેલાની બમણી. 24 × 2 = 48"],
+[R,"જુદું પડતું પદ શોધો.",["ગુલાબ","કમળ","ચમેલી","કેરી"],3,"ગુલાબ, કમળ, ચમેલી ફૂલ છે. કેરી ફળ છે"],
+[R,"જો CAT ને DBU લખાય (દરેક અક્ષર એક આગળ), તો DOG ને શું લખાય?",["EPH","EPG","DPH","FPH"],0,"D→E, O→P, G→H. એટલે EPH"],
+[R,"રામ શ્યામનો ભાઈ છે. શ્યામ મીનાનો પુત્ર છે. રામને મીના સાથે શું સંબંધ?",["બહેન","માતા","કાકી","દાદી"],1,"શ્યામ મીનાનો પુત્ર અને રામ શ્યામનો ભાઈ, એટલે મીના રામની માતા"],
+[R,"એક વ્યક્તિ 5 કિમી ઉત્તર, પછી 5 કિમી પૂર્વ, પછી 5 કિમી દક્ષિણ ચાલે છે. શરૂઆતના બિંદુથી તે કેટલો દૂર અને કઈ દિશામાં?",["5 કિમી પૂર્વ","5 કિમી પશ્ચિમ","10 કિમી પૂર્વ","15 કિમી ઉત્તર"],0,"ઉત્તર અને દક્ષિણના 5-5 કિમી રદ થઈ જાય. બાકી 5 કિમી પૂર્વ"],
+[R,"પેન : લખવું :: છરી : ?",["કાપવું","તીક્ષ્ણ","રસોડું","ધાર"],0,"પેનનું કાર્ય લખવું, છરીનું કાર્ય કાપવું"],
+[R,"એક હરોળમાં રવિ ડાબેથી 7મો અને જમણેથી 10મો છે. હરોળમાં કુલ કેટલા છે?",["15","16","17","18"],1,"7 + 10 − 1 = 16"],
+[R,"2 : 8 :: 3 : 27 :: 4 : ?",["48","64","81","96"],1,"સંખ્યાનો ઘન. 2³=8, 3³=27, 4³=64"],
+[R,"ઘડિયાળમાં 3:00 વાગ્યે કાંટા વચ્ચે કેટલા અંશનો ખૂણો હોય?",["60°","90°","120°","180°"],1,"દરેક કલાક 30° ગણાય. 3 × 30 = 90°"],
+[R,"આજે સોમવાર છે. 10 દિવસ પછી કયો વાર હશે?",["બુધવાર","ગુરુવાર","શુક્રવાર","શનિવાર"],1,"10 ÷ 7 નો શેષ 3. સોમવાર + 3 = ગુરુવાર"],
+[R,"અક્ષર શ્રેણી: A, C, E, G, ?",["H","I","J","K"],1,"એક અક્ષર છોડીને આગળ. G પછી I"],
+[R,"બધા ફૂલ છોડ છે. બધા છોડ જીવંત છે. નિષ્કર્ષ શું?",["બધા ફૂલ જીવંત છે","બધા જીવંત ફૂલ છે","કોઈ ફૂલ જીવંત નથી","કોઈ છોડ ફૂલ નથી"],0,"ફૂલ ⊂ છોડ ⊂ જીવંત. એટલે બધા ફૂલ જીવંત છે"],
+[R,"જો A=1, B=2, C=3 હોય, તો CAB નો સરવાળો કેટલો?",["5","6","7","8"],1,"C=3, A=1, B=2. 3+1+2 = 6"],
+[R,"શ્રેણી પૂરી કરો: 1, 4, 9, 16, 25, ?",["30","34","36","49"],2,"આ 1², 2², 3², 4², 5² છે. આગળ 6² = 36"],
+[R,"પિતાની ઉંમર પુત્રથી 4 ગણી છે. પુત્ર 8 વર્ષનો હોય, તો 5 વર્ષ પછી પિતાની ઉંમર?",["32","35","37","40"],2,"પિતા હાલ 32. 5 વર્ષ પછી 37"]
+];
+var $app=document.getElementById("app"),tm=document.getElementById("tm");
+var st=null,tid=null;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function home(){clearInterval(tid);tm.style.display="none";var last=null;try{last=JSON.parse(localStorage.getItem("rwtest_last_v1")||"null")}catch(e){}
+$app.innerHTML='<div class="card"><h2>ટેસ્ટ પસંદ કરો</h2><label>વિષય<select id="sec"><option value="all">બંને (ગણિત + રીઝનિંગ) – 30 પ્રશ્ન</option><option value="'+G+'">ફક્ત ગણિત – 15 પ્રશ્ન</option><option value="'+R+'">ફક્ત રીઝનિંગ – 15 પ્રશ્ન</option></select></label><label><input type="checkbox" id="sh" checked> પ્રશ્નોનો ક્રમ ફેરવો</label><div class="sm">દરેક સાચા જવાબનો +'+MARK+', ખોટાનો −'+NEG+', છોડેલાનો 0. સમય: દરેક પ્રશ્નનો '+MIN_PER_Q+' મિનિટ.</div><button class="btn p" id="go">▶ ટેસ્ટ શરૂ કરો</button></div>'+(last?'<div class="card"><b>છેલ્લી ટેસ્ટ:</b> '+last.sc+' / '+last.tot+' ('+last.when+')</div>':"");
+document.getElementById("go").onclick=start}
+function start(){var sec=document.getElementById("sec").value,sh=document.getElementById("sh").checked;
+var L=Q.map(function(q,i){return i}).filter(function(i){return sec==="all"||Q[i][0]===sec});
+if(sh)for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
+st={L:L,a:L.map(function(){return-1}),m:L.map(function(){return 0}),i:0,left:L.length*MIN_PER_Q*60,done:false};
+tm.style.display="";tick();tid=setInterval(tick,1000);show()}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
+function tick(){if(!st||st.done)return;tm.textContent="⏱ "+fmt(st.left);if(st.left<=0){finish();return}st.left--}
+function pal(res){var h='<div class="pal">';st.L.forEach(function(qi,k){var c="";if(res){c=st.a[k]<0?"sk":(st.a[k]===Q[qi][3]?"ok":"no")}else{if(st.a[k]>=0)c="a";else if(st.m[k])c="m";if(k===st.i)c+=" c"}h+='<button class="'+c+'" data-k="'+k+'">'+(k+1)+'</button>'});return h+'</div>'}
+function show(){if(st.done)return;var k=st.i,q=Q[st.L[k]];
+var h='<div class="card"><div class="sm">પ્રશ્ન '+(k+1)+' / '+st.L.length+' • '+q[0]+'</div><div class="q">'+esc(q[1])+'</div>';
+q[2].forEach(function(o,oi){h+='<div class="op'+(st.a[k]===oi?" sel":"")+'" data-o="'+oi+'"><b>'+"ABCD"[oi]+'</b><span>'+esc(o)+'</span></div>'});
+h+='<div class="row"><button class="btn" id="cl">✖ જવાબ કાઢો</button><button class="btn" id="mk">'+(st.m[k]?"★ નિશાન કાઢો":"☆ પછી જોઈશ")+'</button></div><div class="row"><button class="btn" id="pv">◀ પાછળ</button><button class="btn p" id="nx">આગળ ▶</button></div></div><div class="card"><b>પ્રશ્ન-યાદી</b>'+pal(false)+'<button class="btn g" id="sb">✅ ટેસ્ટ પૂરી કરો</button></div>';
+$app.innerHTML=h;
+Array.prototype.forEach.call($app.querySelectorAll(".op"),function(e){e.onclick=function(){st.a[k]=+e.dataset.o;show()}});
+Array.prototype.forEach.call($app.querySelectorAll(".pal button"),function(e){e.onclick=function(){st.i=+e.dataset.k;show();window.scrollTo(0,0)}});
+document.getElementById("cl").onclick=function(){st.a[k]=-1;show()};
+document.getElementById("mk").onclick=function(){st.m[k]=st.m[k]?0:1;show()};
+document.getElementById("pv").onclick=function(){if(st.i>0){st.i--;show();window.scrollTo(0,0)}};
+document.getElementById("nx").onclick=function(){if(st.i<st.L.length-1){st.i++;show();window.scrollTo(0,0)}};
+document.getElementById("sb").onclick=function(){var n=st.a.filter(function(x){return x<0}).length;if(confirm(n?n+" પ્રશ્ન બાકી છે. છતાં પૂરી કરવી છે?":"ટેસ્ટ પૂરી કરવી છે?"))finish()}}
+function finish(){if(st.done)return;st.done=true;clearInterval(tid);tm.style.display="none";var r=0,w=0,s=0;
+st.L.forEach(function(qi,k){if(st.a[k]<0)s++;else if(st.a[k]===Q[qi][3])r++;else w++});
+var sc=Math.round((r*MARK-w*NEG)*100)/100,tot=st.L.length*MARK;
+try{localStorage.setItem("rwtest_last_v1",JSON.stringify({sc:sc,tot:tot,when:new Date().toLocaleString("gu-IN")}))}catch(e){}
+var h='<div class="card"><div class="big">'+sc+' / '+tot+'</div><div style="text-align:center;font-size:17px">✅ સાચા '+r+' &nbsp; ❌ ખોટા '+w+' &nbsp; ⏭ છોડેલા '+s+'</div></div><div class="card"><b>તમારા જવાબો</b>'+pal(true)+'<div class="sm">લીલો = સાચો, લાલ = ખોટો, રાખોડી = છોડેલો. નંબર દબાવીને સમજૂતી જુઓ.</div></div><div id="rv"></div><button class="btn p" id="hm">🏠 નવી ટેસ્ટ</button>';
+$app.innerHTML=h;var first=st.a.findIndex(function(x,k){return x!==Q[st.L[k]][3]});review(first<0?0:first);
+Array.prototype.forEach.call($app.querySelectorAll(".pal button"),function(e){e.onclick=function(){review(+e.dataset.k);document.getElementById("rv").scrollIntoView()}});
+document.getElementById("hm").onclick=function(){st=null;home();window.scrollTo(0,0)}}
+function review(k){var qi=st.L[k],q=Q[qi],h='<div class="card"><div class="sm">પ્રશ્ન '+(k+1)+' • '+q[0]+'</div><div class="q">'+esc(q[1])+'</div>';
+q[2].forEach(function(o,oi){var c=oi===q[3]?" ok":(oi===st.a[k]?" no":"");h+='<div class="op'+c+'"><b>'+"ABCD"[oi]+'</b><span>'+esc(o)+(oi===q[3]?" ✔":"")+(oi===st.a[k]&&oi!==q[3]?" (તમારો જવાબ)":"")+'</span></div>'});
+h+=(st.a[k]<0?'<div class="sm">તમે આ પ્રશ્ન છોડ્યો હતો.</div>':"")+'<div class="ex"><b>સમજૂતી:</b> '+esc(q[4])+'</div></div>';document.getElementById("rv").innerHTML=h}
+home();
+})();
+</script></body></html>

@@ -1,0 +1,30 @@
+{
+  "name": "REAL WORLD સફાઈ",
+  "short_name": "RW સફાઈ",
+  "id": "RW_Safai.html",
+  "start_url": "RW_Safai_A02.html",
+  "scope": "/mock-test-platform/RW_Safai_A",
+  "display": "standalone",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "rw35_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

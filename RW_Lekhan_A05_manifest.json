@@ -1,0 +1,33 @@
+{
+  "name": "REAL WORLD Lekhan",
+  "short_name": "RW Lekhan",
+  "description": "REAL WORLD Lekhan",
+  "lang": "gu",
+  "id": "RealWorld_Lekhan.html",
+  "start_url": "RealWorld_Lekhan_A05.html",
+  "scope": "/mock-test-platform/RealWorld_Lekhan_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "rw35_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

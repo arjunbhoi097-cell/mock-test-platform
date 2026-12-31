@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="RW_Safai_A02_manifest.json"><meta name="theme-color" content="#0B2A5B"><title>REAL WORLD - GitHub સફાઈ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF8EC;color:#412402;font-family:system-ui,"Noto Sans Gujarati",sans-serif;padding-bottom:90px}
+.h{background:#633806;color:#fff;padding:12px 14px;font-weight:800;font-size:17px;position:sticky;top:0;z-index:5}
+.p{padding:10px}
+input[type=text],input[type=password]{width:100%;padding:11px;border:1px solid #BA7517;border-radius:9px;font-size:15px;background:#fff}
+button{font-family:inherit}
+.b{background:#3B6D11;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:15px;width:100%;margin-top:8px}
+.ch{display:inline-block;padding:6px 11px;border-radius:15px;border:1px solid #BA7517;margin:3px 3px 3px 0;font-size:13px;background:#fff;color:#633806}
+.ch.on{background:#BA7517;color:#fff}
+.r{display:flex;gap:9px;align-items:center;border:1px solid #FAC775;border-radius:10px;padding:9px;margin:5px 0;background:#fff;font-size:13px}
+.r.lk{background:#eee;color:#888}.r.sel{background:#FCEBEB;border-color:#E24B4A}
+.r .n{word-break:break-all;flex:1}.r small{display:block;color:#888;font-size:11px}.r .w{color:#A05A00}
+.r input{width:22px;height:22px;flex:none}
+.fix{position:fixed;left:0;right:0;bottom:0;background:#FFF8EC;border-top:2px solid #BA7517;padding:8px 10px}
+.del{background:#A32D2D;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:16px;width:100%}
+.del:disabled{opacity:.4}
+.m{font-size:12px;color:#633806;margin:6px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.bx{background:#fff;border-radius:14px;padding:16px;max-width:420px;width:100%;max-height:80vh;overflow:auto}
+.bx h3{margin:0 0 8px;color:#A32D2D}
+.bx ul{padding-left:18px;font-size:12px;word-break:break-all;margin:6px 0}
+.two{display:flex;gap:8px}.two button{flex:1;padding:12px;border-radius:10px;border:0;font-weight:800;font-size:15px}
+</style></head><body>
+<div class="h">🧹 GitHub સફાઈ</div>
+<div class="p" id="setup" style="display:none">
+ <div class="m"><b>🔑 GitHub Token</b> (ફક્ત આ ફોનમાં સેવ થશે, ક્યાંય મોકલાશે નહીં)</div>
+ <input type="password" id="tok" placeholder="Token અહીં ચોંટાડો">
+ <button class="b" id="tokGo">✅ સેવ કરી યાદી લાવો</button>
+</div>
+<div class="p" id="main" style="display:none">
+ <div class="m" id="info"></div>
+ <input type="text" id="q" placeholder="🔍 નામ શોધો (દા.ત. A3)">
+ <div id="chips"></div>
+ <div class="m"><button class="ch" id="allV">☑ દેખાતી બધી ટિક</button><button class="ch" id="noneV">☐ બધી કાઢો</button><button class="ch" id="reload">⟳ ફરી લાવો</button><button class="ch" id="chTok">🔑 Token બદલો</button></div>
+ <div id="list"></div>
+</div>
+<div class="fix" id="fix" style="display:none"><button class="del" id="delBtn" disabled>🗑 ડિલીટ કરો</button></div>
+<div class="ov" id="ov"><div class="bx" id="bx"></div></div>
+<script>
+(function(){
+"use strict";
+var REPO="arjunbhoi097-cell/mock-test-platform",BR="main";
+/* આ ફાઇલો કદી ડિલીટ નહીં થાય (🔒) */
+var LOCK=[/^STUDENT_GOVT(2|40)\.html$/,/^RW_STUDENT_GOVT40_manifest\.json$/,/^RealWorld_Student\.html$/,/^RW_k7x2q_admin\.html$/,/^RealWorld_Studio_Home\.html$/,/^RealWorld_CardMaker\.html$/,/^RW_[A-Za-z]+_Launcher_manifest\.json$/,/^RW_k7x2q_admin_manifest\.json$/,/^RealWorld_Backup_Saaf/,/^RW_Safai_/,/^RW_ADMIN_icon_/,/^rw35_icon/,/\.(webp|png)$/i,/^README\.md$/,/^LICENSE$/,/^\.gitignore$/,/^index\.html$/,/^\.github\//];
+/* દરેક ઍપની સૌથી નવી આવૃત્તિ (અને તેની manifest) આપમેળે 🔒 */
+var FAM=[/^(ADMIN_APP_V)(\d+)\.html$/,/^(STUDENT_GOVT)(\d+)\.html$/,/^(RealWorld_Studio_A)(\d+)\.html$/,/^(RealWorld_TestBanao_A)(\d+)\.html$/,/^(RealWorld_Lekhan_A)(\d+)\.html$/,/^(card_maker \()(\d+)(\)\.html)$/,/^(RealWorld_Notes_Ver)(\d+)/,/^(RealWorld_Flash_A)(\d+)\.html$/];
+var NEWEST={};
+function calcNewest(){NEWEST={};(window.__T||[]).forEach(function(n){FAM.forEach(function(re,i){var m=re.exec(n);if(m){var k=+m[2];if(!NEWEST[i]||k>NEWEST[i].k)NEWEST[i]={k:k,n:n};}});});}
+function isNewest(n){for(var i in NEWEST){if(NEWEST[i].n===n)return true;}
+ var m=/^RW_(ADMIN|STUDENT_GOVT|Studio_A|TestBanao_A|Lekhan_A|CardMaker_)(\d+)_?manifest\.json$/.exec(n);if(m){for(var j in NEWEST){var nn=NEWEST[j].n;if(String(NEWEST[j].k)===m[2]&&nn.indexOf(m[1].replace("Studio_A","Studio_A"))>=0)return true;}}
+ return false;}
+var $=function(i){return document.getElementById(i);};
+var FILES=[],SEL={},FLT="all",TOK="";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function getTok(){var t="";try{t=localStorage.getItem("rwsf_tok")||"";}catch(e){}
+ if(!t){try{var c=JSON.parse(localStorage.getItem("rwnotes_gh")||"{}");t=c.tok||"";}catch(e){}}return t;}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOK,"Content-Type":"application/json"},opt.headers||{});
+ return fetch("https://api.github.com/repos/"+REPO+path,opt).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(e){}
+  if(!r.ok)throw new Error((r.status===401?"Token ખોટો/બંધ છે (401)":r.status===403?"પરવાનગી નથી (403)":r.status===404?"મળ્યું નહીં (404) - Token માં repo ની Contents:Write છૂટ જોઈએ":r.status)+(j&&j.message?" - "+j.message:""));return j;});});}
+function locked(p){var n=p.split("/").pop();if(p.indexOf("/")<0){return LOCK.some(function(r){return r.test(p);})||isNewest(p);}return /^\.github\//.test(p);}
+function grp(p){var n=p.split("/").pop();
+ if(p.indexOf("notes/")===0||/^RealWorld_Notes/i.test(n)||/NOTES/i.test(n)||/^REAL[-_]WORLD/i.test(n))return"notes";
+ if(/^RealWorld_Studio_/.test(n))return"studio";
+ if(/^ADMIN|^RW_ADMIN/.test(n))return"admin";
+ if(/^STUDENT/i.test(n))return"student";
+ if(/_manifest\.json$/.test(n))return"manifest";
+ if(/\.(png|jpe?g|webp|gif)$/i.test(n))return"img";
+ return"other";}
+var GN={all:"બધી",studio:"Studio",admin:"Admin",student:"Student",notes:"Notes",manifest:"Manifest",img:"ચિત્ર",other:"બીજી"};
+function sz(b){return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function load(){
+ $("info").textContent="યાદી લાવી રહ્યા છીએ…";$("list").innerHTML="";
+ api("/git/trees/"+BR+"?recursive=1").then(function(j){
+  window.__T=(j.tree||[]).filter(function(x){return x.type==="blob";}).map(function(x){return x.path;});calcNewest();FILES=(j.tree||[]).filter(function(x){return x.type==="blob";}).map(function(x){return{p:x.path,s:x.size||0,g:grp(x.path),l:locked(x.path)};});
+  FILES.sort(function(a,b){return a.p<b.p?-1:1;});SEL={};
+  $("setup").style.display="none";$("main").style.display="block";$("fix").style.display="block";
+  draw();
+ }).catch(function(e){$("info").textContent="";$("main").style.display="none";$("fix").style.display="none";$("setup").style.display="block";alert("યાદી ન મળી: "+e.message);});
+}
+function vis(){var q=$("q").value.trim().toLowerCase();return FILES.filter(function(f){return(FLT==="all"||f.g===FLT)&&(!q||f.p.toLowerCase().indexOf(q)>=0);});}
+function draw(){
+ var v=vis(),n=Object.keys(SEL).length;
+ $("info").textContent="કુલ ફાઇલ: "+FILES.length+" · દેખાય છે: "+v.length+" · ટિક: "+n;
+ $("chips").innerHTML=Object.keys(GN).map(function(k){return'<button class="ch'+(k===FLT?" on":"")+'" data-g="'+k+'">'+GN[k]+'</button>';}).join("");
+ $("list").innerHTML=v.slice(0,400).map(function(f){var on=!!SEL[f.p];
+  return'<label class="r'+(f.l?" lk":"")+(on?" sel":"")+'">'+(f.l?'<span>🔒</span>':'<input type="checkbox" data-p="'+esc(f.p)+'"'+(on?" checked":"")+'>')+'<span class="n">'+esc(f.p)+'<small>'+sz(f.s)+(f.l?" · સુરક્ષિત":"")+(f.g==="studio"&&!f.l?' · <span class="w">⚠ વહેંચેલી લિંકમાં વપરાઈ હોઈ શકે</span>':"")+'</small></span></label>';}).join("")+(v.length>400?'<div class="m">પહેલી 400 દેખાય છે. શોધ/ફિલ્ટર વાપરો.</div>':"");
+ $("delBtn").disabled=!n;$("delBtn").textContent=n?"🗑 "+n+" ફાઇલ ડિલીટ કરો":"🗑 ડિલીટ કરો (પહેલાં ટિક કરો)";
+}
+$("chips").addEventListener("click",function(e){var g=e.target.getAttribute&&e.target.getAttribute("data-g");if(g){FLT=g;draw();}});
+$("list").addEventListener("change",function(e){var p=e.target.getAttribute("data-p");if(!p)return;if(e.target.checked)SEL[p]=1;else delete SEL[p];draw();});
+$("q").addEventListener("input",draw);
+$("allV").onclick=function(){vis().forEach(function(f){if(!f.l)SEL[f.p]=1;});draw();};
+$("noneV").onclick=function(){SEL={};draw();};
+$("reload").onclick=load;
+$("chTok").onclick=function(){$("main").style.display="none";$("fix").style.display="none";$("setup").style.display="block";};
+$("tokGo").onclick=function(){var t=$("tok").value.trim();if(!t){alert("Token નાખો.");return;}TOK=t;try{localStorage.setItem("rwsf_tok",t);}catch(e){}$("tok").value="";load();};
+function box(h){$("bx").innerHTML=h;$("ov").style.display="flex";}
+function shut(){$("ov").style.display="none";}
+$("delBtn").onclick=function(){
+ var ps=Object.keys(SEL).filter(function(p){return!locked(p);});if(!ps.length)return;
+ var st=ps.filter(function(p){return grp(p)==="studio";}).length;
+ box('<h3>ખરેખર ડિલીટ કરવી છે?</h3><div class="m">'+ps.length+' ફાઇલ કાઢી નાખશે. તેની વેબસાઇટ લિંક બંધ (404) થઈ જશે.'+(st?'<br><b style="color:#A32D2D">⚠ '+st+' Studio ફાઇલ છે. કોઈને મોકલેલી લિંકમાં આ ફાઇલ હોય તો તે લિંક ખૂલશે નહીં.</b>':'')+'</div><ul>'+ps.slice(0,30).map(function(p){return"<li>"+esc(p)+"</li>";}).join("")+(ps.length>30?"<li>… અને "+(ps.length-30)+" વધુ</li>":"")+'</ul><div class="two"><button id="no" style="background:#ddd">ના, પાછા</button><button id="yes" style="background:#A32D2D;color:#fff">હા, ડિલીટ</button></div>');
+ $("no").onclick=shut;
+ $("yes").onclick=function(){go(ps);};
+};
+function go(ps){
+ box('<div class="m" id="st">ડિલીટ થઈ રહ્યું છે… (એક commit માં)</div>');
+ var base;
+ api("/git/ref/heads/"+BR).then(function(r){base=r.object.sha;return api("/git/commits/"+base);})
+ .then(function(c){var tr=ps.map(function(p){return{path:p,mode:"100644",type:"blob",sha:null};});
+  return api("/git/trees",{method:"POST",body:JSON.stringify({base_tree:c.tree.sha,tree:tr})});})
+ .then(function(t){return api("/git/commits",{method:"POST",body:JSON.stringify({message:"સફાઈ: "+ps.length+" ફાઇલ કાઢી",tree:t.sha,parents:[base]})});})
+ .then(function(c){return api("/git/refs/heads/"+BR,{method:"PATCH",body:JSON.stringify({sha:c.sha})});})
+ .then(function(){box('<div class="m">✅ '+ps.length+' ફાઇલ ડિલીટ થઈ.</div><button class="b" id="ok">બરાબર</button>');$("ok").onclick=function(){shut();load();};})
+ .catch(function(e){box('<h3>ન થયું</h3><div class="m">'+esc(e.message)+'</div><button class="b" id="ok">બંધ</button>');$("ok").onclick=shut;});
+}
+TOK=getTok();
+if(TOK)load();else $("setup").style.display="block";
+})();
+</script></body></html>

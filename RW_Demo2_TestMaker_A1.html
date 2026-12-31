@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f1c33"><link rel="manifest" href="RW_Demo2_TestMaker_A1_manifest.json">
+<title>ટેસ્ટ મેકર</title>
+<style>
+@page{size:A4;margin:15mm 14mm}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Noto Sans Gujarati",system-ui,sans-serif;background:#ece4d2;color:#14233F}
+button{font-family:inherit}
+.hd{background:#0f1c33;color:#E3C06A;padding:11px 14px;font-weight:800;font-size:18px;position:sticky;top:0;z-index:9}
+.wrap{padding:12px;max-width:760px;margin:auto}
+.card{background:#fff;border:2px solid #C9A24D;border-radius:14px;padding:12px;margin-bottom:10px}
+.card label{font-size:13px;color:#8a6d1f;display:block;margin-top:6px}
+.card input[type=text],.nm{width:100%;font-size:17px;padding:9px;border:1.5px solid #d8cdb4;border-radius:10px;font-family:inherit;color:#14233F}
+.note{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #d8cdb4;border-radius:12px;padding:8px;margin-bottom:8px}
+.note.on{border-color:#14233F;background:#fffaf0}
+.ck{width:26px;height:26px;border-radius:7px;border:2px solid #14233F;background:#fff;color:#E3C06A;font-size:16px;font-weight:800;flex:none;padding:0}
+.note.on .ck{background:#14233F}
+.nn{flex:1;min-width:0}.nn b{display:block;font-size:16px}.nn small{color:#8a6d1f;font-size:12.5px}
+.ib{background:#f3ead2;border:0;border-radius:8px;padding:8px 9px;font-size:15px}
+.big{display:block;width:100%;padding:13px;border-radius:12px;border:0;font-size:17px;font-weight:700;margin:6px 0}
+.p{background:#14233F;color:#E3C06A}.g{background:#E3C06A;color:#0f1c33}.w{background:#fff;border:2px solid #14233F;color:#14233F}
+.two{display:flex;gap:8px}.two .big{flex:1}
+#edv{position:fixed;inset:0;display:none;flex-direction:column;background:#ece4d2;z-index:20}
+.top{display:flex;gap:6px;background:#0f1c33;padding:6px 6px 0}
+.top button{background:#25375a;color:#E3C06A;border:0;border-radius:8px;padding:0 12px;font-size:16px;font-weight:700}
+.top input{flex:1;min-width:0;font-size:16px;padding:8px;border-radius:8px;border:0;font-family:inherit;font-weight:700}
+.vt{display:flex;gap:4px;background:#0f1c33;padding:6px}.vt button{flex:1;padding:8px 0;border:0;border-radius:8px;background:#25375a;color:#E3C06A;font-size:14.5px;font-weight:700}.vt button.on{background:#E3C06A;color:#0f1c33}#pv{flex:1;overflow:auto;display:none;padding:12px;background:#ece4d2}.sl{background:#fff;border:2px solid #C9A24D;border-radius:16px;padding:16px;min-height:55vh}.sl .qt{font-size:21px}.sl .os{grid-template-columns:1fr}.sl .o{font-size:19px;padding:8px 14px 8px 8px}.sn{display:flex;gap:8px;margin-top:10px;align-items:center}.sn button{flex:1;padding:13px;border-radius:12px;border:0;font-size:16px;font-weight:700;background:#14233F;color:#E3C06A}.sn span{font-weight:700;color:#8a6d1f;min-width:56px;text-align:center}.pvc{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px}.bx{border:2px solid #14233F;border-radius:7px;padding:0 7px;display:inline-block}:root{--fs:1}.qq{zoom:var(--fs)}.vt .z{flex:.5;font-size:15px}.card select.nm{background:#fff}.card label.big{display:block}#ht{padding:0}.tb{background:#0f1c33;padding:6px}
+.r1{display:flex;gap:3px}.r1 button{flex:1;min-width:0;padding:9px 0;border:0;border-radius:7px;font-size:14px;font-weight:700;background:#25375a;color:#E3C06A}
+.r1 .y{background:#E3C06A;color:#0f1c33}.r1 .gr{background:#1b8a3a;color:#fff}.r1 .wd{flex:1.5}
+.ap{display:none;gap:4px;margin-top:5px}.ap button{flex:1;padding:8px 0;border:0;border-radius:7px;background:#1b8a3a;color:#fff;font-size:16px;font-weight:700}
+.tabs{display:flex;gap:4px;margin-top:6px}.tabs button{flex:1;padding:7px 0;border:0;border-radius:8px;background:#25375a;color:#E3C06A;font-size:14px;font-weight:700}.tabs button.on{background:#E3C06A;color:#0f1c33}.tabs .sm{flex:.45}
+.sy{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}.sy button{background:#25375a;color:#E3C06A;border:0;border-radius:6px;padding:4px 8px;font-size:15px;min-width:32px;font-weight:600}
+.oth{margin-top:5px;width:100%;border:1px dashed #E3C06A;background:none;color:#E3C06A;border-radius:7px;padding:4px;font-size:12.5px}
+#ta{flex:1;width:100%;border:0;padding:12px;font-size:17px;line-height:1.55;background:#fffdf7;color:#14233F;resize:none;font-family:inherit;outline:none}
+#ts{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#14233F;color:#E3C06A;padding:9px 16px;border-radius:20px;font-weight:700;display:none;z-index:50}
+#bk{display:none}
+.bar{position:sticky;top:0;z-index:9;background:#0f1c33;padding:8px;display:flex;gap:6px;flex-wrap:wrap}
+.bar button{flex:1;min-width:104px;padding:11px 6px;border-radius:10px;border:0;font-size:15px;font-weight:700;background:#E3C06A;color:#0f1c33}.bar button.d{background:#25375a;color:#E3C06A}
+.pg{background:#fff;max-width:800px;margin:12px auto;padding:24px 22px;border-radius:6px;box-shadow:0 2px 8px #0003}
+.cover{background:#0f1c33;color:#fff;position:relative;overflow:hidden;min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 34px}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}.cover>*:not(svg){position:relative}
+.logo{font-size:14px;letter-spacing:5px;color:#E3C06A}.cover h1{font-size:46px;line-height:1.15;margin:12px 0;font-weight:700}.rule{height:3px;width:70px;background:#E3C06A;margin:8px 0 14px}.cover .s{font-size:19px;color:#cfd6e4}
+.toc{background:#faf5e8}.toc h2{font-size:14px;letter-spacing:4px;color:#8a6d1f;margin:0 0 10px}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:17px;border-bottom:1px dotted #bbb;color:inherit;text-decoration:none}
+.tag{background:#14233F;color:#E3C06A;border-radius:6px;padding:1px 8px;font-weight:700;font-size:15px}.toc .c{margin-left:auto;font-size:13px;color:#8a6d1f}
+.ch{break-before:page}.ch:first-child{break-before:auto}
+.cht{display:flex;align-items:flex-end;gap:14px;border-bottom:3px solid #14233F;padding-bottom:8px;margin-bottom:14px}
+.cht .n{font-size:76px;font-weight:700;line-height:.8;color:#E3C06A}.cht .t{font-size:24px;font-weight:700;line-height:1.2}
+.qq{break-inside:avoid;margin:0 0 16px}.qt{font-size:18px;line-height:1.55;font-weight:800}.qt .qn{color:#8a6d1f;margin-right:4px}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:7px}
+.o{border:1.5px solid #d8cdb4;border-radius:22px;padding:5px 12px 5px 6px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+.o b{background:#14233F;color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.qq.open .o.c{background:#fff3cf;border-color:#14233F}.qq.open .o.c b{background:#E3C06A;color:#14233F}.qt{display:flex;gap:8px;align-items:flex-start}.qt .tx{flex:1}.bulb{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #E3C06A;background:#fff;font-size:19px;padding:0;line-height:1}.qq.open .bulb{background:#E3C06A}.ex{display:none;margin-top:8px;background:#fff8e1;border-left:5px solid #E3C06A;border-radius:6px;padding:8px 11px;font-size:15.5px;line-height:1.5}.ex b{color:#14233F}.qq.open .ex{display:block}
+.key h3{margin:16px 0 6px;font-size:14px;letter-spacing:3px;color:#8a6d1f}.kk{display:flex;gap:10px;margin:8px 0;break-inside:avoid}
+.kk .tg{background:#14233F;color:#E3C06A;border-radius:7px;padding:3px 9px;font-weight:700;height:fit-content;white-space:nowrap}.kk .a{font-weight:700;font-size:16.5px}.kk .x{font-size:15px;color:#444}
+.kh{background:#0f1c33;color:#fff;border-left:8px solid #E3C06A;padding:10px 14px;border-radius:8px;font-size:22px;font-weight:700;margin-bottom:6px}
+@media(max-width:520px){.os{grid-template-columns:1fr}.cover h1{font-size:34px}.cht .n{font-size:58px}}
+@media print{body{background:#fff}.bar,#home,#edv,.bulb{display:none!important}.pg{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}.cover{min-height:262mm;padding:20mm;break-after:page}.toc,.key{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div id="home"><div class="hd">🧪 ટેસ્ટ મેકર</div><div class="vt" id="ht" style="position:sticky;top:44px;z-index:8"><button id="h_n" class="on">📚 વિષયો</button><button id="h_p">📤 પ્રકાશિત કરો</button></div><div class="wrap" id="hn">
+<div class="card" style="display:none"><label>પુસ્તકનું નામ</label><input type="text" id="bt"><label>ઉપશીર્ષક</label><input type="text" id="bs"></div>
+<button class="big w" id="bkb" style="display:none">◀ બધા વિષયો</button>
+<div id="ttl" style="font-weight:800;font-size:20px;margin:4px 2px 8px"></div>
+<div id="nl"></div>
+<button class="big w" id="ng">➕ નવો વિષય</button>
+<button class="big g" id="mk">📤 ટિક કરેલા પ્રકરણોની ટેસ્ટ મોકલો</button>
+<div class="two"><button class="big w" id="sa" style="font-size:14px">☑ બધી ટિક</button><button class="big w" id="sn" style="font-size:14px">☐ બધી કાઢો</button><button class="big w" id="rs" style="font-size:14px">🔄 નમૂના નોંધો</button></div>
+<div style="font-size:13.5px;color:#555;padding:4px 2px 24px">દરેક નોંધ આ ફોનમાં આપોઆપ સચવાય છે. વિષય ખોલો → અંદર પ્રકરણો → દરેક પ્રકરણની પોતાની ટેસ્ટ. ટિક કરેલા પ્રકરણની ટેસ્ટ જ Admin માટે જશે.</div>
+</div></div>
+<div class="wrap" id="hp" style="display:none">
+<div class="card" id="gs" style="font-size:15px;line-height:1.5"></div>
+<div class="card"><h3 style="margin:0 0 4px;font-size:18px">🧪 વિદ્યાર્થીઓ માટે ટેસ્ટ</h3>
+<div class="how" style="font-size:14px;color:#555">વિષયો ટૅબમાં વિષય ખોલી જે પ્રકરણો પર ટિક હોય એની ટેસ્ટ બને. GitHub પર મોકલ્યા પછી Admin → "જમા થયેલી ફાઇલો" માં 🧪 દેખાશે, ત્યાંથી ટિક કરીને ઉમેરો.</div>
+<label>ટેસ્ટનું નામ</label><input type="text" id="pn" placeholder="જેમ કે: ઇતિહાસ ટેસ્ટ 1">
+<label>પરીક્ષા</label><select id="pe" class="nm"><option>PSI</option><option>Constable</option><option>GPSC</option><option>UPSC</option><option>અન્ય</option></select>
+<label>વિષય (Admin માં દેખાશે)</label><input type="text" id="ps" value="" placeholder="ખાલી રાખો તો નોંધનું નામ">
+<div class="two"><div style="flex:1"><label>સમય (મિનિટ)</label><input type="text" id="pt" inputmode="decimal"></div><div style="flex:1"><label>ગુણ/પ્રશ્ન</label><input type="text" id="pm" value="1" inputmode="decimal"></div><div style="flex:1"><label>નેગેટિવ</label><input type="text" id="pg" value="0.25" inputmode="decimal"></div></div>
+<label style="margin-top:10px"><input type="radio" name="pk" value="each" checked> દરેક પ્રકરણની અલગ ટેસ્ટ</label>
+<label><input type="radio" name="pk" value="subj"> દરેક વિષયની એક ટેસ્ટ (પ્રકરણો ભેગાં)</label>
+<label><input type="radio" name="pk" value="all"> બધાની એક ભેગી ટેસ્ટ</label>
+<div id="pi" style="font-size:14.5px;margin:8px 0;color:#14233F"></div>
+<button class="big g" id="p_t">📤 ટેસ્ટ Admin માટે મોકલો</button>
+<button class="big w" id="p_d" style="font-size:15px">💾 ટેસ્ટ ફાઇલ ડાઉનલોડ કરો (જાતે અપલોડ માટે)</button></div>
+<div class="card" id="gc" style="display:none"><h3 style="margin:0 0 4px;font-size:16px">⚙ GitHub જોડાણ (ફક્ત પહેલી વાર)</h3><div class="how" style="font-size:14px;line-height:1.7;background:#fff8e1;border-radius:8px;padding:8px;margin:6px 0"><b>Token બનાવવાના સ્ટેપ:</b><br>1. GitHub.com માં login → ઉપર જમણે ફોટો → <b>Settings</b><br>2. નીચે <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b><br>3. Name: <code>notes-upload</code>, Expiration: 90 days<br>4. <b>Only select repositories</b> → <code>mock-test-platform</code><br>5. <b>Permissions → Repository permissions → Contents → Read and write</b><br>6. <b>Generate token</b> → <code>github_pat_…</code> કૉપી કરી નીચે paste કરો → 💾 સેવ<br><b>Token કોઈને ન મોકલશો.</b></div>
+<label>Repository</label><input type="text" id="gr"><label>ફોલ્ડર (ખાલી = મુખ્ય)</label><input type="text" id="gd"><label>Token</label><input type="password" id="gt" placeholder="github_pat_…">
+<button class="big w" id="g_s" style="font-size:15px">💾 સેટિંગ સેવ</button></div>
+<div id="pr" class="card" style="display:none;font-size:15px;line-height:1.6"></div>
+</div>
+</div>
+
+<div id="edv">
+<div class="top"><button id="eb">◀</button><input id="en" type="text" placeholder="પ્રકરણનું નામ"></div>
+<div class="vt"><button id="v_w" class="on">✏️ લખો</button><button id="v_p">📄 પાનાં</button><button id="v_s">▶ સ્લાઇડ</button><button class="z" id="z_m">A−</button><button class="z" id="z_p">A+</button></div>
+<div class="tb" id="tbx">
+<div class="r1"><button class="y wd" id="b_sv">💾</button><button class="y wd" id="b_q">➕પ્ર</button><button data-o="0">અ</button><button data-o="1">બ</button><button data-o="2">ક</button><button data-o="3">ડ</button><button class="gr" id="b_an">✅</button><button id="b_ex">💡</button><button id="b_un">↶</button><button id="b_re">↷</button><button id="b_dl">🗑</button></div>
+<div class="ap" id="ap"><button data-a="0">અ</button><button data-a="1">બ</button><button data-a="2">ક</button><button data-a="3">ડ</button></div>
+<div class="tabs"><button id="t_g">ઉપયોગી ચિહ્નો અને શબ્દો</button><button id="t_r" style="display:none">r</button><button class="sm" id="t_bx">▭</button><button class="sm" id="t_h">▲</button></div>
+<div id="syb"><div class="sy" id="sy"></div><button class="oth" id="ot"></button><div class="sy" id="sy2" style="display:none"></div></div>
+</div>
+<textarea id="ta" spellcheck="false" placeholder="➕પ્ર દબાવો અને પ્રશ્ન લખો"></textarea>
+<div id="pv"></div>
+</div>
+<div id="ts"></div>
+
+<div id="bk"></div>
+<script>
+(function(){
+var SEED=[{"name": "ઇતિહાસ", "ch": [{"name": "સિંધુ ખીણ સંસ્કૃતિ", "text": "પ્ર 1: નીચેનામાંથી કયું સ્થળ હડપ્પીય સંસ્કૃતિનું ગુજરાતમાં આવેલું છે?\nઅ) લોથલ\nબ) પાટલિપુત્ર\nક) તક્ષશિલા\nડ) નાલંદા\nજવાબ: અ\nસમજૂતી: લોથલ ગુજરાતમાં આવેલું હડપ્પીય સ્થળ છે\n"}, {"name": "સ્વતંત્ર ભારત", "text": "પ્ર 1: ભારતના પ્રથમ વડાપ્રધાન કોણ હતા?\nઅ) સરદાર પટેલ\nબ) જવાહરલાલ નેહરુ\nક) મહાત્મા ગાંધી\nડ) લાલ બહાદુર શાસ્ત્રી\nજવાબ: બ\nસમજૂતી: આઝાદી પછી જવાહરલાલ નેહરુ પ્રથમ વડાપ્રધાન બન્યા\n"}, {"name": "ગુજરાતનો ઇતિહાસ", "text": "પ્ર 1: ગુજરાત રાજ્યની સ્થાપના ક્યારે થઈ?\nઅ) 1 મે 1960\nબ) 15 ઑગસ્ટ 1947\nક) 26 જાન્યુઆરી 1950\nડ) 2 ઑક્ટોબર 1960\nજવાબ: અ\nસમજૂતી: 1 મે 1960 એ ગુજરાત અલગ રાજ્ય બન્યું\n"}]}, {"name": "ભૂગોળ", "ch": [{"name": "ભારતનાં રાજ્યો", "text": "પ્ર 1: ભારતનું ક્ષેત્રફળની દૃષ્ટિએ સૌથી મોટું રાજ્ય કયું?\nઅ) મધ્ય પ્રદેશ\nબ) મહારાષ્ટ્ર\nક) રાજસ્થાન\nડ) ઉત્તર પ્રદેશ\nજવાબ: ક\nસમજૂતી: રાજસ્થાન ક્ષેત્રફળમાં સૌથી મોટું રાજ્ય છે\n"}, {"name": "ગુજરાતની ભૂગોળ", "text": "પ્ર 1: ગુજરાતની રાજધાની કઈ છે?\nઅ) અમદાવાદ\nબ) ગાંધીનગર\nક) સુરત\nડ) વડોદરા\nજવાબ: બ\nસમજૂતી: ગુજરાતની રાજધાની ગાંધીનગર છે\n"}, {"name": "પર્વતમાળાઓ", "text": "પ્ર 1: ભારતની સૌથી ઊંચી પર્વતમાળા કઈ?\nઅ) અરવલ્લી\nબ) વિંધ્ય\nક) સાતપુડા\nડ) હિમાલય\nજવાબ: ડ\nસમજૂતી: હિમાલય સૌથી ઊંચી પર્વતમાળા છે\n"}]}, {"name": "બંધારણ", "ch": [{"name": "બંધારણનું ઘડતર", "text": "પ્ર 1: ભારતનું બંધારણ ક્યારે અમલમાં આવ્યું?\nઅ) 15 ઑગસ્ટ 1947\nબ) 26 નવેમ્બર 1949\nક) 26 જાન્યુઆરી 1950\nડ) 2 ઑક્ટોબર 1950\nજવાબ: ક\nસમજૂતી: 26 નવેમ્બર 1949 એ સ્વીકારાયું, 26 જાન્યુઆરી 1950 એ અમલમાં આવ્યું\n\nપ્ર 2: બંધારણની મુસદ્દા સમિતિના અધ્યક્ષ કોણ હતા?\nઅ) ડૉ. રાજેન્દ્ર પ્રસાદ\nબ) ડૉ. બી. આર. આંબેડકર\nક) જવાહરલાલ નેહરુ\nડ) સરદાર પટેલ\nજવાબ: બ\nસમજૂતી: મુસદ્દા સમિતિના અધ્યક્ષ ડૉ. બી. આર. આંબેડકર હતા\n"}, {"name": "મૂળભૂત અધિકારો", "text": "પ્ર 1: અનુચ્છેદ 21 શેનાથી સંબંધિત છે?\nઅ) સમાનતાનો અધિકાર\nબ) જીવન અને વ્યક્તિગત સ્વતંત્રતાનો અધિકાર\nક) શિક્ષણનો અધિકાર\nડ) ધર્મની સ્વતંત્રતા\nજવાબ: બ\nસમજૂતી: અનુચ્છેદ 21 જીવન અને વ્યક્તિગત સ્વતંત્રતાનું રક્ષણ કરે છે\n"}]}],KEY="rwtestmk_v2";
+var $=function(i){return document.getElementById(i)},D;
+function load(){try{D=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){D=null}
+if(!D||!D.subjects){D={title:"ટેસ્ટ",sub:"",subjects:[]};seed(true)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast("⚠ જગ્યા પૂરી, સચવાયું નહીં")}}
+function seed(){SEED.forEach(function(s,i){D.subjects.push({id:"s"+Date.now()+i,name:s.name,ch:s.ch.map(function(c,k){return{id:"c"+Date.now()+i+k,name:c.name,kind:"g",text:c.text,sel:true}})})});save()}
+function toast(m){var t=$("ts");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},1400)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function fmt(s){return esc(s).replace(/\{b\|([^{}]*)\}/g,'<span class="bx">$1</span>')}
+var LM={"A":0,"B":1,"C":2,"D":3,"અ":0,"બ":1,"ક":2,"ડ":3};
+function Lt(c){c=(c||"").trim().charAt(0);var u=c.toUpperCase();return LM[u]!==undefined?LM[u]:(LM[c]!==undefined?LM[c]:(/[1-4]/.test(c)?+c-1:-1))}
+function parse(t){var qs=[],q=null,m;(t||"").replace(/\r/g,"").split("\n").forEach(function(l){l=l.trim();if(!l)return;
+if(m=l.match(/^(?:(?:પ્ર|પ્રશ્ન|Q)\s*\d*|\d+)\s*[:.)：]\s*(.*)/i)){q={t:m[1],o:[],a:-1,e:"",s:"t"};qs.push(q);return}
+if(!q)return;
+if(m=l.match(/^(?:જવાબ|Ans(?:wer)?)\s*[:：]\s*(.*)/i)){q.a=Lt(m[1]);q.s="a";return}
+if(m=l.match(/^(?:સમજૂતી|સમજુતી|Exp\w*)\s*[:：]\s*(.*)/i)){q.e=m[1];q.s="e";return}
+if(m=l.match(/^\(?([A-Da-dઅબકડ])\s*[).：:]\s*(.*)/)){q.o.push(m[2]);q.s="o";return}
+if(q.s==="e")q.e+=" "+l;else if(q.s==="o"&&q.o.length)q.o[q.o.length-1]+=" "+l;else if(q.s==="t")q.t+=" "+l});
+return qs}
+function bad(qs){return qs.filter(function(x){return x.o.length<2||x.a<0||x.a>=x.o.length}).length}
+/* ---------- home ---------- */
+var curSub=null;
+function home(){if($("hn").style.display==="none"&&!window.__keepP)hp("n");var h="",S=D.subjects;
+if(!curSub){$("ttl").textContent="📚 વિષયો";$("bkb").style.display="none";$("ng").textContent="➕ નવો વિષય";
+S.forEach(function(s,i){var tq=0,sel=0,b=0;s.ch.forEach(function(c){var qs=parse(c.text);tq+=qs.length;b+=bad(qs);if(c.sel)sel++});var on=s.ch.length>0&&sel===s.ch.length;
+h+='<div class="note'+(on?" on":"")+'" data-i="'+i+'"><button class="ck" data-a="k">'+(on?"✓":"")+'</button><div class="nn" data-a="o" style="cursor:pointer"><b>'+esc(s.name||"(નામ નથી)")+' ›</b><small>'+s.ch.length+" પ્રકરણ • "+tq+" પ્રશ્ન"+(b?" • ⚠ "+b+" અધૂરા":"")+(sel&&!on?" • "+sel+" ટિક":"")+'</small></div><button class="ib" data-a="u">↑</button><button class="ib" data-a="d">↓</button><button class="ib" data-a="r">✏️</button><button class="ib" data-a="x">🗑</button></div>'});
+$("nl").innerHTML=h||'<div class="card">કોઈ વિષય નથી. નીચે ➕ દબાવો.</div>'}
+else{$("ttl").textContent="📖 "+curSub.name;$("bkb").style.display="block";$("ng").textContent="➕ નવું પ્રકરણ";
+curSub.ch.forEach(function(c,i){var qs=parse(c.text),b=bad(qs);h+='<div class="note'+(c.sel?" on":"")+'" data-i="'+i+'"><button class="ck" data-a="k">'+(c.sel?"✓":"")+'</button><div class="nn" data-a="e" style="cursor:pointer"><b>'+("0"+(i+1)).slice(-2)+" "+esc(c.name||"(નામ નથી)")+'</b><small>'+qs.length+" પ્રશ્ન"+(b?" • ⚠ "+b+" અધૂરા":"")+'</small></div><button class="ib" data-a="u">↑</button><button class="ib" data-a="d">↓</button><button class="ib" data-a="e">✏️</button><button class="ib" data-a="x">🗑</button></div>'});
+$("nl").innerHTML=h||'<div class="card">કોઈ પ્રકરણ નથી. નીચે ➕ દબાવો.</div>'}
+$("home").style.display="block";$("edv").style.display="none";$("bk").style.display="none"}
+$("nl").onclick=function(e){var el=e.target.closest("[data-a]");if(!el)return;var row=el.closest(".note"),i=+row.dataset.i,a=el.dataset.a,L=curSub?curSub.ch:D.subjects,n=L[i];
+if(a==="k"){if(curSub)n.sel=!n.sel;else{var on=n.ch.length>0&&n.ch.every(function(c){return c.sel});n.ch.forEach(function(c){c.sel=!on})}}
+else if(a==="u"&&i>0){L.splice(i-1,0,L.splice(i,1)[0])}else if(a==="d"&&i<L.length-1){L.splice(i+1,0,L.splice(i,1)[0])}
+else if(a==="x"){if(confirm("'"+n.name+"' કાઢવું? "+(curSub?"":"અંદરના બધા પ્રકરણ પણ જશે.")))L.splice(i,1)}
+else if(a==="r"){var nm=prompt("વિષયનું નામ",n.name);if(nm&&nm.trim())n.name=nm.trim()}
+else if(a==="o"){curSub=n;save();home();window.scrollTo(0,0);return}
+else if(a==="e"){openEd(n);return}
+save();home()};
+$("bkb").onclick=function(){curSub=null;home();window.scrollTo(0,0)};
+$("ng").onclick=function(){if(!curSub){var nm=prompt("વિષયનું નામ (જેમ કે ઇતિહાસ)");if(nm&&nm.trim()){D.subjects.push({id:"s"+Date.now(),name:nm.trim(),ch:[]});save();home()}}
+else{var nm=prompt("પ્રકરણનું નામ (જેમ કે સિંધુ ખીણ સંસ્કૃતિ)");if(!nm||!nm.trim())return;var c={id:"c"+Date.now(),name:nm.trim(),kind:"g",text:"",sel:true};curSub.ch.push(c);save();openEd(c,true)}};
+function scope(){return curSub?curSub.ch:D.subjects.reduce(function(a,s){return a.concat(s.ch)},[])}
+$("sa").onclick=function(){scope().forEach(function(n){n.sel=true});save();home()};$("sn").onclick=function(){scope().forEach(function(n){n.sel=false});save();home()};
+$("rs").onclick=function(){if(confirm("3 નમૂના વિષયો યાદીમાં ઉમેરવા?")){curSub=null;seed();home()}};
+$("bt").oninput=function(){D.title=this.value;save()};$("bs").oninput=function(){D.sub=this.value;save()};
+/* ---------- editor ---------- */
+var ta=$("ta"),cur=null,mode="g",undo=[],uh=null,comp=false,symHide=false;
+var MATH=[["–"],["ઈ.સ.","ઈ.સ. "],["ઈ.સ. પૂર્વે","ઈ.સ. પૂર્વે "],["અનુચ્છેદ","અનુચ્છેદ "],["કલમ","કલમ "],["કિમી","કિમી"],["ચો.કિમી","ચો.કિમી"],["%"],["₹"],["°"],["( )","()",1],["“ ”","“”",1],[":"],[","],["."],["?"],["→"],["નીચેનામાંથી ","નીચેનામાંથી "],["કયું","કયું "],["કોણ","કોણ "],["ક્યારે","ક્યારે "],["ક્યાં","ક્યાં "],["કેટલા","કેટલા "],["કયા વર્ષે","કયા વર્ષે "],["શું","શું "]];
+var REAS=[];
+function fill(el,set){el.innerHTML="";set.forEach(function(s){var b=document.createElement("button");b.textContent=s[0];b.dataset.i=s[1]===undefined?s[0]:s[1];b.dataset.b=s[2]||0;el.appendChild(b)})}
+function setMode(m){mode=m;$("t_g").className=m==="g"?"on":"";$("t_r").className=m==="r"?"on":"";fill($("sy"),m==="g"?MATH:REAS);fill($("sy2"),m==="g"?REAS:MATH);$("ot").textContent=($("sy2").style.display==="none"?"+ ":"− ")+(m==="g"?"રીઝનિંગના":"ગણિતના")+" ચિહ્ન "+($("sy2").style.display==="none"?"▾":"▴")}
+$("t_g").onclick=function(){$("sy2").style.display="none";setMode("g")};$("t_r").onclick=function(){$("sy2").style.display="none";setMode("r")};
+$("ot").onclick=function(){var s=$("sy2");s.style.display=s.style.display==="none"?"flex":"none";setMode(mode)};
+$("t_h").onclick=function(){symHide=!symHide;$("syb").style.display=symHide?"none":"block";this.textContent=symHide?"▼":"▲"};
+function nodrop(e){e.preventDefault()}
+["tb"].forEach(function(){document.querySelector(".tb").addEventListener("pointerdown",nodrop);document.querySelector(".tb").addEventListener("mousedown",nodrop)});
+function openEd(ch,isNew){cur=ch;view("w");$("home").style.display="none";$("edv").style.display="flex";$("en").value=cur.name;ta.value=cur.text;undo=[ta.value];symHide=false;$("syb").style.display="block";$("t_h").textContent="▲";$("sy2").style.display="none";$("ap").style.display="none";setMode(cur.kind==="r"?"r":"g");window.scrollTo(0,0);if(isNew){$("en").focus();$("en").select()}else ta.scrollTop=0}
+$("en").oninput=function(){cur.name=this.value;save()};
+$("eb").onclick=function(){commit();home()};
+function commit(){cur.text=ta.value;cur.name=$("en").value;save()}
+function renum(t){var n=0;return t.split("\n").map(function(l){var m=l.match(/^\s*પ્ર(?:શ્ન)?\s*\d*\s*[:：.)]\s?(.*)$/);if(m){n++;return "પ્ર "+n+": "+m[1]}return l}).join("\n")}
+function lc(){var t=ta.value,p=ta.selectionStart,ls=t.split("\n"),o=0,i=0;for(;i<ls.length;i++){if(p<=o+ls[i].length)break;o+=ls[i].length+1}return{ls:ls,i:Math.min(i,ls.length-1),col:p-o}}
+function setText(ls,ci,col){ta.value=ls.join("\n");var o=0;for(var k=0;k<ci;k++)o+=ls[k].length+1;var p=o+Math.max(0,Math.min(col,ls[ci].length));ta.focus();ta.setSelectionRange(p,p);cur.text=ta.value;save()}
+var redo=[];function snap(){if(undo[undo.length-1]!==ta.value){redo=[];undo.push(ta.value);if(undo.length>120)undo.shift()}}
+function autoRenum(){if(comp)return;var t=ta.value,r=renum(t);if(r===t)return;var c=lc(),old=c.ls[c.i],ls=r.split("\n"),nl=ls[c.i]||"";setText(ls,c.i,nl.length-(old.length-c.col))}
+ta.addEventListener("compositionstart",function(){comp=true});ta.addEventListener("compositionend",function(){comp=false;clearTimeout(uh);uh=setTimeout(function(){snap();autoRenum()},500)});
+ta.addEventListener("input",function(){cur.text=ta.value;save();clearTimeout(uh);uh=setTimeout(function(){snap();autoRenum()},600)});
+var isQ=function(l){return /^\s*પ્ર(?:શ્ન)?\s*\d*\s*[:：.)]/.test(l)};
+function blk(){var c=lc(),s=c.i;while(s>=0&&!isQ(c.ls[s]))s--;if(s<0)return null;var e=s+1;while(e<c.ls.length&&!isQ(c.ls[e]))e++;var last=e-1;while(last>s&&!c.ls[last].trim())last--;return{ls:c.ls,s:s,e:e,last:last,ci:c.i}}
+$("b_sv").onclick=function(){commit();toast("✅ સચવાયું")};
+$("b_q").onclick=function(){snap();var t=ta.value.replace(/\s+$/,"");t=(t?t+"\n\n":"")+"પ્ર 0: \nઅ) \nબ) \nક) \nડ) \nજવાબ: \nસમજૂતી: ";var ls=renum(t).split("\n"),qi=0;ls.forEach(function(l,i){if(isQ(l))qi=i});setText(ls,qi,ls[qi].length);ta.scrollTop=ta.scrollHeight;snap()};
+Array.prototype.forEach.call(document.querySelectorAll(".r1 [data-o]"),function(b){b.onclick=function(){snap();var k="અબકડ"[+b.dataset.o],c=lc(),l=c.ls[c.i],ls=c.ls,re=/^\s*\(?[અબકડA-Da-d][).：:]\s*/;
+if(!l.trim()||re.test(l)){ls[c.i]=k+") "+l.replace(re,"");setText(ls,c.i,ls[c.i].length)}else{ls.splice(c.i+1,0,k+") ");setText(ls,c.i+1,3)}snap()}});
+$("b_an").onclick=function(){var a=$("ap");a.style.display=a.style.display==="flex"?"none":"flex"};
+Array.prototype.forEach.call(document.querySelectorAll("#ap [data-a]"),function(b){b.onclick=function(){var B=blk();$("ap").style.display="none";if(!B){toast("પહેલાં પ્રશ્ન પર કર્સર મૂકો");return}snap();var ls=B.ls,line="જવાબ: "+"અબકડ"[+b.dataset.a],at=-1;
+for(var i=B.s;i<B.e;i++)if(/^\s*જવાબ\s*[:：]/.test(ls[i])){at=i;break}
+if(at>=0)ls[at]=line;else{var ins=B.last;for(var j=B.s;j<B.e;j++)if(/^\s*\(?[અબકડA-Da-d][).：:]/.test(ls[j]))ins=j;ls.splice(ins+1,0,line);at=ins+1}
+setText(ls,at,ls[at].length);snap()}});
+$("b_ex").onclick=function(){var B=blk();if(!B){toast("પહેલાં પ્રશ્ન પર કર્સર મૂકો");return}snap();var ls=B.ls,at=-1;for(var i=B.s;i<B.e;i++)if(/^\s*સમજૂતી\s*[:：]/.test(ls[i])){at=i;break}
+if(at<0){ls.splice(B.last+1,0,"સમજૂતી: ");at=B.last+1}setText(ls,at,ls[at].length);snap()};
+$("b_un").onclick=function(){if(undo.length>1){redo.push(undo.pop());ta.value=undo[undo.length-1];cur.text=ta.value;save();ta.focus();toast("↶ પાછું")}else toast("વધુ પાછું નથી")};
+$("b_re").onclick=function(){if(redo.length){var v=redo.pop();undo.push(v);ta.value=v;cur.text=v;save();ta.focus();toast("↷ આગળ")}else toast("વધુ આગળ નથી")};
+$("b_dl").onclick=function(){var B=blk();if(!B){toast("પહેલાં પ્રશ્ન પર કર્સર મૂકો");return}if(!confirm("આ પ્રશ્ન કાઢવો?"))return;snap();var e=B.e;B.ls.splice(B.s,e-B.s);if(!B.ls.length)B.ls=[""];var r=renum(B.ls.join("\n")).split("\n"),ci=Math.min(B.s,r.length-1);setText(r,ci,0);snap()};
+$("t_bx").onclick=function(){var p=ta.selectionStart,q=ta.selectionEnd,v=ta.value;snap();
+if(q>p){var s=v.slice(p,q),m=s.match(/^\{b\|([\s\S]*)\}$/),n=m?m[1]:"{b|"+s+"}";ta.focus();ta.setRangeText(n,p,q,"select");cur.text=ta.value;save();snap();return}
+var c=lc(),l=c.ls[c.i],m2=l.match(/^(\s*(?:પ્ર(?:શ્ન)?\s*\d*\s*[:：.)]|\(?[અબકડA-Da-d][).：:])\s*)([\s\S]*)$/);
+if(!m2||!m2[2].trim()){toast("પ્રશ્ન કે વિકલ્પની લીટીમાં કર્સર મૂકો");return}
+var bd=m2[2],u=bd.match(/^\{b\|([\s\S]*)\}$/);c.ls[c.i]=m2[1]+(u?u[1]:"{b|"+bd+"}");setText(c.ls,c.i,c.ls[c.i].length);snap()};
+function putSym(b){var ins=b.dataset.i,back=+b.dataset.b,p=ta.selectionStart,q=ta.selectionEnd;ta.focus();ta.setRangeText(ins,p,q,"end");if(back){var np=ta.selectionStart-back;ta.setSelectionRange(np,np)}cur.text=ta.value;save();clearTimeout(uh);uh=setTimeout(snap,600)}
+$("sy").onclick=$("sy2").onclick=function(e){var b=e.target.closest("button");if(b)putSym(b)};
+/* ---------- font size ---------- */
+function applyFs(){var f=D.fs||1;document.documentElement.style.setProperty("--fs",f);ta.style.fontSize=(17*f)+"px"}
+function zs(d){D.fs=Math.max(.7,Math.min(2,Math.round(((D.fs||1)+d)*10)/10));save();applyFs();toast("અક્ષર "+Math.round(D.fs*100)+"%")}
+$("z_m").onclick=function(){zs(-.1)};$("z_p").onclick=function(){zs(.1)};
+/* ---------- views ---------- */
+var si=0,vw="w";
+function qh(x,no){return'<div class="qq"><div class="qt"><div class="tx"><span class="qn">'+no+'.</span>'+fmt(x.t)+'</div><button class="bulb" aria-label="જવાબ">💡</button></div><div class="os">'+x.o.map(function(o,k){return'<div class="o'+(k===x.a?" c":"")+'"><b>'+"ABCD"[k]+'</b><span>'+fmt(o)+'</span></div>'}).join("")+'</div><div class="ex"><b>જવાબ: '+(x.a>=0?"ABCD"[x.a]+") "+fmt(x.o[x.a]||""):"?")+'</b>'+(x.e?'<br>'+fmt(x.e):"")+'</div></div>'}
+function view(v){vw=v;if(v!=="w")commit();["w","p","s"].forEach(function(k){$("v_"+k).className=k===v?"on":""});var w=v==="w";$("tbx").style.display=w?"block":"none";ta.style.display=w?"block":"none";$("pv").style.display=w?"none":"block";
+if(v==="p"){var qs=parse(cur.text),h='<div class="pvc"><div class="cht"><div class="n">'+"Q"+'</div><div class="t">'+esc(cur.name)+'</div></div>';qs.forEach(function(x,i){h+=qh(x,i+1)});$("pv").innerHTML=h+(qs.length?"":"કોઈ પ્રશ્ન નથી")+'</div>';$("pv").scrollTop=0}
+if(v==="s"){si=0;slide()}if(w)ta.focus()}
+function slide(){var qs=parse(cur.text);if(!qs.length){$("pv").innerHTML='<div class="sl">કોઈ પ્રશ્ન નથી</div>';return}if(si>=qs.length)si=qs.length-1;if(si<0)si=0;
+$("pv").innerHTML='<div class="sl">'+qh(qs[si],si+1)+'</div><div class="sn"><button id="sp">◀</button><span>'+(si+1)+" / "+qs.length+'</span><button id="sx">▶</button></div>';
+$("sp").onclick=function(){si--;slide()};$("sx").onclick=function(){si++;slide()}}
+$("v_w").onclick=function(){view("w")};$("v_p").onclick=function(){view("p")};$("v_s").onclick=function(){view("s")};
+$("pv").onclick=function(e){var b=e.target.closest(".bulb");if(b)b.closest(".qq").classList.toggle("open")};
+(function(){var x0=null;$("pv").addEventListener("touchstart",function(e){x0=e.touches[0].clientX});$("pv").addEventListener("touchend",function(e){if(x0===null||vw!=="s")return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60){si+=d<0?1:-1;slide()}})})();
+/* ---------- publish ---------- */
+var GK="rwnotes_gh";
+function gcfg(){var c={};try{c=JSON.parse(localStorage.getItem(GK)||"{}")}catch(e){}return{repo:c.repo||"arjunbhoi097-cell/mock-test-platform",dir:c.dir==null?"notes":c.dir,tok:c.tok||""}}
+function stamp(){var d=new Date(),p=function(n){return("0"+n).slice(-2)};return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
+function nmb(t){return(t||"Test").replace(/[^\w\u0A80-\u0AFF ]+/g," ").trim().replace(/\s+/g,"_").slice(0,40)||"Test"}
+function b64u8(u){var s="",ch=0x8000;for(var i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s)}
+function strip(s){return String(s||"").replace(/\{b\|([^{}]*)\}/g,"$1")}
+function pnum(id,d){var v=parseFloat(String($(id).value).replace(",","."));return isNaN(v)?d:v}
+function pshow(h){var r=$("pr");r.style.display="block";r.innerHTML=h;r.scrollIntoView({block:"nearest"})}
+function gput(c,path,bytes,msg){return fetch("https://api.github.com/repos/"+c.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/"),{method:"PUT",headers:{"Authorization":"Bearer "+c.tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:msg,content:b64u8(bytes)})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})})}
+function gerr(x){return x.st===401?"Token ખોટો/પૂરો થઈ ગયો":x.st===404?"Repository/Token પરવાનગી ખોટી":x.st===403?"પરવાનગી નથી (Contents: Write જોઈએ)":x.st===422?"ફાઇલ પહેલેથી છે":"GitHub ભૂલ "+x.st}
+function gurl(c,path){var o=c.repo.split("/");return"https://"+o[0]+".github.io/"+o[1]+"/"+path.split("/").map(encodeURIComponent).join("/")}
+function planTests(){var skip=0,list=[],mode=document.querySelector('input[name=pk]:checked').value,cnt=0;
+function qsOf(n){return parse(n.text).filter(function(x){var ok=x.o.length===4&&x.a>=0&&x.a<4&&x.t;if(!ok)skip++;return ok}).map(function(x){return{q:strip(x.t),o:x.o.map(strip),a:x.a,e:strip(x.e)}})}
+var all=[];
+D.subjects.forEach(function(s){var sub=[];s.ch.forEach(function(c){if(!c.sel)return;cnt++;var q=qsOf(c);if(!q.length)return;
+if(mode==="each")list.push({name:s.name+" – "+c.name,sec:s.name,qs:q});else if(mode==="subj")sub=sub.concat(q);else all=all.concat(q)});
+if(mode==="subj"&&sub.length)list.push({name:s.name,sec:s.name,qs:sub})});
+if(mode==="all"&&all.length)list.push({name:$("pn").value.trim()||D.title,sec:"",qs:all});
+return{list:list,skip:skip,notes:cnt}}
+function pinfo(){var P=planTests(),h="";if(!P.list.length)h="⚠ ટિક કરેલા પ્રકરણોમાં પૂરા પ્રશ્નો નથી (4 વિકલ્પ + જવાબ જોઈએ)";else h="✅ "+P.list.length+" ટેસ્ટ • "+P.list.map(function(x){return x.qs.length}).join(" + ")+" પ્રશ્ન"+(P.skip?" • ⚠ "+P.skip+" અધૂરા પ્રશ્ન છોડાશે":"");$("pi").innerHTML=h;if(!$("pt").dataset.u){var n=P.list.reduce(function(a,x){return a+x.qs.length},0);$("pt").value=Math.max(1,Math.round(n/Math.max(1,P.list.length)))}}
+function tobj(T){var tm=pnum("pt",T.qs.length);return{v:1,type:"test",t:T.name,meta:{exam:$("pe").value,sec:$("ps").value.trim()||T.sec||T.name,title:T.name},test:{time:tm,mk:pnum("pm",1),neg:pnum("pg",0),qs:T.qs}}}
+$("pt").oninput=function(){this.dataset.u=1};
+$("p_t").onclick=function(){var P=planTests();if(!P.list.length){pshow("⚠ ટિક કરેલા પ્રકરણોમાં પૂરા પ્રશ્નો નથી");return}
+if(!$("pn").value.trim()&&document.querySelector('input[name=pk]:checked').value==="all"){pshow("⚠ ટેસ્ટનું નામ લખો");return}
+var c=gcfg();if(!c.tok){pshow("⚠ પહેલાં એક વાર નીચેના ⚙ જોડાણમાં સ્ટેપ મુજબ Token નાખી સેવ કરો. અથવા ઉપર 💾 ડાઉનલોડ વાપરો.");$("gc").style.display="block";$("gc").scrollIntoView();return}
+pshow("ટેસ્ટ મોકલાય છે…");var out=[];
+(function next(i){if(i>=P.list.length){pshow(out.join("<br>")+"<br>1-2 મિનિટ પછી Admin ખોલો → જમા થયેલી ફાઇલો → 🧪 ટિક કરો → ઉમેરો");return}
+var T=P.list[i],path=(c.dir?c.dir+"/":"")+nmb(T.name)+"_"+stamp()+"_test.json";
+gput(c,path,new TextEncoder().encode(JSON.stringify(tobj(T))),"Add test").then(function(x){out.push((x.ok?"✅ ":"❌ ")+esc(T.name)+" ("+T.qs.length+" પ્રશ્ન)"+(x.ok?"":" — "+gerr(x)));next(i+1)}).catch(function(){out.push("❌ ઇન્ટરનેટ નથી");pshow(out.join("<br>"))})})(0)};
+$("p_d").onclick=function(){var P=planTests();if(!P.list.length){pshow("⚠ ટિક કરેલા પ્રકરણોમાં પૂરા પ્રશ્નો નથી");return}
+P.list.forEach(function(T,i){setTimeout(function(){var a=document.createElement("a"),b=new Blob([JSON.stringify(tobj(T))],{type:"application/json"});a.href=URL.createObjectURL(b);a.download=nmb(T.name).replace(/[^\w.-]/g,"")+"_"+stamp()+"_test.json";if(!/^[\w]/.test(a.download))a.download="Test_"+stamp()+"_test.json";document.body.appendChild(a);a.click();a.remove()},i*400)});
+pshow("💾 ફાઇલ ડાઉનલોડ થઈ. નામ અંગ્રેજી અક્ષરમાં રાખી GitHub → notes ફોલ્ડરમાં Upload કરો (નામ _test.json થી પૂરું થવું જોઈએ).")};
+$("g_s").onclick=function(){var r=$("gr").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),d=$("gd").value.trim().replace(/^\/|\/$/g,"");if(!/^[\w.-]+\/[\w.-]+$/.test(r)){toast("Repository ખોટું (નામ/repo)");return}
+var o=gcfg(),tk=$("gt").value.trim()||o.tok;try{localStorage.setItem(GK,JSON.stringify({repo:r,dir:d,tok:tk}))}catch(e){}$("gt").value="";gfill();toast("✅ જોડાઈ ગયું");$("gc").style.display="none"};
+function gstat(){var c=gcfg(),ok=!!c.tok;$("gs").innerHTML=ok?"✅ <b>GitHub જોડાયેલું છે.</b> ફક્ત નીચેનું બટન દબાવો, કંઈ લખવાનું નથી. <a href=\"#\" id=\"gch\" style=\"color:#8a6d1f\">બદલવું?</a>":"⚠ <b>પહેલી વાર એક વાર જોડાણ કરવું પડશે</b> (પછી ક્યારેય નહીં). <a href=\"#\" id=\"gch\" style=\"color:#8a6d1f\"><b>અહીં દબાવો</b></a>";$("gch").onclick=function(e){e.preventDefault();$("gc").style.display="block";$("gc").scrollIntoView()};if(!ok)$("gc").style.display="block"}
+function gfill(){gstat();var c=gcfg();$("gr").value=c.repo;$("gd").value=c.dir;$("gt").placeholder=c.tok?"✅ Token સચવાયેલો છે (નવો નાખો તો બદલાશે)":"github_pat_…"}
+function hp(v){$("h_n").className=v==="n"?"on":"";$("h_p").className=v==="p"?"on":"";$("hn").style.display=v==="n"?"block":"none";$("hp").style.display=v==="p"?"block":"none";if(v==="p"){gfill();pinfo()}}
+$("h_n").onclick=function(){hp("n")};$("h_p").onclick=function(){hp("p")};
+var _rad=document.querySelectorAll('input[name=pk]');Array.prototype.forEach.call(_rad,function(r){r.onchange=pinfo});$("pn").oninput=pinfo;
+/* ---------- book ---------- */
+var ans=false;
+function build(){var sel=D.notes.filter(function(n){return n.sel});if(!sel.length){alert("કમસે કમ એક નોંધ પર ટિક કરો");return}
+var toc="",body="",key="",no=0,nch=0;
+sel.forEach(function(n,ci){var qs=parse(n.text);if(!qs.length)return;nch++;var c2=("0"+nch).slice(-2);toc+='<a href="#c'+ci+'"><span class="tag">'+c2+'</span>'+esc(n.name)+'<span class="c">'+qs.length+' પ્રશ્ન</span></a>';
+body+='<section class="ch" id="c'+ci+'"><div class="cht"><div class="n">'+c2+'</div><div class="t">'+esc(n.name)+'</div></div>';key+='<h3>'+c2+' • '+esc(n.name)+'</h3>';
+qs.forEach(function(x){no++;body+='<div class="qq"><div class="qt"><div class="tx"><span class="qn">'+no+'.</span>'+fmt(x.t)+'</div><button class="bulb" aria-label="જવાબ">💡</button></div><div class="os">'+x.o.map(function(o,k){return'<div class="o'+(k===x.a?" c":"")+'"><b>'+"ABCD"[k]+'</b><span>'+fmt(o)+'</span></div>'}).join("")+'</div><div class="ex"><b>જવાબ: '+(x.a>=0?"ABCD"[x.a]+") "+fmt(x.o[x.a]||""):"?")+'</b>'+(x.e?'<br>'+fmt(x.e):"")+'</div></div>';
+key+='<div class="kk"><div class="tg">'+no+" "+(x.a>=0?"ABCD"[x.a]:"?")+'</div><div><div class="a">'+(x.a>=0&&x.o[x.a]?fmt(x.o[x.a]):"")+'</div>'+(x.e?'<div class="x">'+fmt(x.e)+'</div>':"")+'</div></div>'});body+='</section>'});
+if(!no){alert("ટિક કરેલી નોંધોમાં એક પણ પ્રશ્ન નથી");return}
+var rings='<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#E3C06A" stroke-width="1"><circle cx="380" cy="60" r="190"/><circle cx="380" cy="60" r="140"/><circle cx="380" cy="60" r="90"/><circle cx="380" cy="60" r="40"/><rect x="18" y="18" width="364" height="524" stroke-width="1.6"/></g></svg>';
+$("bk").innerHTML='<div class="bar"><button class="d" id="k_b">◀ યાદી</button><button id="k_m" style="flex:.4;min-width:50px">A−</button><button id="k_z" style="flex:.4;min-width:50px">A+</button><button id="k_p">🖨 PDF</button><button id="k_a">'+"👁 બધા જવાબો બતાવો"+'</button></div><div class="pg cover">'+rings+'<div class="logo">REAL WORLD</div><h1>'+esc(D.title)+'</h1><div class="rule"></div><div class="s">'+esc(D.sub)+'</div><div class="s" style="font-size:15px;margin-top:10px">'+nch+' પ્રકરણ • '+no+' પ્રશ્નો • જવાબ-કુંજી સાથે</div></div><div class="pg toc"><h2>અનુક્રમણિકા</h2>'+toc+'<a href="#kk"><span class="tag">✓</span>જવાબ-કુંજી અને સમજૂતી<span class="c">અંતે</span></a></div><div class="pg">'+body+'</div><div class="pg key" id="kk"><div class="kh">જવાબ-કુંજી અને સમજૂતી</div>'+key+'</div>';
+$("home").style.display="none";$("bk").style.display="block";window.scrollTo(0,0);
+$("bk").onclick=function(e){var b=e.target.closest(".bulb");if(b)b.closest(".qq").classList.toggle("open")};
+$("k_b").onclick=function(){home();window.scrollTo(0,0)};$("k_p").onclick=function(){window.print()};$("k_m").onclick=function(){zs(-.1)};$("k_z").onclick=function(){zs(.1)};
+$("k_a").onclick=function(){ans=!ans;Array.prototype.forEach.call(document.querySelectorAll("#bk .qq"),function(q){q.classList.toggle("open",ans)});this.textContent=ans?"🙈 બધા છુપાવો":"👁 બધા જવાબો બતાવો"}}
+$("mk").onclick=function(){hp("p")};
+load();applyFs();home();
+})();
+</script></body></html>
