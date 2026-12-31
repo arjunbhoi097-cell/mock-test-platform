@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REAL WORLD Studio</title>
+<link rel="manifest" href="RW_Studio_Launcher_manifest.json">
+<meta name="theme-color" content="#0B2A5B">
+<style>html,body{margin:0;height:100%;background:#0b2a5b;color:#fff;font-family:system-ui,Arial,sans-serif}
+.w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.s{width:46px;height:46px;border:5px solid #ffffff44;border-top-color:#ff7a00;border-radius:50%;animation:r 1s linear infinite;margin-bottom:16px}@keyframes r{to{transform:rotate(360deg)}}
+a{color:#ffb347}</style></head><body><div class="w"><div class="s"></div><b>REAL WORLD Studio</b><div id="m" style="margin-top:8px;font-size:14px;opacity:.85">ખુલી રહ્યું છે…</div>
+<div style="margin-top:20px;font-size:13px"><a id="old" href="#old">જૂનું વર્ઝન ખોલો</a></div></div>
+<script>
+(function(){
+ var REPO="arjunbhoi097-cell/mock-test-platform",PAT=/^RealWorld_Studio_A(\d+)\.html$/,DEF="RealWorld_Studio_A54.html",K="rwLaunch_"+location.pathname;
+ var wantOld=location.hash==="#old";
+ function go(n){ try{localStorage.setItem(K,n);}catch(e){} location.replace(n); }
+ function pick(list){
+  var a=[];list.forEach(function(f){var m=PAT.exec(f.name||"");if(m)a.push([parseInt(m[1],10),f.name]);});
+  a.sort(function(x,y){return y[0]-x[0];});
+  return a;
+ }
+ function cached(){var c="";try{c=localStorage.getItem(K)||"";}catch(e){}return c;}
+ document.getElementById("old").onclick=function(e){e.preventDefault();location.hash="#old";location.reload();};
+ var done=false;
+ var t=setTimeout(function(){if(done)return;done=true;go(cached()||DEF);},6000);
+ fetch("https://api.github.com/repos/"+REPO+"/contents/",{headers:{"Accept":"application/vnd.github+json"}})
+ .then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(j){
+  if(done)return;done=true;clearTimeout(t);
+  var a=pick(j);
+  if(!a.length){go(cached()||DEF);return;}
+  go(wantOld&&a[1]?a[1][1]:a[0][1]);
+ })
+ .catch(function(){if(done)return;done=true;clearTimeout(t);document.getElementById("m").textContent="ઇન્ટરનેટ ધીમું છે, છેલ્લું વર્ઝન ખોલું છું…";go(cached()||DEF);});
+})();
+</script></body></html>
