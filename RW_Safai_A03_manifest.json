@@ -1,0 +1,18 @@
+{
+  "name": "REAL WORLD સફાઈ",
+  "short_name": "RW સફાઈ",
+  "id": "RW_Safai.html",
+  "start_url": "RW_Safai_A03.html",
+  "scope": "/mock-test-platform/RW_Safai_A",
+  "display": "standalone",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_safai_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

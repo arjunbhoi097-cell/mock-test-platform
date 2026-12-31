@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="gu"><head><link rel="manifest" href="RW_TestBanao_A04_manifest.json"><link rel="apple-touch-icon" href="RW_I2_testbanao_512.png"><meta name="theme-color" content="#ff7a00"><script>(function(){try{var re=/^RealWorld_TestBanao_A(\d+)\.html$/,f=decodeURIComponent(location.pathname.split("/").pop()),m=re.exec(f);if(!m)return;var me=+m[1];fetch("https://api.github.com/repos/arjunbhoi097-cell/mock-test-platform/contents/").then(function(r){return r.ok?r.json():[]}).then(function(l){var best=me,nm=f;(l||[]).forEach(function(x){var k=re.exec(x.name||"");if(k&&+k[1]>best){best=+k[1];nm=x.name}});var g="rwUpd";if(best>me&&sessionStorage.getItem(g)!==nm){sessionStorage.setItem(g,nm);location.replace(encodeURI(nm)+location.hash)}}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#ff7a00">
+<title>REAL WORLD · Test Banao</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:"Noto Sans Gujarati",system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;color:#222;font-size:16px;padding-bottom:310px}
+.top{position:sticky;top:0;z-index:5;background:#ff7a00;color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.top .bk{background:#fff;color:#e65100;padding:5px 12px;font-size:15px;font-weight:900;border:0;cursor:pointer}
+.top .r{margin-left:auto;font-size:13px}
+.wrap{padding:0 12px}
+.lb{margin:14px 0 0;font-weight:900;color:#e65100;font-size:14px}
+.in,select,textarea{display:block;width:100%;margin-top:8px;border:2px solid #ff7a00;padding:11px 12px;font-size:16px;font-weight:700;color:#222;background:#fff;border-radius:0;outline:none}
+textarea{resize:vertical;min-height:110px;line-height:1.5}
+.k{margin-top:10px;border:2px solid #ff7a00;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.k small{display:block;color:#888;font-weight:600;font-size:12px;margin-top:2px}
+.k b{color:#e65100;font-size:13px;white-space:nowrap}
+.btn{display:block;width:100%;margin-top:10px;background:#ff7a00;color:#fff;text-align:center;padding:13px;font-weight:900;font-size:17px;border:0;cursor:pointer}
+.btn.g{background:#1b9a4b}.btn.p{background:#7a1ea6}.btn.w{background:#fff;color:#e65100;border:2px solid #ff7a00}.btn.s{width:auto;display:inline-block;padding:7px 12px;font-size:13px;margin:0}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #ff7a00;padding:4px 12px 12px;z-index:6;max-height:50vh;overflow:auto}
+.tg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tg div{flex:1 0 30%;text-align:center;border:2px solid #ff7a00;padding:9px 0;font-weight:800;font-size:13px;color:#e65100;cursor:pointer}.tg .on{background:#ff7a00;color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.qr{margin-top:10px;border:2px solid #ff7a00;padding:9px 11px}.qr .t{font-weight:800;font-size:14px;line-height:1.35}
+.qr .t i{font-style:normal;background:#ff7a00;color:#fff;padding:2px 7px;font-size:11px;margin-right:6px}
+.qr .t i.v{background:#0b3a95}.qr .t i.j{background:#7a1ea6}.qr .t i.f{background:#1b9a4b}.qr .t i.d{background:#8a6d00}.qr .t i.b{background:#555}
+.ac{display:flex;gap:5px;margin-top:8px}.ac span{flex:1;text-align:center;border:1.5px solid #ffb066;padding:6px 0;font-size:12px;font-weight:800;color:#e65100;cursor:pointer}.ac span.d{color:#c62828;border-color:#e57373}
+.op{margin-top:8px;border:2px solid #ffb066;padding:6px 8px;display:flex;align-items:center;gap:8px}
+.op i{font-style:normal;background:#ff7a00;color:#fff;min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.op input{flex:1;border:0;font-size:16px;font-weight:700;padding:6px 2px;outline:none;min-width:0}
+.op em{font-style:normal;font-size:22px;color:#bbb;cursor:pointer;padding:0 6px}
+.op.ok{border-color:#1b9a4b;background:#eaf8ef}.op.ok i{background:#1b9a4b}.op.ok em{color:#1b9a4b}
+.tp{margin-top:8px;border:2px solid #ff7a00;padding:14px 12px;font-weight:800;font-size:15px;cursor:pointer}.tp small{display:block;color:#888;font-weight:600;font-size:12px;margin-top:2px}
+.hint{margin-top:10px;font-size:13px;color:#777;font-weight:700;line-height:1.45}.hint.g{color:#1b9a4b}.hint.r{color:#c62828}
+.sw{margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;border-bottom:1px solid #ffd2a8;padding:9px 0}
+pre{white-space:pre-wrap;font-family:inherit;font-size:13px;background:#fff7ef;border:1px dashed #ff7a00;padding:10px;margin-top:8px;line-height:1.5}
+.ov{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding-bottom:120px}
+.pv{margin-top:10px;font-weight:800;line-height:1.5;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;font-size:14px;font-weight:700;z-index:50;max-width:90%;text-align:center;display:none}
+</style></head><body>
+<div id="app"></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var LK="rwtb_v1",KK="rwst_key_v1",MK="rwst_model_v1";
+var EXAMS=["GPSC","PSI","Constable","GSSSB","GPSSB","CCE","TET","TAT","બીજી"];
+var KINDS=[["chapter","Chapter"],["subject","Subject"],["mock","Full Mock"],["exam","Exam-wise"],["daily","Daily"],["old","Old Paper"]];
+var SUBJ=[["hist","ઇતિહાસ"],["geo","ભૂગોળ"],["pol","રાજ્યશાસ્ત્ર"],["eco","અર્થશાસ્ત્ર"],["sci","વિજ્ઞાન"],["env","પર્યાવરણ"],["maths","Maths"],["rsn","Reasoning"],["guj","Gujarati"],["eng","English"]];
+var CH={
+ maths:["સંખ્યા પદ્ધતિ","ટકાવારી","નફો-નુકસાન","ગુણોત્તર અને પ્રમાણ","સરેરાશ","સાદું-ચક્રવૃદ્ધિ વ્યાજ","સમય અને કામ","સમય, ઝડપ, અંતર","ક્ષેત્રફળ અને ઘનફળ","ડેટા ઇન્ટરપ્રિટેશન"],
+ rsn:["શ્રેણી (Number Series)","કોડિંગ-ડિકોડિંગ","લોહીના સંબંધ","દિશા અને અંતર","સિલોજિઝમ","બેઠક વ્યવસ્થા","ઘડિયાળ અને કેલેન્ડર","સામ્યતા · વિસંગત","આકૃતિ શ્રેણી","અરીસો · પાણીની છબી","કાગળ કાપવો","ક્યુબ અને ડાઇસ","એમ્બેડેડ ફિગર"],
+ guj:["સંધિ","સમાસ","અલંકાર","છંદ","કહેવતો","રૂઢિપ્રયોગ","પર્યાયવાચી · વિરુદ્ધાર્થી","શબ્દસમૂહ માટે એક શબ્દ","જોડણી અને વિરામચિહ્ન","કૃદંત · વાક્યરચના"],
+ eng:["Tenses","Articles & Prepositions","Active-Passive Voice","Direct-Indirect Speech","Synonyms · Antonyms","Idioms & Phrases","One Word Substitution","Error Spotting","Fill in the Blanks","Comprehension"],
+ hist:["સિંધુ ખીણ સંસ્કૃતિ","વૈદિક કાળ","મૌર્ય અને ગુપ્ત યુગ","સલ્તનત અને મુઘલ કાળ","બ્રિટિશ શાસન","સ્વાતંત્ર્ય સંગ્રામ","ગુજરાતનો ઇતિહાસ"],
+ geo:["ભારતની ભૂગોળ","ગુજરાતની ભૂગોળ","વિશ્વની ભૂગોળ","નદીઓ · પર્વતો","ખનીજ · ઉદ્યોગ"],
+ pol:["બંધારણની રૂપરેખા","મૂળભૂત અધિકારો","સંસદ અને રાજ્ય સરકાર","ન્યાયતંત્ર","પંચાયતી રાજ"],
+ eco:["ભારતીય અર્થતંત્ર","બેંકિંગ","બજેટ · કરવેરા","ગરીબી · બેરોજગારી"],
+ sci:["ભૌતિક વિજ્ઞાન","રસાયણ વિજ્ઞાન","જીવ વિજ્ઞાન","માનવ શરીર","ટેકનોલોજી"],
+ env:["પરિસ્થિતિકી","પ્રદૂષણ","જૈવ વિવિધતા","પર્યાવરણ કાયદા"]
+};
+var TYPES=[["mcq","📝","સામાન્ય MCQ","પ્રશ્ન + A B C D, એક સાચો","b"],["stmt","📜","વિધાન આધારિત","વિધાન 1, 2, 3 · વિકલ્પ: ફક્ત 1 સાચું…","v"],["match","🔗","જોડકાં","ડાબી અને જમણી યાદી જોડો","j"],["tf","✅","સાચું / ખોટું","એક વિધાન, બે વિકલ્પ","f"],["pass","📖","ફકરા આધારિત","એક ફકરો, તેના પર ઘણા પ્રશ્ન","d"],["blank","▭","ખાલી જગ્યા","વાક્યમાં ___ , 4 વિકલ્પ","b"]];
+var TN={mcq:"MCQ",stmt:"વિધાન",match:"જોડકાં",tf:"સાચું/ખોટું",pass:"ફકરો",blank:"ખાલી જગ્યા"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display="none"},2600)}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var DB=lsGet(LK,[]);
+function save(){try{localStorage.setItem(LK,JSON.stringify(DB))}catch(e){toast("સાચવી ન શકાયું (જગ્યા ભરાઈ ગઈ?)")}}
+function uid(){return "t"+Date.now().toString(36)+Math.floor(Math.random()*1000).toString(36)}
+var S={v:"list",t:null,q:-1,qi:-1,gen:null};
+
+/* ---------- convert to Studio/Admin test json ---------- */
+function flat(T){
+ var out=[];
+ T.qs.forEach(function(Q){
+  if(Q.t==="pass"){(Q.items||[]).forEach(function(it){out.push(conv({t:"mcq",q:"📖 "+Q.pass+"\n\n"+it.q,o:it.o,a:it.a,e:it.e}))});return}
+  out.push(conv(Q));
+ });
+ return out;
+}
+function conv(Q){
+ var q=Q.q||"";
+ if(Q.t==="stmt"&&Q.stm&&Q.stm.length){q+="\n"+Q.stm.map(function(s,i){return "વિધાન "+(i+1)+": "+s}).join("\n")}
+ if(Q.t==="match"&&Q.L){q+="\nડાબી યાદી: "+Q.L.map(function(s,i){return (i+1)+") "+s}).join("  ")+"\nજમણી યાદી: "+(Q.R||[]).map(function(s,i){return "PQRSTU"[i]+") "+s}).join("  ")}
+ var o=Q.t==="tf"?["સાચું","ખોટું"]:Q.o;
+ return{q:q,o:o.slice(0,4),a:Q.a,e:Q.e||""};
+}
+function valid(Q){
+ if(Q.t==="pass"){return !!(Q.pass&&Q.pass.trim()&&Q.items&&Q.items.length&&Q.items.every(validMcq))}
+ if(Q.t==="tf")return !!(Q.q&&Q.q.trim()&&(Q.a===0||Q.a===1));
+ return validMcq(Q);
+}
+function validMcq(Q){return !!(Q.q&&Q.q.trim()&&Q.o&&Q.o.length===4&&Q.o.every(function(x){return x&&x.trim()})&&Q.a>=0&&Q.a<4)}
+function toJson(T){
+ var qs=flat(T.qs?T:{qs:[]});
+ var sec=T.kind==="chapter"||T.kind==="subject"?(subjName(T.subj)||T.name):T.name;
+ return{v:1,type:"test",t:T.name,meta:{exam:T.exam||"all",sec:sec,type:"test",at:new Date().toISOString(),title:T.name,kind:T.kind,chapter:T.chap||""},test:{time:+T.time||Math.max(10,qs.length),mk:+T.mk||1,neg:+T.neg||0,qs:qs}};
+}
+function subjName(k){var r="";SUBJ.forEach(function(s){if(s[0]===k)r=s[1]});return r}
+function countQ(T){var n=0;T.qs.forEach(function(Q){n+=Q.t==="pass"?(Q.items||[]).length:1});return n}
+
+/* ---------- views ---------- */
+function render(){
+ var a=$("app");
+ if(S.v==="list")a.innerHTML=vList();
+ else if(S.v==="setup")a.innerHTML=vSetup();
+ else if(S.v==="qs")a.innerHTML=vQs();
+ else if(S.v==="type")a.innerHTML=vType();
+ else if(S.v==="edit")a.innerHTML=vEdit();
+ else if(S.v==="paste")a.innerHTML=vPaste();
+ else if(S.v==="ai")a.innerHTML=vAi();
+ else if(S.v==="rev")a.innerHTML=vRev();
+ else if(S.v==="way")a.innerHTML=vWay();
+ window.scrollTo(0,0);
+}
+function vList(){
+ var h='<div class="top">📝 Test Banao</div><div class="wrap"><div class="lb">મારા ટેસ્ટ</div>';
+ if(!DB.length)h+='<div class="hint">હજી કોઈ ટેસ્ટ નથી. નીચે "➕ નવી ટેસ્ટ બનાવો" દબાવો.</div>';
+ DB.forEach(function(T,i){h+='<div class="k" data-a="open" data-i="'+i+'"><span>'+esc(T.name||"નામ વગર")+'<small>'+countQ(T)+' પ્રશ્ન · '+(T.time||"—")+' મિનિટ'+(T.sentAt?' · ✅ મોકલેલી':'')+'</small></span><b>✏️ ફેરફાર</b></div>'});
+ h+='</div><div class="nav"><button class="btn" data-a="new">➕ નવી ટેસ્ટ બનાવો</button></div>';
+ return h;
+}
+function opts(arr,cur,val){return arr.map(function(x){var v=val?x[0]:x,l=val?x[1]:x;return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+'>'+esc(l)+'</option>'}).join("")}
+function vSetup(){
+ var T=S.t,h='<div class="top"><button class="bk" data-a="back">⬅</button>'+(T.isNew?"નવી ટેસ્ટ":"ટેસ્ટ સેટિંગ")+'</div><div class="wrap">';
+ h+='<div class="lb">ટેસ્ટનું નામ</div><input class="in" id="f_name" value="'+esc(T.name)+'" placeholder="જેમ કે: ઇતિહાસ · પ્રકરણ 1 ટેસ્ટ">';
+ h+='<div class="lb">ટેસ્ટનો પ્રકાર</div><div class="tg">'+KINDS.map(function(k){return '<div data-a="kind" data-k="'+k[0]+'" class="'+(T.kind===k[0]?"on":"")+'">'+k[1]+'</div>'}).join("")+'</div>';
+ h+='<div class="lb">પરીક્ષા</div><select id="f_exam">'+opts(["બધી"].concat(EXAMS),T.exam==="all"?"બધી":T.exam)+'</select>';
+ if(T.kind==="chapter"||T.kind==="subject"){
+  h+='<div class="lb">વિષય</div><select id="f_subj">'+opts(SUBJ,T.subj,true)+'</select>';
+  if(T.kind==="chapter"){var cl=CH[T.subj]||[];h+='<div class="lb">પ્રકરણ</div><select id="f_chap">'+opts(cl,T.chap)+'</select>'}
+ }
+ h+='<div class="row"><div><div class="lb">સમય (મિનિટ)</div><input class="in" id="f_time" type="number" inputmode="numeric" value="'+esc(T.time)+'"></div><div><div class="lb">સાચાનો માર્ક</div><input class="in" id="f_mk" type="number" step="0.5" inputmode="decimal" value="'+esc(T.mk)+'"></div></div>';
+ h+='<div class="lb">ખોટા જવાબનો ઘટાડો (નેગેટિવ)</div><select id="f_neg">'+opts([["0","નથી"],["0.25","−0.25"],["0.33","−0.33"],["0.5","−0.5"],["1","−1"]],String(T.neg),true)+'</select>';
+ h+='<div class="hint">વિષય અને પ્રકરણ ફક્ત તમને ઓળખ માટે છે. Admin માં ટેસ્ટ મૂકતી વખતે તમે જે જગ્યા (પ્રકરણનું MCQ) પસંદ કરશો ત્યાં તે દેખાશે.</div>';
+ h+='</div><div class="nav"><button class="btn" data-a="setupNext">આગળ ➡ પ્રશ્નો ઉમેરો</button>'+(T.isNew?'':'<button class="btn w" data-a="del">🗑 આ ટેસ્ટ કાઢો</button>')+'</div>';
+ return h;
+}
+function vQs(){
+ var T=S.t,h='<div class="top"><button class="bk" data-a="toList">⬅</button>'+esc(T.name)+'<span class="r">'+countQ(T)+' પ્રશ્ન</span></div><div class="wrap">';
+ h+='<div class="row" style="margin-top:10px"><button class="btn w s" style="width:100%;margin:0" data-a="setup">✏️ નામ/સમય/માર્ક</button></div>';
+ if(!T.qs.length)h+='<div class="hint">હજી કોઈ પ્રશ્ન નથી. નીચેથી ઉમેરો.</div>';
+ T.qs.forEach(function(Q,i){
+  var ty=TYPES.filter(function(x){return x[0]===Q.t})[0]||TYPES[0],txt=Q.t==="pass"?(Q.pass||"")+" ("+(Q.items||[]).length+" પ્રશ્ન)":(Q.q||"");
+  h+='<div class="qr"><div class="t"><i class="'+ty[4]+'">'+TN[Q.t]+'</i>'+(i+1)+' · '+esc(txt.slice(0,70))+(valid(Q)?'':' <span style="color:#c62828">⚠ અધૂરો</span>')+'</div><div class="ac"><span data-a="qedit" data-i="'+i+'">✏️ ફેરફાર</span><span data-a="qdup" data-i="'+i+'">📄 નકલ</span><span data-a="qup" data-i="'+i+'">⬆</span><span data-a="qdn" data-i="'+i+'">⬇</span><span class="d" data-a="qdel" data-i="'+i+'">🗑 કાઢો</span></div></div>';
+ });
+ h+='</div><div class="nav"><button class="btn" data-a="way">➕ પ્રશ્ન ઉમેરો</button><button class="btn g" data-a="send">⚡ Admin માં મોકલો</button><div class="row"><button class="btn w" data-a="preview">▶ જાતે ટેસ્ટ આપી જુઓ</button><button class="btn w" data-a="json">💾 ફાઇલ સેવ</button></div><div class="hint" id="sendR" style="white-space:pre-line"></div></div>';
+ return h;
+}
+function vWay(){
+ return '<div class="top"><button class="bk" data-a="toQs">⬅</button>પ્રશ્નો ઉમેરવાની રીત</div><div class="wrap"><div class="tp" data-a="goType">✏️ હાથે એક એક પ્રશ્ન<small>બોક્સમાં પ્રશ્ન + 4 વિકલ્પ · 6 પ્રકાર</small></div><div class="tp" data-a="goPaste">📋 તૈયાર ફૉર્મેટમાં પેસ્ટ<small>એક સાથે 50 પ્રશ્ન · key વગર · ફકરા સહિત</small></div><div class="tp" data-a="goAi">✨ લખાણમાંથી આપોઆપ (AI)<small>Gemini key જોઈએ · ફકરા આધારિત પણ · તપાસીને રાખો</small></div></div>';
+}
+function vType(){
+ return '<div class="top"><button class="bk" data-a="toQs">⬅</button>કયો પ્રશ્ન ઉમેરવો?</div><div class="wrap">'+TYPES.map(function(t){return '<div class="tp" data-a="addType" data-k="'+t[0]+'">'+t[1]+' '+t[2]+'<small>'+t[3]+'</small></div>'}).join("")+'</div>';
+}
+function blank(t){
+ if(t==="pass")return{t:"pass",pass:"",items:[{q:"",o:["","","",""],a:-1,e:""}]};
+ return{t:t,q:"",o:["","","",""],a:-1,e:"",stm:t==="stmt"?["",""]:null,L:t==="match"?["","",""]:null,R:t==="match"?["","",""]:null};
+}
+function optBlock(Q,pre){
+ var h="";
+ if(Q.t==="tf"){["સાચું","ખોટું"].forEach(function(l,i){h+='<div class="op'+(Q.a===i?" ok":"")+'" data-a="ok" data-p="'+pre+'" data-i="'+i+'"><i>'+"AB"[i]+'</i><span style="flex:1;font-weight:700">'+l+'</span><em>'+(Q.a===i?"✔":"○")+'</em></div>'});return h}
+ for(var i=0;i<4;i++)h+='<div class="op'+(Q.a===i?" ok":"")+'"><i>'+"ABCD"[i]+'</i><input data-f="o" data-p="'+pre+'" data-i="'+i+'" value="'+esc(Q.o[i])+'" placeholder="વિકલ્પ '+"ABCD"[i]+'"><em data-a="ok" data-p="'+pre+'" data-i="'+i+'">'+(Q.a===i?"✔":"○")+'</em></div>';
+ return h;
+}
+function vEdit(){
+ var T=S.t,Q=T.qs[S.q],ty=TYPES.filter(function(x){return x[0]===Q.t})[0],h='<div class="top"><button class="bk" data-a="editDone">⬅</button>'+ty[2]+' · પ્રશ્ન '+(S.q+1)+'</div><div class="wrap">';
+ if(Q.t==="pass"){
+  h+='<div class="lb">ફકરો (અહીં લખો/પેસ્ટ કરો)</div><textarea data-f="pass" style="min-height:170px">'+esc(Q.pass)+'</textarea>';
+  Q.items.forEach(function(it,k){
+   h+='<div class="lb" style="margin-top:20px">પ્રશ્ન '+(k+1)+(Q.items.length>1?' <span data-a="itdel" data-k="'+k+'" style="color:#c62828;margin-left:10px">🗑</span>':'')+'</div><textarea data-f="iq" data-k="'+k+'" style="min-height:70px">'+esc(it.q)+'</textarea>'+optBlock(it,"i"+k)+'<textarea data-f="ie" data-k="'+k+'" style="min-height:50px;margin-top:8px" placeholder="સમજૂતી (વૈકલ્પિક)">'+esc(it.e)+'</textarea>';
+  });
+  h+='<button class="btn w" data-a="itadd">➕ આ ફકરા પર બીજો પ્રશ્ન</button>';
+ }else{
+  var ph=Q.t==="blank"?"વાક્ય લખો, ખાલી જગ્યાએ ___ મૂકો":Q.t==="tf"?"વિધાન લખો":"પ્રશ્ન લખો";
+  h+='<div class="lb">'+(Q.t==="tf"?"વિધાન":"પ્રશ્ન")+'</div><textarea data-f="q" placeholder="'+ph+'">'+esc(Q.q)+'</textarea>';
+  if(Q.t==="stmt"){h+='<div class="lb">વિધાનો</div>';Q.stm.forEach(function(s,i){h+='<input class="in" data-f="stm" data-i="'+i+'" value="'+esc(s)+'" placeholder="વિધાન '+(i+1)+'">'});h+='<button class="btn w s" style="margin-top:8px" data-a="stmadd">➕ વિધાન ઉમેરો</button>';if(Q.stm.length>2)h+=' <button class="btn w s" data-a="stmdel">➖ છેલ્લું કાઢો</button>'}
+  if(Q.t==="match"){h+='<div class="lb">ડાબી યાદી</div>';Q.L.forEach(function(s,i){h+='<input class="in" data-f="L" data-i="'+i+'" value="'+esc(s)+'" placeholder="'+(i+1)+')">'});h+='<div class="lb">જમણી યાદી</div>';Q.R.forEach(function(s,i){h+='<input class="in" data-f="R" data-i="'+i+'" value="'+esc(s)+'" placeholder="'+"PQRSTU"[i]+')">'});h+='<button class="btn w s" style="margin-top:8px" data-a="matadd">➕ પંક્તિ ઉમેરો</button>'}
+  h+='<div class="lb">વિકલ્પો (સાચા પર ○ દબાવો)</div>'+optBlock(Q,"q");
+  h+='<div class="lb">સમજૂતી (વૈકલ્પિક)</div><textarea data-f="e" style="min-height:60px">'+esc(Q.e)+'</textarea>';
+ }
+ h+='</div><div class="nav"><button class="btn" data-a="editDone">✅ થઈ ગયું</button></div>';
+ return h;
+}
+function vPaste(){
+ return '<div class="top"><button class="bk" data-a="toQs">⬅</button>📋 ફૉર્મેટમાં પેસ્ટ</div><div class="wrap"><div class="hint">દરેક પ્રશ્ન વચ્ચે એક ખાલી લાઇન. સમજૂતી વૈકલ્પિક. ફકરા માટે પહેલાં "ફકરો:" લખો, તેની નીચેના બધા પ્રશ્નો એ ફકરા પર ગણાશે.</div><pre>પ્રશ્ન: ગુજરાતનું પાટનગર કયું છે?\nA) અમદાવાદ\nB) ગાંધીનગર\nC) સુરત\nD) રાજકોટ\nજવાબ: B\nસમજૂતી: 1970 થી પાટનગર\n\nફકરો: સિંધુ સંસ્કૃતિ ઈ.સ. પૂર્વે 2500 ની આસપાસ વિકસી…\n\nપ્રશ્ન: આ સંસ્કૃતિ ક્યારે વિકસી?\nA) …\nB) …\nC) …\nD) …\nજવાબ: A</pre><textarea id="pasteT" style="min-height:280px" placeholder="અહીં પેસ્ટ કરો">'+esc(S.paste||"")+'</textarea><div class="hint" id="pasteR"></div></div><div class="nav"><button class="btn w" data-a="pasteChk">🔍 તપાસો</button><button class="btn g" data-a="pasteAdd">✅ પ્રશ્નોમાં ઉમેરો</button></div>';
+}
+function vAi(){
+ var g=S.aiOpt||{n:10,k:"mcq"};
+ return '<div class="top"><button class="bk" data-a="toQs">⬅</button>✨ આપોઆપ પ્રશ્નો</div><div class="wrap"><div class="lb">લખાણ લખો અથવા પેસ્ટ કરો</div><textarea id="aiT" style="min-height:230px" placeholder="પુસ્તકના પ્રકરણનું લખાણ…">'+esc(S.aiText||"")+'</textarea><div class="lb">કેટલા પ્રશ્ન?</div><div class="tg">'+[5,10,15,20].map(function(n){return '<div data-a="ain" data-n="'+n+'" class="'+(g.n===n?"on":"")+'">'+n+'</div>'}).join("")+'</div><div class="lb">કયા પ્રકારના?</div><div class="tg">'+[["mcq","MCQ"],["stmt","વિધાન"],["match","જોડકાં"],["tf","સાચું/ખોટું"],["pass","ફકરા આધારિત"],["blank","ખાલી જગ્યા"]].map(function(k){return '<div data-a="aik" data-k="'+k[0]+'" class="'+(g.k===k[0]?"on":"")+'">'+k[1]+'</div>'}).join("")+'</div><div class="hint" id="aiR">⚠️ AI ભૂલ કરી શકે, એટલે Admin માં મોકલતા પહેલાં દરેક પ્રશ્ન તપાસો. Gemini key Studio ના ⚙ માં નાખેલી હોવી જોઈએ.</div></div><div class="nav"><button class="btn p" data-a="aiGo">✨ પ્રશ્નો બનાવો</button></div>';
+}
+function vRev(){
+ var G=S.gen||[],h='<div class="top"><button class="bk" data-a="toAi">⬅</button>બનેલા '+G.length+' પ્રશ્નો</div><div class="wrap"><div class="hint r">⚠️ દરેક પ્રશ્ન ચકાસો, ખોટા કાઢો.</div>';
+ G.forEach(function(Q,i){var txt=Q.t==="pass"?Q.pass:Q.q;h+='<div class="qr"><div class="t"><i>'+TN[Q.t]+'</i>'+(i+1)+' · '+esc((txt||"").slice(0,90))+'</div>'+(Q.t==="pass"?'':'<div class="hint" style="margin-top:4px">જવાબ: '+(Q.a>=0?"ABCD"[Q.a]:"?")+' · '+esc(((Q.o||[])[Q.a]||"")).slice(0,60)+'</div>')+'<div class="ac"><span data-a="gedit" data-i="'+i+'">✏️ ફેરફાર</span><span class="d" data-a="gdel" data-i="'+i+'">🗑 કાઢો</span></div></div>'});
+ h+='</div><div class="nav"><button class="btn g" data-a="genAdd">✅ ટેસ્ટમાં ઉમેરો ('+G.length+')</button></div>';
+ return h;
+}
+
+/* ---------- parsers ---------- */
+function parsePaste(txt){
+ var lines=txt.replace(/\r/g,"").split("\n"),blocks=[],cur=[];
+ lines.forEach(function(l){if(!l.trim()){if(cur.length)blocks.push(cur);cur=[]}else cur.push(l)});if(cur.length)blocks.push(cur);
+ var out=[],errs=[],pass=null,passQ=null;
+ var optRe=/^\s*\(?([A-Da-dઅબકડ])[\).:\-]\s*(.*)$/,ansRe=/^\s*(?:સાચો\s*જવાબ|જવાબ|ઉત્તર|ans(?:wer)?|correct)\s*[:：\-]\s*(.*)$/i,expRe=/^\s*(?:સમજૂતી|સમજુતી|explanation|exp)\s*[:：\-]\s*(.*)$/i,qRe=/^\s*(?:પ્રશ્ન|પ્ર|પ્રશ્ન\s*\d+|q(?:uestion)?\s*\d*)\s*[\.:：\-)]\s*(.*)$/i,pRe=/^\s*(?:ફકરો|પેસેજ|passage)\s*[:：\-]\s*(.*)$/i;
+ var LBL={A:0,B:1,C:2,D:3,"અ":0,"બ":1,"ક":2,"ડ":3};
+ blocks.forEach(function(b,bi){
+  var first=b[0],pm=first.match(pRe);
+  if(pm){pass=[pm[1]].concat(b.slice(1)).join("\n").trim();passQ={t:"pass",pass:pass,items:[]};out.push(passQ);return}
+  var qt=[],op=[],ans="",exp="",inExp=false,cu=-1;
+  b.forEach(function(line,li){
+   var e=line.match(expRe);if(e){exp=e[1];inExp=true;cu=-1;return}
+   if(inExp){exp+=" "+line.trim();return}
+   var a=line.match(ansRe);if(a){ans=a[1].trim();cu=-1;return}
+   var o=line.match(optRe);
+   if(o&&(op.length>0||/^[A-Da-d]$/.test(o[1])||true)){var ix=LBL[o[1].toUpperCase()];if(ix!==undefined&&(ix===op.length||op[ix]!==undefined||ix<=3)){op[ix]=o[2].trim();cu=ix;return}}
+   if(cu>=0)op[cu]+=" "+line.trim();else{var q=line.match(qRe);qt.push(q&&li===0?q[1]:line.trim())}
+  });
+  var q=qt.join("\n").trim(),n=bi+1,ai=-1;
+  if(ans){var m=ans.match(/^\(?\s*([A-Dઅબકડ1-4])\s*\)?/i);if(m){var c=m[1].toUpperCase();ai=LBL[c]!==undefined?LBL[c]:(+c-1)}}
+  var o4=[0,1,2,3].map(function(i){return (op[i]||"").trim()}),cnt=o4.filter(function(x){return x}).length,isTF=cnt===2&&o4[0]&&o4[1]&&!o4[2]&&!o4[3];
+  if(!q){errs.push("બ્લૉક "+n+": પ્રશ્ન નથી");return}
+  if(!(cnt===4||isTF)){errs.push("બ્લૉક "+n+": 4 વિકલ્પ (A B C D) નથી");return}
+  if(ai<0||ai>3||!o4[ai]){errs.push("બ્લૉક "+n+": જવાબ નથી/ખોટો");return}
+  var item={q:q,o:isTF?[o4[0],o4[1]]:o4,a:ai,e:exp.trim()};
+  if(passQ){if(isTF){errs.push("બ્લૉક "+n+": ફકરા હેઠળ 4 વિકલ્પ જોઈએ")}else passQ.items.push({q:q,o:o4,a:ai,e:exp.trim()})}
+  else out.push({t:"mcq",q:item.q,o:isTF?[o4[0],o4[1],"",""]:o4,a:ai,e:item.e,_tf:isTF});
+ });
+ out=out.filter(function(Q){return Q.t!=="pass"||Q.items.length});
+ out.forEach(function(Q){if(Q._tf){Q.t="tf";Q.o=["","","",""];delete Q._tf}});
+ return{qs:out,errs:errs};
+}
+function cnt(qs){var n=0;qs.forEach(function(Q){n+=Q.t==="pass"?Q.items.length:1});return n}
+
+/* ---------- Gemini ---------- */
+var MLIST=null;
+function gmodels(key){
+ if(MLIST)return Promise.resolve(MLIST);
+ return fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(key)).then(function(r){return r.json().then(function(j){if(!r.ok)throw{status:r.status,msg:(j.error&&j.error.message)||""};return j})}).then(function(j){
+  var c=(j.models||[]).filter(function(m){var n=m.name||"";return/flash/.test(n)&&!/image|tts|live|audio|thinking|exp|8b|embed|robotics|computer/.test(n)&&(m.supportedGenerationMethods||[]).indexOf("generateContent")>=0}).map(function(m){return m.name.replace(/^models\//,"")});
+  function sc(n){var x=/gemini-(\d+(?:\.\d+)?)/.exec(n);return(x?parseFloat(x[1]):0)-(/preview/.test(n)?100:0)-(/lite/.test(n)?200:0)}
+  c.sort(function(a,b){return sc(b)-sc(a)});var pref=lsGet(MK,"");if(pref){c=c.filter(function(x){return x!==pref});c.unshift(pref)}
+  if(!c.length)throw{status:404,msg:"no model"};MLIST=c.slice(0,3);return MLIST});
+}
+function gcall(key,model,prompt){
+ var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},120000);
+ return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.3}}),signal:ctl.signal}).then(function(r){clearTimeout(tm);return r.json().then(function(j){if(!r.ok)throw{status:r.status,msg:(j.error&&j.error.message)||""};return j})},function(e){clearTimeout(tm);throw e}).then(function(j){
+  var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||""}).join("");
+  t=t.replace(/^```json\s*|```\s*$/g,"").trim();return JSON.parse(t)});
+}
+function aiPrompt(text,n,k){
+ var kind={mcq:"સામાન્ય MCQ (4 વિકલ્પ)",stmt:"વિધાન આધારિત (પ્રશ્નમાં 'વિધાન 1: …', 'વિધાન 2: …' લખો, વિકલ્પો: ફક્ત 1 સાચું / ફક્ત 2 સાચું / 1 અને 2 બંને સાચાં / એક પણ નહીં)",match:"જોડકાં (પ્રશ્નમાં 'ડાબી યાદી: 1) … 2) …' અને 'જમણી યાદી: P) … Q) …' લખો, 4 વિકલ્પ જોડીઓના)",tf:"સાચું/ખોટું (વિધાન, 2 વિકલ્પ: સાચું, ખોટું)",pass:"ફકરા આધારિત",blank:"ખાલી જગ્યા (વાક્યમાં ___, 4 વિકલ્પ)"}[k];
+ var fmt=k==="pass"?'{"passage":"<80-120 શબ્દનો ફકરો, ફક્ત નીચેના લખાણ આધારિત>","qs":[{"q":"","o":["","","",""],"a":0,"e":""}]}':'{"qs":[{"q":"","o":["","","",""],"a":0,"e":""}]}';
+ return "નીચેના લખાણ પરથી "+n+" પ્રશ્નો ગુજરાતીમાં બનાવો. પ્રકાર: "+kind+".\nનિયમો: ફક્ત આપેલા લખાણમાં હોય તે જ તથ્યો વાપરો, પોતાની માહિતી ઉમેરશો નહીં. 'a' એ સાચા વિકલ્પનો ક્રમાંક (0 થી 3, સાચું/ખોટું માટે 0 અથવા 1). 'e' માં એક લીટીની સમજૂતી.\nજવાબ ફક્ત આ JSON ફૉર્મેટમાં આપો: "+fmt+"\n\nલખાણ:\n"+text;
+}
+function aiRun(){
+ var key=lsGet(KK,"");
+ if(!key){$("aiR").className="hint r";$("aiR").textContent="❌ Gemini key નથી. Studio ઍપ ખોલી ⚙ માં key નાખો (એક વાર), પછી અહીં પાછા આવો.";return}
+ var tx=($("aiT").value||"").trim();S.aiText=tx;if(tx.length<80){$("aiR").className="hint r";$("aiR").textContent="❌ લખાણ ખૂબ ટૂંકું છે, પ્રકરણનો થોડો ભાગ પેસ્ટ કરો.";return}
+ var g=S.aiOpt||{n:10,k:"mcq"};$("aiR").className="hint";$("aiR").textContent="⏳ પ્રશ્નો બની રહ્યા છે… (1 મિનિટ સુધી લાગી શકે)";
+ gmodels(key).then(function(ms){
+  var i=0;function tryM(){return gcall(key,ms[i],aiPrompt(tx,g.n,g.k)).catch(function(e){if(i<ms.length-1&&e.status!==400&&e.status!==403){i++;return tryM()}throw e})}
+  return tryM();
+ }).then(function(j){
+  var out=[],arr=(j&&j.qs)||[];
+  var items=arr.map(function(x){var o=(x.o||[]).map(String);if(g.k==="tf"){return{q:String(x.q||""),o:["","","",""],a:+x.a,e:String(x.e||""),_tf:1}}return{q:String(x.q||""),o:o.slice(0,4),a:+x.a,e:String(x.e||"")}}).filter(function(x){return x.q&&(x._tf?(x.a===0||x.a===1):(x.o.length===4&&x.a>=0&&x.a<4))});
+  if(g.k==="pass"){if(j.passage&&items.length)out.push({t:"pass",pass:String(j.passage),items:items.map(function(x){return{q:x.q,o:x.o,a:x.a,e:x.e}})})}
+  else items.forEach(function(x){out.push(x._tf?{t:"tf",q:x.q,o:["","","",""],a:x.a,e:x.e}:{t:g.k,q:x.q,o:x.o,a:x.a,e:x.e,stm:null,L:null,R:null})});
+  if(!out.length)throw{msg:"પ્રશ્નો બન્યા નહીં, ફરી પ્રયત્ન કરો"};
+  S.gen=out;S.v="rev";render();
+ }).catch(function(e){var m=e&&e.status===400?"key ખોટી લાગે છે":e&&e.status===429?"થોડી વાર પછી પ્રયત્ન કરો (મર્યાદા પૂરી)":(e&&e.msg)||"ભૂલ આવી, ફરી પ્રયત્ન કરો";var r=$("aiR");if(r){r.className="hint r";r.textContent="❌ "+m}});
+}
+
+/* ---------- GitHub send ---------- */
+function ghCfg(){return lsGet("rwnotes_gh",{})}
+function b64(u){var s="",ch=32768;for(var i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s)}
+function ghPut(c,path,bytes,msg){var U="https://api.github.com/repos/"+c.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/"),H={"Authorization":"Bearer "+c.tok,"Accept":"application/vnd.github+json"};
+ return fetch(U+"?t="+Date.now(),{headers:H}).then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.sha||null}).catch(function(){return null}).then(function(sha){var body={message:msg,content:b64(bytes)};if(sha)body.sha=sha;return fetch(U,{method:"PUT",headers:{"Authorization":H.Authorization,"Accept":H.Accept,"Content-Type":"application/json"},body:JSON.stringify(body)})}).then(function(r){return{ok:r.ok,st:r.status}});
+}
+function sendNow(){
+ var T=S.t,r=$("sendR"),c=ghCfg();
+ var bad=[];T.qs.forEach(function(Q,i){if(!valid(Q))bad.push(i+1)});
+ if(!T.qs.length){r.className="hint r";r.textContent="❌ પહેલાં પ્રશ્નો ઉમેરો";return}
+ if(bad.length){r.className="hint r";r.textContent="❌ અધૂરા પ્રશ્ન: "+bad.join(", ")+" (4 વિકલ્પ અને સાચો જવાબ જોઈએ)";return}
+ if(!c.tok||!c.repo){r.className="hint r";r.textContent="❌ GitHub Token નથી. નોંધ ઍપ (Lekhan) અથવા Studio ના ⚙ માં એક વાર ભરો, પછી અહીં પાછા આવો.";return}
+ var d=new Date(),p2=function(n){return("0"+n).slice(-2)},stamp=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"_"+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds());
+ var nb=(T.name||"Test").replace(/[^\w\u0A80-\u0AFF ]+/g," ").trim().replace(/\s+/g,"_").slice(0,40)||"Test",dir=c.dir==null?"notes":String(c.dir).replace(/^\/|\/$/g,""),pre=dir?dir+"/":"";
+ var path=T.base||pre+nb+"_"+stamp+"_test.json";
+ r.className="hint";r.textContent="⏳ મોકલાય છે…";
+ ghPut(c,path,new TextEncoder().encode(JSON.stringify(toJson(T))),"Add test "+stamp).then(function(x){
+  if(!x.ok){r.className="hint r";r.textContent="❌ "+(x.st===401?"Token ખોટો/પૂરો થઈ ગયો":x.st===404?"Repository/Token પરવાનગી ખોટી":x.st===403?"પરવાનગી નથી (Contents: Write જોઈએ)":"GitHub ભૂલ "+x.st);return}
+  T.base=path;T.sentAt=Date.now();save();r.className="hint g";r.textContent="✅ મોકલાઈ ("+countQ(T)+" પ્રશ્ન). Admin માં જે પ્રકરણ/વિભાગના MCQ માં મૂકવી હોય ત્યાં \"📂 GitHub માંથી પસંદ કરો\" દબાવો.";
+ }).catch(function(){r.className="hint r";r.textContent="❌ નેટ જોડાણ નથી"});
+}
+
+/* ---------- preview ---------- */
+function preview(){
+ var T=S.t,qs=flat(T).filter(function(q){return q.q&&q.o&&q.o.length>=2&&q.a>=0});
+ if(!qs.length){toast("પહેલાં પ્રશ્નો ઉમેરો");return}
+ var i=0,ov=document.createElement("div");ov.className="ov";document.body.appendChild(ov);
+ function draw(sel){
+  var q=qs[i],h='<div class="top"><button class="bk" id="pvx">✖</button>પ્રશ્ન '+(i+1)+' / '+qs.length+'</div><div class="wrap"><div class="pv">'+esc(q.q)+'</div>';
+  q.o.forEach(function(o,k){var cl="op";if(sel!=null){if(k===q.a)cl+=" ok";else if(k===sel)cl+=" ";}h+='<div class="'+cl+'" data-k="'+k+'" style="'+(sel!=null&&k===sel&&k!==q.a?"border-color:#c62828;background:#fdecea":"")+'"><i>'+"ABCD"[k]+'</i><span style="flex:1;font-weight:700">'+esc(o)+'</span></div>'});
+  if(sel!=null&&q.e)h+='<div class="hint">💡 '+esc(q.e)+'</div>';
+  h+='</div><div class="nav"><button class="btn" id="pvn">'+(i<qs.length-1?"આગળ ➡":"પૂરું")+'</button></div>';
+  ov.innerHTML=h;
+  $("pvx").onclick=function(){ov.remove()};
+  $("pvn").onclick=function(){if(i<qs.length-1){i++;draw(null)}else ov.remove()};
+  if(sel==null)[].forEach.call(ov.querySelectorAll(".op"),function(e){e.onclick=function(){draw(+e.getAttribute("data-k"))}});
+ }
+ draw(null);
+}
+
+/* ---------- events ---------- */
+function newT(){return{id:uid(),name:"",kind:"chapter",exam:"all",subj:"hist",chap:(CH.hist||[])[0]||"",time:20,mk:1,neg:0,qs:[],isNew:true}}
+function readSetup(){
+ var T=S.t,g=function(i){var e=$(i);return e?e.value:null};
+ if(g("f_name")!==null)T.name=g("f_name").trim();
+ var ex=g("f_exam");if(ex!==null)T.exam=ex==="બધી"?"all":ex;
+ if(g("f_subj")!==null)T.subj=g("f_subj");
+ if(g("f_chap")!==null)T.chap=g("f_chap");
+ if(g("f_time")!==null)T.time=+g("f_time")||20;
+ if(g("f_mk")!==null)T.mk=+g("f_mk")||1;
+ if(g("f_neg")!==null)T.neg=+g("f_neg")||0;
+}
+document.addEventListener("input",function(e){
+ var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f||S.v!=="edit")return;
+ var Q=S.t.qs[S.q],i=+t.getAttribute("data-i"),k=+t.getAttribute("data-k");
+ if(f==="q")Q.q=t.value;else if(f==="e")Q.e=t.value;else if(f==="pass")Q.pass=t.value;
+ else if(f==="stm")Q.stm[i]=t.value;else if(f==="L")Q.L[i]=t.value;else if(f==="R")Q.R[i]=t.value;
+ else if(f==="iq")Q.items[k].q=t.value;else if(f==="ie")Q.items[k].e=t.value;
+ else if(f==="o"){var p=t.getAttribute("data-p");(p==="q"?Q:Q.items[+p.slice(1)]).o[i]=t.value}
+ save();
+});
+document.addEventListener("change",function(e){
+ var t=e.target;if(S.v!=="setup")return;
+ if(t.id==="f_subj"){readSetup();S.t.chap=(CH[S.t.subj]||[])[0]||"";render()}
+});
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-a]");if(!el)return;var a=el.getAttribute("data-a"),T=S.t,i=+el.getAttribute("data-i");
+ if(a==="new"){S.t=newT();S.v="setup";render()}
+ else if(a==="open"){S.t=DB[i];S.v="qs";render()}
+ else if(a==="back"){S.v=S.t.isNew?"list":"qs";render()}
+ else if(a==="toList"){S.v="list";S.t=null;render()}
+ else if(a==="kind"){readSetup();T.kind=el.getAttribute("data-k");render()}
+ else if(a==="setup"){S.v="setup";render()}
+ else if(a==="setupNext"){readSetup();if(!T.name){toast("ટેસ્ટનું નામ લખો");return}if(T.isNew){delete T.isNew;DB.unshift(T)}save();S.v="qs";render()}
+ else if(a==="del"){if(confirm("આ ટેસ્ટ કાઢી નાખવી?")){DB.splice(DB.indexOf(T),1);save();S.t=null;S.v="list";render()}}
+ else if(a==="toQs"){S.v="qs";render()}
+ else if(a==="way"){S.v="way";render()}
+ else if(a==="goType"){S.v="type";render()}
+ else if(a==="goPaste"){S.v="paste";render()}
+ else if(a==="goAi"){S.v="ai";render()}
+ else if(a==="toAi"){S.v="ai";render()}
+ else if(a==="addType"){T.qs.push(blank(el.getAttribute("data-k")));save();S.q=T.qs.length-1;S.v="edit";render()}
+ else if(a==="qedit"){S.q=i;S.v="edit";render()}
+ else if(a==="qdup"){T.qs.splice(i+1,0,JSON.parse(JSON.stringify(T.qs[i])));save();render()}
+ else if(a==="qup"){if(i>0){var x=T.qs[i];T.qs[i]=T.qs[i-1];T.qs[i-1]=x;save();render()}}
+ else if(a==="qdn"){if(i<T.qs.length-1){var y=T.qs[i];T.qs[i]=T.qs[i+1];T.qs[i+1]=y;save();render()}}
+ else if(a==="qdel"){if(confirm("આ પ્રશ્ન કાઢી નાખવો?")){T.qs.splice(i,1);save();render()}}
+ else if(a==="ok"){var Q=T.qs[S.q],p=el.getAttribute("data-p"),tgt=p==="q"?Q:Q.items[+p.slice(1)];tgt.a=tgt.a===i?-1:i;save();var sy=window.scrollY;render();window.scrollTo(0,sy)}
+ else if(a==="editDone"){S.v="qs";render()}
+ else if(a==="stmadd"){T.qs[S.q].stm.push("");var sy2=window.scrollY;render();window.scrollTo(0,sy2)}
+ else if(a==="stmdel"){T.qs[S.q].stm.pop();render()}
+ else if(a==="matadd"){var M=T.qs[S.q];if(M.L.length<6){M.L.push("");M.R.push("");render()}}
+ else if(a==="itadd"){T.qs[S.q].items.push({q:"",o:["","","",""],a:-1,e:""});save();render();window.scrollTo(0,document.body.scrollHeight)}
+ else if(a==="itdel"){T.qs[S.q].items.splice(+el.getAttribute("data-k"),1);save();render()}
+ else if(a==="pasteChk"||a==="pasteAdd"){
+  var tx=$("pasteT").value;S.paste=tx;var res=parsePaste(tx),r=$("pasteR");
+  if(!tx.trim()){r.className="hint r";r.textContent="❌ પહેલાં પ્રશ્નો પેસ્ટ કરો";return}
+  var msg="✔ "+cnt(res.qs)+" પ્રશ્ન ઓળખાયા"+(res.errs.length?" · "+res.errs.length+" ભૂલ:\n"+res.errs.join("\n"):" · 0 ભૂલ");
+  r.className="hint "+(res.errs.length?"r":"g");r.style.whiteSpace="pre-line";r.textContent=msg;
+  if(a==="pasteAdd"){if(!res.qs.length){return}if(res.errs.length&&!confirm(res.errs.length+" બ્લૉકમાં ભૂલ છે, તે છોડીને બાકીના ઉમેરવા?"))return;res.qs.forEach(function(Q){T.qs.push(Q)});save();S.paste="";toast(cnt(res.qs)+" પ્રશ્ન ઉમેરાયા");S.v="qs";render()}
+ }
+ else if(a==="ain"){S.aiText=($("aiT")||{}).value||S.aiText;S.aiOpt=S.aiOpt||{n:10,k:"mcq"};S.aiOpt.n=+el.getAttribute("data-n");render()}
+ else if(a==="aik"){S.aiText=($("aiT")||{}).value||S.aiText;S.aiOpt=S.aiOpt||{n:10,k:"mcq"};S.aiOpt.k=el.getAttribute("data-k");render()}
+ else if(a==="aiGo")aiRun();
+ else if(a==="gdel"){S.gen.splice(i,1);if(!S.gen.length){S.v="ai"}render()}
+ else if(a==="gedit"){var Qg=S.gen[i];if(!confirm("ફેરફાર કરવા આ પ્રશ્ન ટેસ્ટમાં ઉમેરી ખોલું?"))return;T.qs.push(Qg);S.gen.splice(i,1);save();S.q=T.qs.length-1;S.v="edit";render()}
+ else if(a==="genAdd"){S.gen.forEach(function(Q){T.qs.push(Q)});save();toast(cnt(S.gen)+" પ્રશ્ન ઉમેરાયા");S.gen=null;S.v="qs";render()}
+ else if(a==="send")sendNow();
+ else if(a==="preview")preview();
+ else if(a==="json"){var blob=new Blob([JSON.stringify(toJson(T))],{type:"application/json"}),u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=(T.name||"test").replace(/[^\w\u0A80-\u0AFF ]+/g," ").trim().replace(/\s+/g,"_")+"_test.json";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+});
+render();
+})();
+</script></body></html>

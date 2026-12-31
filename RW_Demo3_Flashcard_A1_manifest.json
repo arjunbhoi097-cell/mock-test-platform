@@ -1,0 +1,20 @@
+{
+  "id": "RW_Demo3_Flashcard_A1.html",
+  "name": "RW ફ્લેશકાર્ડ",
+  "short_name": "RW કાર્ડ",
+  "start_url": "RW_Demo3_Flashcard_A1.html",
+  "scope": "/mock-test-platform/RW_Demo3_Flashcard_",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14233f",
+  "theme_color": "#14233f",
+  "lang": "gu",
+  "icons": [
+    {
+      "src": "RW_Demo3_Flashcard_A1_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

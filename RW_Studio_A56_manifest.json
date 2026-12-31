@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD Studio",
+  "short_name": "RW Studio",
+  "description": "REAL WORLD Studio",
+  "lang": "gu",
+  "id": "RealWorld_Studio_Home.html",
+  "start_url": "RealWorld_Studio_A56.html",
+  "scope": "/mock-test-platform/RealWorld_Studio_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_studio_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

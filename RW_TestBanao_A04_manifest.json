@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD Test Banao",
+  "short_name": "Test Banao",
+  "description": "REAL WORLD Test Banao",
+  "lang": "gu",
+  "id": "RealWorld_TestBanao.html",
+  "start_url": "RealWorld_TestBanao_A04.html",
+  "scope": "/mock-test-platform/RealWorld_TestBanao_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ff7a00",
+  "icons": [
+    {
+      "src": "RW_I2_testbanao_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

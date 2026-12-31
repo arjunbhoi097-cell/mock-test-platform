@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#14233F">
+<link rel="manifest" href="RW_Demo3_HathNote_A1_manifest.json">
+<title>હાથેથી લખો → ટાઇપ નોંધ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Gujarati",sans-serif;background:#f6efe2;color:#14233F}
+header{background:#14233F;color:#fff;padding:10px 14px;font-weight:800;font-size:17px}
+.tabs{display:flex}.tabs button{flex:1;padding:12px;border:0;font-size:16px;font-weight:700;background:#14233F;color:#E3C06A}.tabs button.on{background:#fff;color:#14233F}
+.pane{display:none;padding:10px}.pane.on{display:block}
+#cv{width:100%;height:46vh;background:#fff;border:2px solid #C9A24D;border-radius:12px;touch-action:none;display:block}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button.b{padding:11px 14px;border-radius:12px;border:2px solid #14233F;background:#fff;font-size:15px;font-weight:700;color:#14233F}
+button.p{background:#14233F;color:#fff}button.g{background:#E3C06A}
+#cand{display:flex;gap:6px;flex-wrap:wrap}#cand button{padding:8px 12px;border-radius:18px;border:1.5px solid #C9A24D;background:#fff;font-size:16px}
+textarea{width:100%;min-height:34vh;font-size:19px;line-height:1.6;border:2px solid #C9A24D;border-radius:12px;padding:10px;background:#fff}
+.msg{font-size:14px;margin:6px 0;color:#555}.err{color:#b3261e;font-weight:700}
+label{font-size:15px}
+</style></head><body>
+<header>✍️ હાથેથી લખો → ટાઇપ થયેલી નોંધ</header>
+<div class="tabs"><button id="t1" class="on">✍️ સ્ક્રીન પર લખો</button><button id="t2">📷 ફોટોમાંથી</button></div>
+<div class="pane on" id="p1">
+<canvas id="cv"></canvas>
+<div class="row"><select id="lg" style="padding:10px;border-radius:12px;border:2px solid #14233F;font-size:15px;font-weight:700"><option value="gu">ગુજરાતી</option><option value="en">English / ગણિત (અંકો, + − × ÷ =)</option></select></div>
+<div class="row"><button class="b p" id="go">🔤 ટાઇપ કરો</button><button class="b" id="un">↶ પાછું</button><button class="b" id="cl">🧹 સાફ</button></div>
+<div class="msg">એક કે વધુ લીટી લખો (દરેક લીટી અલગ લખાશે) → "ટાઇપ કરો" દબાવો. ઇન્ટરનેટ જોઈએ. ગણિતના સાદા અંકો અને + − × ÷ = વંચાય છે; ભાગાકારની ઉપર-નીચેની ગોઠવણી (2)234) વંચાતી નથી, તે સીધી લીટીમાં લખો (234 ÷ 2).</div>
+<div id="cand"></div>
+<div class="msg" id="st1"></div>
+</div>
+<div class="pane" id="p2">
+<div class="row"><input type="file" id="fi" accept="image/*"></div>
+<div class="msg">છપાયેલું લખાણ સારું વંચાય છે. હાથેથી લખેલું ફોટોમાંથી ઘણી વાર ખોટું વંચાય છે, એટલે હાથેથી લખવા માટે ✍️ સ્ક્રીન પર લખો વાપરો. ઇન્ટરનેટ જોઈએ, પહેલી વાર થોડી રાહ જોવી પડે.</div>
+<img id="pv" style="max-width:100%;border-radius:10px;display:none">
+<div class="row"><button class="b p" id="oc">🔤 ફોટોમાંથી લખાણ કાઢો</button></div>
+<div class="msg" id="st2"></div>
+</div>
+<div style="padding:0 10px 14px">
+<div class="msg"><b>ટાઇપ થયેલું લખાણ</b> (ખોટું હોય તો અહીં જ સુધારો):</div>
+<textarea id="tx" placeholder="પહેલી લીટી = નોંધનું શીર્ષક"></textarea>
+<label><input type="checkbox" id="bl" checked> પહેલી લીટી પછીની દરેક લીટી મુદ્દો (- ) બને</label>
+<div class="row"><button class="b p" id="mk">📒 નોંધ બનાવો</button><button class="b" id="cp">📋 કૉપી</button><button class="b g" id="ap">📖 નોંધ ઍપ ખોલો</button><button class="b" id="cx">🗑 લખાણ સાફ</button></div>
+<div class="msg" id="st3"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},cv=$("cv"),cx=cv.getContext("2d"),S=[],cur=null,W=0,H=0,DK="rwhand_draft_v1",LK="rwauto_lib_v1",APP="RealWorld_Notes_Ver01_2712.html";
+function size(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=Math.round(r.width);H=Math.round(r.height);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);redraw()}
+function redraw(){cx.clearRect(0,0,W,H);cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#14233F";cx.lineWidth=4;S.forEach(function(s){cx.beginPath();s.p.forEach(function(q,i){i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})}
+function pt(e){var r=cv.getBoundingClientRect();return[Math.round(e.clientX-r.left),Math.round(e.clientY-r.top),Date.now()]}
+cv.addEventListener("pointerdown",function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur={p:[pt(e)]};S.push(cur);redraw()});
+cv.addEventListener("pointermove",function(e){if(!cur)return;e.preventDefault();cur.p.push(pt(e));redraw()});
+function end(){cur=null}cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+$("un").onclick=function(){S.pop();redraw()};$("cl").onclick=function(){S=[];redraw();$("cand").innerHTML=""};
+window.addEventListener("resize",size);size();
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+function tab(n){$("p1").classList.toggle("on",n===1);$("p2").classList.toggle("on",n===2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2);if(n===1)size()}
+function lines(){var L=[];S.map(function(s){var ys=s.p.map(function(q){return q[1]}),xs=s.p.map(function(q){return q[0]});return{s:s,y0:Math.min.apply(0,ys),y1:Math.max.apply(0,ys),x0:Math.min.apply(0,xs)}}).sort(function(a,b){return a.y0-b.y0}).forEach(function(o){var ln=L[L.length-1],h=Math.max(1,o.y1-o.y0);if(ln){var ov=Math.min(ln.y1,o.y1)-Math.max(ln.y0,o.y0);if(ov>0.35*Math.min(h,ln.y1-ln.y0)||ov>0.5*h){ln.a.push(o);ln.y0=Math.min(ln.y0,o.y0);ln.y1=Math.max(ln.y1,o.y1);return}}L.push({a:[o],y0:o.y0,y1:o.y1})});return L.map(function(l){return l.a.sort(function(a,b){return a.s.p[0][2]-b.s.p[0][2]}).map(function(o){return o.s})})}
+function recog(strokes){var t0=strokes[0].p[0][2],ink=strokes.map(function(s){return[s.p.map(function(q){return q[0]}),s.p.map(function(q){return q[1]}),s.p.map(function(q){return q[2]-t0})]});
+var body=JSON.stringify({app_version:.4,api_level:"537.36",device:"Mozilla/5.0",input_type:0,options:"enable_pre_space",requests:[{writing_guide:{writing_area_width:W,writing_area_height:H},pre_context:"",max_num_results:5,max_completions:0,language:$("lg").value,ink:ink}]}),url="https://inputtools.google.com/request?itc="+$("lg").value+"-t-i0-handwrit&app=mobilesearch";
+function tr(ct){return fetch(url,{method:"POST",headers:{"Content-Type":ct},body:body}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){if(!j||j[0]!=="SUCCESS")throw new Error("જવાબ: "+(j&&j[0]));return j[1][0][1]})}
+return tr("text/plain;charset=UTF-8").catch(function(e1){return tr("application/json").catch(function(e2){throw new Error(e1.message+" / "+e2.message)})})}
+
+$("go").onclick=function(){if(!S.length){$("st1").textContent="પહેલાં કંઈક લખો";return}var L=lines();$("st1").className="msg";$("st1").textContent="વાંચી રહ્યું છે… ("+L.length+" લીટી)";$("cand").innerHTML="";
+Promise.all(L.map(recog)).then(function(R){var out=[];R.forEach(function(c,i){out.push(c[0]||"");if(c.length>1){var d=document.createElement("div");d.style.cssText="width:100%;font-size:13px;color:#555";d.textContent="લીટી "+(i+1)+" ના બીજા વિકલ્પો:";$("cand").appendChild(d);c.slice(1).forEach(function(w){var b=document.createElement("button");b.textContent=w;b.onclick=function(){rep(out[i],w);out[i]=w};$("cand").appendChild(b)})}});add(out.filter(Boolean));S=[];redraw();$("st1").textContent="✅ ટાઇપ થયું — નીચે સુધારી શકાય."}).catch(function(e){$("st1").className="msg err";$("st1").textContent="વાંચી ન શક્યું. ઇન્ટરનેટ ચાલુ છે? ફરી પ્રયત્ન કરો. (ઍપ ગૂગલની હસ્તલેખન સેવા વાપરે છે.) કારણ: "+(e&&e.message)})};
+function rep(a,b){var t=$("tx").value,i=t.lastIndexOf(a);if(i>=0){$("tx").value=t.slice(0,i)+b+t.slice(i+a.length);sv()}}
+function add(a){if(!a.length)return;var t=$("tx").value.replace(/\s+$/,"");$("tx").value=(t?t+"\n":"")+a.join("\n");sv()}
+function sv(){try{localStorage.setItem(DK,$("tx").value)}catch(e){}}$("tx").addEventListener("input",sv);try{$("tx").value=localStorage.getItem(DK)||""}catch(e){}
+var img=null;$("fi").onchange=function(){var f=this.files[0];if(!f)return;img=f;var u=URL.createObjectURL(f);$("pv").src=u;$("pv").style.display="block"};
+$("oc").onclick=function(){if(!img){$("st2").textContent="પહેલાં ફોટો પસંદ કરો";return}$("st2").className="msg";$("st2").textContent="તૈયારી… (પહેલી વાર 1 મિનિટ લાગી શકે)";
+function run(){Tesseract.recognize(img,"guj+eng",{logger:function(m){if(m.status)$("st2").textContent=m.status+" "+Math.round((m.progress||0)*100)+"%"}}).then(function(r){var t=(r.data.text||"").split("\n").map(function(x){return x.trim()}).filter(Boolean);add(t);$("st2").textContent="✅ થઈ ગયું — નીચે સુધારો."}).catch(function(){$("st2").className="msg err";$("st2").textContent="ફોટો વાંચી ન શક્યું. ઇન્ટરનેટ તપાસો."})}
+if(window.Tesseract)run();else{var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=run;s.onerror=function(){$("st2").className="msg err";$("st2").textContent="વાંચનારો ભાગ ડાઉનલોડ ન થયો. ઇન્ટરનેટ તપાસો."};document.head.appendChild(s)}};
+$("mk").onclick=function(){var L=$("tx").value.replace(/\r/g,"").split("\n").map(function(x){return x.trim()}).filter(Boolean);if(!L.length){$("st3").textContent="લખાણ ખાલી છે";return}
+var out=[L[0],""].concat(L.slice(1).map(function(x){return $("bl").checked?(/^[-•*#]/.test(x)?x:"- "+x):x}));var lib=[];try{lib=JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){lib=[]}
+lib.unshift({id:"n"+Date.now(),text:out.join("\n")+"\n",t:Date.now()});try{localStorage.setItem(LK,JSON.stringify(lib));$("st3").textContent="✅ નવી નોંધ બની ગઈ. 'નોંધ ઍપ ખોલો' દબાવો, યાદીમાં સૌથી ઉપર દેખાશે."}catch(e){$("st3").textContent="⚠ જગ્યા પૂરી, નોંધ સચવાઈ નહીં"}};
+$("cp").onclick=function(){var t=$("tx").value;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("st3").textContent="✅ કૉપી થયું"});else{$("tx").select();document.execCommand("copy");$("st3").textContent="✅ કૉપી થયું"}};
+$("ap").onclick=function(){location.href=APP};
+$("cx").onclick=function(){if(confirm("બધું લખાણ સાફ કરવું?")){$("tx").value="";sv()}};
+})();
+</script></body></html>

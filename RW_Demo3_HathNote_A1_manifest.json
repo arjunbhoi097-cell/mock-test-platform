@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD હાથેથી લખો",
+  "short_name": "RW હાથ",
+  "description": "હાથેથી લખેલું ટાઇપ નોંધમાં",
+  "lang": "gu",
+  "id": "RW_Demo3_HathNote_A1.html",
+  "start_url": "RW_Demo3_HathNote_A1.html",
+  "scope": "/mock-test-platform/RW_Demo3_HathNote_",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#14233F",
+  "icons": [
+    {
+      "src": "RW_Demo3_HathNote_A1_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

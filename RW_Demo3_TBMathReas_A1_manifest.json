@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD ટેસ્ટ પુસ્તક",
+  "short_name": "RW પુસ્તક",
+  "description": "ગણિત અને રીઝનિંગ વિકલ્પવાળી ટેસ્ટ",
+  "lang": "gu",
+  "id": "RW_Demo3_TBMathReas_A1.html",
+  "start_url": "RW_Demo3_TBMathReas_A1.html",
+  "scope": "/mock-test-platform/RW_Demo3_TBMathReas_",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#14233F",
+  "icons": [
+    {
+      "src": "RW_Demo3_TBMathReas_A1_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
