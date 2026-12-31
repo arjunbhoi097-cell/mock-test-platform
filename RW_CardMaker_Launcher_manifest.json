@@ -1,0 +1,32 @@
+{
+  "name": "REAL WORLD Card Maker",
+  "short_name": "RW Card",
+  "lang": "gu",
+  "id": "RealWorld_CardMaker.html",
+  "start_url": "RealWorld_CardMaker.html",
+  "scope": "/mock-test-platform/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "rw35_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "rw35_icon_maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
