@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD ટૂંકી નોટ્સ",
+  "short_name": "RW Notes",
+  "description": "PDF કે ફોટા પરથી ટૂંકી નોટ્સ",
+  "lang": "gu",
+  "id": "RealWorld_ShortNotes.html",
+  "start_url": "RealWorld_ShortNotes_A01.html",
+  "scope": "/mock-test-platform/RealWorld_ShortNotes_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_shortnotes_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
