@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD",
+  "short_name": "REAL WORLD",
+  "description": "REAL WORLD",
+  "lang": "gu",
+  "id": "RealWorld_Student.html",
+  "start_url": "STUDENT_GOVT53.html",
+  "scope": "/mock-test-platform/STUDENT_GOVT",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_student_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD Admin",
+  "short_name": "RW Admin",
+  "description": "REAL WORLD Admin",
+  "lang": "gu",
+  "id": "RW_k7x2q_admin.html",
+  "start_url": "ADMIN_APP_V22.html",
+  "scope": "/mock-test-platform/ADMIN_APP_V",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_admin_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
