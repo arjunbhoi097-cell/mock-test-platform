@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD લેખન 2",
+  "short_name": "RW Lekhan2",
+  "description": "પાના પર સીધું લખો, PDF બનતી જાય",
+  "lang": "gu",
+  "id": "RealWorld_Lekhan2.html",
+  "start_url": "RealWorld_Lekhan2_A01.html",
+  "scope": "/mock-test-platform/RealWorld_Lekhan2_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_lekhan2_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
