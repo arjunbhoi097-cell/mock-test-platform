@@ -1,0 +1,21 @@
+{
+  "name": "REAL WORLD Lekhan",
+  "short_name": "RW Lekhan",
+  "description": "REAL WORLD Lekhan",
+  "lang": "gu",
+  "id": "RealWorld_Lekhan.html",
+  "start_url": "RealWorld_Lekhan_A12.html",
+  "scope": "/mock-test-platform/RealWorld_Lekhan_A",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "RW_I2_lekhan_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
